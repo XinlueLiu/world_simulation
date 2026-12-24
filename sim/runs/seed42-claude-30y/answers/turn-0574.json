@@ -1,0 +1,182 @@
+{
+ "turn": 574,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "又断粮了，求曹婶一口",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不挨饿"
+   },
+   "risk": {
+    "text": "老求人",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "上回刚求过小莲姐"
+   }
+  },
+  "n009": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "去地里多干活，帮爹娘",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里多些进项"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "娘管买米"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "媳妇去买米，我给东家干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住饭碗"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "钱只够一次"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4.1
+   },
+   "evidence": [],
+   "reason": "米价六十出头，买些存着过冬",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里人不挨饿"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "存粮只够一旬"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.6
+   },
+   "evidence": [],
+   "reason": "米价便宜，再存些过冬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家不断粮"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "存粮不到两旬"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "去茶棚讲古，挣些钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有听众也有进项"
+   },
+   "risk": {
+    "text": "听的人少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "秀兰去买米了"
+   }
+  },
+  "n022": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活攒钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里宽裕些"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "家里粮够"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "接生说媒照常做",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多攒钱"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "ma_laoshuan",
+     "money": 100,
+     "food": 0
+    },
+    "why": "他没开口"
+   }
+  }
+ }
+}

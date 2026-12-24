@@ -1,0 +1,186 @@
+{
+ "turn": 473,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "又断粮了，曹婶待我亲厚",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "这旬不挨饿"
+   },
+   "risk": {
+    "text": "老求人怕被嫌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣的不够吃"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活撑家",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里能买上米"
+   },
+   "risk": {
+    "text": "读书搁下",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "还能自己挣"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "做豆腐挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里续上米"
+   },
+   "risk": {
+    "text": "大旱豆子要涨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.9
+    },
+    "why": "让立本去买"
+   }
+  },
+  "n018": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.9
+   },
+   "evidence": [],
+   "reason": "存粮只剩一斗，趁米价还低买点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "全家不断粮"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米快没了"
+   }
+  },
+  "qian_shouye": {
+   "action": "hoard",
+   "args": {},
+   "evidence": [],
+   "reason": "大旱来了，仓里的粮先收着，等价钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "粮仓留得满，秋后价好"
+   },
+   "risk": {
+    "text": "又要被村里人骂为富不仁",
+    "facts": [
+     "E044",
+     "E034",
+     "E031"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "照常卖粮，旱年粮贱卖可惜"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 10.0
+   },
+   "evidence": [],
+   "reason": "大旱了，趁米价还低多备些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃饱过年景"
+   },
+   "risk": {
+    "text": "钱花出去不少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.7
+    },
+    "why": "他刚找过我，先顾自家备粮"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "祠堂的事照常做",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里稳当"
+   },
+   "risk": {
+    "text": "一辈子困在山里",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "旱年家里离不开人"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常下地干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "自家过得去"
+   },
+   "risk": {
+    "text": "腿脚不好",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "li_shitou",
+     "money": 0,
+     "food": 1.0
+    },
+    "why": "徒弟家粮还够"
+   }
+  }
+ }
+}

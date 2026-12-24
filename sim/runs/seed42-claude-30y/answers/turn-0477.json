@@ -1,0 +1,178 @@
+{
+ "turn": 477,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "断粮了，小莲姐常给饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不挨饿"
+   },
+   "risk": {
+    "text": "怕被嫌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣的不够吃"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "粮只够半旬，先买一点",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "攒的钱又少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米快没了"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "帮着干活挣几文",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "上旬刚买过"
+   }
+  },
+  "n022": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "下地干活挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不欠债，家里有米"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "刚求过曹婶"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "做豆腐挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里续上米"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.9
+    },
+    "why": "让小石去买"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "讲古挣饭钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "听众少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "存粮还够"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.9
+   },
+   "evidence": [],
+   "reason": "存粮不够一旬，买点米补上",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米不够吃"
+   }
+  },
+  "zhang_erniu": {
+   "action": "sell_food",
+   "args": {
+    "qty": 40.0
+   },
+   "evidence": [],
+   "reason": "仓里粮多，卖些换钱攒着翻盖房子",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱盖房"
+   },
+   "risk": {
+    "text": "八折卖亏一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮放着也是放着"
+   }
+  }
+ }
+}

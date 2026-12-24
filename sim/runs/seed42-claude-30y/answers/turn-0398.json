@@ -1,0 +1,186 @@
+{
+ "turn": 398,
+ "model": "claude",
+ "answers": {
+  "n018": {
+   "action": "ask_help",
+   "args": {
+    "target": "niu_dali",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "还病着，家里只剩一文，再求牛大力",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人有口粥"
+   },
+   "risk": {
+    "text": "老求人怕人家烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不动"
+   }
+  },
+  "n014": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "媳妇病了家里没米，求曹婶帮一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "先让一家吃上饭"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣钱慢，家里已断粮"
+   }
+  },
+  "lin_qing": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "病倒了没钱没米，只好再求张二牛",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "养好病再进山"
+   },
+   "risk": {
+    "text": "又欠一回人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "娘和叔都累病了，我多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几十文买米"
+   },
+   "risk": {
+    "text": "读书顾不上",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "曹婶最近帮人太多"
+   }
+  },
+  "he_xiuying": {
+   "action": "ask_help",
+   "args": {
+    "target": "yan_jimin",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里断粮，男人病着，只好求严郎中",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "先熬过这一旬"
+   },
+   "risk": {
+    "text": "欠人情心里不安",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干一旬才几十文，不够买米"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "男人去买米，我多做些活补贴家用",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣几文"
+   },
+   "risk": {
+    "text": "人更累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.5
+    },
+    "why": "男人这旬去买"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "还剩点米，先去帮工挣几文",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "下旬有钱买米"
+   },
+   "risk": {
+    "text": "活不好找",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "老求人怕被嫌"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "手里有一百来文，赶紧买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人吃一旬"
+   },
+   "risk": {
+    "text": "钱又花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "先顾肚子要紧"
+   }
+  }
+ }
+}

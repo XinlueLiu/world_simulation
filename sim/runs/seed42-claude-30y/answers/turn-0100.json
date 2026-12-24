@@ -1,0 +1,178 @@
+{
+ "turn": 100,
+ "model": "claude",
+ "answers": {
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常做活过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "家里粮多"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "入冬前多干些活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "腿伤疼",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "li_shitou",
+     "money": 100,
+     "food": 0
+    },
+    "why": "刚帮过徒弟"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮够，去茶棚干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.5
+    },
+    "why": "上旬刚给过狗剩"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "秋后米价低，买几斗存着过冬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "省下冬天的钱"
+   },
+   "risk": {
+    "text": "手头紧些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米便宜时买最省"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮已买够，接着采药挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "粮够了"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "山口封了出不去，在家帮着做事",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "安稳度日"
+   },
+   "risk": {
+    "text": "心里憋闷",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cunkou"
+    },
+    "why": "山口封着去也白去"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮买够了，再多挣些钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里宽裕些"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "粮够过冬"
+   }
+  },
+  "song_huaijin": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "秋后米价低，买两斗存着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "冬天省钱"
+   },
+   "risk": {
+    "text": "花掉些束脩",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米便宜该买"
+   }
+  }
+ }
+}

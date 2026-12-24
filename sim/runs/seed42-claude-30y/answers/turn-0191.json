@@ -1,0 +1,179 @@
+{
+ "turn": 191,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚得了米，自己干点活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点口粮"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "接着绣花挣钱，帮家里还债",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "出山的事搁着",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "家里欠着债走不开"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 10.0
+   },
+   "evidence": [],
+   "reason": "家里粮只够四旬，下雨了先买米存着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱"
+   },
+   "risk": {
+    "text": "花掉六百文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里钱够，粮要先备"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "雨水足了，照常卖粮等收账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "雨水好，囤粮没意思"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活，攒钱秋后还债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还上债吃饱饭"
+   },
+   "risk": {
+    "text": "到期还不上",
+    "facts": [
+     "E026"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 19,
+     "amount": 10
+    },
+    "why": "手里没钱"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "雨水好了，照常理事",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里太平"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 10,
+     "to": "village"
+    },
+    "why": "雨水来了，义仓要留着"
+   }
+  },
+  "lin_qing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 6.0
+   },
+   "evidence": [],
+   "reason": "家里粮不到两旬，先买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不用求人"
+   },
+   "risk": {
+    "text": "花三百多文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮少了先备上"
+   }
+  },
+  "song_huaijin": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4.0
+   },
+   "evidence": [],
+   "reason": "家里粮只剩两旬，买些米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "妻女吃饱"
+   },
+   "risk": {
+    "text": "钱少了一半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮快不够了"
+   }
+  }
+ }
+}

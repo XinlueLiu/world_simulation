@@ -1,0 +1,181 @@
+{
+ "turn": 303,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有了些粮，我接着绣活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒出山的钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "不想乱花"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "收了些粮，多干活攒钱还债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱还债"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 33,
+     "amount": 24
+    },
+    "why": "只剩二十几文，先留着"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "又饿病了，曹婶肯帮我",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "新粮进仓，照看生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "粮仓填满些"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕被全村骂"
+   }
+  },
+  "lin_qing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.2
+   },
+   "evidence": [],
+   "reason": "断粮了，米贵也得买",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家不挨饿"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "yan_jimin",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "不爱求人"
+   }
+  },
+  "n014": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "媳妇买米，我下田干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱度日"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "钱已拿去买米"
+   }
+  },
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，教书挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱养家"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "sun_xiaoman",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚受过接济"
+   }
+  },
+  "n006": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有点米了，多做活挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱买粮"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过曹姐"
+   }
+  }
+ }
+}

@@ -1,0 +1,188 @@
+{
+ "turn": 287,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "娘去买米，我接着绣花",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "娘已经去买"
+   }
+  },
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.9
+   },
+   "evidence": [],
+   "reason": "冬天米价低，多存点防春荒",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "开春不断粮"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "开春米价会涨"
+   }
+  },
+  "n014": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "饿病了做不了工，去求曹桂枝",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨口米"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年关照常卖粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "进钱"
+   },
+   "risk": {
+    "text": "王家账拖着",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 29
+    },
+    "why": "年关逼债要挨骂"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "小莲姐最疼我",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "吃上饭"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "刚求过曹老板娘"
+   }
+  },
+  "lin_qing": {
+   "action": "ask_help",
+   "args": {
+    "target": "yan_jimin",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "一家断粮又病，只能求严郎中",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口米吃"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "刚求过二牛"
+   }
+  },
+  "n018": {
+   "action": "buy_food",
+   "args": {
+    "qty": 20
+   },
+   "evidence": [],
+   "reason": "家里只剩两斗，趁冬天米价低多买",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃到开春"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮快没了"
+   }
+  },
+  "n006": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.9
+   },
+   "evidence": [],
+   "reason": "家里不到两斗，先买点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子不断粮"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮快吃完"
+   }
+  }
+ }
+}

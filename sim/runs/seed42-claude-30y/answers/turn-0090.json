@@ -1,0 +1,180 @@
+{
+ "turn": 90,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "玉娘又送了米，多绣几件攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒出山的盘缠，也贴补家里"
+   },
+   "risk": {
+    "text": "眼睛累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "钱还不够"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚送过米，先安心记账免爹起疑",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "以后还能接着帮人"
+   },
+   "risk": {
+    "text": "账目繁杂",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "liu_chunni",
+     "money": 100,
+     "food": 0
+    },
+    "why": "刚帮过王家"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "二牛病了，他的情记着，先把自家田种好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋收有指望"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "二牛病着，不能再去麻烦"
+   }
+  },
+  "zhang_erniu": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "病倒了，去山神庙上炷香求个平安",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "早点好起来下田"
+   },
+   "risk": {
+    "text": "花五十文，山路累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不动"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "孤单",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "存粮够吃"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米还够两旬，多做活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.8
+    },
+    "why": "钱太少"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "村里太平，照常料理族务",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村子太平"
+   },
+   "risk": {
+    "text": "有人说闲话",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "米价不算太高"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多打猎多下田，撑起这个家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱"
+   },
+   "risk": {
+    "text": "进山遇野兽",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "ma_laoshuan",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "能靠自己就不求人"
+   }
+  }
+ }
+}

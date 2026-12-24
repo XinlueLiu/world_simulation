@@ -1,0 +1,183 @@
+{
+ "turn": 111,
+ "model": "claude",
+ "answers": {
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.9
+   },
+   "evidence": [],
+   "reason": "家里只剩一旬口粮，赶紧买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人不挨饿"
+   },
+   "risk": {
+    "text": "钱就花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮快断了，先买米"
+   }
+  },
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "钱快花光，玉娘待人好，求她帮一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里多两斗米"
+   },
+   "risk": {
+    "text": "欠下人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光干活接不上口粮"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "下地干活，多挣些钱养家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑起这个家"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "小莲去买米了"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣几件补贴家里",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒出山的钱"
+   },
+   "risk": {
+    "text": "手头紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "liu_chunni",
+     "money": 50,
+     "food": 0
+    },
+    "why": "钱都在一个家里"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常操持家里和族务",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里太平"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "无人告急"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "下田干活，省吃俭用",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋后还贷"
+   },
+   "risk": {
+    "text": "家里粮紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "zhang_erniu",
+     "amount": 100
+    },
+    "why": "不想再欠债"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "冷清",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n010",
+     "money": 100,
+     "food": 0
+    },
+    "why": "荷香病好了，不用送"
+   }
+  },
+  "song_huaijin": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4.0
+   },
+   "evidence": [],
+   "reason": "存粮只够三旬，米价平，先买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "安心教书"
+   },
+   "risk": {
+    "text": "钱少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮先备上"
+   }
+  }
+ }
+}

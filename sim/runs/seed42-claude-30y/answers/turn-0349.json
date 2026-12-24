@@ -1,0 +1,187 @@
+{
+ "turn": 349,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "sell_food",
+   "args": {
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "新粮下来了，卖一斗凑钱还钱家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "到期前把债还上"
+   },
+   "risk": {
+    "text": "存粮少一斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 40,
+     "amount": 0
+    },
+    "why": "手上没钱还"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "饿病四旬，曹桂枝待我亲厚",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "人家未必给",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不动"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，有了新粮，绣花挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱，将来出山"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "money",
+     "qty": 50
+    },
+    "why": "家里有粮了不该再求"
+   }
+  },
+  "song_huaijin": {
+   "action": "give",
+   "args": {
+    "target": "sun_xiaoman",
+    "money": 0,
+    "food": 0.5
+   },
+   "evidence": [],
+   "reason": "学生几回接济，有了新粮回些情",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住体面和情分"
+   },
+   "risk": {
+    "text": "自家粮少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着教不了书"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有了新粮，撑着讲古挣点钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "手上有几个钱"
+   },
+   "risk": {
+    "text": "病着讲不动",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "粮刚够吃不卖"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 5.0
+   },
+   "evidence": [],
+   "reason": "家里断粮人都病了，赶紧买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃上饭"
+   },
+   "risk": {
+    "text": "米贵花钱多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 13.0
+    },
+    "why": "米价高，先少买些"
+   }
+  },
+  "n014": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "新粮下来，撑着下田干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱防荒"
+   },
+   "risk": {
+    "text": "病着干活",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "有粮了不该再求"
+   }
+  },
+  "yan_jimin": {
+   "action": "treat",
+   "args": {
+    "target": "lin_qing"
+   },
+   "evidence": [],
+   "reason": "林青病了，她常送草药给我",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "她早点好起来"
+   },
+   "risk": {
+    "text": "自己也病着",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "林青待我亲厚该救"
+   }
+  }
+ }
+}

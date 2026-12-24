@@ -1,0 +1,176 @@
+{
+ "turn": 464,
+ "model": "claude",
+ "answers": {
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.3
+   },
+   "evidence": [],
+   "reason": "粮只够一旬，米价又落了，先买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮先要紧"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "还剩点米，接着找活干",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒几文买米"
+   },
+   "risk": {
+    "text": "活难找",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "he_xiaoshi",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "他家粮也紧"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮紧，多干活挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "娘去买了"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.3
+   },
+   "evidence": [],
+   "reason": "粮不到一旬了，米便宜赶紧买",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里吃饱"
+   },
+   "risk": {
+    "text": "钱用光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮先要紧"
+   }
+  },
+  "n018": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秀英去买米，我下地干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些钱"
+   },
+   "risk": {
+    "text": "天旱活少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "她已去买"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "当家的去买米，我多做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣点钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "他已去买"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 1
+   },
+   "evidence": [],
+   "reason": "狗剩快断粮了，家里粮还够，送他一斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "他少挨饿"
+   },
+   "risk": {
+    "text": "自家少一斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "看不得他挨饿"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照看粮仓生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "天旱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "刚荒过，压粮要挨骂"
+   }
+  }
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "turn": 449,
+ "model": "claude",
+ "answers": {
+  "n018": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "米快没了，米贵买不起，曹婶待我亲厚",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子们有口吃的"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.8
+    },
+    "why": "秀英去买，钱只够一份"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "米贵得吓人，又断粮了",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "怕人家嫌烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣的买不起贵米"
+   }
+  },
+  "zhao_liu": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "米太贵，家里只够一旬，求掌柜支点米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃饱"
+   },
+   "risk": {
+    "text": "怕掌柜嫌烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.5
+    },
+    "why": "米价太高，钱不经花"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.8
+   },
+   "evidence": [],
+   "reason": "米快吃完了，贵也得买一点",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家不断顿"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米不到一旬"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米还够一旬多，米贵先不买，多讲古",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣些钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "米太贵了"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里米少，多干活帮娘",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "汤叔已经去求曹婶"
+   }
+  },
+  "niu_dali": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "家里米不多了，贵也得备一点",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不断粮"
+   },
+   "risk": {
+    "text": "米贵花钱多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米快吃完了"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米贵了，多做活挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "贴补家用"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "米太贵"
+   }
+  }
+ }
+}

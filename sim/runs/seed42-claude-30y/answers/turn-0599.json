@@ -1,0 +1,185 @@
+{
+ "turn": 599,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 2.5
+   },
+   "evidence": [],
+   "reason": "饿病了家里一文没有，二牛叔待我亲厚",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人有口饭吃"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "n004": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里钱粮全空，我还能动就多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣点钱买米"
+   },
+   "risk": {
+    "text": "饿着干活",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "qian_shouye",
+     "amount": 100
+    },
+    "why": "怕欠债还不上"
+   }
+  },
+  "n022": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "饿病了，只能再求曹婶",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "全家熬过这旬"
+   },
+   "risk": {
+    "text": "老欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "he_xiuying": {
+   "action": "ask_help",
+   "args": {
+    "target": "yan_jimin",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "全家饿病，顾不得脸面求严郎中",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子们活下去"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了豆腐"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "全家饿病，曹婶待我最好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "娘和妹妹有饭吃"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了活"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "下地多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "靠本事养家"
+   },
+   "risk": {
+    "text": "饿着干活",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "ma_laoshuan",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "师傅年纪大，不忍开口"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.1
+   },
+   "evidence": [],
+   "reason": "家里断粮，有点钱就买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人有饭吃"
+   },
+   "risk": {
+    "text": "钱用光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先顾吃饭"
+   }
+  },
+  "n009": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮还够，多干活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "照顾爹娘"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "米价涨了，还有存粮"
+   }
+  }
+ }
+}

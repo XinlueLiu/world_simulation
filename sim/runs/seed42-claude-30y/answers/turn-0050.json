@@ -1,0 +1,184 @@
+{
+ "turn": 50,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣活计换钱，家里又欠着张家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "贴补家用"
+   },
+   "risk": {
+    "text": "手累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "玉娘帮得太多了，先自己挣"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "张二牛病了，我连他的田水也帮着照看",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住收成，好还人情和债"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 10,
+     "amount": 28
+    },
+    "why": "这点钱不够，留着买米"
+   }
+  },
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "n006",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "米不到一旬了，再去隔壁借一斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里撑过这旬"
+   },
+   "risk": {
+    "text": "邻居嫌烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "手里二十几文只够买几升"
+   }
+  },
+  "zhang_erniu": {
+   "action": "extend_debt",
+   "args": {
+    "debt": 10,
+    "turns": 6
+   },
+   "evidence": [],
+   "reason": "王大有是好邻田，实在拿不出，宽到秋后",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋后能收回"
+   },
+   "risk": {
+    "text": "晚收",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 10
+    },
+    "why": "他家没粮没钱，逼了也白逼"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "一个人照常过日子",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "寂寞",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "sun_xiaoman",
+     "money": 0,
+     "food": 1
+    },
+    "why": "无端送东西不妥"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4
+   },
+   "evidence": [],
+   "reason": "家里米只够两旬，先买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不断粮"
+   },
+   "risk": {
+    "text": "花两百多文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先备粮"
+   }
+  },
+  "feng_si": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "走村串户卖货",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱开铺子"
+   },
+   "risk": {
+    "text": "货卖不动",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "上旬刚买过"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "磨坊照常磨面卖粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意不断"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "她要粮价公道，不囤粮"
+   }
+  }
+ }
+}

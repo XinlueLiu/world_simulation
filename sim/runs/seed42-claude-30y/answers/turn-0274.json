@@ -1,0 +1,207 @@
+{
+ "turn": 274,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "二牛上回肯帮，大旱了再求他",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子有口吃的"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "n012",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "钱掌柜不理，去求邻居杜婶",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "讨点米度日"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_shouye",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚被钱掌柜回绝"
+   }
+  },
+  "song_huaijin": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_xiaoman",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "只有小满还肯接济",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家活命"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "sun_xiaoman",
+     "amount": 100
+    },
+    "why": "族长那笔还没还"
+   }
+  },
+  "n006": {
+   "action": "ask_help",
+   "args": {
+    "target": "chen_tiesheng",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "曹嫂子不肯了，去求铁匠家",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子有口粮"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "连着两回被拒"
+   }
+  },
+  "lin_qing": {
+   "action": "ask_help",
+   "args": {
+    "target": "yan_jimin",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "严郎中是唯一待我好的人",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨口米活命"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着进不了山"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "小莲姐最疼我，再求一回",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "有口剩饭"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "曹老板娘刚拒了"
+   }
+  },
+  "n014": {
+   "action": "borrow",
+   "args": {
+    "lender": "qian_shouye",
+    "amount": 100
+   },
+   "evidence": [],
+   "reason": "一家断粮，只能再向钱家借",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "买米活命"
+   },
+   "risk": {
+    "text": "债越欠越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "曹桂枝说交情不够"
+   }
+  },
+  "qian_shouye": {
+   "action": "hoard",
+   "args": {},
+   "evidence": [],
+   "reason": "大旱了，仓里只剩七十多斗，先收起来",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住存粮，等价钱"
+   },
+   "risk": {
+    "text": "又要被人骂囤粮",
+    "facts": [
+     "E031",
+     "E021"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "照常卖粮仓就空了"
+   }
+  }
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "turn": 314,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "repay",
+   "args": {
+    "debt": 39,
+    "amount": 60
+   },
+   "evidence": [],
+   "reason": "下旬又有一笔到期，先还一部分，免得再被上门",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少挨一回逼债"
+   },
+   "risk": {
+    "text": "手头又空了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "粮要留着过冬，不能再卖"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，多接绣活帮家里还债",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱还债买粮"
+   },
+   "risk": {
+    "text": "出山的钱更难攒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "money",
+     "qty": 50
+    },
+    "why": "不想总欠人情"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "王家的账收了一笔，先照常做生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 29
+    },
+    "why": "大旱人心不稳，刚逼过一回，怕被骂"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "bai_qiuting",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "饿病了，白先生家收了点粮，去求一口",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "能吃上饭养病"
+   },
+   "risk": {
+    "text": "白家也紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "曹婶刚说家里不宽裕"
+   }
+  },
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 10,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "大旱又起，人心惶惶，开义仓施粥稳住村子",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里太平不出乱子"
+   },
+   "risk": {
+    "text": "义仓粮少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "不施粥怕饿出乱子"
+   }
+  },
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "身子好了，开馆教书挣束脩",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "私塾办下去"
+   },
+   "risk": {
+    "text": "学生交不起束脩",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "sun_xiaoman",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "家里有粮了，不必再求"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "进山采药卖给严郎中",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱买粮"
+   },
+   "risk": {
+    "text": "大旱药少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "家里还有几斗粮"
+   }
+  },
+  "n010": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮够，照常操持家务",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n005",
+     "money": 0,
+     "food": 1
+    },
+    "why": "公公管着家里的粮，不敢做主"
+   }
+  }
+ }
+}

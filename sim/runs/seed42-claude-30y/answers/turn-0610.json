@@ -1,0 +1,176 @@
+{
+ "turn": 610,
+ "model": "claude",
+ "answers": {
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "妹妹病了，家里钱少，多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱给家里买米"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "money",
+     "qty": 50
+    },
+    "why": "不想再麻烦曹婶"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米还够这一旬，干点活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点过冬的"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过小莲姐"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "米只够一旬多，再买一斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子们不断粮"
+   },
+   "risk": {
+    "text": "钱几乎花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米不够吃了"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照看粮行",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "被人说闲话",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕被骂为富不仁"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "buy_food",
+   "args": {
+    "qty": 6.0
+   },
+   "evidence": [],
+   "reason": "家里六口人，粮只够三四旬，趁便宜买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家过冬不愁"
+   },
+   "risk": {
+    "text": "少攒点炉子钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "开春米价会涨"
+   }
+  },
+  "feng_si": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "山口封着，在村里卖货",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱开铺子"
+   },
+   "risk": {
+    "text": "货卖不动",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3.0
+    },
+    "why": "家里粮还够六旬"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4.0
+   },
+   "evidence": [],
+   "reason": "米价还便宜，给家里添些过冬粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱过冬"
+   },
+   "risk": {
+    "text": "花掉些钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "开春米价会涨"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒出山的钱"
+   },
+   "risk": {
+    "text": "累眼睛",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "家里粮够吃"
+   }
+  }
+ }
+}

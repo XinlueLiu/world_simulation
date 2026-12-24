@@ -1,0 +1,184 @@
+{
+ "turn": 413,
+ "model": "claude",
+ "answers": {
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "ma_laoshuan",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "一家三口都饿着，再去求马大爷",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "讨口米给孩子"
+   },
+   "risk": {
+    "text": "老人家也难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "bai_qiuting": {
+   "action": "ask_help",
+   "args": {
+    "target": "he_xiuying",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "何家有了点钱，我当初借过钱给她，求她帮一把",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "讨一斗米"
+   },
+   "risk": {
+    "text": "丢面子",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着讲不了古"
+   }
+  },
+  "n014": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.8
+   },
+   "evidence": [],
+   "reason": "家里有六十多文，买点米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家先有口粮"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里快断粮"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "米不够一旬，先买一斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "攒的钱又少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米眼看要吃完"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了还剩点米，去帮工",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几文"
+   },
+   "risk": {
+    "text": "活不好找",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过曹婶"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "男人去买米，我下地干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣点钱"
+   },
+   "risk": {
+    "text": "身子虚",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.8
+    },
+    "why": "男人这旬买"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.4
+   },
+   "evidence": [],
+   "reason": "米又吃完了，买一斗多",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家有饭吃"
+   },
+   "risk": {
+    "text": "钱又空了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_shouye",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "有钱就不求人"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.4
+   },
+   "evidence": [],
+   "reason": "家里米不够一旬，用攒的钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家不再挨饿"
+   },
+   "risk": {
+    "text": "钱又花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米先要紧"
+   }
+  }
+ }
+}

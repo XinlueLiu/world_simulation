@@ -1,0 +1,187 @@
+{
+ "turn": 263,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚借钱买了米，赶紧干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣口粮"
+   },
+   "risk": {
+    "text": "债太重",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "qian_shouye",
+     "amount": 60
+    },
+    "why": "不能再借了"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "接着绣花挣钱贴补家用",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "出山遥遥无期",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "他回绝过"
+   }
+  },
+  "n006": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿病了，再求曹婶",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子们有口吃的"
+   },
+   "risk": {
+    "text": "她未必答应",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "song_huaijin": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_xiaoman",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "病饿五旬，只有小满肯帮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑过春荒"
+   },
+   "risk": {
+    "text": "脸上无光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着教不了"
+   }
+  },
+  "lin_qing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "断粮了，用挣的钱买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家吃饭"
+   },
+   "risk": {
+    "text": "钱见底",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "yan_jimin",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "不愿求人"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常卖粮，账记着秋后收",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "粮行进账"
+   },
+   "risk": {
+    "text": "欠账太多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 26
+    },
+    "why": "王家没钱，逼了丢脸"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，去帮人跑腿挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几个钱"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚受过她的米"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮还够一旬多，先做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒些钱"
+   },
+   "risk": {
+    "text": "粮价会涨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "粮还够"
+   }
+  }
+ }
+}

@@ -1,0 +1,188 @@
+{
+ "turn": 522,
+ "model": "claude",
+ "answers": {
+  "n018": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "米只剩四升又贵，求曹婶救急",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子不挨饿"
+   },
+   "risk": {
+    "text": "人情难还",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "孩子等不得"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.1
+   },
+   "evidence": [],
+   "reason": "粮快没了，攒的钱先拿来买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子不挨饿"
+   },
+   "risk": {
+    "text": "攒的钱花了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "已经求过张二牛多回"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.8
+   },
+   "evidence": [],
+   "reason": "米贵也得买，孩子要吃饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家不断顿"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "niu_dali",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "不愿老欠人情"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活挣钱，别让娘一个人扛",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮娘撑家"
+   },
+   "risk": {
+    "text": "没空读书",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "汤叔已去求曹婶"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "粮不够一旬，米贵也得买一斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "钱少一大半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮不够这旬吃"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，下梯田干活养家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃饱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "刚病好，不进山"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "米只剩三升，小莲姐家缓过来了，求她",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不挨饿"
+   },
+   "risk": {
+    "text": "她家也紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "活计挣不够米钱"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮够一旬多，多做活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点钱"
+   },
+   "risk": {
+    "text": "没啥风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "米太贵"
+   }
+  }
+ }
+}

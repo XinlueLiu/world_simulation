@@ -1,0 +1,188 @@
+{
+ "turn": 218,
+ "model": "claude",
+ "answers": {
+  "n006": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.9
+   },
+   "evidence": [],
+   "reason": "米不到两旬了，能买多少买多少",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子们有口饭"
+   },
+   "risk": {
+    "text": "现钱全花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "liu_chunni",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "春妮家也不宽裕，不好开口"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "米快吃完了，小莲姐一向疼我",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "这一阵不挨饿"
+   },
+   "risk": {
+    "text": "老麻烦人家",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活挣不来几口粮"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "一个人过日子，照常干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多攒点钱"
+   },
+   "risk": {
+    "text": "大旱活计少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "sun_dehou",
+     "money": 0,
+     "food": 1
+    },
+    "why": "族长家不缺粮"
+   }
+  },
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里米少钱少，只能多做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱糊口"
+   },
+   "risk": {
+    "text": "挣得慢",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "sun_xiaoman",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "向学生讨米失体面"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "村里还算太平，照常管事",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村子安稳"
+   },
+   "risk": {
+    "text": "大旱怕缺粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "眼下还没人断粮"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "进山采药换钱，不求人",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "卖药换钱"
+   },
+   "risk": {
+    "text": "大旱山里药少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3.0
+    },
+    "why": "家里粮还能撑几旬"
+   }
+  },
+  "niu_dali": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开春要买猪崽，先把生意做好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱买猪崽"
+   },
+   "risk": {
+    "text": "大旱肉卖不动",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "chen_tiesheng",
+     "money": 100,
+     "food": 0
+    },
+    "why": "不年不节的"
+   }
+  },
+  "feng_si": {
+   "action": "buy_food",
+   "args": {
+    "qty": 6.0
+   },
+   "evidence": [],
+   "reason": "大旱怕米价涨，先存些粮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "心里有底"
+   },
+   "risk": {
+    "text": "占了些本钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里粮只够几旬"
+   }
+  }
+ }
+}

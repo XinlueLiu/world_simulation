@@ -1,0 +1,188 @@
+{
+ "turn": 458,
+ "model": "claude",
+ "answers": {
+  "zhao_liu": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "饿病了家里断粮，求东家先接济",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃上饭"
+   },
+   "risk": {
+    "text": "怕东家嫌弃",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了活"
+   }
+  },
+  "n007": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "money",
+    "qty": 100
+   },
+   "evidence": [],
+   "reason": "家里一文不剩，邻居钱掌柜有钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "买米度日"
+   },
+   "risk": {
+    "text": "丢面子",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "he_xiaoshi",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "小石家秋收有粮了，他待我好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口吃的"
+   },
+   "risk": {
+    "text": "他家也刚缓过来",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "曹婶帮得太多了"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，进山打猎多挣点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里吃饱过冬"
+   },
+   "risk": {
+    "text": "进山有野兽",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "ma_laoshuan",
+     "money": 0,
+     "food": 1
+    },
+    "why": "刚给师傅送过米"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收后照看粮仓生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把粮仓经营好"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "米价在落，压着不卖不划算"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "徒弟送了米，自己也还能下田",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不拖累徒弟"
+   },
+   "risk": {
+    "text": "腿上旧伤",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "li_shitou",
+     "money": 0,
+     "food": 1
+    },
+    "why": "徒弟家人口多，他不会收"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收后磨坊活多，照常开工",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊生意稳住"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 1
+    },
+    "why": "他自己会来开口"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "做好分内事"
+   },
+   "risk": {
+    "text": "心里还是想出山",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "爹管得严不敢走"
+   }
+  }
+ }
+}

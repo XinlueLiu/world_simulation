@@ -1,0 +1,178 @@
+{
+ "turn": 123,
+ "model": "claude",
+ "answers": {
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.5
+   },
+   "evidence": [],
+   "reason": "家里粮只够一旬，米价涨了也得买",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "钱花得差不多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮快断了"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "在茶棚讲古挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "有进项"
+   },
+   "risk": {
+    "text": "雨天听众少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "秀兰去买"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒些家底"
+   },
+   "risk": {
+    "text": "冷清",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n010",
+     "money": 50,
+     "food": 0
+    },
+    "why": "没人缺"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，赶紧下田补活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住秋收"
+   },
+   "risk": {
+    "text": "雨多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.9
+    },
+    "why": "家里粮够几旬"
+   }
+  },
+  "zhang_erniu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "雨多了，下田开沟排水",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多收一季"
+   },
+   "risk": {
+    "text": "雨水泡田",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "wang_dayou",
+     "money": 0,
+     "food": 2
+    },
+    "why": "他家刚有粮了"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有了几斗米，先做活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒些钱"
+   },
+   "risk": {
+    "text": "米价涨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.9
+    },
+    "why": "米涨价了不划算"
+   }
+  },
+  "yang_xiaohe": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "观里只剩我，种地看庙",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有饭吃"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cunkou"
+    },
+    "why": "活还没干完"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多磨豆腐，攒小石的束脩",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "供儿子读书"
+   },
+   "risk": {
+    "text": "豆价涨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3.0
+    },
+    "why": "米价涨了，存粮还够"
+   }
+  }
+ }
+}

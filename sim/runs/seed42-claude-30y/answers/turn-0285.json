@@ -1,0 +1,185 @@
+{
+ "turn": 285,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮够吃十来旬，多挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱还债"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 34,
+     "amount": 31
+    },
+    "why": "钱留着应急"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天闲，多绣几件",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cunkou"
+    },
+    "why": "没正事"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天照常卖粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "进钱"
+   },
+   "risk": {
+    "text": "王家账拖着",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 29
+    },
+    "why": "王家冬粮不多，逼了落骂名"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "病着做不了工，求小莲姐",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "吃上饭"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "刚求过曹老板娘"
+   }
+  },
+  "lin_qing": {
+   "action": "ask_help",
+   "args": {
+    "target": "yan_jimin",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "又断粮，只能求严郎中",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃上饭"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "一旬挣不够"
+   }
+  },
+  "n014": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "下田干活，挣钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有米"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "没钱"
+   }
+  },
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开馆教书，收点束脩",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "养家"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "sun_xiaoman",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "家里还有几斗粮"
+   }
+  },
+  "n006": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "做针线挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "贴补家用"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.6
+    },
+    "why": "钱不多先留着"
+   }
+  }
+ }
+}

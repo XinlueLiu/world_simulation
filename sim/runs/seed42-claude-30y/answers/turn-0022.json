@@ -1,0 +1,186 @@
+{
+ "turn": 22,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "家里断粮，剩的钱全买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人有口吃的"
+   },
+   "risk": {
+    "text": "钱见底",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "孩子饿不得"
+   }
+  },
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "饿病了，求邻田二牛接济一斗米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有口饭"
+   },
+   "risk": {
+    "text": "欠情越来越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着下不了地"
+   }
+  },
+  "tao_yiqing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.9
+   },
+   "evidence": [],
+   "reason": "师徒俩都饿病了，钱全买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "小徒弟能吃上饭"
+   },
+   "risk": {
+    "text": "钱又光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "先顾肚子"
+   }
+  },
+  "wu_popo": {
+   "action": "ask_help",
+   "args": {
+    "target": "liu_chunni",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "饿了五旬，再求邻居春妮一口",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨口吃的"
+   },
+   "risk": {
+    "text": "她家也难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "tao_yiqing",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "庙里也断了粮"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "家里断粮爹病了，求玉娘给点米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里先吃上饭"
+   },
+   "risk": {
+    "text": "总麻烦她",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣活钱来得太慢"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常卖粮打理生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意稳当，秋后收账"
+   },
+   "risk": {
+    "text": "旱年米价不稳",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕被骂为富不仁"
+   }
+  },
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 8.0,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "旱年饿病的人多，开义仓放些粮稳住人心",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里不出乱子"
+   },
+   "risk": {
+    "text": "仓粮少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "不放粮怕闹事"
+   }
+  },
+  "hu_delu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常管账做事",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱攒人望"
+   },
+   "risk": {
+    "text": "无大险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5.0,
+     "to": "village"
+    },
+    "why": "上旬刚施过粥"
+   }
+  }
+ }
+}

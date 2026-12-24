@@ -1,0 +1,180 @@
+{
+ "turn": 243,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "repay",
+   "args": {
+    "debt": 26,
+    "amount": 66
+   },
+   "evidence": [],
+   "reason": "把剩下的钱拿去还到期的债",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "少欠一点"
+   },
+   "risk": {
+    "text": "手里没钱了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "债今旬到期"
+   }
+  },
+  "liu_chunni": {
+   "action": "repay",
+   "args": {
+    "debt": 25,
+    "amount": 230
+   },
+   "evidence": [],
+   "reason": "今旬到期，先把这笔还清",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "免得钱家上门"
+   },
+   "risk": {
+    "text": "手头空了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "到期还不上要被逼"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "又断粮了，求小莲姐",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "她家也紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "打零工没挣到"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "王家还了大半，先照看生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "粮行赚钱"
+   },
+   "risk": {
+    "text": "剩下的债要追",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 26
+    },
+    "why": "王家刚还了大笔，先看看"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "做些活计",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shanmiao"
+    },
+    "why": "不急着上香"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收后照看祠堂和义仓",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "族里太平"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "levy_extra",
+    "args": {
+     "target": "song_huaijin"
+    },
+    "why": "不愿落人话柄"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 1
+   },
+   "evidence": [],
+   "reason": "秋粮下来了，分狗剩一斗米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "玩伴不挨饿"
+   },
+   "risk": {
+    "text": "家里少点粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "狗剩前阵子饿病过"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 5
+   },
+   "evidence": [],
+   "reason": "秋后米价还平，备些过冬粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "冬天不愁吃"
+   },
+   "risk": {
+    "text": "花钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里粮只够两旬"
+   }
+  }
+ }
+}

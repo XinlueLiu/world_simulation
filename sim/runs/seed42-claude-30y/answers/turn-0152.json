@@ -1,0 +1,172 @@
+{
+ "turn": 152,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "又断粮了，小莲姐家这旬宽些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "吃上饭"
+   },
+   "risk": {
+    "text": "怕她为难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "上旬干活没挣到米"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 5
+   },
+   "evidence": [],
+   "reason": "父亲给了钱，米价也跌了，买几斗存着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人几旬不断粮"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "手里有钱先把粮备上"
+   }
+  },
+  "zhou_wenyuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开春茶客多，好好招呼",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "茶棚天天有人坐"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 4
+    },
+    "why": "米还够吃几旬"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多攒些钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "这旬去不了山神庙"
+   }
+  },
+  "feng_si": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "小病不碍事，照样挑担卖货",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱开铺子"
+   },
+   "risk": {
+    "text": "病拖重了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "不信这些，省下钱"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年景还好，义仓粮守着不动",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里太平，义仓不空"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "没闹饥荒，不必开仓"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 8
+   },
+   "evidence": [],
+   "reason": "米价跌到六十，买些存着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "省下钱供儿子读书"
+   },
+   "risk": {
+    "text": "花掉一些学钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "存粮只够四旬，趁便宜买"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照看粮仓春贷",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋后收账填仓"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "米价在跌，囤着亏"
+   }
+  }
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "turn": 185,
+ "model": "claude",
+ "answers": {
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "施过粥了，照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣些钱"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_hu",
+     "qty": 3,
+     "to": "village"
+    },
+    "why": "刚施过一回"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里又快断粮，接着绣花挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "帮家里买米"
+   },
+   "risk": {
+    "text": "出山的钱攒不下",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "不好意思总向外人开口"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚求过小莲姐，这回自己干活挣口吃的",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "总去求她不好意思"
+   }
+  },
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "家里又快断粮，张二牛上回肯帮，再求他",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人有口粮"
+   },
+   "risk": {
+    "text": "人家可能不愿再给",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活来钱太慢，眼看断顿"
+   }
+  },
+  "n014": {
+   "action": "buy_food",
+   "args": {
+    "qty": 8.0
+   },
+   "evidence": [],
+   "reason": "家里粮不足两旬，大旱怕断粮，先买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "花掉近五百文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮少心慌，先备粮"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚开过仓，先稳着看看",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "义仓不至于空"
+   },
+   "risk": {
+    "text": "还有人缺粮",
+    "facts": [
+     "E025"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 10,
+     "to": "village"
+    },
+    "why": "刚施过粥"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多做豆腐，攒钱供儿子读书",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒下束脩钱"
+   },
+   "risk": {
+    "text": "天旱豆子贵",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3.0
+    },
+    "why": "家里粮还够几旬"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "进山采药换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "兴许采到好药"
+   },
+   "risk": {
+    "text": "大旱山里也难找",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3.0
+    },
+    "why": "男人去买米了"
+   }
+  }
+ }
+}

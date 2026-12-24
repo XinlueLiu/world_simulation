@@ -1,0 +1,176 @@
+{
+ "turn": 459,
+ "model": "claude",
+ "answers": {
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.7
+   },
+   "evidence": [],
+   "reason": "米价落了，拿掌柜给的钱先买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "全家不再挨饿"
+   },
+   "risk": {
+    "text": "钱又花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了赶紧回去给东家干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱养家，保住饭碗"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.7
+    },
+    "why": "小翠已去买米"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "身子好了，找点活干挣口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "自己挣几文"
+   },
+   "risk": {
+    "text": "活难找",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "老去求人怕被嫌"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照看粮仓生意，秋后收账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "粮仓填满"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "陈米压着怕霉烂"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里缓过来了，多干活让娘少累",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "娘会去买米"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "米价便宜了，存粮只够五旬，先买一斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多备点粮"
+   },
+   "risk": {
+    "text": "手里钱没了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "趁便宜先备粮"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "磨坊照常开工",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意稳住"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.7
+    },
+    "why": "他身子好了能自己干活"
+   }
+  },
+  "feng_si": {
+   "action": "buy_food",
+   "args": {
+    "qty": 20
+   },
+   "evidence": [],
+   "reason": "米价落到九十五，趁便宜多囤些口粮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "全家一冬不断粮"
+   },
+   "risk": {
+    "text": "占些本钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "刚饿过，先把粮备足"
+   }
+  }
+ }
+}

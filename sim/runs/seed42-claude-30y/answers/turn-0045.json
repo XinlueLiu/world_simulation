@@ -1,0 +1,189 @@
+{
+ "turn": 45,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里一文钱没有，只能多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣点买米钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "n006",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚借过沈家，不好再去"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "三月春耕，田里活要紧",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋收好才能还债"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "刚求过张二牛，米还够一旬"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣些活换钱贴补家里",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有点进项"
+   },
+   "risk": {
+    "text": "手累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "刚求过，米还够一旬"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "一个人照常过日子",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "寂寞",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "sun_dehou",
+     "money": 0,
+     "food": 1
+    },
+    "why": "无端送东西不妥"
+   }
+  },
+  "zhang_erniu": {
+   "action": "extend_debt",
+   "args": {
+    "debt": 9,
+    "turns": 6
+   },
+   "evidence": [],
+   "reason": "王大有是老邻田，实在拿不出，宽到夏收后",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "将来能收回"
+   },
+   "risk": {
+    "text": "晚收几旬",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 9
+    },
+    "why": "他家快断粮，逼也逼不出钱"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常理账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不惹父亲起疑"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "wang_qiaoer",
+     "money": 0,
+     "food": 1
+    },
+    "why": "刚帮过她"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照管祠堂和义仓",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里平安"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 3,
+     "to": "village"
+    },
+    "why": "还没人来求，粮先留着"
+   }
+  },
+  "n006": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "家里米只够两旬多，再买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "花一百多文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先备粮"
+   }
+  }
+ }
+}

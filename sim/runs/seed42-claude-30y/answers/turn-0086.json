@@ -1,0 +1,184 @@
+{
+ "turn": 86,
+ "model": "claude",
+ "answers": {
+  "li_shitou": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.5
+   },
+   "evidence": [],
+   "reason": "刚添了儿子，家里米不够一旬，先买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱"
+   },
+   "risk": {
+    "text": "钱花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "媳妇坐月子，锅里得先有米"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "刚生了孩子，家里缺米，求爹帮衬些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "坐月子有米吃，孩子有奶"
+   },
+   "risk": {
+    "text": "爹本来就不看好石头",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "刚生完孩子干不动活"
+   }
+  },
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "米价六十四文，先把钱换成一斗米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里多撑几天"
+   },
+   "risk": {
+    "text": "钱又光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米只够一旬"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "旱天多挑水，保住秋收",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住租的田"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "常求二牛，脸上挂不住"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣几件换钱贴补家里",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "补家用也攒点"
+   },
+   "risk": {
+    "text": "眼睛累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "玉娘刚送过米"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "孤单",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "存粮够吃"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常打理粮行，盯着旱情",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋后收回本利"
+   },
+   "risk": {
+    "text": "有人骂",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_qian",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "米价不高，施粥亏本"
+   }
+  },
+  "zhang_erniu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "拜过山神，回来接着挑水浇田",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住收成"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "wang_dayou",
+     "money": 0,
+     "food": 2
+    },
+    "why": "大有家开口再帮"
+   }
+  }
+ }
+}

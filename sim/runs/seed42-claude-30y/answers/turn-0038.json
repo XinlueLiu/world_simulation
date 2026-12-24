@@ -1,0 +1,175 @@
+{
+ "turn": 38,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣些活计，帮家里也攒点私房",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱贴补家用、攒钱出山"
+   },
+   "risk": {
+    "text": "手累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "钱还不够，现在走不了"
+   }
+  },
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "米只够一旬多，先买一斗垫着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里不断顿"
+   },
+   "risk": {
+    "text": "钱花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先保住口粮"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "正月账上事多，先把账理清",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不惹父亲起疑"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "wang_qiaoer",
+     "money": 50,
+     "food": 0
+    },
+    "why": "刚帮过她，再给怕被看出来"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "离还钱家只剩四旬，多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱还春贷"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 1,
+     "amount": 50
+    },
+    "why": "手头只有几十文，留着买米"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照看粮行生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意照常"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "正月米价平，囤着没意思"
+   }
+  },
+  "tao_yiqing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "庙里存粮还够，种地做功课",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不断炊"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "liu_chunni",
+     "money": 0,
+     "food": 1
+    },
+    "why": "庙里也不宽裕"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "正月茶棚人多，多讲几场古",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣点钱"
+   },
+   "risk": {
+    "text": "嗓子累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "花五十文不值当"
+   }
+  },
+  "li_shitou": {
+   "action": "buy_food",
+   "args": {
+    "qty": 6
+   },
+   "evidence": [],
+   "reason": "家里米只够两旬，趁价平多买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃饱"
+   },
+   "risk": {
+    "text": "花三百多文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮先备上，开春再进山"
+   }
+  }
+ }
+}

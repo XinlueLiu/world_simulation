@@ -1,0 +1,178 @@
+{
+ "turn": 157,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "又断粮了，周掌柜待我亲厚",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "吃上饭"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "空肚子干不了活"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多攒些钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "这旬去不了山神庙"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "travel",
+   "args": {
+    "place": "shankou"
+   },
+   "evidence": [],
+   "reason": "雨停了，山口又开了，去看看外面的路",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "离外面近一点"
+   },
+   "risk": {
+    "text": "父亲会不高兴",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "心在外头，家里也不缺"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "帮娘磨豆腐，攒学钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "娘少累些，早点上私塾"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "song_huaijin",
+     "need": "money",
+     "qty": 50
+    },
+    "why": "不好意思开口"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "好好给掌柜干活，别丢了饭碗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "养家糊口"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "家里米还够两旬"
+   }
+  },
+  "zhou_wenyuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "雨停了，茶棚照常开",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "茶棚有人坐"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "米还够十来旬"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年景平稳，照常理事",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里太平"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "没有饥荒，不开仓"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "接生说媒，多攒些钱还钱家的债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "早日还清旧债"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "家里粮还够"
+   }
+  }
+ }
+}

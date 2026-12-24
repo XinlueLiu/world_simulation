@@ -1,0 +1,182 @@
+{
+ "turn": 96,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "玉娘刚帮过，自己多绣些换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣点钱"
+   },
+   "risk": {
+    "text": "米还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "刚求过不好再开口"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收快到了，田里多下力气",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "收成好些"
+   },
+   "risk": {
+    "text": "天少雨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "刚求过二牛"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "米只够一旬，再买一斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有米下锅"
+   },
+   "risk": {
+    "text": "米价涨了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米要接不上"
+   }
+  },
+  "li_shitou": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.2
+   },
+   "evidence": [],
+   "reason": "米不够一旬了，趁手里有钱买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "米价在涨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "怕米断了"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秀兰去买米，我去茶棚讲古",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣些钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "秀兰去买"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "石头买米，我去茶棚干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_wenyuan",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "不想总求爹"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收将近，照常卖粮看账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕被村里骂"
+   }
+  },
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "米不够一旬，只好再求玉娘",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑到秋收"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "钱不够"
+   }
+  }
+ }
+}

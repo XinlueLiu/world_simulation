@@ -1,0 +1,189 @@
+{
+ "turn": 225,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "已经饿了一旬，只有小莲姐肯帮我",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不再挨饿"
+   },
+   "risk": {
+    "text": "欠她太多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着干不动活"
+   }
+  },
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "得了小满的米，好好教书做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱糊口"
+   },
+   "risk": {
+    "text": "收入少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "sun_xiaoman",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "刚求过不能再开口"
+   }
+  },
+  "yang_xiaohe": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "身子病了，在观里给山神上香求好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "求病快好"
+   },
+   "risk": {
+    "text": "花观里的钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不动"
+   }
+  },
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "n006",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "米只剩半旬，梨花跟我交好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家撑过这旬"
+   },
+   "risk": {
+    "text": "梨花家也紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "qian_shouye",
+     "amount": 200
+    },
+    "why": "再借怕被逼债"
+   }
+  },
+  "n006": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "手里没钱了，多干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "刚被回绝过"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里还背着债，多绣活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱"
+   },
+   "risk": {
+    "text": "熬夜伤眼",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "不好开口"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "雨水正常，村里太平，照常管事",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村子安稳"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "眼下无人闹饥荒"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒钱"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "sun_xiaoman",
+     "money": 0,
+     "food": 1
+    },
+    "why": "人家不缺"
+   }
+  }
+ }
+}

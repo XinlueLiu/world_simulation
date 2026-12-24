@@ -1,0 +1,172 @@
+{
+ "turn": 542,
+ "model": "claude",
+ "answers": {
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.6
+   },
+   "evidence": [],
+   "reason": "米只够一旬半，接着买",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里接得上顿"
+   },
+   "risk": {
+    "text": "现钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活挣的赶不上吃"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "当家的买米，我做活挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣几文"
+   },
+   "risk": {
+    "text": "辛苦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "米由当家的买"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里钱只剩四十几文，多做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "帮娘攒买米钱"
+   },
+   "risk": {
+    "text": "读书又搁下",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "没钱上香"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米还够这一旬，先做豆腐挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒下买米的钱"
+   },
+   "risk": {
+    "text": "下旬米紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.6
+    },
+    "why": "钱太少，买不了几升"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.6
+   },
+   "evidence": [],
+   "reason": "米只够一旬，再买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃得上饭"
+   },
+   "risk": {
+    "text": "钱又花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "讲古挣得少"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "男人买米，我做活贴补",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣几文"
+   },
+   "risk": {
+    "text": "辛苦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "米已有人买"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "米只剩两升，身无分文，求小莲姐",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "这旬有口饭吃"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干一旬活也买不起米"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "雨水正常了，照看铺子和仓",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意照常"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕被骂为富不仁"
+   }
+  }
+ }
+}

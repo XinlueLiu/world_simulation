@@ -1,0 +1,184 @@
+{
+ "turn": 223,
+ "model": "claude",
+ "answers": {
+  "sun_dehou": {
+   "action": "travel",
+   "args": {
+    "place": "shanmiao"
+   },
+   "evidence": [],
+   "reason": "小满病了，去山神庙给他上香求平安",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "儿子早日病好"
+   },
+   "risk": {
+    "text": "路远劳累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "儿子病着放心不下"
+   }
+  },
+  "n010": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "小满病了，家里的活我多担些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里照常运转"
+   },
+   "risk": {
+    "text": "自己累着",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "sun_xiaoman",
+     "money": 0,
+     "food": 1
+    },
+    "why": "一家人不用送"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "小莲姐又帮了我，自己也干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣口饭"
+   },
+   "risk": {
+    "text": "活计少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "bai_qiuting",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "手里还有点米"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒钱"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "sun_xiaoman",
+     "money": 100,
+     "food": 0
+    },
+    "why": "交情浅不好送"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "王家的债还早，先照看生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "进项稳"
+   },
+   "risk": {
+    "text": "少雨粮价要动",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 23
+    },
+    "why": "还没到期，逼了落骂名"
+   }
+  },
+  "n006": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "米又见底，曹家上回肯帮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子们有饭吃"
+   },
+   "risk": {
+    "text": "老求人难为情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣的钱买不起米"
+   }
+  },
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里难，只能多做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱糊口"
+   },
+   "risk": {
+    "text": "收入少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "sun_xiaoman",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "学生病着不好开口"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "身子不爽，做些轻活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里照常"
+   },
+   "risk": {
+    "text": "病拖久了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "病着走不动"
+   }
+  }
+ }
+}

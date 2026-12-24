@@ -1,0 +1,182 @@
+{
+ "turn": 72,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "债还清了，可米只够一旬多，求二牛帮一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人过年不断粮"
+   },
+   "risk": {
+    "text": "又欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活挣的钱买不够米"
+   }
+  },
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "过年了，拿手头的钱买点米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人过年有口饭"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "刚求过玉娘"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年底照看粮行",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕被骂为富不仁"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过年",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒些家底"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮够吃"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年前多绣几件换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮家过年"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "不好总求玉娘"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年底照看祠堂祭祖",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里太平"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "开春青黄不接再说"
+   }
+  },
+  "n010": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年底帮着操持家务",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "在婆家站稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "家里粮多"
+   }
+  },
+  "n006": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年底多做些活计",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里宽裕些"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮还够几旬"
+   }
+  }
+ }
+}

@@ -1,0 +1,180 @@
+{
+ "turn": 363,
+ "model": "claude",
+ "answers": {
+  "song_huaijin": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "家里断粮挨饿了，拿钱买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人有饭吃"
+   },
+   "risk": {
+    "text": "钱花光，体面难保",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着教不了书"
+   }
+  },
+  "n006": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里断了粮，求曹嫂子借点米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子们先吃上"
+   },
+   "risk": {
+    "text": "欠下人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "怀瑾已拿钱去买米"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "没吃的，找小莲姐讨口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "这旬不饿肚子"
+   },
+   "risk": {
+    "text": "老麻烦她",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "没米下锅干不动"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里米少，帮娘多干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣点钱"
+   },
+   "risk": {
+    "text": "没空偷听讲课",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cunkou"
+    },
+    "why": "家里紧"
+   }
+  },
+  "n014": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "存粮不到一旬，买米防断粮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家吃得上"
+   },
+   "risk": {
+    "text": "钱又见底",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "怕断粮"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "粮不够，用手上的钱买一斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "这旬能吃上"
+   },
+   "risk": {
+    "text": "钱光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先顾口粮"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "去茶棚讲古挣饭钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣些钱"
+   },
+   "risk": {
+    "text": "没听众",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "没必要"
+   }
+  },
+  "n018": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秀英去买米，我多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "养家"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "钱已用去买米"
+   }
+  }
+ }
+}

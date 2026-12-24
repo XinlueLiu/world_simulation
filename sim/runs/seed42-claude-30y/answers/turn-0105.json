@@ -1,0 +1,174 @@
+{
+ "turn": 105,
+ "model": "claude",
+ "answers": {
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常做活过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "家里粮多"
+   }
+  },
+  "qian_shouye": {
+   "action": "hoard",
+   "args": {},
+   "evidence": [],
+   "reason": "天大旱，明年收成难料，仓里的粮先收着少卖",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "粮仓保住，来年卖好价"
+   },
+   "risk": {
+    "text": "村里人会骂为富不仁，旧事被翻出",
+    "facts": [
+     "S_qian_shouye"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "大旱年景只信仓里有粮"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，接着干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子照常"
+   },
+   "risk": {
+    "text": "腿伤",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "li_shitou",
+     "money": 100,
+     "food": 0
+    },
+    "why": "徒弟刚送过米，不必回"
+   }
+  },
+  "yan_jimin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "天旱怕闹病，多备些药",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里不闹病"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "备药比烧香实在"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "米只够两旬，天又旱，赶紧买三斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有米"
+   },
+   "risk": {
+    "text": "钱花掉大半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "天旱怕米价涨"
+   }
+  },
+  "n006": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "天大旱，趁米价还低多买几斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "来年不断粮"
+   },
+   "risk": {
+    "text": "花钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "怕米价涨"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "天旱心里慌，多干活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱防荒"
+   },
+   "risk": {
+    "text": "来年收成差",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "手里钱太少"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 0.5
+   },
+   "evidence": [],
+   "reason": "狗剩病了，送半斗米给他熬粥",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "狗剩好起来"
+   },
+   "risk": {
+    "text": "自家米少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "见不得孩子受苦"
+   }
+  }
+ }
+}

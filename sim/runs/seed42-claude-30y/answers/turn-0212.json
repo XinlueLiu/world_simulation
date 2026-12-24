@@ -1,0 +1,176 @@
+{
+ "turn": 212,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "repay",
+   "args": {
+    "debt": 22,
+    "amount": 60
+   },
+   "evidence": [],
+   "reason": "钱够了，把最后六十文还清",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "钱家的债全清了"
+   },
+   "risk": {
+    "text": "手里只剩二十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "下旬就到期，早还早安心"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "债娘去还，我接着做绣活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点自己的钱"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 22,
+     "amount": 60
+    },
+    "why": "娘去还了"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常打理",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 10
+    },
+    "why": "不图钱"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "米吃完了，冬天活少，求小莲姐",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "过冬有口饭"
+   },
+   "risk": {
+    "text": "总麻烦她",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "冬天活少挣不到"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常打理粮行，等王家还账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 22
+    },
+    "why": "下旬才到期"
+   }
+  },
+  "yan_jimin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "村里没人生病，在医馆配药",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "备好药，村里少闹病"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "无事"
+   }
+  },
+  "n012": {
+   "action": "buy_food",
+   "args": {
+    "qty": 6
+   },
+   "evidence": [],
+   "reason": "米价回落，家里米只够五旬，买六斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "过冬不断粮"
+   },
+   "risk": {
+    "text": "花三百多文，家里宽裕",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "趁便宜备粮"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4
+   },
+   "evidence": [],
+   "reason": "家里米只够两旬，买四斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家不断粮"
+   },
+   "risk": {
+    "text": "钱花去小半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米要紧"
+   }
+  }
+ }
+}

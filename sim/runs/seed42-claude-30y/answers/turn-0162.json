@@ -1,0 +1,183 @@
+{
+ "turn": 162,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚吃上米，暴雨天帮茶棚收拾",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几文钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "小莲家也紧"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "暴雨出不了门，在家做针线",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "帮家里挣钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "钱不多了"
+   }
+  },
+  "zhou_wenyuan": {
+   "action": "give",
+   "args": {
+    "target": "zhou_xiaolian",
+    "money": 0,
+    "food": 2
+   },
+   "evidence": [],
+   "reason": "女儿家米又不多了，送两斗过去",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "女儿一家吃得饱"
+   },
+   "risk": {
+    "text": "自家存粮少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "女儿要紧"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "雨天茶棚人多，多讲几场",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "上旬刚买过"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "暴雨进不了山，在家修弓补网做零活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "ma_laoshuan",
+     "amount": 200
+    },
+    "why": "不想欠师傅"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚买过米，多做活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把家撑起来"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "连着买了两回，钱要留着"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "暴雨天在家做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子照常过"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n010",
+     "money": 0,
+     "food": 1
+    },
+    "why": "邻居不缺吃"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "暴雨天守着祠堂，义仓照看好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里太平"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "没闹饥荒，不开仓"
+   }
+  }
+ }
+}

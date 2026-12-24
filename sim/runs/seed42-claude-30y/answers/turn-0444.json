@@ -1,0 +1,184 @@
+{
+ "turn": 444,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "干活也没挣够，又饿了一旬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "怕人家嫌烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "上旬干活还是挨饿"
+   }
+  },
+  "n018": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "手里只剩几十文，能买多少买多少",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子们有口吃的"
+   },
+   "risk": {
+    "text": "钱全花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "小石刚求过曹婶"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "上旬求过曹婶，这旬多干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过不好再开口"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "米只够一旬了，买几斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "钱花去大半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米快吃完了"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "严先生帮过了，我得自己多做豆腐",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "niu_dali",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "不愿再欠人情"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秀兰去买米，我多讲几场古",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣些钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "秀兰已经去买"
+   }
+  },
+  "yan_jimin": {
+   "action": "buy_food",
+   "args": {
+    "qty": 6
+   },
+   "evidence": [],
+   "reason": "家里米不多了，买些备着",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不断粮"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先把米备上"
+   }
+  },
+  "n026": {
+   "action": "buy_food",
+   "args": {
+    "qty": 20
+   },
+   "evidence": [],
+   "reason": "米只够一旬，家里孩子小，多备些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱"
+   },
+   "risk": {
+    "text": "花掉一千多文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米快没了，先买"
+   }
+  }
+ }
+}

@@ -1,0 +1,180 @@
+{
+ "turn": 130,
+ "model": "claude",
+ "answers": {
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，赶紧干活挣钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱养家"
+   },
+   "risk": {
+    "text": "身子还虚",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "sun_xiaoman",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "刚受了他的米，不好再要"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "钱不够买米，先在茶棚多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱买米"
+   },
+   "risk": {
+    "text": "还得饿一阵",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_wenyuan",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "爹刚说家里也不宽裕"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "讲古挣钱，米价涨得厉害",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣些钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "这时候花五十文不值"
+   }
+  },
+  "liu_chunni": {
+   "action": "borrow",
+   "args": {
+    "lender": "qian_shouye",
+    "amount": 200
+   },
+   "evidence": [],
+   "reason": "家里没钱没米，只能向钱家借",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "先买米度过这阵"
+   },
+   "risk": {
+    "text": "欠钱家更多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "他刚回绝过"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "日子过得去，照常干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "过日子"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "没什么要求"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "米快吃完，再买一斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "米贵了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先备粮"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里断粮，多绣花换钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "贴补家里"
+   },
+   "risk": {
+    "text": "出山的钱攒不下",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "qian_shouye",
+     "amount": 100
+    },
+    "why": "不想家里再欠钱家"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常帮父亲打理族里的事",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "过日子"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "父亲不会答应"
+   }
+  }
+ }
+}

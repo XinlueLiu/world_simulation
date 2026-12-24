@@ -1,0 +1,184 @@
+{
+ "turn": 167,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "bai_qiuting",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "米快没了，白先生上回给过我",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "他未必肯",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_wenyuan",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "周掌柜刚帮过我"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "娘去想法子，我多接绣活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "眼睛累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "qian_shouye",
+     "amount": 100
+    },
+    "why": "娘在管借钱的事"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮够一旬多，钱少了要多挣",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "钱不多，先挣"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活挣钱养家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "钱不多"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多做活挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣点钱"
+   },
+   "risk": {
+    "text": "累一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "刚买过米"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "米价涨了，家里粮不多先补一斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮不够两旬"
+   }
+  },
+  "liu_chunni": {
+   "action": "borrow",
+   "args": {
+    "lender": "qian_shouye",
+    "amount": 200
+   },
+   "evidence": [],
+   "reason": "家里只剩半斗米，再借一回撑到秋收",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人不挨饿"
+   },
+   "risk": {
+    "text": "秋后债更重",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "n006",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "邻居交情浅"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常干活过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "山神庙路远"
+   }
+  }
+ }
+}

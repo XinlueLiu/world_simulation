@@ -1,0 +1,188 @@
+{
+ "turn": 329,
+ "model": "claude",
+ "answers": {
+  "song_huaijin": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_xiaoman",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "病饿交加，只好放下面子求学生",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家熬过这一旬"
+   },
+   "risk": {
+    "text": "丢些体面",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着教不了书"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "又断粮了，小莲姐最疼我",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "吃上饭"
+   },
+   "risk": {
+    "text": "老麻烦她",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着肚子干不动"
+   }
+  },
+  "n006": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里粮钱全空，丈夫又病了",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子们有饭吃"
+   },
+   "risk": {
+    "text": "曹婶可能烦了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "liu_chunni",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刘婶自家也难"
+   }
+  },
+  "n014": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里还有两斗米，趁天好多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱防荒"
+   },
+   "risk": {
+    "text": "天旱收成难说",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "媳妇去买米了"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚施过粥，义仓要留着防大荒",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "义仓不空"
+   },
+   "risk": {
+    "text": "有人说闲话",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 10,
+     "to": "village"
+    },
+    "why": "天旱怕更大的荒"
+   }
+  },
+  "lin_qing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "天又大旱，手上有钱先买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不再断粮"
+   },
+   "risk": {
+    "text": "钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "怕米价涨"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "磨坊照常开，天旱要盯着粮价",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意不被挤垮"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n006",
+     "money": 0,
+     "food": 1
+    },
+    "why": "已经帮过她两回"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里米够吃，多做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒钱"
+   },
+   "risk": {
+    "text": "辛苦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "米还够"
+   }
+  }
+ }
+}

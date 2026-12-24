@@ -1,0 +1,178 @@
+{
+ "turn": 108,
+ "model": "claude",
+ "answers": {
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "米价回落些，家里米只够一旬多，买一斗半",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "过年有米"
+   },
+   "risk": {
+    "text": "钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米快没了"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秀兰去买米，我去茶棚讲古挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些钱"
+   },
+   "risk": {
+    "text": "年关听的人少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "秀兰去买"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年关照常做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "粮够"
+   }
+  },
+  "niu_dali": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年关肉好卖，多卖些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱买猪崽"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "粮还够"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年关照常理事，守好义仓",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "还没人断粮"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年前多绣几件换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱贴补家里"
+   },
+   "risk": {
+    "text": "费眼",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "家里粮还够几旬"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年关照看铺子和账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "村里有怨言",
+    "facts": [
+     "E021"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "已经收着了"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 6.0
+   },
+   "evidence": [],
+   "reason": "家里米只够一旬，米价回落，多买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱过冬"
+   },
+   "risk": {
+    "text": "花掉些积蓄",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米快没了"
+   }
+  }
+ }
+}

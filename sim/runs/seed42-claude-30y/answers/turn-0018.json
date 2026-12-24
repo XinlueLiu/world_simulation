@@ -1,0 +1,185 @@
+{
+ "turn": 18,
+ "model": "claude",
+ "answers": {
+  "wu_popo": {
+   "action": "ask_help",
+   "args": {
+    "target": "liu_chunni",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "又断粮挨饿，只好再求春妮半斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "熬过这一旬"
+   },
+   "risk": {
+    "text": "她家也难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "huang_qi",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "黄七上回也没余粮"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "暴雨天也得去田里排水",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住庄稼还贷"
+   },
+   "risk": {
+    "text": "雨大伤苗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "zhang_erniu",
+     "amount": 200
+    },
+    "why": "不想欠债"
+   }
+  },
+  "tao_yiqing": {
+   "action": "work",
+   "args": {},
+   "evidence": [
+    "R6"
+   ],
+   "reason": "山路断了出不去，守着庙打理香火",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "庙里多点进项"
+   },
+   "risk": {
+    "text": "粮不到两旬",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "钱不够五十文"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣活计帮家里撑着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣些钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "上旬刚求过"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "手里没钱，粮还够一旬，多做活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣点钱"
+   },
+   "risk": {
+    "text": "刚生完孩子",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.3
+    },
+    "why": "钱只有二十几文"
+   }
+  },
+  "huang_qi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "打更挣几个钱，手头太紧",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣些钱"
+   },
+   "risk": {
+    "text": "老了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.3
+    },
+    "why": "钱不够买米"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "上旬刚帮过巧儿，先把账做稳",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "账目不露破绽"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "wang_qiaoer",
+     "money": 0,
+     "food": 1.5
+    },
+    "why": "刚帮过，怕父亲察觉"
+   }
+  },
+  "qian_shouye": {
+   "action": "hoard",
+   "args": {},
+   "evidence": [],
+   "reason": "仓里只剩百来斗，暴雨封山，得留粮在仓",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "仓里保住存粮"
+   },
+   "risk": {
+    "text": "村里本就说我压着陈米不卖，怕被骂",
+    "facts": [
+     "R5"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "照常卖下去仓就空了"
+   }
+  }
+ }
+}

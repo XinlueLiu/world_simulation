@@ -1,0 +1,178 @@
+{
+ "turn": 463,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "曹婶送了两斗米，趁有粮找活干",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒几文钱"
+   },
+   "risk": {
+    "text": "活难找",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "手里还有粮"
+   }
+  },
+  "n018": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.7
+   },
+   "evidence": [],
+   "reason": "家里粮只够一旬多，米还便宜先买",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "全家不再断粮"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挨饿怕了，先备粮"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "当家的去买米，我做豆腐挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱供儿子"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.7
+    },
+    "why": "当家的已去买"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活，让娘少累",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱补贴家里"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "汤叔去买了"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "磨坊照常开，粮价要公道",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意稳住"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n018",
+     "money": 0,
+     "food": 1
+    },
+    "why": "他家刚缓过来能自己买"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.3
+   },
+   "evidence": [],
+   "reason": "粮快没了，米还便宜，买够一旬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "钱又见底",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮先要紧"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "当家的去买米，我做活挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "手头宽些"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "他已经去买"
+   }
+  },
+  "zhang_erniu": {
+   "action": "sell_food",
+   "args": {
+    "qty": 50
+   },
+   "evidence": [],
+   "reason": "仓里粮多，卖些换钱攒着盖房",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒够翻盖房子的钱"
+   },
+   "risk": {
+    "text": "天旱粮价可能涨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮太多吃不完"
+   }
+  }
+ }
+}

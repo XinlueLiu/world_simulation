@@ -1,0 +1,180 @@
+{
+ "turn": 180,
+ "model": "claude",
+ "answers": {
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "丈夫去买米，我做些活补贴",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣点钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "丈夫已经去买"
+   }
+  },
+  "song_huaijin": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "病了些日子，去山神庙上香求早好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "病早点好"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着教不了书"
+   }
+  },
+  "n006": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4.0
+   },
+   "evidence": [],
+   "reason": "米价低，丈夫又病着，多备些粮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "钱少一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "丈夫病着要人照顾"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 8.0
+   },
+   "evidence": [],
+   "reason": "米价便宜，多备些粮过冬开春",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱过冬"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 1.0
+    },
+    "why": "刚给过狗剩两斗"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常干活过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_hu",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "米价低，缺粮的人少"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有米了，去帮人干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "自己挣口饭"
+   },
+   "risk": {
+    "text": "冬天活少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚得了小莲姐的米"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "米价低，再买些过年",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱过冬"
+   },
+   "risk": {
+    "text": "钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮不到两旬"
+   }
+  },
+  "feng_si": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4.0
+   },
+   "evidence": [],
+   "reason": "山口封着，米便宜先备粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有粮"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米便宜正好买"
+   }
+  }
+ }
+}

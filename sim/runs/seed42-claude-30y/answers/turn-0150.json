@@ -1,0 +1,176 @@
+{
+ "turn": 150,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "又断粮了，求周掌柜一口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不挨饿"
+   },
+   "risk": {
+    "text": "掌柜会嫌他",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干一旬也换不来米"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "米只剩三斗，天又旱，先买两斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子不挨饿"
+   },
+   "risk": {
+    "text": "钱快用光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "存粮太少，得先买"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "进山打猎挣钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "养活一家"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "ma_laoshuan",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "靠自己本事，不愿求师傅"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多讲古挣钱，家里米不多",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "买得起米"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "钱少，先挣钱"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "上旬买过米，这旬做些活计",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "帮家里挣钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "钱不够了"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多攒些钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "这旬去不了山神庙"
+   }
+  },
+  "n010": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里不缺粮，多做针线活学手艺",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "学点手艺"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 5
+    },
+    "why": "家里存粮还多"
+   }
+  },
+  "niu_dali": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开肉铺攒钱买猪崽",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "开春买头好猪崽"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 5
+    },
+    "why": "家里粮还够吃"
+   }
+  }
+ }
+}

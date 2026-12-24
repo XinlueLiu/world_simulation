@@ -1,0 +1,184 @@
+{
+ "turn": 430,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "饿病了，曹婶向来肯帮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口吃的"
+   },
+   "risk": {
+    "text": "人家烦了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "病好了手里有百来文，米便宜先买",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃饱一旬"
+   },
+   "risk": {
+    "text": "钱又空",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里快断粮"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，做些活帮补家用",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣几文"
+   },
+   "risk": {
+    "text": "身子虚",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_shouye",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "老求东家没脸"
+   }
+  },
+  "n018": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.3
+   },
+   "evidence": [],
+   "reason": "米价低，趁便宜买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多撑一旬"
+   },
+   "risk": {
+    "text": "手里钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "存粮不到两旬"
+   }
+  },
+  "n014": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "手里没钱，下田干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "家里还有点米"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "磨豆腐挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "男人去买了"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常打理粮行",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "收账填仓"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "zhao_liu",
+     "money": 0,
+     "food": 1
+    },
+    "why": "上旬刚给过"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活帮家里",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.3
+    },
+    "why": "家里粮也紧"
+   }
+  }
+ }
+}

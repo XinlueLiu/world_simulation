@@ -1,0 +1,177 @@
+{
+ "turn": 19,
+ "model": "claude",
+ "answers": {
+  "wu_popo": {
+   "action": "ask_help",
+   "args": {
+    "target": "huang_qi",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "老邻居黄七待我好，求口米活命",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭吃，熬过病"
+   },
+   "risk": {
+    "text": "他也不宽裕，可能不答应",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "tao_yiqing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "庙里米不够一旬，先买半斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "小徒弟这旬不挨饿"
+   },
+   "risk": {
+    "text": "钱快用光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米眼看见底，等不及"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活挣钱，养家还贷",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点钱买粮还债"
+   },
+   "risk": {
+    "text": "大旱收成难说",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "zhang_erniu",
+     "amount": 100
+    },
+    "why": "不想再欠人情"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "money",
+    "qty": 100
+   },
+   "evidence": [],
+   "reason": "家里米不够，再求玉娘帮一把",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里能买点米"
+   },
+   "risk": {
+    "text": "总求人不好意思",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣活钱来得慢，家里等着吃"
+   }
+  },
+  "huang_qi": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "米不够一旬，趁有钱买半斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "这旬吃得上饭"
+   },
+   "risk": {
+    "text": "钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先把口粮备上"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常打理粮行，等秋后收账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意照做，账稳当"
+   },
+   "risk": {
+    "text": "旱年米价还会动",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕被人骂为富不仁"
+   }
+  },
+  "song_huaijin": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "病着出不了力，先多备几斗米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里有粮养病"
+   },
+   "risk": {
+    "text": "米价高花得多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着教不动书"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里钱粮紧，多做活补贴",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣点买米"
+   },
+   "risk": {
+    "text": "累着身子",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "钱只够买一点，先挣钱"
+   }
+  }
+ }
+}

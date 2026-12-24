@@ -1,0 +1,176 @@
+{
+ "turn": 498,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚吃上曹婶的米，去找活干",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒几文钱买米"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "不想老求人"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "小翠去买米，我多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃饱过冬"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "小翠去买了"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.4
+   },
+   "evidence": [],
+   "reason": "米只剩半斗，米价六十九，正好多买",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家不断顿"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米便宜该买"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常打理粮仓",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "没有",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "米价低，囤着无益"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常接生说媒",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒钱，在村里说得上话"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "家里粮够"
+   }
+  },
+  "zhang_erniu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照旧下地干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多攒钱翻盖房子"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 20
+    },
+    "why": "米价太低，卖了吃亏"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "新粮收进来了，好好做磨坊生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊撑得住"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.7
+    },
+    "why": "刚帮过狗剩"
+   }
+  },
+  "n012": {
+   "action": "buy_food",
+   "args": {
+    "qty": 20.0
+   },
+   "evidence": [],
+   "reason": "秋后米价低，一家八口要过冬",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "冬天不缺粮"
+   },
+   "risk": {
+    "text": "花钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米便宜正好囤"
+   }
+  }
+ }
+}

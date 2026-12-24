@@ -1,0 +1,180 @@
+{
+ "turn": 144,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "又断粮了，小莲姐病好了，求她给口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不挨饿"
+   },
+   "risk": {
+    "text": "欠她人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_wenyuan",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "周掌柜刚帮过"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "秋实又病了，米也不多，先买两斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱过冬"
+   },
+   "risk": {
+    "text": "钱少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米只够三四旬"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "孩子病着，多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑起这个家"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "ma_laoshuan",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "不想给师傅添负担"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "give",
+   "args": {
+    "target": "li_shitou",
+    "money": 100,
+    "food": 0
+   },
+   "evidence": [],
+   "reason": "徒弟家孩子病了，年关送些钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "徒弟一家好过年"
+   },
+   "risk": {
+    "text": "自己手头少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "徒弟就是儿子"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年关照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "过日子"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "没什么要求"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "米只够一旬，趁便宜买几斗过年",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "过年不断粮"
+   },
+   "risk": {
+    "text": "钱少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米快没了"
+   }
+  },
+  "yan_jimin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年关照常看诊",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里不闹病"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "前些时上过香"
+   }
+  },
+  "yang_xiaohe": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年关观里活多，帮着打扫",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有饭吃"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cunkou"
+    },
+    "why": "怕师父责怪"
+   }
+  }
+ }
+}

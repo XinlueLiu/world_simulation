@@ -1,0 +1,178 @@
+{
+ "turn": 432,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "还病着断粮，求曹婶",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口吃的"
+   },
+   "risk": {
+    "text": "人家烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "男人去买米，我做活帮补",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣几文"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "钱让男人买米"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.8
+   },
+   "evidence": [],
+   "reason": "粮只剩一旬，趁便宜买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "全家撑过年"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "存粮快见底"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "男人去买米，我做些活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣几文"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "钱让男人买米了"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.1
+   },
+   "evidence": [],
+   "reason": "米价低，用手头钱多买些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家过年有粮"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "存粮不到两旬"
+   }
+  },
+  "n018": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "娘子去买米，我干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "已有人去买"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活帮家里",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.3
+    },
+    "why": "家里粮紧"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.1
+   },
+   "evidence": [],
+   "reason": "手里有一百多文，买米过年",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃饱"
+   },
+   "risk": {
+    "text": "钱空",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里断粮先买米"
+   }
+  }
+ }
+}

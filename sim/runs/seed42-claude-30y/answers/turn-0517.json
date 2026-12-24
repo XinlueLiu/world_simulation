@@ -1,0 +1,191 @@
+{
+ "turn": 517,
+ "model": "claude",
+ "answers": {
+  "n022": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "断粮挨饿，用手里的钱买一斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人有口饭"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "刚求过曹婶，不好再开口"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "又断粮挨饿，只能求曹婶",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不饿死"
+   },
+   "risk": {
+    "text": "人情还不上",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着干不动"
+   }
+  },
+  "n018": {
+   "action": "ask_help",
+   "args": {
+    "target": "niu_dali",
+    "need": "food",
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "家里一粒米没有，求牛大哥",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子不挨饿"
+   },
+   "risk": {
+    "text": "人情越欠越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "孩子等不得"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.1
+   },
+   "evidence": [],
+   "reason": "家里没米，把钱都换成米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子有饭吃"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "yan_jimin",
+     "amount": 200
+    },
+    "why": "不肯欠人情"
+   }
+  },
+  "li_shitou": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.2
+   },
+   "evidence": [],
+   "reason": "粮只够半旬，先买一斗多",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子们不挨饿"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮不够这旬吃"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "这阵子给出去不少米，得顾磨坊生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊撑得住"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n018",
+     "money": 0,
+     "food": 1.0
+    },
+    "why": "汤家已向牛大力求助"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "家里断粮，再求张二牛帮一把",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子不挨饿"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "孩子等不得"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里缺钱，多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮娘撑家"
+   },
+   "risk": {
+    "text": "没空读书",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "曹婶帮得太多了"
+   }
+  }
+ }
+}

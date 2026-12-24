@@ -1,0 +1,192 @@
+{
+ "turn": 401,
+ "model": "claude",
+ "answers": {
+  "n018": {
+   "action": "ask_help",
+   "args": {
+    "target": "niu_dali",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "病着挨饿，牛大力一向肯帮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨一斗米"
+   },
+   "risk": {
+    "text": "怕人家烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "lin_qing": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "又饿病了，只能求张二牛",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "先活下来"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着进不了山"
+   }
+  },
+  "n006": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "两个娃饿着，再求曹婶一回",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "娃有口吃的"
+   },
+   "risk": {
+    "text": "人情难还",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不动"
+   }
+  },
+  "n014": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "媳妇去求人，我下地干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "大旱活计少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "不愿总求人"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "上旬讨过饭，这旬去帮工",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几文买米"
+   },
+   "risk": {
+    "text": "活不好找",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "老讨饭怕被嫌"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "米快没了，天又大旱，先买一斗半",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家有饭吃"
+   },
+   "risk": {
+    "text": "还债的钱更紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 42,
+     "amount": 100
+    },
+    "why": "饿着没法还"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "三旬后要还债，多干活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "凑够还债的钱"
+   },
+   "risk": {
+    "text": "东家活多辛苦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "qian_shouye",
+     "amount": 100
+    },
+    "why": "再借只会越欠越多"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "刚够买半斗米，先买下",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里先有口粮"
+   },
+   "risk": {
+    "text": "钱又花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "niu_dali",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "不肯老欠人情"
+   }
+  }
+ }
+}

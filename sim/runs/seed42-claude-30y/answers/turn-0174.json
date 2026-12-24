@@ -1,0 +1,184 @@
+{
+ "turn": 174,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "repay",
+   "args": {
+    "debt": 18,
+    "amount": 187
+   },
+   "evidence": [],
+   "reason": "卖粮的钱正好还清最后一笔",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "再不欠钱家"
+   },
+   "risk": {
+    "text": "手里只剩二十来文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "过期了再拖要被逼"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "娘去还债，我多接绣活攒点钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点钱"
+   },
+   "risk": {
+    "text": "眼睛累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 18,
+     "amount": 100
+    },
+    "why": "娘在还"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "又没米了，求周掌柜",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "he_xiaoshi",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "小石刚帮过"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "王家在卖粮凑钱，先等一旬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "收回欠款又不落闲话"
+   },
+   "risk": {
+    "text": "再拖一旬",
+    "facts": [
+     "E026"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 18
+    },
+    "why": "村里已有闲话"
+   }
+  },
+  "niu_dali": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "病了好几天，去山神庙上香求平安",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "病早点好"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不动"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "帮娘做豆腐，娘少累点",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "娘不累病"
+   },
+   "risk": {
+    "text": "没空偷听",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.5
+    },
+    "why": "刚给过狗剩米"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常干活过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_hu",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "秋后缺粮的人少"
+   }
+  },
+  "yan_jimin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "上山采药备冬天的病",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里不闹病"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "采药更实在"
+   }
+  }
+ }
+}

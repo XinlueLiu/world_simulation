@@ -1,0 +1,196 @@
+{
+ "turn": 367,
+ "model": "claude",
+ "answers": {
+  "song_huaijin": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_xiaoman",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "病着断粮，只得再求学生小满",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子们不至饿死"
+   },
+   "risk": {
+    "text": "先生脸面难看",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病了做不了工"
+   }
+  },
+  "n018": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿病四旬了，只有曹家肯帮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住一家"
+   },
+   "risk": {
+    "text": "人情还不清",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "饿病了，求小莲姐给口剩饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "缓过这口气"
+   },
+   "risk": {
+    "text": "她家也紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病了干不动"
+   }
+  },
+  "lin_qing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.9
+   },
+   "evidence": [],
+   "reason": "手里的钱刚够买一旬的米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家不再挨饿"
+   },
+   "risk": {
+    "text": "钱全花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "有钱就自己买，不求人"
+   }
+  },
+  "n006": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里断粮男人病倒，只能求曹嫂子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子们有口吃"
+   },
+   "risk": {
+    "text": "欠的人情多了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "liu_chunni",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "春妮姐家也不宽裕"
+   }
+  },
+  "he_xiuying": {
+   "action": "ask_help",
+   "args": {
+    "target": "yan_jimin",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "男人病倒一家断粮，顾不得脸面求严郎中",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家先吃上"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着做不动豆腐"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里一文没有，我出去干活挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣点钱买米"
+   },
+   "risk": {
+    "text": "饿着干活",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "汤叔已经求过曹家"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里断了粮，张叔家粮多，去求他",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人有饭吃"
+   },
+   "risk": {
+    "text": "欠张叔人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣活来钱慢，眼下缺米"
+   }
+  }
+ }
+}

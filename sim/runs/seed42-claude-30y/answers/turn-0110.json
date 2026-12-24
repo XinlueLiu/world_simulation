@@ -1,0 +1,182 @@
+{
+ "turn": 110,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开春了，下地多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋后好还春贷"
+   },
+   "risk": {
+    "text": "累病了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "春妮去买米"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "儿媳病了，家里照常操持",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里安稳"
+   },
+   "risk": {
+    "text": "病拖久了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "村里无事，不动义仓"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣几件，贴补家里也攒点钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒出山的钱"
+   },
+   "risk": {
+    "text": "被家里发现攒钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "不好老麻烦玉娘"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "travel",
+   "args": {
+    "place": "shanmiao"
+   },
+   "evidence": [],
+   "reason": "荷香病了，去山神庙上香求平安",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "求妻子早好"
+   },
+   "risk": {
+    "text": "耽误家里活",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "心里放不下荷香的病"
+   }
+  },
+  "n010": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病着也做点轻活，不想添麻烦",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不嫌弃"
+   },
+   "risk": {
+    "text": "病加重",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "sun_xiaoman",
+     "need": "money",
+     "qty": 50
+    },
+    "why": "不好意思开口"
+   }
+  },
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.3
+   },
+   "evidence": [],
+   "reason": "家里粮不到两旬，趁米价平先买",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人有饭吃"
+   },
+   "risk": {
+    "text": "钱就花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "还没到求人的时候"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "正月米价平，照常经营粮行",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "米价不高，收着没意思"
+   }
+  },
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开馆教书，收些束脩",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "私塾维持下去"
+   },
+   "risk": {
+    "text": "学生少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "存粮还够几旬"
+   }
+  }
+ }
+}

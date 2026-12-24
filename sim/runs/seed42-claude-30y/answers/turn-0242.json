@@ -1,0 +1,178 @@
+{
+ "turn": 242,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "repay",
+   "args": {
+    "debt": 23,
+    "amount": 366
+   },
+   "evidence": [],
+   "reason": "债下旬到期，先把最大一笔还清",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "免得钱家上门逼债"
+   },
+   "risk": {
+    "text": "手里钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "到期还不上要被逼"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "repay",
+   "args": {
+    "debt": 24,
+    "amount": 352
+   },
+   "evidence": [],
+   "reason": "帮娘把第二笔债也还了",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "少受钱家的气"
+   },
+   "risk": {
+    "text": "攒的钱没了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "债快到期，先还要紧"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "做些活计过日子",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shanmiao"
+    },
+    "why": "山路远，不急"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米快吃完，去打零工",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣口饭钱"
+   },
+   "risk": {
+    "text": "活少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "小莲姐家也紧"
+   }
+  },
+  "n010": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "操持家务，做些活计",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里太平"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "家里粮多"
+   }
+  },
+  "n012": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋后多做些家务活计",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里过得好"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "刚收完粮，先忙家里"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "进山打猎",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "打些野味换钱"
+   },
+   "risk": {
+    "text": "山里有风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "ma_laoshuan",
+     "money": 100,
+     "food": 0
+    },
+    "why": "师傅那边暂时不缺"
+   }
+  },
+  "zhang_erniu": {
+   "action": "sell_food",
+   "args": {
+    "qty": 40
+   },
+   "evidence": [],
+   "reason": "家里粮堆满了，卖些换现钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "手里多些钱"
+   },
+   "risk": {
+    "text": "卖了价不高",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "不想坑人"
+   }
+  }
+ }
+}

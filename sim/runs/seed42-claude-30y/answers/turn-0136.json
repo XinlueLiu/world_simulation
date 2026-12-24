@@ -1,0 +1,180 @@
+{
+ "turn": 136,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "米吃完了，求周掌柜赏口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "这旬不挨饿"
+   },
+   "risk": {
+    "text": "怕他嫌烦赶我走",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "小莲姐已经帮过两回"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病着也做点细绣活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒钱还债"
+   },
+   "risk": {
+    "text": "身子吃不消",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "家里钱太少"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "还欠钱家二百六十文，得多挣",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "冬月前把债还上"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 4
+    },
+    "why": "粮要留着过冬"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 6.0
+   },
+   "evidence": [],
+   "reason": "大旱了，趁米还便宜多备几斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "冬春不缺粮"
+   },
+   "risk": {
+    "text": "花去些钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米价怕要涨，先备粮"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "大旱了，趁便宜再买两斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱过冬"
+   },
+   "risk": {
+    "text": "钱又少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米价怕要涨"
+   }
+  },
+  "niu_dali": {
+   "action": "buy_food",
+   "args": {
+    "qty": 5.0
+   },
+   "evidence": [],
+   "reason": "天大旱，先多存点米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "冬春不缺吃"
+   },
+   "risk": {
+    "text": "占些本钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米便宜时先备着"
+   }
+  },
+  "feng_si": {
+   "action": "buy_food",
+   "args": {
+    "qty": 5.0
+   },
+   "evidence": [],
+   "reason": "山口封了又大旱，囤几斗自家吃",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不缺粮"
+   },
+   "risk": {
+    "text": "本钱压住",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "山口封着货也走不出去"
+   }
+  },
+  "zhou_wenyuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常招呼茶棚客人",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "茶棚有人来坐"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "zhou_xiaolian",
+     "money": 200,
+     "food": 0
+    },
+    "why": "前些日子刚给过"
+   }
+  }
+ }
+}

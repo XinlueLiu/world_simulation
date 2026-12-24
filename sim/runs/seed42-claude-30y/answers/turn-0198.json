@@ -1,0 +1,178 @@
+{
+ "turn": 198,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "米快吃完了，求小莲姐",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不饿肚子"
+   },
+   "risk": {
+    "text": "求多了怕她烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣的不够吃"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚买过米，去茶棚讲古挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里有进项"
+   },
+   "risk": {
+    "text": "钱少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "手里钱不多了"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多做些活贴补家里",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里宽裕点"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "男人刚买过米"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多攒些钱"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_hu",
+     "qty": 3,
+     "to": "village"
+    },
+    "why": "年景平稳"
+   }
+  },
+  "n006": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.5
+   },
+   "evidence": [],
+   "reason": "家里粮只够一旬，买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人吃饱"
+   },
+   "risk": {
+    "text": "钱几乎花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮快断了"
+   }
+  },
+  "feng_si": {
+   "action": "buy_food",
+   "args": {
+    "qty": 8.0
+   },
+   "evidence": [],
+   "reason": "家里粮快没了，买些米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "安心出去卖货"
+   },
+   "risk": {
+    "text": "花几百文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先得有饭吃"
+   }
+  },
+  "n010": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "操持家务",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里安稳"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3.0
+    },
+    "why": "家里粮多"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4.0
+   },
+   "evidence": [],
+   "reason": "家里粮不到十旬，趁平价买些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "自己不拖累徒弟"
+   },
+   "risk": {
+    "text": "花两百多文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "腿脚不好，备点粮稳当"
+   }
+  }
+ }
+}

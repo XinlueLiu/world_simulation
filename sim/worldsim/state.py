@@ -26,6 +26,7 @@ class World:
         self.con = con
         self.cfg = config
         self.seed = int(get_meta(con, "seed", "0"))
+        self.phase = "其他"  # what the money and grain moved for, for each household's ledger
 
     # ---- randomness -------------------------------------------------------
     def rng(self, *parts) -> random.Random:
@@ -88,7 +89,8 @@ class World:
         return self.cfg["food_child"] if self.is_child(person) else self.cfg["food_adult"]
 
     def household_need(self, aid: str) -> float:
-        return sum(self.need(p) for p in self.members(aid))
+        """What the household eats per turn; members working outside the mountains eat there."""
+        return sum(self.need(p) for p in self.members(aid) if p["away_until"] <= self.turn)
 
     def want(self, pid: str) -> dict:
         return json.loads(self.person(pid)["want"])
@@ -127,6 +129,16 @@ class World:
                          (money, food, src))
         self.con.execute("UPDATE accounts SET money = money + ?, food = round(food + ?, 3) WHERE id = ?",
                          (money, food, dst))
+        self.note_flow(src, -money, -food)
+        self.note_flow(dst, money, food)
+
+    def note_flow(self, aid: str, money: int, food: float, phase: str | None = None) -> None:
+        if not money and not food:
+            return
+        self.con.execute("INSERT INTO flows (turn, account, phase, money, food) VALUES (?,?,?,?,?)"
+                         " ON CONFLICT (turn, account, phase) DO UPDATE SET money = money + excluded.money,"
+                         " food = round(food + excluded.food, 3)",
+                         (self.turn, aid, phase or self.phase, int(money), round(float(food), 3)))
 
     def consume(self, aid: str, food: float) -> None:
         """Food that is eaten leaves the world; this is the only food sink."""
@@ -135,6 +147,7 @@ class World:
         if acc["food"] + 1e-9 < food:
             raise InvariantError(f"{aid} cannot eat {food}斗 (has {acc['food']})")
         self.con.execute("UPDATE accounts SET food = round(max(food - ?, 0), 3) WHERE id = ?", (food, aid))
+        self.note_flow(aid, 0, -food, "吃粮" if self.phase == "其他" else self.phase)
 
     # ---- relationships ----------------------------------------------------
     def trust(self, a: str, b: str) -> int:
@@ -164,7 +177,10 @@ class World:
         pa, pb = self.person(a), self.person(b)
         if pb["public"] or pa["household"] == pb["household"]:
             return True
-        return pa["home"] == pb["home"] or pa["work_place"] == pb["work_place"]
+        if pa["home"] == pb["home"] or pa["work_place"] == pb["work_place"]:
+            return True
+        # A village this small knows everyone who lives in it by name; newcomers from outside take time.
+        return pb["origin"] != "outsider" and pa["origin"] != "outsider"
 
     # ---- knowledge --------------------------------------------------------
     def knows(self, pid: str, fact: str) -> bool:
@@ -252,6 +268,8 @@ class World:
         """People at a place this turn: where they are, plus their workplace when they are at home."""
         out = []
         for p in self.people():
+            if p["away_until"] > self.turn:
+                continue  # working or travelling outside the mountains
             if p["location"] == place:
                 out.append(p["id"])
             elif p["location"] == p["home"] and p["work_place"] == place:

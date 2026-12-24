@@ -1,0 +1,178 @@
+{
+ "turn": 588,
+ "model": "claude",
+ "answers": {
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚得了牛大哥的钱，多磨豆腐",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱还人情"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.6
+    },
+    "why": "钱太少"
+   }
+  },
+  "li_shitou": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "家里又见底了，只能再求曹婶",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子们吃饱"
+   },
+   "risk": {
+    "text": "欠人情越来越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "打猎换钱太慢"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "手里有几升米，去找活干",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣口饭"
+   },
+   "risk": {
+    "text": "活少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "he_xiaoshi",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "他家也难"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "雨天茶棚人多，多讲几场",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣几文"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "秀兰刚买过"
+   }
+  },
+  "n004": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "家里粮只够一旬，先买",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "钱少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮快没了"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚买过米，在家多做活计",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里多些进项"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "粮还够一旬多"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣几件，攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "离出山近点"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "恒心去买米了"
+   }
+  },
+  "n009": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "下地干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮爹娘"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "家里粮还够"
+   }
+  }
+ }
+}

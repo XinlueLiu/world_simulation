@@ -1,0 +1,182 @@
+{
+ "turn": 486,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "又断粮了，曹婶帮了好几回，试着求小莲姐",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不挨饿"
+   },
+   "risk": {
+    "text": "她家也紧，怕被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣不够吃"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "讲古挣饭钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "听众少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "上旬刚买过"
+   }
+  },
+  "yan_jimin": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "自己病倒了，去山神庙上炷香求个平安",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "病早点好，村里不闹病"
+   },
+   "risk": {
+    "text": "花五十文，山路累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着坐不了馆"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不欠债"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "存粮还够一旬多"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "家里粮钱都快没了，张二牛待我亲厚",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家不挨饿"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "钱太少买不上米"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "做豆腐挣钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里续上米"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "niu_dali",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "不想再欠人情"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "家里米不够一旬，求曹婶帮一把",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "曹婶帮得多了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣的钱买不够"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "磨坊照常开",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意撑住"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.7
+    },
+    "why": "他会来求"
+   }
+  }
+ }
+}

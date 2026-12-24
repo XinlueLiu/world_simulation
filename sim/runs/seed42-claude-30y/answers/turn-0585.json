@@ -1,0 +1,180 @@
+{
+ "turn": 585,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，手里有点米，去干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点钱"
+   },
+   "risk": {
+    "text": "活少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "刚受了曹婶的米"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "磨坊照常做买卖",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊撑下去"
+   },
+   "risk": {
+    "text": "钱家压价",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "天旱囤粮要遭人骂"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里快断粮，去茶棚多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "钱不够",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.9
+    },
+    "why": "钱太少只够一点"
+   }
+  },
+  "li_shitou": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "孩子们要断粮了，曹婶跟我有交情",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家撑过这阵"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "打猎换钱赶不上"
+   }
+  },
+  "yan_jimin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "天旱容易闹病，坐堂看诊",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有病早治"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "he_xiuying",
+     "money": 100,
+     "food": 0
+    },
+    "why": "刚帮过她"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有米了，去干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还上人情"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "不能再麻烦曹婶"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "受了严大夫的钱，得多磨豆腐",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "早点还上人情"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "没闲钱"
+   }
+  },
+  "zhang_erniu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "春天地里活多，下田",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "田种好"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "wang_qiaoer",
+     "money": 0,
+     "food": 2.0
+    },
+    "why": "上旬刚送过"
+   }
+  }
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "turn": 538,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "又断粮了，小莲姐常给我饭吃",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口吃的"
+   },
+   "risk": {
+    "text": "欠她情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "曹婶刚帮过"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "男人买米，我多做活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "男人已去买"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.8
+   },
+   "evidence": [],
+   "reason": "存粮一旬半，趁便宜补上",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "过冬不挨饿"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先备粮"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.9
+   },
+   "evidence": [],
+   "reason": "存粮刚够一旬，再买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃饱过冬"
+   },
+   "risk": {
+    "text": "钱又空了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮不够"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，多做活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里宽裕些"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "男人去买米"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照看粮仓生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "仓里粮不坏"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "zhao_liu",
+     "food": 1,
+     "money": 0
+    },
+    "why": "长工过得去"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常接生说媒",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多攒钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "ma_laoshuan",
+     "money": 0,
+     "food": 1
+    },
+    "why": "老邻居不缺粮"
+   }
+  },
+  "li_shitou": {
+   "action": "buy_food",
+   "args": {
+    "qty": 6
+   },
+   "evidence": [],
+   "reason": "存粮只够六旬，米价便宜多买",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家过冬吃饱"
+   },
+   "risk": {
+    "text": "花掉些钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先把冬粮备足"
+   }
+  }
+ }
+}

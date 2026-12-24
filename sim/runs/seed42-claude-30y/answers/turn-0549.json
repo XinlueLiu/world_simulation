@@ -1,0 +1,182 @@
+{
+ "turn": 549,
+ "model": "claude",
+ "answers": {
+  "n022": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.4
+   },
+   "evidence": [],
+   "reason": "家里断粮挨饿，钱全拿去买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家有口饭"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着等不起"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "又断粮了，五十几文全买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子们少挨饿"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米接不上"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "ask_help",
+   "args": {
+    "target": "n026",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "曹婶帮得太多了，试着求邻居郝婶",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里接上顿"
+   },
+   "risk": {
+    "text": "人家未必肯",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1.5
+    },
+    "why": "不好总麻烦曹婶"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "总求人也不是办法，去找活挣几文",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "下旬能买点米"
+   },
+   "risk": {
+    "text": "这旬还得饿着",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "刚求过曹婶"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.7
+   },
+   "evidence": [],
+   "reason": "米只够一旬，接着买",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里吃饱"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米接不上"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "当家的买米，我做活挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣几文"
+   },
+   "risk": {
+    "text": "辛苦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "米由当家的买"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米够一旬多，钱少，下地挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱买粮"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.4
+    },
+    "why": "钱不够"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.3
+   },
+   "evidence": [],
+   "reason": "米只剩一升，赶紧买",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人不挨饿"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米接不上"
+   }
+  }
+ }
+}

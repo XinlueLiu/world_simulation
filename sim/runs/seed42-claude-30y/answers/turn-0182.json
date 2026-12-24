@@ -1,0 +1,182 @@
+{
+ "turn": 182,
+ "model": "claude",
+ "answers": {
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "施过粥了，接着过日子干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣些钱"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_hu",
+     "qty": 3,
+     "to": "village"
+    },
+    "why": "刚施过，先缓一缓"
+   }
+  },
+  "n006": {
+   "action": "buy_food",
+   "args": {
+    "qty": 5.0
+   },
+   "evidence": [],
+   "reason": "刚生了孩子，大旱怕米涨，先买些存着",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人吃饱"
+   },
+   "risk": {
+    "text": "手头钱少一截",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "带着孩子干不了多少活"
+   }
+  },
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "教书挣束脩，养活妻女",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "私塾撑下去"
+   },
+   "risk": {
+    "text": "荒年学生交不起钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "上香花钱不如教书"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚开过义仓，先稳一稳看看",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "义仓不至于见底"
+   },
+   "risk": {
+    "text": "村里还有人缺粮",
+    "facts": [
+     "E025"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 10,
+     "to": "village"
+    },
+    "why": "连着开仓怕义仓空了"
+   }
+  },
+  "zhang_erniu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "旱年更要侍弄好梯田",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多收点粮"
+   },
+   "risk": {
+    "text": "天旱收成难保",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "liu_chunni",
+     "money": 0,
+     "food": 3
+    },
+    "why": "刚送过五斗"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有了张二牛的米，再多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里撑过冬"
+   },
+   "risk": {
+    "text": "钱还是太少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "刚受了人家的米，不好再开口"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣几件换钱帮家里",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里有口粮"
+   },
+   "risk": {
+    "text": "出山的钱攒得慢",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "家里离不开我"
+   }
+  },
+  "li_shitou": {
+   "action": "buy_food",
+   "args": {
+    "qty": 10.0
+   },
+   "evidence": [],
+   "reason": "大旱，趁米价没涨多备些粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱过冬"
+   },
+   "risk": {
+    "text": "花掉六百文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "钱够，粮要先备"
+   }
+  }
+ }
+}

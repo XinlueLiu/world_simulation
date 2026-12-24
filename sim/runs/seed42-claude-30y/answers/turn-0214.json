@@ -1,0 +1,184 @@
+{
+ "turn": 214,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "米又吃完了，腊月里没活，只能求小莲姐",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "过年前不挨饿"
+   },
+   "risk": {
+    "text": "总麻烦她",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "he_xiaoshi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "小石家也是娘在当家"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常打理，备年货",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 10
+    },
+    "why": "不图钱"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "腊月茶棚照常开",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人过个好年"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 1
+    },
+    "why": "狗剩要了会来说"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年底收账盘仓",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "秋后已收过，粮价平稳"
+   }
+  },
+  "zhang_erniu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬里修田埂、整水渠",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "来年好收成"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "liu_chunni",
+     "money": 0,
+     "food": 2
+    },
+    "why": "王家粮还够"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "腊月进山打猎，换些年货钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家过年"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "ma_laoshuan",
+     "money": 200,
+     "food": 0
+    },
+    "why": "师傅家里还宽裕"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "腊月接些零活，攒点过年钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱过年"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮还够几旬"
+   }
+  },
+  "lin_qing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 6
+   },
+   "evidence": [],
+   "reason": "米价回到六十，家里只够三旬，买六斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "过冬不求人"
+   },
+   "risk": {
+    "text": "花三百多文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米不够过冬"
+   }
+  }
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "turn": 508,
+ "model": "claude",
+ "answers": {
+  "n018": {
+   "action": "ask_help",
+   "args": {
+    "target": "niu_dali",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "家里断粮了，求邻居牛大力帮一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子们有口吃的"
+   },
+   "risk": {
+    "text": "欠下人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "等挣钱一家人要饿坏"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "还有点米，去茶棚打杂挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱买米"
+   },
+   "risk": {
+    "text": "活少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "刚求过曹婶，不好老伸手"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "断粮了，用手里六十多文先买一斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子们有饭吃"
+   },
+   "risk": {
+    "text": "钱全花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "yan_jimin",
+     "amount": 200
+    },
+    "why": "不愿再欠严郎中人情"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "家里断粮，娘刚病过，只好求曹婶",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "娘和妹妹不挨饿"
+   },
+   "risk": {
+    "text": "曹婶帮过多回，怕她烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "活计钱太慢，家里今天就没米"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮还够，多讲古挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多攒几文"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "存粮够两旬"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常打理粮仓",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕被骂"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮够，多做点针线活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "贴补家用"
+   },
+   "risk": {
+    "text": "没啥风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "粮还够"
+   }
+  },
+  "li_shitou": {
+   "action": "buy_food",
+   "args": {
+    "qty": 5.0
+   },
+   "evidence": [],
+   "reason": "又闹旱，趁米价不高多备些粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人不断顿"
+   },
+   "risk": {
+    "text": "钱少了些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "旱年怕米价涨，先买"
+   }
+  }
+ }
+}

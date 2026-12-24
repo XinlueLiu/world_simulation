@@ -1,0 +1,186 @@
+{
+ "turn": 429,
+ "model": "claude",
+ "answers": {
+  "zhao_liu": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "病着没粮，东家肯帮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃上饭"
+   },
+   "risk": {
+    "text": "怕丢饭碗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "小石家也紧，求周小莲",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭"
+   },
+   "risk": {
+    "text": "人家烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "n007": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "家里断粮，再求东家",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子有口吃"
+   },
+   "risk": {
+    "text": "又被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "n014": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "还有两斗米，先干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱买米"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "家里还有点米"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里还有点粮，做些活帮补",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣几文"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "男人去买米"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.2
+   },
+   "evidence": [],
+   "reason": "米价便宜，用手头钱买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家多撑两旬"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "存粮快见底"
+   }
+  },
+  "qian_shouye": {
+   "action": "give",
+   "args": {
+    "target": "zhao_liu",
+    "money": 0,
+    "food": 1
+   },
+   "evidence": [],
+   "reason": "赵六一家老断粮，给他一斗好干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "长工能接着跑腿"
+   },
+   "risk": {
+    "text": "少一斗米",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "长工病倒没人讨账"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照看祠堂事务",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里太平"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 10,
+     "to": "village"
+    },
+    "why": "米价已低"
+   }
+  }
+ }
+}

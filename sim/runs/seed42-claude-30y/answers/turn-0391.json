@@ -1,0 +1,179 @@
+{
+ "turn": 391,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "又断粮了，求小莲姐给口米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "这旬不挨饿"
+   },
+   "risk": {
+    "text": "老麻烦她",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活挣不到钱"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "男人买米，我做活补贴",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多攒几个钱"
+   },
+   "risk": {
+    "text": "累一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "男人已去买"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.4
+   },
+   "evidence": [],
+   "reason": "又大旱了，趁米价低把钱都换米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "别再断粮"
+   },
+   "risk": {
+    "text": "手里没钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里快断粮"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里没钱了，上山采药换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "大旱山里难采",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "还有几斗米不求人"
+   }
+  },
+  "n012": {
+   "action": "buy_food",
+   "args": {
+    "qty": 12
+   },
+   "evidence": [],
+   "reason": "刚添了孩子又逢大旱，趁便宜囤粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人过冬不愁"
+   },
+   "risk": {
+    "text": "占一笔钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "大旱怕米价要涨"
+   }
+  },
+  "n014": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "手里没钱，下田多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "大旱收成难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "一文钱也没有"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "媳妇去买米，我打铁挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱换新炉"
+   },
+   "risk": {
+    "text": "炭价可能涨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "媳妇已去买"
+   }
+  },
+  "qian_shouye": {
+   "action": "hoard",
+   "args": {},
+   "evidence": [],
+   "reason": "又逢大旱，存粮先收着等涨价",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "粮价涨了多赚"
+   },
+   "risk": {
+    "text": "村里又要骂钱家囤粮",
+    "facts": [
+     "E031",
+     "E034"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "旱年粮价必涨不卖亏"
+   }
+  }
+ }
+}

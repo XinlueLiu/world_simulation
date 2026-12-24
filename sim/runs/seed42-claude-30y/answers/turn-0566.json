@@ -1,0 +1,188 @@
+{
+ "turn": 566,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "又饿病了，只能求曹婶",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "熬过这旬"
+   },
+   "risk": {
+    "text": "老欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "小莲姐家也不宽裕"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.6
+   },
+   "evidence": [],
+   "reason": "米价落下来了，用剩下的钱买点",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子先吃上"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_shouye",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "上旬刚求过"
+   }
+  },
+  "zhao_liu": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 1.85
+   },
+   "evidence": [],
+   "reason": "病着做不了工，求东家借口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家熬过去"
+   },
+   "risk": {
+    "text": "怕东家嫌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "媳妇已经拿钱去买"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常打理粮行，收账算账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "村里人怨气重",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "zhao_liu",
+     "money": 0,
+     "food": 1
+    },
+    "why": "该给的上旬已经给过"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，赶紧磨豆腐挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱供儿子读书"
+   },
+   "risk": {
+    "text": "豆子贵",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "家里粮够吃一阵"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，家里有粮，接着做绣活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱将来出山"
+   },
+   "risk": {
+    "text": "荒年绣活难卖",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "家里粮够"
+   }
+  },
+  "yan_jimin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "身子好了，坐堂看病抓药",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里少些病人"
+   },
+   "risk": {
+    "text": "自己身子还虚",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "看病比上香实在"
+   }
+  },
+  "zhang_erniu": {
+   "action": "sell_food",
+   "args": {
+    "qty": 40
+   },
+   "evidence": [],
+   "reason": "仓里粮多吃不完，卖些换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱翻盖房子"
+   },
+   "risk": {
+    "text": "八折卖有点亏",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮放着也是放着"
+   }
+  }
+ }
+}

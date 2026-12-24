@@ -1,0 +1,177 @@
+{
+ "turn": 246,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "repay",
+   "args": {
+    "debt": 26,
+    "amount": 48
+   },
+   "evidence": [],
+   "reason": "今旬到期，先把手里的钱还上",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少欠一点，钱家好说话"
+   },
+   "risk": {
+    "text": "家里没现钱了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "到期了总得先还一点"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣活计挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "还清最后一笔债"
+   },
+   "risk": {
+    "text": "慢",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "冬粮只剩两旬，不能再卖"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照看族务",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "族里太平"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "没听说谁家断炊"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "做些活计",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shanmiao"
+    },
+    "why": "不急"
+   }
+  },
+  "n018": {
+   "action": "buy_food",
+   "args": {
+    "qty": 8
+   },
+   "evidence": [],
+   "reason": "入冬前趁米价平，多备些粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家过冬不愁"
+   },
+   "risk": {
+    "text": "花钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里粮只够五旬"
+   }
+  },
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "好好教书，多收些束脩",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱养家"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "刚买过米"
+   }
+  },
+  "n006": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "做些活计贴补家用",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒点钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "家里粮还够"
+   }
+  },
+  "niu_dali": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照看肉铺生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "粮够吃"
+   }
+  }
+ }
+}

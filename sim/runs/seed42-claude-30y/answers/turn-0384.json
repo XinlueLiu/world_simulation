@@ -1,0 +1,184 @@
+{
+ "turn": 384,
+ "model": "claude",
+ "answers": {
+  "n006": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿了六旬，孩子要命，再求曹婶",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子活下去"
+   },
+   "risk": {
+    "text": "老麻烦人家",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "he_xiuying": {
+   "action": "ask_help",
+   "args": {
+    "target": "niu_dali",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "严郎中也难，求邻铺牛大力",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子有口吃的"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "缺的是米不是活"
+   }
+  },
+  "n018": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "牛大力也难了，求曹桂枝",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有口粮"
+   },
+   "risk": {
+    "text": "人家未必肯",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "身子好了，出去干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮娘撑家"
+   },
+   "risk": {
+    "text": "饿着干活累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "上回刚求过曹婶"
+   }
+  },
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "ma_laoshuan",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "邻居都不肯，再求马老栓",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子有口饭"
+   },
+   "risk": {
+    "text": "交情浅",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.8
+   },
+   "evidence": [],
+   "reason": "家里断粮，米再贵也得买",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱"
+   },
+   "risk": {
+    "text": "钱花去大半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先得有饭吃"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "钱不够半斗米，去采药挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒够钱买米"
+   },
+   "risk": {
+    "text": "饿着进山",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "钱不够"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "男人去买米，我也做点活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣几个钱"
+   },
+   "risk": {
+    "text": "挨饿干活累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "男人已去买"
+   }
+  }
+ }
+}

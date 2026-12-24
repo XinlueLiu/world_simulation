@@ -1,0 +1,178 @@
+{
+ "turn": 199,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "手里没钱，去帮人跑腿挣口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几个铜板买米"
+   },
+   "risk": {
+    "text": "累一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过小莲姐，不好再开口"
+   }
+  },
+  "n006": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "家里米不多，趁米价不高买一点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "够一家吃上一阵"
+   },
+   "risk": {
+    "text": "钱就花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米快见底了，先顾吃的"
+   }
+  },
+  "cao_guizhi": {
+   "action": "give",
+   "args": {
+    "target": "liu_chunni",
+    "food": 2
+   },
+   "evidence": [
+    "E025"
+   ],
+   "reason": "王家没了当家的，送两斗米接济",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "王家能撑过这阵，记我的情"
+   },
+   "risk": {
+    "text": "自家少两斗米，不碍事",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不动，也不缺这几个钱"
+   }
+  },
+  "n005": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "守寡一人，去山神庙上炷香求个安稳",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "心里踏实些"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "连着干了好几旬活，想歇歇"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 10
+   },
+   "evidence": [],
+   "reason": "家里人口多，米价不贵多备些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱过冬"
+   },
+   "risk": {
+    "text": "花些钱，家里还宽裕",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米只够五旬，先备粮"
+   }
+  },
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "家里没钱米也快没了，求二牛帮一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子们有口饭吃"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活来钱慢，米眼看见底"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里欠债又缺粮，多接些绣活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱贴补家里"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "qian_shouye",
+     "amount": 200
+    },
+    "why": "不想再欠钱家的"
+   }
+  },
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里钱少，好好教书收些束脩",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些钱养家"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "家里钱紧，不该花在香火上"
+   }
+  }
+ }
+}

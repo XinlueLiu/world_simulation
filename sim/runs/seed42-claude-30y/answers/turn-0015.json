@@ -1,0 +1,188 @@
+{
+ "turn": 15,
+ "model": "claude",
+ "answers": {
+  "wu_popo": {
+   "action": "ask_help",
+   "args": {
+    "target": "liu_chunni",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "已经断粮挨饿，求邻居春妮匀口粮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "熬过这一旬"
+   },
+   "risk": {
+    "text": "她家也不宽裕",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着干不动活"
+   }
+  },
+  "he_xiuying": {
+   "action": "repay",
+   "args": {
+    "debt": 5,
+    "amount": 322
+   },
+   "evidence": [],
+   "reason": "不肯欠人情，赶在到期前还清白家",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "了结旧债"
+   },
+   "risk": {
+    "text": "手头紧些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "欠着心里不踏实"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "秀兰病了，米价又涨，先备些粮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家不断粮"
+   },
+   "risk": {
+    "text": "钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮只够两旬，米价在涨"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病着也做点轻活，帮衬家里",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里多点进项"
+   },
+   "risk": {
+    "text": "身子更弱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "丈夫会去买米"
+   }
+  },
+  "tao_yiqing": {
+   "action": "give",
+   "args": {
+    "target": "wu_popo",
+    "money": 0,
+    "food": 1
+   },
+   "evidence": [],
+   "reason": "吴婆婆断粮挨饿，庙里再紧也分她一斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "老香客不饿死"
+   },
+   "risk": {
+    "text": "庙里粮更少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "她都饿着了，不能不管"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "村里安稳，照常理事",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里多些进项"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "村里人心尚好，不必开仓"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4
+   },
+   "evidence": [],
+   "reason": "家里粮只够两旬，先买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有饭吃"
+   },
+   "risk": {
+    "text": "还债钱少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 3,
+     "amount": 500
+    },
+    "why": "先顾肚子，还债还有十二旬"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "把账理清，免得父亲生疑",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "账目稳妥"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "wang_qiaoer",
+     "money": 100,
+     "food": 0
+    },
+    "why": "上旬刚帮过"
+   }
+  }
+ }
+}

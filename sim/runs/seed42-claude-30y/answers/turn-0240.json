@@ -1,0 +1,189 @@
+{
+ "turn": 240,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣活计换钱买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱糊口"
+   },
+   "risk": {
+    "text": "慢",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "qian_shouye",
+     "amount": 100
+    },
+    "why": "钱家的债快到期了，不敢再借"
+   }
+  },
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.4
+   },
+   "evidence": [],
+   "reason": "手里二十几文全买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子们喝口粥"
+   },
+   "risk": {
+    "text": "钱光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "他家交情不够"
+   }
+  },
+  "song_huaijin": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_xiaoman",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "又饿病了，只能再求学生",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "全家有口饭"
+   },
+   "risk": {
+    "text": "失体面",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "n006": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "当家的饿病了，再求曹嫂子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子们有口饭"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "已断粮挨饿"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "听说曹老板娘对穷人肯赊，去求她",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不再挨饿"
+   },
+   "risk": {
+    "text": "可能被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "小莲姐家也没有了"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "做些活计",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣些钱"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "粮还够"
+   }
+  },
+  "bai_qiuting": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 0.5
+   },
+   "evidence": [],
+   "reason": "听古的狗剩饿病了，匀他半斗米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子不至于饿死，脸上也好看"
+   },
+   "risk": {
+    "text": "自家少点粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "孩子快饿死了，看着不忍"
+   }
+  },
+  "n005": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "去山神庙上香，求家宅平安",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保佑不病不灾"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "天天做活，也该求个平安"
+   }
+  }
+ }
+}

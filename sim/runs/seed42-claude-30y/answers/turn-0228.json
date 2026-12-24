@@ -1,0 +1,183 @@
+{
+ "turn": 228,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "又饿了一旬，小石家也难，只能求小莲姐",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不再挨饿"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿得干不动"
+   }
+  },
+  "song_huaijin": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_xiaoman",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里米只剩几顿，孩子要吃饭，只得再求学生",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子不挨饿"
+   },
+   "risk": {
+    "text": "丢脸面",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣的钱买不够米"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里背着两笔债，多接绣活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱还债"
+   },
+   "risk": {
+    "text": "熬夜伤眼",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚被回绝"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒钱"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n010",
+     "money": 0,
+     "food": 1
+    },
+    "why": "人家不缺"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有两旬口粮，抓紧挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱还债"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "qian_shouye",
+     "amount": 200
+    },
+    "why": "债已经背了两笔"
+   }
+  },
+  "n006": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.4
+   },
+   "evidence": [],
+   "reason": "米只剩几顿，钱全买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子有饭吃"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "等不及挣钱"
+   }
+  },
+  "zhang_erniu": {
+   "action": "sell_food",
+   "args": {
+    "qty": 20.0
+   },
+   "evidence": [],
+   "reason": "存粮足够，卖些换钱攒着翻盖房子",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱盖房"
+   },
+   "risk": {
+    "text": "卖得打折",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光种地攒钱慢"
+   }
+  },
+  "yang_xiaohe": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，观里的活要做",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有饭吃"
+   },
+   "risk": {
+    "text": "闷得慌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cunkou"
+    },
+    "why": "前阵子刚下过山"
+   }
+  }
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "turn": 131,
+ "model": "claude",
+ "answers": {
+  "li_shitou": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "又断粮了，曹桂枝待我不薄，求她赊口米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有口饭"
+   },
+   "risk": {
+    "text": "欠她人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣的钱不够买一斗米"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米太贵，只能多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱买米"
+   },
+   "risk": {
+    "text": "还得挨饿",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_wenyuan",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "爹刚回绝过"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "米快吃完了，贵也得买点",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米不够吃了"
+   }
+  },
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "n006",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "家里又快断粮，求邻居沈梨花帮一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "这旬有米下锅"
+   },
+   "risk": {
+    "text": "邻居未必肯",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "qian_shouye",
+     "amount": 200
+    },
+    "why": "已经欠钱家二百文，不敢再借"
+   }
+  },
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 10,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "米价翻倍，开义仓施粥免得村里出乱子",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里平安"
+   },
+   "risk": {
+    "text": "义仓存粮少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米价太高，怕饿出乱子"
+   }
+  },
+  "n005": {
+   "action": "sell_food",
+   "args": {
+    "qty": 5
+   },
+   "evidence": [],
+   "reason": "家里粮多吃不完，米贵时卖些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "换些钱，村里也多些米"
+   },
+   "risk": {
+    "text": "自家存粮少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮放着也是放着"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米贵了，多讲古挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣些钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "he_xiuying",
+     "amount": 100
+    },
+    "why": "她还欠着我的，不好开口"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里欠债断粮，多绣花换钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "贴补家里"
+   },
+   "risk": {
+    "text": "出山又得往后推",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "丢不下娘和弟弟"
+   }
+  }
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "turn": 381,
+ "model": "claude",
+ "answers": {
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "钱不够买米，又病了，求曹桂枝",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子有口饭"
+   },
+   "risk": {
+    "text": "人家未必肯",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "n006": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "孩子饿着，只有曹婶肯帮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "撑过这一旬"
+   },
+   "risk": {
+    "text": "总麻烦人家",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "bai_qiuting": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "钱不够半斗米，厚着脸皮求曹桂枝",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家有口吃的"
+   },
+   "risk": {
+    "text": "丢面子",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着讲不了古"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.8
+   },
+   "evidence": [],
+   "reason": "米价又涨，有钱就先买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "全家撑几顿"
+   },
+   "risk": {
+    "text": "钱又见底",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里断粮等不起"
+   }
+  },
+  "n014": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.1
+   },
+   "evidence": [],
+   "reason": "手头有一百多文，赶紧买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃上饭"
+   },
+   "risk": {
+    "text": "大旱米价还涨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先得填饱肚子"
+   }
+  },
+  "n018": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "媳妇去买米，我多干点活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣几个钱"
+   },
+   "risk": {
+    "text": "饿着干活累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "niu_dali",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过人不好再开口"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "身子好些了，帮家里挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "娘少累一点"
+   },
+   "risk": {
+    "text": "饿着干活伤身",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "上旬刚求过曹婶"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "男人去买米，我上山采药换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些钱"
+   },
+   "risk": {
+    "text": "大旱山里也难采",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "男人已去买米"
+   }
+  }
+ }
+}

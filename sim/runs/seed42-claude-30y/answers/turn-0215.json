@@ -1,0 +1,174 @@
+{
+ "turn": 215,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚得了米，帮人扫雪跑腿挣点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少求人"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "he_xiaoshi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过小莲姐"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常打理，准备过年",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 10
+    },
+    "why": "不图钱"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年底盘账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "粮价平稳"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 2
+   },
+   "evidence": [],
+   "reason": "快过年了，给狗剩两斗米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "他能过个饱年"
+   },
+   "risk": {
+    "text": "自家少两斗，还够",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "见不得他挨饿过年"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "腊月准备祭祖，照看族务",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "族里体面太平"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "庙远"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年底打些农具，备开春用",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱换新炉子"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 4
+    },
+    "why": "家里米还够几旬"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年底各家走动，看看有没有说媒的",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱，在村里说得上话"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "家里米够"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米买够了，冬天整理药材",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "卖草药挣钱"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "刚买过"
+   }
+  }
+ }
+}

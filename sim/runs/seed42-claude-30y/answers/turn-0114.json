@@ -1,0 +1,179 @@
+{
+ "turn": 114,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "二牛帮了米，我得下田多干",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住租田"
+   },
+   "risk": {
+    "text": "少雨收成差",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "zhang_erniu",
+     "amount": 100
+    },
+    "why": "刚受了帮，不好再借"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "米价跌到六十二，趁便宜买",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先把口粮备上"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "钱只剩四十文，先做活挣点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有进项"
+   },
+   "risk": {
+    "text": "粮只够一旬多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.6
+    },
+    "why": "钱太少，买不了多少"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里快断粮，玉娘是好姐妹",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家人不挨饿"
+   },
+   "risk": {
+    "text": "欠玉娘人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光绣花接不上口粮"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "下地干活养家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑起这个家"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.5
+    },
+    "why": "小莲去买"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多讲几场古挣钱，秀兰去买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里有进项"
+   },
+   "risk": {
+    "text": "讲老故事听众腻",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3.0
+    },
+    "why": "秀兰去买了"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "家里只剩一旬口粮，米价便宜",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不断粮"
+   },
+   "risk": {
+    "text": "钱见底",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮快吃完"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒些家底"
+   },
+   "risk": {
+    "text": "冷清",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n010",
+     "money": 50,
+     "food": 0
+    },
+    "why": "没人缺"
+   }
+  }
+ }
+}

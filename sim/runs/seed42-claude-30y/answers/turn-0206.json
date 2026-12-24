@@ -1,0 +1,173 @@
+{
+ "turn": 206,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "repay",
+   "args": {
+    "debt": 19,
+    "amount": 355
+   },
+   "evidence": [],
+   "reason": "卖粮凑够了钱，先把下旬到期的大头还上",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "免得钱家上门逼债"
+   },
+   "risk": {
+    "text": "手里钱又少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "债下旬就到期，拖不得"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "repay",
+   "args": {
+    "debt": 20,
+    "amount": 228
+   },
+   "evidence": [],
+   "reason": "帮娘把另一笔到期的债也还了",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里少背一笔债"
+   },
+   "risk": {
+    "text": "攒的钱又没了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "到期不还钱家要来逼"
+   }
+  },
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "又添了个女儿，更要好好教书",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多收束脩养家"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "钱要省着用"
+   }
+  },
+  "qian_shouye": {
+   "action": "hoard",
+   "args": {},
+   "evidence": [],
+   "reason": "天大旱，明年粮要贵，先把仓里的粮收着少卖",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "等粮价涨了再卖，家业更厚"
+   },
+   "risk": {
+    "text": "村里人又要骂钱家囤粮",
+    "facts": [
+     "E016",
+     "E026"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "大旱年粮最金贵，照常卖亏了"
+   }
+  },
+  "n006": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收有了粮，做些活计攒点钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里宽裕一点"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "家里有二十多斗粮了"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常打理田地",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 10
+    },
+    "why": "大旱了，粮留着稳当"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "travel",
+   "args": {
+    "place": "citang"
+   },
+   "evidence": [],
+   "reason": "山口看过了，回家免得父亲着急",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里安稳"
+   },
+   "risk": {
+    "text": "又要被拘在家里",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "人在山口做不了家里的活"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "天旱，照看田里和族务，求个稳",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村子太平"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "庙远去不了"
+   }
+  }
+ }
+}

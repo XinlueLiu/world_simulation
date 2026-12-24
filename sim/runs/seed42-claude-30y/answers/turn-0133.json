@@ -1,0 +1,179 @@
+{
+ "turn": 133,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋粮下来了，养着病也接点绣活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒点钱还债"
+   },
+   "risk": {
+    "text": "身子还虚",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "家里娘和弟弟都病着"
+   }
+  },
+  "liu_chunni": {
+   "action": "repay",
+   "args": {
+    "debt": 11,
+    "amount": 200
+   },
+   "evidence": [],
+   "reason": "秋粮到了，先还快到期的那笔",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "免得钱家上门逼债"
+   },
+   "risk": {
+    "text": "手头又空了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不动，先把债还上"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有米了，养病也得讲古挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣点现钱"
+   },
+   "risk": {
+    "text": "身子还虚",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "钱不够五十文"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有米了，手里没钱，做些活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣点现钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "米够吃，不用买"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有粮了，养好身子干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱还人情"
+   },
+   "risk": {
+    "text": "身子还虚",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "sun_xiaoman",
+     "money": 0,
+     "food": 1.0
+    },
+    "why": "先把自家身子养好再还"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 0.5
+   },
+   "evidence": [],
+   "reason": "家里有粮了，狗剩也饿着，分他些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "狗剩有口饭吃"
+   },
+   "risk": {
+    "text": "自家存粮少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "见不得孩子挨饿"
+   }
+  },
+  "zhou_wenyuan": {
+   "action": "give",
+   "args": {
+    "target": "zhou_xiaolian",
+    "money": 300,
+    "food": 0
+   },
+   "evidence": [],
+   "reason": "女儿一家刚挨过饿，给她些钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "女儿日子好过些"
+   },
+   "risk": {
+    "text": "李石头那小子沾光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "女儿要紧"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收后说媒接生的活多，多挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱还钱家的债"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "家里有粮"
+   }
+  }
+ }
+}

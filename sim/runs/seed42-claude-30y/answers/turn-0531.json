@@ -1,0 +1,184 @@
+{
+ "turn": 531,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "he_xiaoshi",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "小石家里有粮了，玩伴肯帮我",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑过这旬"
+   },
+   "risk": {
+    "text": "欠他情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "曹婶帮了太多回"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.1
+   },
+   "evidence": [],
+   "reason": "米价落到一百文，趁便宜买点",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断顿"
+   },
+   "risk": {
+    "text": "手里钱又空了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "存粮只够一旬"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，赶紧回去给东家干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住饭碗多挣钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "女人去买米了"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋粮下来，照看粮仓生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把仓填满"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n007",
+     "food": 1,
+     "money": 0
+    },
+    "why": "已帮过多回"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮够，照常做事",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家安稳"
+   },
+   "risk": {
+    "text": "心还在山外",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "女儿刚出生走不开"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有粮了，靠本事干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱过冬"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "ma_laoshuan",
+     "money": 200,
+     "food": 0
+    },
+    "why": "师傅不缺钱"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "米价便宜了，多存点过冬",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家不再挨饿"
+   },
+   "risk": {
+    "text": "钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "趁便宜先买粮"
+   }
+  },
+  "n010": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "孩子刚生，家里照常操持",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "家里存粮很多"
+   }
+  }
+ }
+}

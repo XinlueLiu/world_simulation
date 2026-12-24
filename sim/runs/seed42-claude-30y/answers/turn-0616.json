@@ -1,0 +1,180 @@
+{
+ "turn": 616,
+ "model": "claude",
+ "answers": {
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "天大旱，怕米价要涨，先买些存着",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里病着也有饭吃"
+   },
+   "risk": {
+    "text": "钱花掉一半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "身上有病，干不了重活"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里钱快没了，帮娘多干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣几个钱买米"
+   },
+   "risk": {
+    "text": "读书又耽搁",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "家里还有几斗米，先靠自己"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "手里只剩几十文，多做豆腐卖钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米，攒钱供儿子"
+   },
+   "risk": {
+    "text": "大旱豆价要涨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.7
+    },
+    "why": "这点钱买不了多少米"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "一粒米都没了，曹婶心善",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨点米不挨饿"
+   },
+   "risk": {
+    "text": "怕人嫌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干一旬活也买不到米，要先饿着"
+   }
+  },
+  "n009": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "娘病了，我多干活养家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "给爹娘挣口粮钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "家里还有四斗米"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "老伴病了，多讲几场古换饭钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里多些进项"
+   },
+   "risk": {
+    "text": "听众少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "还撑得住，不好意思开口"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "天大旱，怕米价涨，先备点粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人有饭吃"
+   },
+   "risk": {
+    "text": "手头钱少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "掌柜那边的活照干，先备粮"
+   }
+  },
+  "yang_xiaohe": {
+   "action": "travel",
+   "args": {
+    "place": "shanmiao"
+   },
+   "evidence": [],
+   "reason": "热闹看过了，该回观里了",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "回去吃饱饭"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "活在观里，得先回去"
+   }
+  }
+ }
+}

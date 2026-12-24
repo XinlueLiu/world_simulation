@@ -1,0 +1,185 @@
+{
+ "turn": 121,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "又大旱，家里钱粮都空了，只能再求二牛",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家人不挨饿"
+   },
+   "risk": {
+    "text": "人情越欠越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "qian_shouye",
+     "amount": 200
+    },
+    "why": "怕再欠钱家的债"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "大旱钱又少，向爹讨两斗米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子大人有饭吃"
+   },
+   "risk": {
+    "text": "爹更不看好石头",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.9
+    },
+    "why": "钱只够买一点"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里只剩两文钱，先做活挣点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有进项"
+   },
+   "risk": {
+    "text": "粮不够一旬",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "没钱买"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.4
+   },
+   "evidence": [],
+   "reason": "天大旱，趁米价还没涨多买些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "旱年粮要紧"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里没钱了，多绣花换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮家里渡难关"
+   },
+   "risk": {
+    "text": "旱年活少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "家里正难"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "大旱更要多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑起这个家"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.9
+    },
+    "why": "小莲去想办法"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "在茶棚讲古挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "有进项"
+   },
+   "risk": {
+    "text": "旱年听众少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "秀兰去买"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮多，照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒些家底"
+   },
+   "risk": {
+    "text": "旱年",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n010",
+     "money": 50,
+     "food": 0
+    },
+    "why": "没人缺"
+   }
+  }
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "turn": 575,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有力气就去帮工",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "自己挣口饭"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "老求人不好"
+   }
+  },
+  "n026": {
+   "action": "buy_food",
+   "args": {
+    "qty": 15
+   },
+   "evidence": [],
+   "reason": "又是大旱，趁米价低多存些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃饱过冬"
+   },
+   "risk": {
+    "text": "花钱多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "存粮只够三旬多"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照看粮行",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "旱年人心不稳",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 10
+    },
+    "why": "仓里粮够"
+   }
+  },
+  "feng_si": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "病着跑不了货，去庙里求个平安",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "早点好起来跑买卖"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "磨坊照常开张",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣些现钱"
+   },
+   "risk": {
+    "text": "钱家压价",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 10
+    },
+    "why": "八折卖亏"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "buy_food",
+   "args": {
+    "qty": 5.5
+   },
+   "evidence": [],
+   "reason": "家里粮不到两旬，天又旱，赶紧买",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "过冬不断粮"
+   },
+   "risk": {
+    "text": "钱花得差不多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "怕米价涨"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "give",
+   "args": {
+    "target": "li_shitou",
+    "money": 500,
+    "food": 0
+   },
+   "evidence": [],
+   "reason": "徒弟一家五口过冬难，帮他一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "看着徒弟把家撑起来"
+   },
+   "risk": {
+    "text": "自己少些钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "我手里钱够用"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.4
+   },
+   "evidence": [],
+   "reason": "天旱，趁便宜再买些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里人不挨饿"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "存粮只够两旬"
+   }
+  }
+ }
+}

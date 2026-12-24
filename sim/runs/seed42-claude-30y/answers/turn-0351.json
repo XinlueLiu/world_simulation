@@ -1,0 +1,182 @@
+{
+ "turn": 351,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "又断粮了，曹桂枝待我最好",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "总求人家",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活挣不着饭钱"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粥已施过，照看祠堂族务",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 10,
+     "to": "village"
+    },
+    "why": "刚施过粥，义仓要留底"
+   }
+  },
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.4
+   },
+   "evidence": [],
+   "reason": "新米便宜，趁贱多存点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃饱过冬"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米价低正好买"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 12.0
+   },
+   "evidence": [],
+   "reason": "米价跌了，趁便宜买够一冬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里不再断粮"
+   },
+   "risk": {
+    "text": "花去不少钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3.0
+    },
+    "why": "少买过些日子又要买"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有粮，继续绣花攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱出山"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "娘会去买"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里不缺，照常下田打猎",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子照常"
+   },
+   "risk": {
+    "text": "年老体弱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "li_shitou",
+     "money": 100,
+     "food": 0
+    },
+    "why": "徒弟没开口"
+   }
+  },
+  "feng_si": {
+   "action": "buy_food",
+   "args": {
+    "qty": 8.0
+   },
+   "evidence": [],
+   "reason": "米价跌了，趁贱存粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "荒年不慌"
+   },
+   "risk": {
+    "text": "占些本钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米价低先存粮"
+   }
+  },
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，开馆教书",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "私塾办下去"
+   },
+   "risk": {
+    "text": "学生少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.7
+    },
+    "why": "家里粮还够"
+   }
+  }
+ }
+}

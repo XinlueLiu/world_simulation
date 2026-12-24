@@ -1,0 +1,182 @@
+{
+ "turn": 394,
+ "model": "claude",
+ "answers": {
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.1
+   },
+   "evidence": [],
+   "reason": "家里断粮，先买一斗多",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人有饭吃"
+   },
+   "risk": {
+    "text": "钱又光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "孩子饿不得"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "男人买了米，我再添半斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子不挨饿"
+   },
+   "risk": {
+    "text": "钱更少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了活"
+   }
+  },
+  "lin_qing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "只剩四十几文，买半斗米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子有口饭"
+   },
+   "risk": {
+    "text": "钱光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "不愿求人"
+   }
+  },
+  "n014": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里断粮，曹桂枝待我亲厚",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家撑过这旬"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣的钱不够买米"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有点米垫着，去找活干",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几个钱"
+   },
+   "risk": {
+    "text": "活不好找",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚得了曹婶的米"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.9
+   },
+   "evidence": [],
+   "reason": "米快没了，钱都拿去买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "全家有饭吃"
+   },
+   "risk": {
+    "text": "手头又空",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米只剩一斗多"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "娘去买米，我多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "娘少累些"
+   },
+   "risk": {
+    "text": "累一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "家里还有米"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常磨面卖粮，不学钱家囤粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊生意稳住"
+   },
+   "risk": {
+    "text": "钱家压价",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "粮价公道才是我要的"
+   }
+  }
+ }
+}

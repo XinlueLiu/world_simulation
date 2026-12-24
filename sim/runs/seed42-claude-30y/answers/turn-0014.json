@@ -1,0 +1,177 @@
+{
+ "turn": 14,
+ "model": "claude",
+ "answers": {
+  "wu_popo": {
+   "action": "ask_help",
+   "args": {
+    "target": "tao_yiqing",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里快断粮，求最亲的道长匀一点",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不挨饿"
+   },
+   "risk": {
+    "text": "庙里也紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "帮厨换不来几口饭"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "雨水足，照常卖粮记账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多赚银钱"
+   },
+   "risk": {
+    "text": "陈米受潮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "雨水好，囤粮无利"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "接着绣活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱帮家"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "家里粮还够两旬"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "磨坊照常做公道生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑住磨坊"
+   },
+   "risk": {
+    "text": "钱家压价",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "粮价公道才长久"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "雨水足，抓紧下田",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋收好还贷"
+   },
+   "risk": {
+    "text": "雨多伤苗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "zhang_erniu",
+     "amount": 200
+    },
+    "why": "不想欠债"
+   }
+  },
+  "feng_si": {
+   "action": "buy_food",
+   "args": {
+    "qty": 5
+   },
+   "evidence": [],
+   "reason": "粮只够两旬，米价不贵先买",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有饭吃"
+   },
+   "risk": {
+    "text": "钱少一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先备粮再走货"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "村里太平，照常理事",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里多些进项"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "村里人心安稳，不必开仓"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4
+   },
+   "evidence": [],
+   "reason": "家里粮只够一旬，先买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃饱"
+   },
+   "risk": {
+    "text": "钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮快吃完了"
+   }
+  }
+ }
+}

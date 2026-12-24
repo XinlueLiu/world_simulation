@@ -1,0 +1,185 @@
+{
+ "turn": 13,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣活计，帮家里撑到秋收",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣些钱"
+   },
+   "risk": {
+    "text": "天旱家里难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "刚求过不久"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮还够一旬多，多做活换口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱换米"
+   },
+   "risk": {
+    "text": "天旱米贵",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "手里只有二十多文"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "天旱更要下田挑水",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住庄稼还贷"
+   },
+   "risk": {
+    "text": "旱情伤苗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "zhang_erniu",
+     "amount": 200
+    },
+    "why": "不想欠债"
+   }
+  },
+  "wu_popo": {
+   "action": "ask_help",
+   "args": {
+    "target": "huang_qi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里没钱粮又少，求老邻居帮一口",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不挨饿"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "tao_yiqing",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "庙里也快断炊"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4
+   },
+   "evidence": [],
+   "reason": "天又大旱，一家三口先备粮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家吃饱"
+   },
+   "risk": {
+    "text": "钱少一半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮只够两旬"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多做活贴补家里",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里宽裕些"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "丈夫去买米了"
+   }
+  },
+  "qian_yuniang": {
+   "action": "give",
+   "args": {
+    "target": "wang_qiaoer",
+    "money": 100,
+    "food": 0
+   },
+   "evidence": [],
+   "reason": "天又旱，巧儿家钱快没了，悄悄帮一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "好友家能撑过去"
+   },
+   "risk": {
+    "text": "被父亲察觉",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "见不得巧儿家挨饿"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "好好干活，攒钱娶亲",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多攒钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "存粮还够几旬"
+   }
+  }
+ }
+}

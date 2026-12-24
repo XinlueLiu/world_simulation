@@ -1,0 +1,187 @@
+{
+ "turn": 169,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "sell_food",
+   "args": {
+    "qty": 10.0
+   },
+   "evidence": [],
+   "reason": "秋粮下来了，卖些粮凑钱还钱家的债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "免得到期被逼债"
+   },
+   "risk": {
+    "text": "冬春粮会紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 13,
+     "amount": 80
+    },
+    "why": "手里这点钱不够还"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收了，多接绣活挣钱还债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱还债"
+   },
+   "risk": {
+    "text": "眼睛累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 5.0
+    },
+    "why": "娘在卖粮"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿病了，求周掌柜给口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "活下去"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋粮收了，照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_hu",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "刚收秋粮，米价落了"
+   }
+  },
+  "zhou_wenyuan": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 2.0
+   },
+   "evidence": [],
+   "reason": "狗剩饿病了，家里粮多给他两斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子活下来"
+   },
+   "risk": {
+    "text": "粮少两斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "家里粮够，孩子等不起"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "债还有两旬到期，照看粮行",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋后收账"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 13
+    },
+    "why": "没到期上门丢脸面"
+   }
+  },
+  "n006": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收后多做活攒钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒点钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "家里粮够吃"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "give",
+   "args": {
+    "target": "li_shitou",
+    "money": 200,
+    "food": 0
+   },
+   "evidence": [],
+   "reason": "徒弟养家不易，贴补些钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "徒弟日子好过些"
+   },
+   "risk": {
+    "text": "手头少一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "徒弟就像儿子"
+   }
+  }
+ }
+}

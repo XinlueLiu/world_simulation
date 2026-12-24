@@ -1,0 +1,180 @@
+{
+ "turn": 362,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "身上没米没钱，找曹婶讨点米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "这旬有口饭吃"
+   },
+   "risk": {
+    "text": "老去讨，怕人厌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着肚子没力气"
+   }
+  },
+  "n006": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.9
+   },
+   "evidence": [],
+   "reason": "米快吃完了，赶紧买些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子们有饭吃"
+   },
+   "risk": {
+    "text": "钱又少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "能买就先不求人"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮紧，先帮娘多干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "添点进项"
+   },
+   "risk": {
+    "text": "读书的事又得往后放",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cunkou"
+    },
+    "why": "家里紧，不能闲"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.3
+   },
+   "evidence": [],
+   "reason": "存粮不够一旬，趁米价没涨买些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家这旬吃得上"
+   },
+   "risk": {
+    "text": "钱花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先保口粮"
+   }
+  },
+  "lin_qing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "手里有点钱，买米免得再去求人",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "钱又花掉大半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "存粮不够一旬吃"
+   }
+  },
+  "n018": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秀英去买米了，我下田多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣点养家"
+   },
+   "risk": {
+    "text": "累些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "钱已拿去买米"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮还够，做些活补贴家用",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多几个钱"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "粮还够吃一旬多"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "去茶棚讲古换几个钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣点饭钱"
+   },
+   "risk": {
+    "text": "听的人少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "没必要乱跑"
+   }
+  }
+ }
+}

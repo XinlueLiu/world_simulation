@@ -1,0 +1,186 @@
+{
+ "turn": 532,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "小莲姐家里有粮了，她向来给我剩饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "吃饱养病"
+   },
+   "risk": {
+    "text": "欠她情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "曹婶帮了太多回"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "米价便宜，多买两斗存着",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "过冬不愁"
+   },
+   "risk": {
+    "text": "钱花掉大半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "存粮不到一旬"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有粮了，多干活帮娘",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱读书"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 1
+    },
+    "why": "刚帮过他"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活攒钱过冬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃饱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "女人去买了"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "日子照常过，下地做活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "过个安稳冬"
+   },
+   "risk": {
+    "text": "腿伤",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "li_shitou",
+     "money": 300,
+     "food": 0
+    },
+    "why": "徒弟家已有粮"
+   }
+  },
+  "cao_guizhi": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 2
+   },
+   "evidence": [],
+   "reason": "狗剩饿病十旬，我仓里有粮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子活下来"
+   },
+   "risk": {
+    "text": "少两斗米",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "见不得孩子饿死"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多做豆腐卖钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱供儿子读书"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "存粮还够七旬"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "buy_food",
+   "args": {
+    "qty": 10
+   },
+   "evidence": [],
+   "reason": "米价落到八十几文，多买存着",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家过冬不挨饿"
+   },
+   "risk": {
+    "text": "换炉的钱少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挨过饿，先存粮"
+   }
+  }
+ }
+}

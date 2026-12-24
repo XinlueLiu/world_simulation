@@ -1,0 +1,174 @@
+{
+ "turn": 9,
+ "model": "claude",
+ "answers": {
+  "ma_laoshuan": {
+   "action": "repay",
+   "args": {
+    "debt": 6,
+    "amount": 703
+   },
+   "evidence": [],
+   "reason": "赶在到期前把赌债还清，免得传开",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "赌债了结不外传"
+   },
+   "risk": {
+    "text": "手头只剩三百来文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "拖下去赵六嘴碎会说出去"
+   }
+  },
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.4
+   },
+   "evidence": [],
+   "reason": "天又旱，粮只够一旬半，先买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃饱"
+   },
+   "risk": {
+    "text": "钱又光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮要紧"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣活计贴补家用",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里多点钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "不能老麻烦玉娘姐"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "天旱更得勤浇地",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住收成还贷"
+   },
+   "risk": {
+    "text": "旱情伤苗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "zhang_erniu",
+     "amount": 200
+    },
+    "why": "二牛家也不宽裕"
+   }
+  },
+  "sun_dehou": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "天又大旱，族长该去山神庙求雨",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "求个风调雨顺"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "米价未涨，还没到开仓时候"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "磨坊照常做生意，价钱公道",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑住磨坊"
+   },
+   "risk": {
+    "text": "钱家压价",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "粮价公道才是我要的"
+   }
+  },
+  "yan_jimin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "村里无人生病，照常行医",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒些药钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "眼下没病，不必上香"
+   }
+  },
+  "zhang_erniu": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "又是大旱，去山神庙求场雨",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "求老天下雨保收成"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "旱得厉害，心里不踏实"
+   }
+  }
+ }
+}

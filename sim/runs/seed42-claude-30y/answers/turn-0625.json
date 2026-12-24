@@ -1,0 +1,184 @@
+{
+ "turn": 625,
+ "model": "claude",
+ "answers": {
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "雨停山口开了，赶紧进山打猎",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱给家里买米"
+   },
+   "risk": {
+    "text": "进山遇上野兽",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过师傅，先靠自己"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.8
+   },
+   "evidence": [],
+   "reason": "米只够一旬，有几十文先补点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人少挨饿"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮先补上"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里钱少，多接绣活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱养家，攒出山的钱"
+   },
+   "risk": {
+    "text": "手累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.6
+    },
+    "why": "米还够一旬多"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "曹婶给了米，趁天晴干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣几个铜板"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "周姐家也紧"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有点米，多干活挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "帮娘撑家"
+   },
+   "risk": {
+    "text": "读书耽搁",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过曹婶"
+   }
+  },
+  "n022": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "雨后地里活多，多干些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒钱不欠债"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.6
+    },
+    "why": "钱太少"
+   }
+  },
+  "n011": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里紧，多帮着干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里吃饱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.5
+    },
+    "why": "自家都紧"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "磨坊照常开张，生意还行",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊撑下去"
+   },
+   "risk": {
+    "text": "钱家压价",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 1
+    },
+    "why": "他有事自会来求"
+   }
+  }
+ }
+}

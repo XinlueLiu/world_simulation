@@ -1,0 +1,176 @@
+{
+ "turn": 534,
+ "model": "claude",
+ "answers": {
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "米价七十几文，趁便宜多买两斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家过冬吃饱"
+   },
+   "risk": {
+    "text": "钱花得差不多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "存粮不到一旬"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "男人买米，我多做活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里宽裕些"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "男人已去买"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "身子好了，干活挣几个钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱找住处过冬"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "money",
+     "qty": 50
+    },
+    "why": "刚受过接济"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有粮了，多绣活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱去县城绣坊"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "存粮够吃十旬"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常接生说媒",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "在村里说得上话"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "ma_laoshuan",
+     "money": 0,
+     "food": 1
+    },
+    "why": "老邻居不缺粮"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "靠本事干活养家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家过冬吃饱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "存粮够十旬"
+   }
+  },
+  "n010": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "操持家务带孩子",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "家里粮多"
+   }
+  },
+  "yan_jimin": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "饥荒刚过怕闹瘟疫，去山神庙上炷香",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "求村里不闹病"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "眼下没病人要看"
+   }
+  }
+ }
+}

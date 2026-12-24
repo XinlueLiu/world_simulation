@@ -1,0 +1,180 @@
+{
+ "turn": 36,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年关多绣些活计卖钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮家里还债过年"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "玉娘刚送过米"
+   }
+  },
+  "wang_dayou": {
+   "action": "repay",
+   "args": {
+    "debt": 1,
+    "amount": 150
+   },
+   "evidence": [],
+   "reason": "春贷过期了，手上的钱先还一部分",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少欠一点，免得被逼"
+   },
+   "risk": {
+    "text": "过年手头空",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "拖着心里不安"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多做活挣钱，开春还要买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人撑到开春"
+   },
+   "risk": {
+    "text": "累些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "钱要先还债"
+   }
+  },
+  "qian_shouye": {
+   "action": "extend_debt",
+   "args": {
+    "debt": 1,
+    "turns": 6
+   },
+   "evidence": [],
+   "reason": "年关逼佃户落骂名，宽到开春再收",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "面子保住，利钱照算"
+   },
+   "risk": {
+    "text": "再拖怕收不回",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 1
+    },
+    "why": "年关上门逼债会被骂为富不仁"
+   }
+  },
+  "tao_yiqing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年关打理庙里，迎新年香火",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "香火不断"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "存粮够吃"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年关茶棚人多，多讲几场古",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱养家"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "上旬刚买过米"
+   }
+  },
+  "yan_jimin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天风寒多，照常看病",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里少闹病"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "存粮够吃"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天进山挖些草药卖给郎中",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱，找灵药"
+   },
+   "risk": {
+    "text": "冬天山路难走",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "存粮还够"
+   }
+  }
+ }
+}

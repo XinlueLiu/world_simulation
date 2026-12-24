@@ -1,0 +1,181 @@
+{
+ "turn": 7,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣活计，挣钱贴补家里",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里多点钱"
+   },
+   "risk": {
+    "text": "出山的盘缠攒得慢",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "刚求过玉娘姐，不好再开口"
+   }
+  },
+  "feng_si": {
+   "action": "repay",
+   "args": {
+    "debt": 7,
+    "amount": 515
+   },
+   "evidence": [],
+   "reason": "曹家的账快到期，按时还清",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "守信用，往后好赊货"
+   },
+   "risk": {
+    "text": "手头少五百",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "到期前还了省得被催"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "天又旱，更要下田守着庄稼",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋后有收成还贷"
+   },
+   "risk": {
+    "text": "旱情伤苗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "zhang_erniu",
+     "amount": 200
+    },
+    "why": "能扛就不欠人情"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常卖粮记账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多赚银钱"
+   },
+   "risk": {
+    "text": "天旱粮少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕被骂为富不仁"
+   }
+  },
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.4
+   },
+   "evidence": [],
+   "reason": "粮只够一旬，用玉娘帮的钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱"
+   },
+   "risk": {
+    "text": "钱又花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "旱了米价要涨，先买"
+   }
+  },
+  "qian_yuniang": {
+   "action": "give",
+   "args": {
+    "target": "wang_qiaoer",
+    "money": 0,
+    "food": 2
+   },
+   "evidence": [],
+   "reason": "巧儿家快断粮，悄悄送些米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "好友家不挨饿"
+   },
+   "risk": {
+    "text": "被父亲知道",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "lend",
+    "args": {
+     "target": "wang_qiaoer",
+     "amount": 200
+    },
+    "why": "借钱她家还不起"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "好好干活，攒钱娶亲",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多攒钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 6
+    },
+    "why": "还没到期，逼了惹人恨"
+   }
+  },
+  "yan_jimin": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4
+   },
+   "evidence": [],
+   "reason": "天又大旱，先备些粮以防饥荒",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不至断粮"
+   },
+   "risk": {
+    "text": "花些钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "怕荒年米贵买不起"
+   }
+  }
+ }
+}

@@ -336,6 +336,22 @@ class Recorder:
         if hasattr(self.model, "check_complete"):
             self.model.check_complete(turn)
 
+    def complete_batch(self, system: str, items: list[dict]) -> dict:
+        """All of a turn's forks at once: one call where the model can take a batch, else one by one."""
+        if hasattr(self.model, "complete_batch"):
+            replies = self.model.complete_batch(system, items)
+            for it in items:
+                self._record(it, replies.get(it["person"], ""))
+            return replies
+        return {it["person"]: self.complete(system, it["user"], it) for it in items}
+
+    def _record(self, meta: dict, reply: str) -> None:
+        if reply == "":
+            return
+        with self.path.open("a", encoding="utf-8") as f:
+            f.write(jdump({"turn": meta["turn"], "person": meta["person"], "sha": meta["sha"],
+                           "model": self.name, "reply": reply}) + "\n")
+
     def complete(self, system: str, user: str, meta: dict) -> str:
         reply = self.model.complete(system, user, meta)
         if reply == "":

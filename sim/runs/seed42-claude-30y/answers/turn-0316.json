@@ -1,0 +1,186 @@
+{
+ "turn": 316,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4
+   },
+   "evidence": [],
+   "reason": "米价落到八十多文，趁便宜给家里多备过冬粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱过冬"
+   },
+   "risk": {
+    "text": "手里的钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 29,
+     "amount": 213
+    },
+    "why": "女婿去还债了，我管吃的"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "成了亲也要接着绣活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "手艺不丢，攒点私房"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "娘已经去买米"
+   }
+  },
+  "n022": {
+   "action": "repay",
+   "args": {
+    "debt": 29,
+    "amount": 213
+   },
+   "evidence": [],
+   "reason": "进门有了彩礼钱，先还掉最大一笔旧债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少欠债，心里踏实"
+   },
+   "risk": {
+    "text": "手头钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "怕欠债越滚越多"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "山口封了，照常卖粮收账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 31
+    },
+    "why": "刚逼过一回，再逼怕被骂"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "能动就去茶棚帮工换口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱过冬"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "bai_qiuting",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "白先生刚帮过"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋后米价平稳，义仓留粮过冬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "义仓不空"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "眼下米价低，冬荒再开"
+   }
+  },
+  "yan_jimin": {
+   "action": "give",
+   "args": {
+    "target": "lin_qing",
+    "money": 100,
+    "food": 0
+   },
+   "evidence": [],
+   "reason": "林青荒月饿病过，送些钱帮她过冬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "她好好采药，村里少病"
+   },
+   "risk": {
+    "text": "少一百文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "她家最难，先帮一把"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "腿脚还行，照常干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "li_shitou",
+     "money": 100,
+     "food": 0
+    },
+    "why": "徒弟眼下不缺"
+   }
+  }
+ }
+}

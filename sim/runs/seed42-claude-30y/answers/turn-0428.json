@@ -1,0 +1,186 @@
+{
+ "turn": 428,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "he_xiaoshi",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "又饿病了，求玩伴小石",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨口饭"
+   },
+   "risk": {
+    "text": "他家粮也少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "zhao_liu": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "病着没钱，再求东家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家活下去"
+   },
+   "risk": {
+    "text": "东家烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "n007": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "孩子饿，还得厚脸求东家",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子有口吃"
+   },
+   "risk": {
+    "text": "被拒丢脸",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "打理粮行，收账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "填满粮仓"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "zhao_liu",
+     "money": 0,
+     "food": 1
+    },
+    "why": "已给过赵六五升"
+   }
+  },
+  "n014": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.2
+   },
+   "evidence": [],
+   "reason": "米价便宜，用手头钱买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "父子多撑一旬"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮快吃完先买"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照看磨坊生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊撑下去"
+   },
+   "risk": {
+    "text": "钱家压价",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.5
+    },
+    "why": "刚给过狗剩"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4.5
+   },
+   "evidence": [],
+   "reason": "米价低，趁便宜买些存着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "全家多撑两旬"
+   },
+   "risk": {
+    "text": "读书钱又少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮快见底，低价该买"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮娘攒钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.3
+    },
+    "why": "自家粮也少"
+   }
+  }
+ }
+}

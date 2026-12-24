@@ -1,0 +1,174 @@
+{
+ "turn": 61,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "sell_food",
+   "args": {
+    "qty": 6
+   },
+   "evidence": [],
+   "reason": "秋收了，卖几斗粮凑钱还债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "凑够钱先还春贷"
+   },
+   "risk": {
+    "text": "冬天口粮紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活攒钱赶不上还债"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮先留着过冬，自己多做活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱过冬"
+   },
+   "risk": {
+    "text": "债还压着",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 5
+    },
+    "why": "粮卖多了冬天要挨饿"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收后多接绣活，攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱帮家也为出山"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "家里刚收了粮"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收后照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒些家底"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮已够吃"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收后账多，好好记账",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "粮行账目清楚"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "wang_qiaoer",
+     "money": 0,
+     "food": 1
+    },
+    "why": "巧儿家刚收了粮"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋粮入仓，打理粮行",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "粮仓满了，生意好"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕被骂为富不仁"
+   }
+  },
+  "feng_si": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋后各家有钱，多跑货担",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多赚钱开铺子"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮够吃"
+   }
+  },
+  "zhang_erniu": {
+   "action": "sell_food",
+   "args": {
+    "qty": 20
+   },
+   "evidence": [],
+   "reason": "收成好，卖些余粮攒盖房钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱翻盖房子"
+   },
+   "risk": {
+    "text": "八折卖有些亏",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮多放着不如换钱"
+   }
+  }
+ }
+}

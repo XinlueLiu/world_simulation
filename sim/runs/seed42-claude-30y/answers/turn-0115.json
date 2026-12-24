@@ -1,0 +1,179 @@
+{
+ "turn": 115,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "玉娘帮了米，我多绣花补上",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有进项"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "刚求过，不好再要"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "春耕下田，一天不敢歇",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住租田"
+   },
+   "risk": {
+    "text": "少雨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "zhang_erniu",
+     "amount": 100
+    },
+    "why": "怕欠债"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.5
+   },
+   "evidence": [],
+   "reason": "米价便宜，再备一旬多口粮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "钱剩不多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米贱时买划算"
+   }
+  },
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "米价又跌了，把钱都换成米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里多撑些日子"
+   },
+   "risk": {
+    "text": "钱又花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮比钱要紧"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "把账记好，免得父亲查出我送米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "父亲不起疑"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "liu_chunni",
+     "money": 100,
+     "food": 0
+    },
+    "why": "这旬刚帮过巧儿"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒些家底"
+   },
+   "risk": {
+    "text": "冷清",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n010",
+     "money": 50,
+     "food": 0
+    },
+    "why": "没人缺"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "在茶棚讲古挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "有进项"
+   },
+   "risk": {
+    "text": "听众少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shanmiao"
+    },
+    "why": "后山仙光的说法没人再提"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米价低迷，照常卖粮收账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "粮行进账"
+   },
+   "risk": {
+    "text": "米价跌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕被骂为富不仁"
+   }
+  }
+ }
+}

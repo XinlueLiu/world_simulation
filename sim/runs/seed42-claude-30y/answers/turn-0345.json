@@ -1,0 +1,188 @@
+{
+ "turn": 345,
+ "model": "claude",
+ "answers": {
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "li_shitou",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "病饿在家，邻居李石头待人还好",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "先有口吃的"
+   },
+   "risk": {
+    "text": "人家未必有余粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "n018": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "病了家里没钱没粮，求邻居",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子有口吃的"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "n014": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "病饿交加，曹桂枝待我亲厚",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家先糊口"
+   },
+   "risk": {
+    "text": "欠人情越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.6
+   },
+   "evidence": [],
+   "reason": "家里断粮，手上有点钱先买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "全家少挨饿"
+   },
+   "risk": {
+    "text": "攒的钱又没了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "人已在挨饿"
+   }
+  },
+  "song_huaijin": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_xiaoman",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "病着断粮，只能再求学生",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家活下去"
+   },
+   "risk": {
+    "text": "脸上无光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着教不了书"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "家里断粮都病了，磨坊有米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "娘能吃上饭"
+   },
+   "risk": {
+    "text": "人家不一定给",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "he_xiuying": {
+   "action": "ask_help",
+   "args": {
+    "target": "yan_jimin",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "全家断粮病倒，求严郎中",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子们活命"
+   },
+   "risk": {
+    "text": "人家也紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "n022": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里没粮，我还能干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "饿着干活伤身",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "不想欠人情"
+   }
+  }
+ }
+}

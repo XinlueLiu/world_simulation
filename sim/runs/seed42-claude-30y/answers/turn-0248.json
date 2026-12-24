@@ -1,0 +1,185 @@
+{
+ "turn": 248,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣活计挣几个钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "换口米"
+   },
+   "risk": {
+    "text": "慢",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "张二叔刚拒过"
+   }
+  },
+  "liu_chunni": {
+   "action": "borrow",
+   "args": {
+    "lender": "qian_shouye",
+    "amount": 150
+   },
+   "evidence": [],
+   "reason": "断粮挨饿，钱掌柜肯宽限，再借些买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家熬过冬天"
+   },
+   "risk": {
+    "text": "债又多了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "n006",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过沈家妹子"
+   }
+  },
+  "n014": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "拿剩下的钱买点米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少挨点饿"
+   },
+   "risk": {
+    "text": "钱光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮不够一旬"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "进山采药换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "换钱买米"
+   },
+   "risk": {
+    "text": "冬天药少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "yan_jimin",
+     "need": "money",
+     "qty": 50
+    },
+    "why": "不爱求人"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "去打零工",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣口饭"
+   },
+   "risk": {
+    "text": "活少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "米还够吃一阵"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照看粮行",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "赚钱"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 26
+    },
+    "why": "刚宽限过"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "做些活计",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shanmiao"
+    },
+    "why": "不急"
+   }
+  },
+  "n006": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4
+   },
+   "evidence": [],
+   "reason": "义仓收走不少粮，趁米价平补上",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "过冬不断粮"
+   },
+   "risk": {
+    "text": "钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里粮不够两旬"
+   }
+  }
+ }
+}

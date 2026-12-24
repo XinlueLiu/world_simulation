@@ -1,0 +1,180 @@
+{
+ "turn": 97,
+ "model": "claude",
+ "answers": {
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋粮收了，病着也做点轻活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里多挣点"
+   },
+   "risk": {
+    "text": "病拖着不好",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "家里粮够了"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 0.5
+   },
+   "evidence": [],
+   "reason": "秋粮进了家，分狗剩半斗米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "狗剩不挨饿"
+   },
+   "risk": {
+    "text": "自家少半斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "见不得孩子挨饿"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收过了，照常做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n010",
+     "money": 100,
+     "food": 0
+    },
+    "why": "人家不缺"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮收进来了，接着做活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱过冬"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "家里粮够了"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收后账多，帮着记账",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "把账理清"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "wang_qiaoer",
+     "money": 0,
+     "food": 1.0
+    },
+    "why": "巧儿家收了粮不缺了"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋粮入仓，照看铺子和账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "陈米压仓",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "仓里够满，怕被骂"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收刚过，照常理事",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "村里不缺粮"
+   }
+  },
+  "zhang_erniu": {
+   "action": "sell_food",
+   "args": {
+    "qty": 30
+   },
+   "evidence": [],
+   "reason": "粮收得多，卖一些攒钱盖房",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒盖房的钱"
+   },
+   "risk": {
+    "text": "卖得便宜",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮多吃不完"
+   }
+  }
+ }
+}

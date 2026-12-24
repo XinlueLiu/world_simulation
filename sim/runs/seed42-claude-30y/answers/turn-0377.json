@@ -1,0 +1,190 @@
+{
+ "turn": 377,
+ "model": "claude",
+ "answers": {
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.1
+   },
+   "evidence": [],
+   "reason": "家里断粮挨饿，拿钱买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家吃上饭"
+   },
+   "risk": {
+    "text": "米贵，钱全花了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着肚子不行"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秀兰去买米，我去茶棚讲古挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣些饭钱"
+   },
+   "risk": {
+    "text": "听的人少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "钱已拿去买米"
+   }
+  },
+  "lin_qing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.9
+   },
+   "evidence": [],
+   "reason": "米越来越贵，手里的钱先买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里有口吃"
+   },
+   "risk": {
+    "text": "钱光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过二牛"
+   }
+  },
+  "n014": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "米贵买不够，再求曹婶一斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家撑过这旬"
+   },
+   "risk": {
+    "text": "人情欠多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活挣的钱买不了几升"
+   }
+  },
+  "song_huaijin": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_xiaoman",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "米价涨到九十多，钱不够买，求学生",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家不饿"
+   },
+   "risk": {
+    "text": "脸面难看",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "束脩换不来米"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "小石家也难，还是求曹婶",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "总麻烦曹婶",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着干不动"
+   }
+  },
+  "n018": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.6
+   },
+   "evidence": [],
+   "reason": "家里断粮，拿剩下的钱买点米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家有口吃"
+   },
+   "risk": {
+    "text": "钱又光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "niu_dali",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过牛大力"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "米不够吃钱也没了，求张叔",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家吃上饭"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣活换不来米"
+   }
+  }
+ }
+}

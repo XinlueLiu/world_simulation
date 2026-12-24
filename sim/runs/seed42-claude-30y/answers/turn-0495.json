@@ -1,0 +1,180 @@
+{
+ "turn": 495,
+ "model": "claude",
+ "answers": {
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.7
+   },
+   "evidence": [],
+   "reason": "饿病三旬，米价跌了，赶紧买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人吃上饭"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "小翠去买米，我多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃饱过冬"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_shouye",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "刚求过东家，怕他嫌"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚吃上口饭，赶紧找活干",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣几文钱"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "总求人不好"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮够，我照常干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑起这个家"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "家里粮够"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 1.0
+   },
+   "evidence": [],
+   "reason": "狗剩又断粮了，见不得他挨饿",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "让他吃上饭"
+   },
+   "risk": {
+    "text": "自家少点粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了活"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常打理粮仓",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "没有",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "米价在跌，囤了也不划算"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮钱都够，照常进山",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子稳当"
+   },
+   "risk": {
+    "text": "腿伤",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "li_shitou",
+     "money": 200,
+     "food": 0
+    },
+    "why": "徒弟家里不缺"
+   }
+  },
+  "yang_xiaohe": {
+   "action": "travel",
+   "args": {
+    "place": "cunkou"
+   },
+   "evidence": [],
+   "reason": "观里粮足，想下山去村口看热闹",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "下山看热闹"
+   },
+   "risk": {
+    "text": "被师父骂",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "坐不住，想下山"
+   }
+  }
+ }
+}

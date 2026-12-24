@@ -1,0 +1,184 @@
+{
+ "turn": 87,
+ "model": "claude",
+ "answers": {
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "孤单",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "存粮够吃"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "爹帮了米，我抱着孩子去茶棚帮些轻活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "补贴家用"
+   },
+   "risk": {
+    "text": "身子还虚",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_wenyuan",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "刚向爹要过米"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "添了儿子，多下田多打猎",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把家撑起来"
+   },
+   "risk": {
+    "text": "进山遇野兽",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "ma_laoshuan",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "能靠自己就不求人"
+   }
+  },
+  "zhou_wenyuan": {
+   "action": "buy_food",
+   "args": {
+    "qty": 8
+   },
+   "evidence": [],
+   "reason": "家里米只剩一斗多，买够口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "安心开茶棚"
+   },
+   "risk": {
+    "text": "米价不低",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "zhou_xiaolian",
+     "money": 200,
+     "food": 0
+    },
+    "why": "自家先断粮了"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "雨水正常，照常料理族务",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里太平"
+   },
+   "risk": {
+    "text": "有人说闲话",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "米价不算高"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "雨水好，进山采药卖钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "采药卖钱，盼着遇上灵药"
+   },
+   "risk": {
+    "text": "山里危险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "存粮够吃几旬"
+   }
+  },
+  "niu_dali": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "好好做肉铺生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱买好猪崽"
+   },
+   "risk": {
+    "text": "肉价跌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "存粮还够"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里一文没有，多绣几件换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "补家用也攒点"
+   },
+   "risk": {
+    "text": "眼睛累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "家里还难"
+   }
+  }
+ }
+}

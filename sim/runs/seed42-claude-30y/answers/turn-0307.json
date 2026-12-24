@@ -1,0 +1,209 @@
+{
+ "turn": 307,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里断粮，钱不够半斗，求二牛帮一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "先让孩子有口饭"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活来钱太慢，眼下就断顿"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多接绣活，挣钱给家里买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "攒出山的钱更难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "娘已经去求二牛了"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "饿病了，曹婶待我还好，去求口粮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "能吃上饭养病"
+   },
+   "risk": {
+    "text": "可能被回绝",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "he_xiaoshi",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "小石家也不宽裕"
+   }
+  },
+  "qian_shouye": {
+   "action": "extend_debt",
+   "args": {
+    "debt": 29,
+    "turns": 6
+   },
+   "evidence": [
+    "E025"
+   ],
+   "reason": "王家只剩五十文，逼也逼不出，等秋后再收",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋后连本带利收回"
+   },
+   "risk": {
+    "text": "拖久了怕收不回",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 29
+    },
+    "why": "王家刚饿死人，再逼要被骂为富不仁"
+   }
+  },
+  "bai_qiuting": {
+   "action": "ask_help",
+   "args": {
+    "target": "li_shitou",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "一家断粮病倒，向邻居石头讨口吃的",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人先活下来"
+   },
+   "risk": {
+    "text": "面子上挂不住",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "he_xiuying",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "何秀英上回已经回绝"
+   }
+  },
+  "n014": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.3
+   },
+   "evidence": [],
+   "reason": "手头一百三十多文，先买米顶几天",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人不再挨饿"
+   },
+   "risk": {
+    "text": "钱花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚受过曹婶的米，不好再开口"
+   }
+  },
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "ma_laoshuan",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "病着又断粮，求邻居马大爷帮一把",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里人别再饿着"
+   },
+   "risk": {
+    "text": "可能被回绝",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "小莲家也不宽裕，上回没答应"
+   }
+  },
+  "lin_qing": {
+   "action": "ask_help",
+   "args": {
+    "target": "yan_jimin",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "严郎中待我亲厚，先借口粮顶过去",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人有饭吃"
+   },
+   "risk": {
+    "text": "欠下人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.3
+    },
+    "why": "丈夫已拿钱去买米"
+   }
+  }
+ }
+}

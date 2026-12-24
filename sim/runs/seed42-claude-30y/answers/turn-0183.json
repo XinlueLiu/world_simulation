@@ -1,0 +1,176 @@
+{
+ "turn": 183,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "粮快吃完，一文钱也没有，求小莲姐",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "她家也不宽裕，可能不给",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活来不及接上口粮"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "一个人过日子，照常干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多攒些钱"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_hu",
+     "qty": 3,
+     "to": "village"
+    },
+    "why": "前些天刚施过"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4.0
+   },
+   "evidence": [],
+   "reason": "家里粮不多了，替娘买些米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "娘不用为粮发愁"
+   },
+   "risk": {
+    "text": "花掉两百多文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮先买上心里踏实"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "接着绣花换钱贴补家用",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里有米下锅"
+   },
+   "risk": {
+    "text": "出山的事又拖了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "娘和弟弟离不了我"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活挣钱，再去买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里撑过这荒年"
+   },
+   "risk": {
+    "text": "粮只够两旬",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.5
+    },
+    "why": "钱太少，先挣再买"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "守着磨坊照常卖粮做买卖",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊生意不断"
+   },
+   "risk": {
+    "text": "钱家压价",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "囤粮害人，坏了公道名声"
+   }
+  },
+  "n006": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮够吃一阵，做些活计贴补",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里宽裕点"
+   },
+   "risk": {
+    "text": "带孩子累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3.0
+    },
+    "why": "刚买过米"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常打理粮行生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "荒年被人说闲话",
+    "facts": [
+     "E026"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "再囤粮怕全村骂为富不仁"
+   }
+  }
+ }
+}

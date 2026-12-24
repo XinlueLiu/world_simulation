@@ -1,0 +1,193 @@
+{
+ "turn": 280,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "债都过期了，拼命干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱还钱家"
+   },
+   "risk": {
+    "text": "钱家可能又上门",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 33,
+     "amount": 45
+    },
+    "why": "粮钱要留着过冬"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "山口封了，安心在家绣花挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "帮家里还债"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cunkou"
+    },
+    "why": "没什么事要办"
+   }
+  },
+  "qian_shouye": {
+   "action": "press_debt",
+   "args": {
+    "debt": 28
+   },
+   "evidence": [],
+   "reason": "王家的债全过期了，得接着收",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "收回本利"
+   },
+   "risk": {
+    "text": "被人说逼债无情",
+    "facts": [
+     "E026",
+     "E025"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "extend_debt",
+    "args": {
+     "debt": 28,
+     "turns": 3
+    },
+    "why": "拖了大半年，不能再拖"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "老求小莲姐不好意思，去求曹老板娘",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "吃上一口"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "小莲姐已帮了好几回"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮只够两旬，得赶紧挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "买米也还债"
+   },
+   "risk": {
+    "text": "下旬那笔可能还不上",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 38,
+     "amount": 47
+    },
+    "why": "还了就没钱买米"
+   }
+  },
+  "n014": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "下田多干活，凑钱还最后一笔",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还清钱家"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 38,
+     "amount": 47
+    },
+    "why": "钱留着买米"
+   }
+  },
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 5,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "天冷了村里有人挨饿，义仓施点粥",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里安稳不出乱子"
+   },
+   "risk": {
+    "text": "义仓少些存粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "眼看有人饿病，族长脸上无光"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 1
+   },
+   "evidence": [],
+   "reason": "狗剩饿病了，家里还有粮，给他一斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "狗剩能挺过冬"
+   },
+   "risk": {
+    "text": "家里粮少一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "孩子病着不能不管"
+   }
+  }
+ }
+}

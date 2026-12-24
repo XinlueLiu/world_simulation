@@ -1,0 +1,183 @@
+{
+ "turn": 173,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "娘去卖粮还债，我多接绣活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣些钱贴补"
+   },
+   "risk": {
+    "text": "眼睛累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 15,
+     "amount": 2
+    },
+    "why": "手里只有三文"
+   }
+  },
+  "liu_chunni": {
+   "action": "sell_food",
+   "args": {
+    "qty": 4.5
+   },
+   "evidence": [],
+   "reason": "最后一笔今天到期，卖几斗粮还清",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不再被钱家逼"
+   },
+   "risk": {
+    "text": "冬春粮更紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "等不及挣钱"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [
+    "E026"
+   ],
+   "reason": "王家那笔今天才到期，先看他们还不还",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "收回欠款"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 18
+    },
+    "why": "刚上门逼过，村里有闲话"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "he_xiaoshi",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "米快吃完了，找玩伴小石帮一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "他家未必肯",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_wenyuan",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "老麻烦周掌柜不好意思"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常干活过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_hu",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "秋后缺粮的人少"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "帮娘磨豆腐，别让她累病",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "娘轻松些"
+   },
+   "risk": {
+    "text": "没空偷听讲课",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "上香要花五十文"
+   }
+  },
+  "feng_si": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "山口封了，在村里卖货攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱开铺子"
+   },
+   "risk": {
+    "text": "货卖得慢",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3.0
+    },
+    "why": "家里粮还够"
+   }
+  },
+  "yang_xiaohe": {
+   "action": "travel",
+   "args": {
+    "place": "cunkou"
+   },
+   "evidence": [],
+   "reason": "观里闷，下山去村口茶棚看热闹",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "下山看热闹"
+   },
+   "risk": {
+    "text": "观里没人照看",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "在观里待腻了"
+   }
+  }
+ }
+}

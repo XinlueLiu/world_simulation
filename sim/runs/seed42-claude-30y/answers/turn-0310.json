@@ -1,0 +1,198 @@
+{
+ "turn": 310,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "病着，家里一文不剩，二牛叔肯帮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人撑到秋收"
+   },
+   "risk": {
+    "text": "人情越欠越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了绣活"
+   }
+  },
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "钱家梨花都不行，去求磨坊曹桂枝",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子有口饭"
+   },
+   "risk": {
+    "text": "被回绝",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_shouye",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "钱守业上旬说交情不够"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "he_xiaoshi",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "又饿病了，求玩伴小石接济一口",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "养好病"
+   },
+   "risk": {
+    "text": "小石家也难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "曹婶刚帮过，不好老去"
+   }
+  },
+  "song_huaijin": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_xiaoman",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "病着断粮，学生小满肯帮，再托他一回",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人熬过大旱"
+   },
+   "risk": {
+    "text": "有失体面",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着教不了书"
+   }
+  },
+  "bai_qiuting": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "熟人都回绝了，磨坊卖粮，去求曹桂枝",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人活下来"
+   },
+   "risk": {
+    "text": "不熟，多半被回绝",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "feng_si",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "冯四回绝过"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "大旱粮贵，照常卖粮打理生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕被全村骂为富不仁"
+   }
+  },
+  "n014": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "米价涨得凶，有一百三十多文先买点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人不断顿"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "曹婶刚帮过"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "身子好了，进山采药换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "大旱药少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.7
+    },
+    "why": "丈夫已去买米"
+   }
+  }
+ }
+}

@@ -1,0 +1,188 @@
+{
+ "turn": 181,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里只剩两文钱，先多干活挣口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣些钱买米"
+   },
+   "risk": {
+    "text": "干活来钱慢，粮可能接不上",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "n006",
+     "need": "food",
+     "qty": 1.5
+    },
+    "why": "跟沈梨花交情浅，怕被回绝"
+   }
+  },
+  "n005": {
+   "action": "relief",
+   "args": {
+    "account": "h_hu",
+    "qty": 5,
+    "to": "village"
+   },
+   "evidence": [
+    "E025"
+   ],
+   "reason": "家里粮多，大旱有人饿死，心软想施点粥",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "帮乡亲渡荒，心里踏实"
+   },
+   "risk": {
+    "text": "自家存粮少一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮够吃，光干活帮不了人"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [
+    "E025"
+   ],
+   "reason": "家里快断粮，先绣花挣钱帮娘",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "贴补家里口粮"
+   },
+   "risk": {
+    "text": "攒出山的钱要推迟",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "爹刚走，丢下娘和弟弟不忍心"
+   }
+  },
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 15,
+    "to": "village"
+   },
+   "evidence": [
+    "E025"
+   ],
+   "reason": "大旱已饿死人，开义仓施粥免得出乱子",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里安稳，保住族长脸面"
+   },
+   "risk": {
+    "text": "义仓粮会减少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "再不开仓怕人议论"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "帮娘多干点活，别让她累倒",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里多挣点钱"
+   },
+   "risk": {
+    "text": "没空去窗外听课",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cunkou"
+    },
+    "why": "找狗剩玩不如帮娘"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "家里粮只够两旬，趁米价还平先买点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人有口粮"
+   },
+   "risk": {
+    "text": "手头钱几乎花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮快见底，先保吃饭"
+   }
+  },
+  "zhang_erniu": {
+   "action": "give",
+   "args": {
+    "target": "liu_chunni",
+    "money": 0,
+    "food": 5
+   },
+   "evidence": [
+    "E025"
+   ],
+   "reason": "王大有饿死了，我粮多，帮他家一把",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "王家能熬过荒年"
+   },
+   "risk": {
+    "text": "自家存粮少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "老交情，看着他家断粮不忍"
+   }
+  },
+  "n012": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "勤快干活，攒钱盖房",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多攒些钱"
+   },
+   "risk": {
+    "text": "天旱活计少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "花五十文不划算"
+   }
+  }
+ }
+}

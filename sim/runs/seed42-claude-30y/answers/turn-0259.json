@@ -1,0 +1,191 @@
+{
+ "turn": 259,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "一家饿病了，别人家都拿不出，只好求钱家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子能吃上饭"
+   },
+   "risk": {
+    "text": "又欠钱家人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "qian_shouye",
+     "amount": 60
+    },
+    "why": "旧债没还不好再借"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "n012",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿病了，求邻居杜春燕帮一把",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "有口米吃"
+   },
+   "risk": {
+    "text": "交情浅未必肯",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了活"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "he_xiaoshi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿病了，再求小石帮帮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口吃的"
+   },
+   "risk": {
+    "text": "他家也难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "n006": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "家里断粮，用剩的钱买一斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子先吃上"
+   },
+   "risk": {
+    "text": "钱用光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "已经求过她两回"
+   }
+  },
+  "lin_qing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "这旬挣得多，多买些米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家吃饱"
+   },
+   "risk": {
+    "text": "钱又空",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "已经断粮了"
+   }
+  },
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "梨花去买米，我接着教书",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣束脩"
+   },
+   "risk": {
+    "text": "学生交不起",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "sun_xiaoman",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "不好老求学生"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常卖粮，账慢慢收",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "粮行进账"
+   },
+   "risk": {
+    "text": "王家的债收不回",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 26
+    },
+    "why": "王家断粮生病，逼了丢脸"
+   }
+  },
+  "n014": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多做活，林青买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱养家"
+   },
+   "risk": {
+    "text": "活少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "不愿欠情"
+   }
+  }
+ }
+}

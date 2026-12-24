@@ -1,0 +1,184 @@
+{
+ "turn": 83,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "二牛刚帮过，下田多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱度春荒"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "上旬刚求过"
+   }
+  },
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "money",
+    "qty": 100
+   },
+   "evidence": [],
+   "reason": "米价又涨，只剩十一文，求玉娘帮一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "买上一斗多米"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活来钱太慢"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮已收进后仓，照常打理生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "守住家业"
+   },
+   "risk": {
+    "text": "有人骂",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_qian",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "施粥亏本"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "男人病了，我多做些活撑着家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里不缺用度"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "家里存粮够吃十来旬"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病着也得做些活，怕掌柜嫌弃",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住饭碗养家"
+   },
+   "risk": {
+    "text": "病加重",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "家里存粮够"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "孤单",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "存粮够吃"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣几件换钱，家里又快断粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "补家用也攒点"
+   },
+   "risk": {
+    "text": "眼睛累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "不好老麻烦玉娘"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米价有些涨，先看看再说",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里太平"
+   },
+   "risk": {
+    "text": "米价再涨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 10,
+     "to": "village"
+    },
+    "why": "米价还没到要开仓的地步"
+   }
+  }
+ }
+}

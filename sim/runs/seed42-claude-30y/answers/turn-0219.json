@@ -1,0 +1,186 @@
+{
+ "turn": 219,
+ "model": "claude",
+ "answers": {
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米只剩一旬，得多挣些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "挣得慢",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "sun_xiaoman",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "向学生讨米丢体面"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "小莲姐给了米，自己也得干点活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣口饭吃"
+   },
+   "risk": {
+    "text": "活计不好找",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "bai_qiuting",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚得了米，不好再讨"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常干活过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "手头宽裕"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "sun_xiaoman",
+     "money": 0,
+     "food": 1
+    },
+    "why": "人家不缺"
+   }
+  },
+  "n006": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.3
+   },
+   "evidence": [],
+   "reason": "米只够一旬了，先买上",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子有饭吃"
+   },
+   "risk": {
+    "text": "钱又花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "liu_chunni",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "春妮也不宽裕"
+   }
+  },
+  "n018": {
+   "action": "buy_food",
+   "args": {
+    "qty": 8.0
+   },
+   "evidence": [],
+   "reason": "家里米不多，趁米价平多买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人不断粮"
+   },
+   "risk": {
+    "text": "花掉些现钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米不够吃"
+   }
+  },
+  "niu_dali": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开春前多卖肉攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱买猪崽"
+   },
+   "risk": {
+    "text": "肉价起落",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "chen_tiesheng",
+     "money": 100,
+     "food": 0
+    },
+    "why": "没什么由头"
+   }
+  },
+  "yang_xiaohe": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "观里的活计要做，做完好吃饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有饭吃"
+   },
+   "risk": {
+    "text": "闷得慌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cunkou"
+    },
+    "why": "跑下山怕挨说"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 6.0
+   },
+   "evidence": [],
+   "reason": "家里米只够两旬，先买够",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不断粮"
+   },
+   "risk": {
+    "text": "动了些钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米眼看不够"
+   }
+  }
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "turn": 446,
+ "model": "claude",
+ "answers": {
+  "he_xiuying": {
+   "action": "ask_help",
+   "args": {
+    "target": "yan_jimin",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿病了，家里一粒米没有，只能求严先生",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "全家有口饭"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "n018": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿病了，家里断粮，曹婶待我亲厚",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子们有口吃的"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "下暴雨没活干，又断粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "怕人家嫌烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "暴雨天没活"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "娘和汤叔都饿病了，我得多干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "汤叔已经去求曹婶"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋亭刚买了米，我多做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "贴补家用"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "米还够一旬多"
+   }
+  },
+  "niu_dali": {
+   "action": "give",
+   "args": {
+    "target": "he_xiuying",
+    "money": 150,
+    "food": 0
+   },
+   "evidence": [],
+   "reason": "邻铺两口子都饿病了，送点钱让她买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "邻里情分，脸上有光"
+   },
+   "risk": {
+    "text": "少一百多文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "自家不缺钱，眼看邻居饿病"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "暴雨天人都来茶棚，多讲几场",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣些钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "刚买过米"
+   }
+  },
+  "yan_jimin": {
+   "action": "treat",
+   "args": {
+    "target": "he_xiuying"
+   },
+   "evidence": [],
+   "reason": "何秀英饿病了，去给她看看",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里少闹病"
+   },
+   "risk": {
+    "text": "药钱怕收不回",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病人要紧"
+   }
+  }
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "turn": 37,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "债还差四百多，得多干活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱还春贷"
+   },
+   "risk": {
+    "text": "累，存粮不多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "zhang_erniu",
+     "amount": 100
+    },
+    "why": "已欠张家，不好再开口"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里只剩一旬口粮，先挣点钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "手里才十几文买不起"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 3
+   },
+   "evidence": [
+    "S_qian_yuniang"
+   ],
+   "reason": "家里快断粮，求玉娘姐帮一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有米下锅"
+   },
+   "risk": {
+    "text": "欠玉娘人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣活钱来得慢，眼下等不及"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "正月没什么事，照看粮仓生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意照常"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 1
+    },
+    "why": "已答应宽限，说话算数"
+   }
+  },
+  "tao_yiqing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "庙里存粮还够，照常种地做功课",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "庙里不断炊"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "自家庙不用花钱上香"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开春前多打些猎物换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点钱给徒弟"
+   },
+   "risk": {
+    "text": "腿伤",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "li_shitou",
+     "money": 100,
+     "food": 0
+    },
+    "why": "徒弟眼下不缺"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 5
+   },
+   "evidence": [],
+   "reason": "家里存粮只够两旬，趁米价平买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "花掉三百文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮先备上更踏实"
+   }
+  },
+  "zhang_erniu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开春前修整田地",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多收一季"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 5
+    },
+    "why": "米价不高，不急着卖"
+   }
+  }
+ }
+}

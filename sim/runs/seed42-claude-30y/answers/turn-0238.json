@@ -1,0 +1,182 @@
+{
+ "turn": 238,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "n006",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿病了，求邻居沈家妹子匀点米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子们能吃上一口"
+   },
+   "risk": {
+    "text": "她家也紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "qian_shouye",
+     "amount": 100
+    },
+    "why": "再欠钱家更还不上"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "bai_qiuting",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿病了，求讲古的白先生给口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "熬过这旬"
+   },
+   "risk": {
+    "text": "可能被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了活"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "borrow",
+   "args": {
+    "lender": "qian_shouye",
+    "amount": 120
+   },
+   "evidence": [],
+   "reason": "娘饿病了，先借钱买米救急",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里有米下锅"
+   },
+   "risk": {
+    "text": "债更多了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣活来钱太慢，家里断粮"
+   }
+  },
+  "song_huaijin": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.1
+   },
+   "evidence": [],
+   "reason": "病好了些，拿钱先把米备上",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "这旬不挨饿"
+   },
+   "risk": {
+    "text": "钱又光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里米不够一旬"
+   }
+  },
+  "n014": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "天少雨，怕米价涨，再备些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多撑几旬"
+   },
+   "risk": {
+    "text": "钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "怕荒年断粮"
+   }
+  },
+  "n006": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多做活计挣钱贴补家用",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒点钱买米"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "不好老麻烦曹嫂子"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "进山采药卖给严郎中",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "换钱"
+   },
+   "risk": {
+    "text": "少雨药少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "不求神"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照看粮行生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "赚钱"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 23
+    },
+    "why": "还没到期，不急"
+   }
+  }
+ }
+}

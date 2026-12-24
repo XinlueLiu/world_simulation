@@ -1,0 +1,185 @@
+{
+ "turn": 196,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "米又吃光了，求小莲姐",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不饿肚子"
+   },
+   "risk": {
+    "text": "求多了怕她烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活挣的不够吃"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有了张二牛送的米，多干活攒钱还债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋后还债吃饱"
+   },
+   "risk": {
+    "text": "到期还不上",
+    "facts": [
+     "E026"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 20,
+     "amount": 10
+    },
+    "why": "手里一文没有"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "雨水正常，照常理事",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里太平"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 10,
+     "to": "village"
+    },
+    "why": "年景平稳，义仓留着"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常卖粮，到期再收账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 19
+    },
+    "why": "还没到期，逼债招骂"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多攒些钱"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_hu",
+     "qty": 3,
+     "to": "village"
+    },
+    "why": "年景平稳"
+   }
+  },
+  "n010": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "操持家务",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里安稳"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3.0
+    },
+    "why": "家里粮多"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "说媒接生，多攒些钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱还钱家的债"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3.0
+    },
+    "why": "家里粮还够几旬"
+   }
+  },
+  "zhang_erniu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "侍弄梯田，盼多收一季",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱翻盖房子"
+   },
+   "risk": {
+    "text": "天时难料",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "liu_chunni",
+     "money": 0,
+     "food": 3
+    },
+    "why": "刚送过四斗"
+   }
+  }
+ }
+}

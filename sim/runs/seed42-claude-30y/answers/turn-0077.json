@@ -1,0 +1,186 @@
+{
+ "turn": 77,
+ "model": "claude",
+ "answers": {
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开过义仓了，米价回落，照常料理族务",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里太平"
+   },
+   "risk": {
+    "text": "有人还嫌少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 10,
+     "to": "village"
+    },
+    "why": "米价已回落，义仓要留着"
+   }
+  },
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "只剩三斗米，又得厚着脸皮求二牛",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人撑过春荒"
+   },
+   "risk": {
+    "text": "人情越欠越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣的钱买不够米"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣几件，家里等米下锅",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "补家用也攒点"
+   },
+   "risk": {
+    "text": "眼睛累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "玉娘刚帮过娘，不好再开口"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "孤单",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "存粮还够"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米价落了些，多做活挣钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买口粮"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.8
+    },
+    "why": "钱太少，先挣些再买"
+   }
+  },
+  "niu_dali": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开春了，多卖肉攒钱买猪崽",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒够买好猪崽的钱"
+   },
+   "risk": {
+    "text": "肉价跌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "存粮还够"
+   }
+  },
+  "feng_si": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "山口开了，挑担子出去卖货",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多赚钱开铺子"
+   },
+   "risk": {
+    "text": "货卖不掉",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "口粮已备足"
+   }
+  },
+  "cao_guizhi": {
+   "action": "spread_rumor",
+   "args": {
+    "fact": "R5"
+   },
+   "evidence": [
+    "E016",
+    "R5"
+   ],
+   "reason": "钱家压着三百斗陈米不卖，让大伙都知道",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "钱家不敢再囤，粮价公道些，磨坊有活路"
+   },
+   "risk": {
+    "text": "钱家会记恨报复",
+    "facts": [
+     "S_cao",
+     "E016"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光干活斗不过钱家囤粮"
+   }
+  }
+ }
+}

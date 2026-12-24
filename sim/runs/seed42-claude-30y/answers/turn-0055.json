@@ -1,0 +1,174 @@
+{
+ "turn": 55,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里缺粮欠债，多绣几件换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点钱贴补家里也存出山钱"
+   },
+   "risk": {
+    "text": "累些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "娘刚求过玉娘，不好再开口"
+   }
+  },
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.8
+   },
+   "evidence": [],
+   "reason": "存粮不够一旬吃，先买点米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人这旬不挨饿"
+   },
+   "risk": {
+    "text": "钱花光，还债更难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "眼下先顾肚子"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "快秋收了，在田里多下力气",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "收成好些好还债"
+   },
+   "risk": {
+    "text": "债照样到期",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过二牛，不好意思再求"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "守着家过日子，手上不闲着",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多攒些家底"
+   },
+   "risk": {
+    "text": "日子冷清",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "山神庙这旬去不了"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常打理粮行，等秋后收账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意照常进账"
+   },
+   "risk": {
+    "text": "无大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕被人骂为富不仁"
+   }
+  },
+  "song_huaijin": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.8
+   },
+   "evidence": [],
+   "reason": "存粮只够两旬，备些米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "秋收后米价可能更低",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先把口粮备上"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "存粮还够两旬，先干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒些钱将来帮徒弟"
+   },
+   "risk": {
+    "text": "腿伤累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.4
+    },
+    "why": "米价还高，秋后再买"
+   }
+  },
+  "feng_si": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.1
+   },
+   "evidence": [],
+   "reason": "存粮只剩一旬，先买够几旬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不断粮好安心做买卖"
+   },
+   "risk": {
+    "text": "秋后米价或降",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先备粮再跑买卖"
+   }
+  }
+ }
+}

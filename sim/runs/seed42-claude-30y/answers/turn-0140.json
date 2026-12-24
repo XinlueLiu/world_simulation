@@ -1,0 +1,178 @@
+{
+ "turn": 140,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "又断粮了，求周掌柜赏口米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不挨饿"
+   },
+   "risk": {
+    "text": "怕被嫌弃赶走",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "小莲姐家米也不多了"
+   }
+  },
+  "liu_chunni": {
+   "action": "sell_food",
+   "args": {
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "债下旬到期，钱不够，卖两斗粮凑上",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "凑够钱按时还债"
+   },
+   "risk": {
+    "text": "存粮少两斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光干活一旬凑不够"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣花帮家里还债",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里还清债"
+   },
+   "risk": {
+    "text": "出山又往后推",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "钱要留着还债"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "过日子"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "粮够吃"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "王家的债下旬才到期，先照常打理",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把家业看好"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 12
+    },
+    "why": "还没到期，上门难看"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天茶棚人多，多讲几场",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱养家"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "家里米还够几旬"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "手里钱不多了，多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱过冬"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "米还够吃几旬"
+   }
+  },
+  "lin_qing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4.0
+   },
+   "evidence": [],
+   "reason": "米价低，多买几斗过冬",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "冬天不愁吃"
+   },
+   "risk": {
+    "text": "花些钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "冬天山里采不到多少药"
+   }
+  }
+ }
+}

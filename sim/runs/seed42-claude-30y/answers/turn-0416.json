@@ -1,0 +1,190 @@
+{
+ "turn": 416,
+ "model": "claude",
+ "answers": {
+  "he_xiuying": {
+   "action": "ask_help",
+   "args": {
+    "target": "niu_dali",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "严郎中也不宽裕，改求邻铺牛大力",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "借口粮给孩子"
+   },
+   "risk": {
+    "text": "欠人情心里不安",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病了做不了工"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿病了，求曹婶接济些米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里能吃上饭"
+   },
+   "risk": {
+    "text": "人家可能不答应",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不动"
+   }
+  },
+  "bai_qiuting": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "曹桂枝上回给了米，再求一回",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里人有口吃的"
+   },
+   "risk": {
+    "text": "求多了惹人嫌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着讲不动古"
+   }
+  },
+  "n022": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里断粮，钱不够买半斗，求邻居",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家有米"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着干活挣得太慢"
+   }
+  },
+  "n018": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "牛大力不宽裕，改求曹桂枝",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有米度日"
+   },
+   "risk": {
+    "text": "人家也难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "li_shitou",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "马老栓也难，试试邻居李石头",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "讨点米给孩子"
+   },
+   "risk": {
+    "text": "交情浅怕被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "病了，钱不够买米，求张二牛",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "有口粮"
+   },
+   "risk": {
+    "text": "又欠他人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "钱不够半斗"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.4
+   },
+   "evidence": [],
+   "reason": "手里还有一百多文，买米先吃饱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家吃上饭"
+   },
+   "risk": {
+    "text": "钱花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先得有饭吃"
+   }
+  }
+ }
+}

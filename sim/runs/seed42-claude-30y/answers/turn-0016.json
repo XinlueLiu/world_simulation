@@ -1,0 +1,180 @@
+{
+ "turn": 16,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "病着也得顾家，米价在涨先买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人有饭吃"
+   },
+   "risk": {
+    "text": "钱又花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "身子病着干不动"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "娘病了，多绣活计撑起家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱给家里"
+   },
+   "risk": {
+    "text": "攒盘缠更难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "先自己多干些"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "春妮病了，更得下田多干",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住庄稼还贷"
+   },
+   "risk": {
+    "text": "家里吃紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "zhang_erniu",
+     "amount": 200
+    },
+    "why": "不想欠债"
+   }
+  },
+  "wu_popo": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "得了春妮的米，去帮厨换口饭",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多攒口粮"
+   },
+   "risk": {
+    "text": "年老体弱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "liu_chunni",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "春妮病了，不能再麻烦她"
+   }
+  },
+  "tao_yiqing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.1
+   },
+   "evidence": [],
+   "reason": "病了，庙里粮只够两旬，先买点米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "徒弟有饭吃"
+   },
+   "risk": {
+    "text": "香火钱用尽",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "钱太少，先顾吃饭"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秀兰病着，多讲几场古养家",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣钱"
+   },
+   "risk": {
+    "text": "讲多了怕露馅",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "存粮还够近三旬"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病着也帮父亲料理些小事",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不让父亲操心"
+   },
+   "risk": {
+    "text": "身子更差",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "病中走不远"
+   }
+  },
+  "niu_dali": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "染了时疫，去山神庙烧香求平安",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "病早点好"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 4,
+     "amount": 500
+    },
+    "why": "病要紧，债离到期还远"
+   }
+  }
+ }
+}

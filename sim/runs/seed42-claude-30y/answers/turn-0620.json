@@ -1,0 +1,182 @@
+{
+ "turn": 620,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，有点米垫着，赶紧干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒几个钱买米"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过，先靠自己"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "手里只剩几十文，多打猎换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑起这个家"
+   },
+   "risk": {
+    "text": "进山遇上野兽",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "ma_laoshuan",
+     "need": "money",
+     "qty": 200
+    },
+    "why": "师傅刚帮过，靠自己"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里米只剩三升，娘和妹妹要挨饿",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里这旬有饭吃"
+   },
+   "risk": {
+    "text": "欠曹婶人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活来不及，眼下就要断粮"
+   }
+  },
+  "he_xiuying": {
+   "action": "ask_help",
+   "args": {
+    "target": "yan_jimin",
+    "need": "money",
+    "qty": 200
+   },
+   "evidence": [],
+   "reason": "米快没了，孩子不能饿着，只好开口",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "借钱买米撑过春荒"
+   },
+   "risk": {
+    "text": "又欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "卖豆腐的钱不够买米"
+   }
+  },
+  "n011": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里钱少了，多帮着干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里吃得上饭"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.5
+    },
+    "why": "自家也紧"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里钱少，多在茶棚干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "粮还够两旬，钱不够多买"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常经营粮行，等秋收收账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "陈米霉烂",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕被骂为富不仁"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "buy_food",
+   "args": {
+    "qty": 8.0
+   },
+   "evidence": [],
+   "reason": "一家六口粮只够一旬，先多买些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人不挨饿"
+   },
+   "risk": {
+    "text": "攒炉子的钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮先备上，再攒钱换炉"
+   }
+  }
+ }
+}

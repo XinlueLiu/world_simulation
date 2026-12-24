@@ -1,0 +1,179 @@
+{
+ "turn": 141,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "帮茶棚打杂挣口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "小莲姐家孩子病了，不好去添乱"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "债娘来还，我多绣花挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "贴补家里"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "qianjia"
+    },
+    "why": "还债娘会去"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "秋实病了，去山神庙上香求保佑",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子早点好"
+   },
+   "risk": {
+    "text": "花掉五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "孩子病着心不安"
+   }
+  },
+  "liu_chunni": {
+   "action": "repay",
+   "args": {
+    "debt": 12,
+    "amount": 131
+   },
+   "evidence": [],
+   "reason": "债这旬到期，凑够了就还清",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不欠钱家的了"
+   },
+   "risk": {
+    "text": "手头又空了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "到期不还怕被逼债"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "孩子病了，多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑起这个家"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "sun_xiaoman",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "还没到求人的地步"
+   }
+  },
+  "zhou_wenyuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天茶棚照常招呼客人",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "茶棚有人来坐"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "zhou_xiaolian",
+     "money": 200,
+     "food": 0
+    },
+    "why": "前阵子给过"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年景平稳，照常打理族务",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里太平"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "米价低，不必施粥"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "过日子"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "没什么要求"
+   }
+  }
+ }
+}

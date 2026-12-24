@@ -1,0 +1,179 @@
+{
+ "turn": 20,
+ "model": "claude",
+ "answers": {
+  "tao_yiqing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "庙里断粮，拿全部钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "师徒俩这旬有口饭"
+   },
+   "risk": {
+    "text": "钱花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "已经断炊，等不得"
+   }
+  },
+  "wu_popo": {
+   "action": "ask_help",
+   "args": {
+    "target": "hu_delu",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "饿了三旬，去祠堂求义仓给口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨口米活下去"
+   },
+   "risk": {
+    "text": "未必肯给",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "拿不出香钱"
+   }
+  },
+  "huang_qi": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.8
+   },
+   "evidence": [],
+   "reason": "断粮了，拿钱买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "这旬不挨饿"
+   },
+   "risk": {
+    "text": "钱又见底",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着干不动"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "玉娘帮过两回，自己多绣些活挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "帮家里攒钱买米"
+   },
+   "risk": {
+    "text": "出山的钱攒不下",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "不好总求她"
+   }
+  },
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.8
+   },
+   "evidence": [],
+   "reason": "家里快断粮，先买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人有口吃的"
+   },
+   "risk": {
+    "text": "钱用光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里等不了"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "下地多干活，挣钱还贷",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱买粮还债"
+   },
+   "risk": {
+    "text": "大旱收成难说",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "zhang_erniu",
+     "amount": 100
+    },
+    "why": "怕欠人情"
+   }
+  },
+  "qian_yuniang": {
+   "action": "give",
+   "args": {
+    "target": "wang_qiaoer",
+    "money": 0,
+    "food": 1.0
+   },
+   "evidence": [],
+   "reason": "巧儿家快断粮，偷偷送一斗米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "好友家不挨饿"
+   },
+   "risk": {
+    "text": "被父亲知道要挨说",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "见不得朋友家挨饿"
+   }
+  },
+  "yan_jimin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常行医抓药",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里少闹病，挣点钱"
+   },
+   "risk": {
+    "text": "旱年怕闹病",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "不如多看病人"
+   }
+  }
+ }
+}

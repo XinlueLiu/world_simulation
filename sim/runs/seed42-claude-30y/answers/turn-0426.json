@@ -1,0 +1,180 @@
+{
+ "turn": 426,
+ "model": "claude",
+ "answers": {
+  "n007": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "男人去买米，我再向东家讨些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子吃饱"
+   },
+   "risk": {
+    "text": "欠东家人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "钱给男人买米了"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.7
+   },
+   "evidence": [],
+   "reason": "米价低，手里钱买一斗七",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃一旬"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "一家断粮先吃饭"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常打理粮行",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "收账填仓"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "囤粮惹人骂"
+   }
+  },
+  "n012": {
+   "action": "buy_food",
+   "args": {
+    "qty": 12
+   },
+   "evidence": [],
+   "reason": "米价便宜，多存些过冬",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家吃到开春"
+   },
+   "risk": {
+    "text": "盖房钱少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "趁低价囤粮划算"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "病了，去山神庙上炷香",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "求个平安"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着打不了铁"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "米快吃完了，干活换不到饭，求周小莲",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭"
+   },
+   "risk": {
+    "text": "人家也紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "上旬干活没换到吃的"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照看祠堂事务",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里太平"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 10,
+     "to": "village"
+    },
+    "why": "米价已回落"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱读书"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.3
+    },
+    "why": "自家粮不多"
+   }
+  }
+ }
+}

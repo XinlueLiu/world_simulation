@@ -1,0 +1,180 @@
+{
+ "turn": 622,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "又断粮挨饿了，白家也不宽裕，只能找曹婶",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "曹婶也许嫌我",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着干活挣不到米钱"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "病着也得顾家，米只够一旬，先买",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人不断粮"
+   },
+   "risk": {
+    "text": "钱又花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病了干不动，先把粮备上"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "小莲病了，我得多打猎撑起家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣钱给家里买米"
+   },
+   "risk": {
+    "text": "进山遇上野兽",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "ma_laoshuan",
+     "need": "money",
+     "qty": 200
+    },
+    "why": "师傅帮得够多了，靠自己"
+   }
+  },
+  "n011": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "娘病了，我多干些活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里撑得住"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.5
+    },
+    "why": "自家也紧"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.8
+   },
+   "evidence": [],
+   "reason": "米不够吃一旬，有几十文先补上",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子们这旬不饿"
+   },
+   "risk": {
+    "text": "手里又空了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮先补上再说"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里钱粮都少，多干活帮娘",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣几个钱"
+   },
+   "risk": {
+    "text": "读书耽搁",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "曹婶帮了太多回"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常卖粮，等秋后收账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "陈米霉烂",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕被骂为富不仁"
+   }
+  },
+  "zhang_erniu": {
+   "action": "sell_food",
+   "args": {
+    "qty": 30.0
+   },
+   "evidence": [],
+   "reason": "仓里粮多得吃不完，卖些换钱盖房",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱翻盖房子"
+   },
+   "risk": {
+    "text": "八折卖有点亏",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮放着也是放着，换成钱实在"
+   }
+  }
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "turn": 590,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "又断粮挨饿了，求曹婶救急",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不饿死"
+   },
+   "risk": {
+    "text": "人家烦我",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "做工挣不来钱"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "妹妹病了，我多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里多点钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "上旬刚求过"
+   }
+  },
+  "he_xiuying": {
+   "action": "ask_help",
+   "args": {
+    "target": "yan_jimin",
+    "need": "money",
+    "qty": 100
+   },
+   "evidence": [],
+   "reason": "宝珠病了，家里钱粮都紧，求严大夫",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "女儿有药有饭"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "上香不如抓药实在"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有了张叔的米，接着绣活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "粮还够一旬多"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "雨停了，进山打猎换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "自己挣口粮"
+   },
+   "risk": {
+    "text": "山里险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "sun_xiaoman",
+     "need": "food",
+     "qty": 2.0
+    },
+    "why": "已经欠了一圈人情"
+   }
+  },
+  "n022": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "下地干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "收成好"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "媳妇刚求来米"
+   }
+  },
+  "zhang_erniu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "下梯田干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "田种好"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "wang_qiaoer",
+     "money": 0,
+     "food": 2.0
+    },
+    "why": "刚给过她家"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.9
+   },
+   "evidence": [],
+   "reason": "家里只剩一斗米，钱全买了",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家多撑几天"
+   },
+   "risk": {
+    "text": "钱用光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "等不及"
+   }
+  }
+ }
+}

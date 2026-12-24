@@ -1,0 +1,194 @@
+{
+ "turn": 530,
+ "model": "claude",
+ "answers": {
+  "n007": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "钱不够半斗米，钱掌柜待我亲厚",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子不挨饿"
+   },
+   "risk": {
+    "text": "面子上难看",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "三十几文买不起半斗"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "bai_qiuting",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "曹婶帮了太多回，白先生待我还好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "他家也未必宽裕",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "不好总麻烦曹婶"
+   }
+  },
+  "zhao_liu": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "money",
+    "qty": 100
+   },
+   "evidence": [],
+   "reason": "病着干不了活，求东家先给些钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "买米撑过去"
+   },
+   "risk": {
+    "text": "东家嫌我没用",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有了粮，赶紧做豆腐挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱供儿子读书"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "存粮够吃十旬"
+   }
+  },
+  "qian_shouye": {
+   "action": "give",
+   "args": {
+    "target": "zhao_liu",
+    "food": 2,
+    "money": 0
+   },
+   "evidence": [],
+   "reason": "长工一家饿病了，传出去难听",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "长工能回来干活，少挨骂"
+   },
+   "risk": {
+    "text": "少两斗米",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "自家人饿着不像话"
+   }
+  },
+  "niu_dali": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，铺子要开张",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱开春买猪崽"
+   },
+   "risk": {
+    "text": "肉不好卖",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "chen_tiesheng",
+     "money": 200,
+     "food": 0
+    },
+    "why": "他家已有粮"
+   }
+  },
+  "li_shitou": {
+   "action": "give",
+   "args": {
+    "target": "sun_xiaoman",
+    "food": 2,
+    "money": 0
+   },
+   "evidence": [],
+   "reason": "孙小满两回救急，有恩要报",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还上朋友的情"
+   },
+   "risk": {
+    "text": "自家少两斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先把人情还了"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "身子好些了，下地干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子照常过"
+   },
+   "risk": {
+    "text": "腿伤疼",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n002",
+     "money": 0,
+     "food": 1
+    },
+    "why": "她家已有粮"
+   }
+  }
+ }
+}

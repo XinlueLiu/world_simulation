@@ -1,0 +1,180 @@
+{
+ "turn": 209,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚得了米，去干活挣点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少求人"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "he_xiaoshi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过小莲姐"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 5
+   },
+   "evidence": [],
+   "reason": "家里添了人口，天又旱，米价回落时买五斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "冬天不断粮"
+   },
+   "risk": {
+    "text": "花三百多文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "天旱米价还要涨"
+   }
+  },
+  "n018": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚入赘何家，多下力气干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把这个家撑起来"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "秀英在管买米"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚添了儿子，家里粮够，照常帮工",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人过冬"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 1
+    },
+    "why": "上旬刚给过"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "添了儿子，多进山打猎挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "养活一家"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 5
+    },
+    "why": "家里粮够"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常打理",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 10
+    },
+    "why": "不图钱"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "还剩一笔债，多做活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "冬月前把债还清"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮要留着过冬"
+   }
+  },
+  "zhang_erniu": {
+   "action": "give",
+   "args": {
+    "target": "liu_chunni",
+    "money": 0,
+    "food": 3
+   },
+   "evidence": [],
+   "reason": "王家没了男人，我家粮多，送三斗过去",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "王家过冬宽裕些"
+   },
+   "risk": {
+    "text": "少三斗不碍事",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮多吃不完"
+   }
+  }
+ }
+}

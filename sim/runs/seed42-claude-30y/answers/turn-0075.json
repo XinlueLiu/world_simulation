@@ -1,0 +1,180 @@
+{
+ "turn": 75,
+ "model": "claude",
+ "answers": {
+  "zhang_erniu": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "天少雨，怕地里颗粒无收，去山神庙上炷香",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "求个好雨，地里有收成"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "活天天干，求雨要紧"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米价涨了，手里没钱，多做活计挣口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣些钱买米"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "刚求过玉娘，不好再开口"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常做活，日子能过",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "孤单",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "米贵了，存粮够吃不必买"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮已收进后仓，照常打理生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "守住家业"
+   },
+   "risk": {
+    "text": "有人眼红",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_qian",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "米价正高，施粥亏本"
+   }
+  },
+  "qian_yuniang": {
+   "action": "give",
+   "args": {
+    "target": "liu_chunni",
+    "money": 0,
+    "food": 2
+   },
+   "evidence": [],
+   "reason": "王家断粮，米又贵，私下送两斗米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮得上的人能吃上饭"
+   },
+   "risk": {
+    "text": "被爹知道要挨骂",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "见不得人挨饿"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "二牛刚帮过，自己也得多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱度春荒"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "刚求过，不好再张口"
+   }
+  },
+  "n010": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，帮家里做事",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里安稳"
+   },
+   "risk": {
+    "text": "累些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cundong"
+    },
+    "why": "没什么事要去"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣几件换钱，家里等米下锅",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "补家用也攒点"
+   },
+   "risk": {
+    "text": "眼睛累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "家里正难，走不开"
+   }
+  }
+ }
+}

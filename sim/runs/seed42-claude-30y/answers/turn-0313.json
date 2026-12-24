@@ -1,0 +1,191 @@
+{
+ "turn": 313,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "sell_food",
+   "args": {
+    "qty": 1.3
+   },
+   "evidence": [],
+   "reason": "秋收有了粮，卖一点凑钱还到期的债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "免得钱家上门逼债"
+   },
+   "risk": {
+    "text": "冬粮少一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 29,
+     "amount": 4
+    },
+    "why": "手里只有四文，杯水车薪"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "能动一点就接绣活，攒些钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "给家里添点钱"
+   },
+   "risk": {
+    "text": "病着做不好",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "money",
+     "qty": 50
+    },
+    "why": "刚收了粮，不该再求人"
+   }
+  },
+  "qian_shouye": {
+   "action": "press_debt",
+   "args": {
+    "debt": 30
+   },
+   "evidence": [
+    "E036"
+   ],
+   "reason": "秋收了，王家这笔欠了一年，该收回来",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "收回春贷填满粮仓"
+   },
+   "risk": {
+    "text": "怕被骂为富不仁",
+    "facts": [
+     "E025",
+     "E036"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "extend_debt",
+    "args": {
+     "debt": 30,
+     "turns": 3
+    },
+    "why": "已经拖过一年，再拖收不回"
+   }
+  },
+  "n012": {
+   "action": "buy_food",
+   "args": {
+    "qty": 5
+   },
+   "evidence": [],
+   "reason": "秋后米价回落，家里有钱，多备些粮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人不再断顿"
+   },
+   "risk": {
+    "text": "米价可能还会跌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了活"
+   }
+  },
+  "song_huaijin": {
+   "action": "give",
+   "args": {
+    "target": "sun_xiaoman",
+    "money": 0,
+    "food": 1
+   },
+   "evidence": [],
+   "reason": "秋收有粮了，先还学生小满一斗米的情",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不欠人情，保住体面"
+   },
+   "risk": {
+    "text": "家里粮少一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着讲不了课"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有了点新粮，能动就做些活计",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里多一点进项"
+   },
+   "risk": {
+    "text": "病着累垮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚收了粮，不好再求"
+   }
+  },
+  "feng_si": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "饿病了才知道粮要备足，买几斗存着",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不再断粮"
+   },
+   "risk": {
+    "text": "米价还没跌透",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着跑不了货"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "一家人都饿病了，去山神庙求个平安",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家人病快好"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "媳妇已经去买米"
+   }
+  }
+ }
+}

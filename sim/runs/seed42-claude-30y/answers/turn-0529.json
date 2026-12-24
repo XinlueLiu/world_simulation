@@ -1,0 +1,198 @@
+{
+ "turn": 529,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "饿了七旬，曹婶最肯帮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "活下去"
+   },
+   "risk": {
+    "text": "人家嫌烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "她家也病饿"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.6
+   },
+   "evidence": [],
+   "reason": "米价落了些，手里钱够买点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃上饭"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_shouye",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过东家"
+   }
+  },
+  "n007": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "钱掌柜上回肯帮，孩子还饿着",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家撑过去"
+   },
+   "risk": {
+    "text": "丢面子",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "男人已去买米，钱不够两份"
+   }
+  },
+  "feng_si": {
+   "action": "buy_food",
+   "args": {
+    "qty": 10
+   },
+   "evidence": [],
+   "reason": "米价回落，家里钱多，多买些过冬",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "全家不再挨饿"
+   },
+   "risk": {
+    "text": "米价可能再跌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着走不动货"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有粮了，能做点活就做点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣些零钱"
+   },
+   "risk": {
+    "text": "身子还病着",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "ma_laoshuan",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "不好意思开口"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "buy_food",
+   "args": {
+    "qty": 12
+   },
+   "evidence": [],
+   "reason": "挨饿两旬吓怕了，多买米存着",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家六口过冬不愁"
+   },
+   "risk": {
+    "text": "花掉些换炉的钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着打不了铁"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "give",
+   "args": {
+    "target": "li_shitou",
+    "money": 1000,
+    "food": 5
+   },
+   "evidence": [],
+   "reason": "徒弟一家饿病了，我一个人吃不了这么多",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "徒弟一家活下来"
+   },
+   "risk": {
+    "text": "自己手头少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "我粮够吃，徒弟更要紧"
+   }
+  },
+  "niu_dali": {
+   "action": "give",
+   "args": {
+    "target": "he_xiuying",
+    "money": 300,
+    "food": 4
+   },
+   "evidence": [],
+   "reason": "邻铺何家断粮多旬，上回没帮上",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "何家孩子有饭吃"
+   },
+   "risk": {
+    "text": "花点钱粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "自家粮够吃很久"
+   }
+  }
+ }
+}

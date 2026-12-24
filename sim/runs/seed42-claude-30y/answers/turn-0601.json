@@ -1,0 +1,188 @@
+{
+ "turn": 601,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿病了，小莲姐家秋收有粮了",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭吃养病"
+   },
+   "risk": {
+    "text": "她家也要过冬",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "he_xiuying": {
+   "action": "sell_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "秋粮收了却一文钱没有，卖一点换现钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "手头有点钱应急，日后还白家"
+   },
+   "risk": {
+    "text": "卖了打八折亏一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "niu_dali",
+     "need": "money",
+     "qty": 50
+    },
+    "why": "不肯再欠人情"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有粮了，多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱让娘少累"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "money",
+     "qty": 50
+    },
+    "why": "有粮了不该再求人"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 1.0
+   },
+   "evidence": [],
+   "reason": "狗剩饿病了，家里秋收有粮，见不得他受苦",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "狗剩熬过病"
+   },
+   "risk": {
+    "text": "自家粮少一斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "眼下他更要紧"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "家里粮快没了，秋后米价低多买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "过冬有底"
+   },
+   "risk": {
+    "text": "花掉不少钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮只剩半斗"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "好好给东家干活，多挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里吃饱，不丢饭碗"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "小翠去买米了"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋后收了粮，好好开磨坊做买卖",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊生意兴旺"
+   },
+   "risk": {
+    "text": "钱家压价",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 1.0
+    },
+    "why": "小莲已经接济他了"
+   }
+  },
+  "li_shitou": {
+   "action": "give",
+   "args": {
+    "target": "sun_xiaoman",
+    "money": 0,
+    "food": 3.0
+   },
+   "evidence": [],
+   "reason": "秋收有粮，先还孙小满三斗米的情",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有恩必报，情分不断"
+   },
+   "risk": {
+    "text": "自家粮少三斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "欠人情心里不安"
+   }
+  }
+ }
+}

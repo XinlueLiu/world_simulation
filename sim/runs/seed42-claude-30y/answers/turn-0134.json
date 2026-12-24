@@ -1,0 +1,175 @@
+{
+ "turn": 134,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，多接绣活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "贴补家里，也攒一点"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "家里还欠着债"
+   }
+  },
+  "liu_chunni": {
+   "action": "repay",
+   "args": {
+    "debt": 11,
+    "amount": 6
+   },
+   "evidence": [],
+   "reason": "那笔债只剩六文，顺手还清",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少一笔债"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先把零头还了省心"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "日子过得去，照常干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "过日子"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 5
+    },
+    "why": "米价落了，不必再卖"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，回茶棚干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑起这个家"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "家里有米，不急着买"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "米快没了，小莲姐常给我饭吃",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "这旬有饭吃"
+   },
+   "risk": {
+    "text": "她家也刚缓过来",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干零活挣不到一斗米"
+   }
+  },
+  "yan_jimin": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "自己病着，求山神保佑村里别闹瘟",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里不闹病"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着看不了诊"
+   }
+  },
+  "zhou_wenyuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋后茶棚人多，好好招呼客人",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "茶棚热闹"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.5
+    },
+    "why": "女儿常照应他"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，回茶棚讲古",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱养家"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "刚缓过来，舍不得钱"
+   }
+  }
+ }
+}

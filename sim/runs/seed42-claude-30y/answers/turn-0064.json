@@ -1,0 +1,181 @@
+{
+ "turn": 64,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬闲多绣活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱帮家、为出山"
+   },
+   "risk": {
+    "text": "山口封了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "qian_yuniang",
+     "money": 0,
+     "food": 1
+    },
+    "why": "家里粮要省着过冬"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多做活计，粮留着过冬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱过冬"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "冬天粮不能再卖"
+   }
+  },
+  "wang_dayou": {
+   "action": "repay",
+   "args": {
+    "debt": 10,
+    "amount": 55
+   },
+   "evidence": [],
+   "reason": "把过期的小债先还上",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少欠一笔"
+   },
+   "risk": {
+    "text": "手里没钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "过期的债拖着心里不安"
+   }
+  },
+  "zhang_erniu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬前翻地拾掇，攒盖房钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多收一季"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 10
+    },
+    "why": "就几十文，不值得撕破脸"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒些家底"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮够吃"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病着也闲不住，做点轻活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱帮徒弟"
+   },
+   "risk": {
+    "text": "病加重",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "li_shitou",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "不愿拖累徒弟"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 7.4
+   },
+   "evidence": [],
+   "reason": "刚添了儿子，存粮不多，冬前多备些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人过冬不断粮"
+   },
+   "risk": {
+    "text": "钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "孩子刚生，口粮要紧"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "添了儿媳，照看祠堂家里",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里太平"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "冬天还没到难处"
+   }
+  }
+ }
+}

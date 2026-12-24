@@ -1,0 +1,188 @@
+{
+ "turn": 402,
+ "model": "claude",
+ "answers": {
+  "lin_qing": {
+   "action": "ask_help",
+   "args": {
+    "target": "yan_jimin",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "一家都病倒断粮，严郎中待我好，去求他",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "熬过这旬再进山"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿病了，找小莲姐讨口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "先活下来"
+   },
+   "risk": {
+    "text": "怕被嫌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不动"
+   }
+  },
+  "n006": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "曹婶帮了好几回，这回求张二牛",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "娃有口吃的"
+   },
+   "risk": {
+    "text": "人家未必肯",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "n014": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿病了，家里没一粒米，求曹婶",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家撑过这旬"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里只二十几文，我接着干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "凑钱买米"
+   },
+   "risk": {
+    "text": "人也饿着",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "叔已去求曹婶"
+   }
+  },
+  "he_xiuying": {
+   "action": "ask_help",
+   "args": {
+    "target": "niu_dali",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "钱不够半斗米，只得求邻铺牛大力",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家有口饭"
+   },
+   "risk": {
+    "text": "心里过意不去",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣得太少"
+   }
+  },
+  "n018": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "病了八旬，再求曹桂枝",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑过这旬"
+   },
+   "risk": {
+    "text": "人情越欠越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "手里有一百三十多文，买两斗米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家一旬不挨饿"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "吃饭要紧"
+   }
+  }
+ }
+}

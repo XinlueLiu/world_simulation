@@ -1,0 +1,192 @@
+{
+ "turn": 224,
+ "model": "claude",
+ "answers": {
+  "n006": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.3
+   },
+   "evidence": [],
+   "reason": "曹家不肯再帮，剩的钱全买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "撑过这一旬"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "liu_chunni",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "春妮家刚借了债"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里背了债，多绣些活计",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱还债买米"
+   },
+   "risk": {
+    "text": "大旱活少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "他回绝过娘"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "借来的钱买了米，得赶紧挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱还债"
+   },
+   "risk": {
+    "text": "大旱挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.6
+    },
+    "why": "钱太少买不了几口"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "bai_qiuting",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "小莲姐帮太多回了，求白先生一回",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "这旬有饭吃"
+   },
+   "risk": {
+    "text": "白先生未必肯",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "不好老麻烦她"
+   }
+  },
+  "song_huaijin": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_xiaoman",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里米只够一旬，只得向学生开口",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子不挨饿"
+   },
+   "risk": {
+    "text": "脸面上过不去",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "做活挣的钱不够买米"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒钱"
+   },
+   "risk": {
+    "text": "大旱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n010",
+     "money": 0,
+     "food": 1
+    },
+    "why": "人家不缺"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 6.0
+   },
+   "evidence": [],
+   "reason": "米只够一旬，大旱了先多买些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人不断粮"
+   },
+   "risk": {
+    "text": "花掉大半现钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米眼看吃完"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "孩子好了，粮也备了，安心打铁",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱换炉"
+   },
+   "risk": {
+    "text": "大旱活少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "niu_dali",
+     "money": 100,
+     "food": 0
+    },
+    "why": "没由头"
+   }
+  }
+ }
+}

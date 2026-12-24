@@ -1,0 +1,196 @@
+{
+ "turn": 383,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "一家断粮病倒，去磨坊求曹桂枝",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家有口吃的"
+   },
+   "risk": {
+    "text": "人家未必肯",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "qian_shouye",
+     "amount": 200
+    },
+    "why": "怕钱家上门逼债"
+   }
+  },
+  "n018": {
+   "action": "ask_help",
+   "args": {
+    "target": "niu_dali",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "牛大力肯帮，再去求一回",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子有口粮"
+   },
+   "risk": {
+    "text": "人家也紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "只有曹婶肯给口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "活过这一旬"
+   },
+   "risk": {
+    "text": "人家也紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了活"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "张二牛待我亲厚，再求一回",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里有米下锅"
+   },
+   "risk": {
+    "text": "老麻烦人家",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着绣不了活"
+   }
+  },
+  "n006": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "孩子饿着，只能求曹婶",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子活下去"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "n022": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里断粮又病，求邻居曹桂枝",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "撑过这一旬"
+   },
+   "risk": {
+    "text": "人家未必肯",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "li_shitou",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "别家都不肯，求邻居李石头",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子有口饭"
+   },
+   "risk": {
+    "text": "交情浅",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "bai_qiuting": {
+   "action": "borrow",
+   "args": {
+    "lender": "qian_shouye",
+    "amount": 200
+   },
+   "evidence": [],
+   "reason": "没人肯帮，只好去钱家借钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "买米救急"
+   },
+   "risk": {
+    "text": "要还利钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "曹家已经不肯"
+   }
+  }
+ }
+}

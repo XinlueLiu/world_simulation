@@ -732,6 +732,110 @@ def resolve_treat(w, pid, a, d, causes):
     return w.event("treat", text, causes=causes, decision=d, actors=[pid, target], important=True)
 
 
+# ---- seeing the doctor, going out through the pass, answering talk ------------------------
+
+def _doctor(w, pid):
+    return next((q for q in w.people() if "郎中" in q["job"] and not q["sick"] and q["id"] != pid), None)
+
+
+def check_see_doctor(w, pid, a):
+    probs = Problems()
+    target = a.get("target") or pid
+    if not w.is_person(target) or w.person(target)["household"] != w.person(pid)["household"]:
+        probs.add("invalid", "只能给自己或家里人请郎中")
+        return probs
+    if not w.person(target)["sick"]:
+        probs.add("invalid", f"{w.name(target)}没有生病")
+    doc = _doctor(w, pid)
+    if doc is None:
+        probs.add("reach", "村里没有能看病的郎中")
+    elif not w.can_reach(pid, doc["location"]):
+        probs.add("reach", f"到不了{w.name(doc['location'])}找{doc['name']}")
+    fee = w.cfg["life"]["doctor_fee"]
+    if _money(w, pid) < fee:
+        probs.add("afford", f"诊金要{fee}文，家里只有{_money(w, pid)}文")
+    return probs
+
+
+def resolve_see_doctor(w, pid, a, d, causes):
+    target = a.get("target") or pid
+    doc = _doctor(w, pid)
+    fee = w.cfg["life"]["doctor_fee"]
+    w.transfer(w.person(pid)["household"], doc["household"], money=fee)
+    cured = w.rng("treat", w.turn, target).random() < w.cfg["life"]["recover_treated"]
+    if cured:
+        w.con.execute("UPDATE people SET sick = 0 WHERE id = ?", (target,))
+    w.adjust_trust(target, doc["id"], 8)
+    text = f"{w.name(pid)}请{doc['name']}给{w.name(target)}看病，付了诊金{cal.cn_num(fee)}文" + \
+        ("，病见好了。" if cured else "，病还没好。")
+    return w.event("treat", text, causes=causes, decision=d, actors=[pid, doc["id"], target], important=True)
+
+
+def check_venture(w, pid, a):
+    from .economy import VENTURES
+    probs = Problems()
+    kind = a.get("kind")
+    if kind not in VENTURES:
+        probs.add("invalid", f"山外的事只有：{'、'.join(VENTURES)}")
+        return probs
+    label, cost, _, needs_pass = VENTURES[kind]
+    p = w.person(pid)
+    if needs_pass and not w.weather()["pass_open"]:
+        probs.add("reach", "山口封着，出不去")
+    if _money(w, pid) < cost:
+        probs.add("afford", f"{label}要{cost}文，家里只有{_money(w, pid)}文")
+    if kind == "赶考" and not (p["gender"] == "M" and 16 <= p["age"] <= 45 and "识字" in w.traits(pid)):
+        probs.add("invalid", "赶考要识字的成年男子")
+    if kind == "外出做工" and not (16 <= p["age"] <= 45 and not p["sick"]):
+        probs.add("invalid", "外出做工要十六到四十五岁、身子好的人")
+    if w.con.execute("SELECT 1 FROM ventures WHERE person = ? AND status IN ('waiting','away')", (pid,)).fetchone():
+        probs.add("invalid", "上一件山外的事还没有结果")
+    return probs
+
+
+def resolve_venture(w, pid, a, d, causes):
+    from .economy import VENTURES
+    kind = a["kind"]
+    label, cost, turns, _ = VENTURES[kind]
+    p = w.person(pid)
+    if cost:
+        w.transfer(p["household"], "g_outside", money=cost)
+    away = kind in ("赶考", "外出做工")
+    ev = w.event("venture_start", f"{p['name']}{label}" + (f"，花了{cal.cn_num(cost)}文" if cost else "") + "。",
+                 causes=causes, decision=d, actors=[pid], place="shankou" if away else p["home"], important=True,
+                 data={"kind": kind})
+    status = "away" if kind == "外出做工" else "waiting"
+    w.con.execute("INSERT INTO ventures (person, household, kind, cost, start, due, status, origin_event)"
+                  " VALUES (?,?,?,?,?,?,?,?)", (pid, p["household"], kind, cost, w.turn, w.turn + turns, status, ev))
+    if away:
+        w.con.execute("UPDATE people SET away_until = ?, location = 'shankou' WHERE id = ?", (w.turn + turns, pid))
+    return ev
+
+
+def check_rebut(w, pid, a):
+    probs = Problems()
+    fid = a.get("fact")
+    f = w.fact(fid) if fid else None
+    if f is None or not w.knows(pid, fid):
+        probs.add("knowledge", f"{w.name(pid)}不知道这条消息：{fid}")
+    elif f["subject"] != pid:
+        probs.add("invalid", "只能为说自己的话辩白")
+    return probs
+
+
+def resolve_rebut(w, pid, a, d, causes):
+    from .nature import rumor
+    fid = a["fact"]
+    p = w.person(pid)
+    here = w.present_at(p["location"])
+    n = rumor.rebut(w, pid, fid, here)
+    f = w.fact(fid)
+    return w.event("rebut", f"{p['name']}在{w.name(p['location'])}当众辩白，说“{f['text']}”不是真的"
+                            + (f"，{cal.cn_num(n)}个信得过他的人不再信这话。" if n else "。"),
+                   causes=causes + ([f["source_event"]] if f["source_event"] else []), decision=d, actors=[pid],
+                   place=p["location"], data={"fact": fid})
+
+
 def _always(w, pid, a):
     return True
 
@@ -768,4 +872,9 @@ ACTIONS: dict[str, Spec] = {s.name: s for s in [
     Spec("treat", "给病人看病（郎中）", {"target": "人物编号"}, check_treat, resolve_treat),
     Spec("levy_extra", "借义仓的名义多摊派二百文", {"target": "人物编号"}, check_levy, resolve_levy,
          hostile=_always, serves=frozenset({"money", "status"}), traits=frozenset({"贪财", "好面子"})),
+    Spec("see_doctor", "给自己或家里病人请郎中（八十文）", {"target": "人物编号（可省，默认自己）"},
+         check_see_doctor, resolve_see_doctor),
+    Spec("venture", "托人或亲自去山外办事：捐官（五千文）、赶考（一千五百文）、请道士（八百文）、外出做工",
+         {"kind": "捐官、赶考、请道士 或 外出做工"}, check_venture, resolve_venture),
+    Spec("rebut", "为别人说你的闲话当众辩白", {"fact": "消息编号"}, check_rebut, resolve_rebut),
 ]}

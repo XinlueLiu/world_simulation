@@ -1,0 +1,188 @@
+{
+ "turn": 422,
+ "model": "claude",
+ "answers": {
+  "zhao_liu": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "病着没钱没粮，东家肯帮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃上饭"
+   },
+   "risk": {
+    "text": "怕东家烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "n007": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "孩子还小，再厚脸求东家",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子有口吃"
+   },
+   "risk": {
+    "text": "又被回绝丢脸",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，赶紧干活换口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣点吃的"
+   },
+   "risk": {
+    "text": "活不好找",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "刚求过人家"
+   }
+  },
+  "qian_shouye": {
+   "action": "relief",
+   "args": {
+    "account": "h_qian",
+    "qty": 5,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "村里饿死人，陈米放着要霉，施点粥保脸面",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "免得被骂为富不仁"
+   },
+   "risk": {
+    "text": "白白少了几斗粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "再不出点粮怕被全村骂"
+   }
+  },
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 20,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "村里饿得人心浮动，开义仓施粥稳住",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里太平不出乱子"
+   },
+   "risk": {
+    "text": "义仓少了些粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "再不开仓怕出乱子"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里还有些粮，多干活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱读书"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.3
+    },
+    "why": "刚给过狗剩米"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "山口封了，先在家帮忙干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里安稳"
+   },
+   "risk": {
+    "text": "心里闷",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "li_shitou",
+     "money": 100,
+     "food": 0
+    },
+    "why": "李石头没来求"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "buy_food",
+   "args": {
+    "qty": 20
+   },
+   "evidence": [],
+   "reason": "秋后米价回落，多买些备着",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人吃到来年"
+   },
+   "risk": {
+    "text": "占了炉子钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "存粮只够几旬"
+   }
+  }
+ }
+}

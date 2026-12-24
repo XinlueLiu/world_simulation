@@ -1,0 +1,184 @@
+{
+ "turn": 170,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "repay",
+   "args": {
+    "debt": 13,
+    "amount": 235
+   },
+   "evidence": [],
+   "reason": "下旬就到期，先还清一笔",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少欠一笔债"
+   },
+   "risk": {
+    "text": "攒的钱又没了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "到期会被上门逼债"
+   }
+  },
+  "liu_chunni": {
+   "action": "repay",
+   "args": {
+    "debt": 14,
+    "amount": 348
+   },
+   "evidence": [],
+   "reason": "卖粮得了钱，先还最大的一笔",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "免得被逼债"
+   },
+   "risk": {
+    "text": "手头又空了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 5.0
+    },
+    "why": "粮要留着过冬"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "秋后米价落了，趁便宜买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人有粮过冬"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米便宜正好买"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收后照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_hu",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "秋收后缺粮的人少了"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "丈夫去买米，我多做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣点钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "丈夫已经去买"
+   }
+  },
+  "zhou_wenyuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收了，招呼茶棚生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "茶棚有人来坐"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 1.0
+    },
+    "why": "刚送过两斗米"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收已过，村里安稳，照管祠堂",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村子太平"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "秋后不缺粮"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "下旬债才到期，照看粮行",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋后收账"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 14
+    },
+    "why": "没到期不能逼"
+   }
+  }
+ }
+}

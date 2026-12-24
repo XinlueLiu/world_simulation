@@ -1,0 +1,117 @@
+"""The village's rules for the human-nature scheduler (nature/decide.py): what counts as a fork in
+someone's life, worth a language model's thought, and what people usually do on an ordinary turn,
+weighted by their temperament, their situation, and the odd lapse of reason."""
+
+from __future__ import annotations
+
+import json
+
+from .nature import mind
+from .state import World
+
+
+def fork_reason(w: World, p, obs: dict) -> str | None:
+    """Why this turn is a real choice for this person, or None for an ordinary turn."""
+    acc = w.account(p["household"])
+    from . import cal
+    t = cal.tiy(w.turn)
+    for d in obs["debts"]:
+        # The weeks a debt falls due, and every so often while it stays unpaid: lend more, press, put off.
+        if (d["status"] == "open" and 0 <= d["due_in_turns"] <= 1) or (d["status"] == "overdue" and t % 6 == 0):
+            return "债到了要紧的时候"
+    if p["drive"] > 50:
+        return "心里憋着一股劲"
+    want = json.loads(p["want"])
+    lc = w.cfg["life"]
+    lo, hi = lc["marriage_age_f" if p["gender"] == "F" else "marriage_age_m"]
+    if want.get("category") == "love" and not p["spouse"] and lo <= p["age"] <= hi:
+        return "到了说亲的年纪"
+    for f in obs["facts"]:
+        if f["harmful_to"] and f["harmful_to"] != p["id"] and w.is_person(f["harmful_to"]) \
+                and w.trust(p["id"], f["harmful_to"]) <= -20 and p["drive"] >= 30:
+            return "手里有对头的把柄，心里又有气"
+        if f["about"] == p["id"] and f["kind"] == "rumor" and f["harmful_to"] == p["id"]:
+            learned = w.con.execute("SELECT turn FROM knowledge WHERE person = ? AND fact = ?",
+                                    (p["id"], f["id"])).fetchone()
+            if learned and w.turn - learned[0] <= 2:
+                return "刚听说别人在背后说自己"
+    if p["hunger"] >= 3:
+        return "饿到走投无路"
+    if acc["money"] > 20000 and t in (3, 21):
+        return "家底厚，有大主意要拿"
+    if want.get("category") == "freedom" and obs["pass_open"] and 16 <= p["age"] <= 45 and t in (4, 5):
+        return "想走出山去"
+    if w.con.execute("SELECT 1 FROM accounts WHERE controllers LIKE ? AND closed = 0", (f'%"{p["id"]}"%',)).fetchone() \
+            and obs["price"] >= w.cfg["base_price"] * 1.5:
+        return "管着公家的粮，荒年要拿主意"
+    return None
+
+
+def _decision(action, args, reason, gain, alt=("work", {}, "眼下用不着"), serves=True):
+    return {"action": action, "args": args, "evidence": [], "reason": reason,
+            "expected_gain": {"serves_want": serves, "text": gain}, "risk": {"text": "没什么大风险", "facts": []},
+            "rejected_alternative": {"action": alt[0], "args": alt[1], "why": alt[2]}, "by": "code"}
+
+
+def routine(w: World, p, obs: dict) -> dict:
+    """An ordinary turn's choice, made by code from temperament and situation. A habit never tries what
+    the rules would refuse: if the first idea cannot be done, the person just works."""
+    from .actions import ACTIONS
+    d = _routine(w, p, obs)
+    if ACTIONS[d["action"]].check(w, p["id"], d["args"]):
+        return _decision("work", {}, "想做的事这旬办不成，先干活", "日子照常过", serves=False)
+    return d
+
+
+def _routine(w: World, p, obs: dict) -> dict:
+    rng = w.rng("habit", w.turn, p["id"])
+    acc = w.account(p["household"])
+    hh = obs["household"]
+    need, price = hh["need_per_turn"], obs["price"]
+    traits = set(obs["you"]["traits"])
+    fee = w.cfg["life"]["doctor_fee"]
+    lapse = mind.lapses(w, p, "habit")
+
+    # A lapse of reason: the impulsive, face-saving or careless thing instead of the sensible one.
+    if lapse:
+        friends = [k for k in obs["people_you_know"] if k["trust"] >= 30 and k["household"] != hh["id"]]
+        if "好面子" in traits and friends and acc["money"] >= 100:
+            k = friends[0]
+            return _decision("give", {"target": k["id"], "money": min(200, acc["money"] // 4)},
+                             "人情面子不能少", "让人家记着这份情", alt=("work", {}, "面子上过不去"))
+        if acc["money"] >= 50 and "shanmiao" in obs["errand_places"] and not w.person(p["id"])["job"].endswith("道士"):
+            return _decision("pray", {}, "心里没底，去山神庙求个心安", "求山神保佑", alt=("work", {}, "心里不踏实"))
+        return _decision("work", {}, "随手干点活", "混过这一旬", serves=False)
+
+    sick = [m for m in w.members(p["household"]) if m["sick"]]
+    if sick and acc["money"] >= fee + int(price * need):
+        return _decision("see_doctor", {"target": sick[0]["id"]}, f"{sick[0]['name']}病着，得请郎中", "把病看好")
+    if hh["food"] < need * 2:
+        affordable = acc["money"] * 0.8 / price
+        if affordable >= 0.5:
+            qty = round(max(0.5, min(need * 4 - hh["food"], affordable)), 1)
+            return _decision("buy_food", {"qty": qty}, "家里粮快吃完了，先买些", "这几旬有口饭吃",
+                             alt=("ask_help", {}, "能自己买就不求人"))
+        helpers = sorted((k for k in obs["people_you_know"] if k["household"] != hh["id"]),
+                         key=lambda k: (-(k["trust"] + (40 if k["relation"] in KIN else 0)), k["id"]))
+        if helpers:
+            k = helpers[0]
+            return _decision("ask_help", {"target": k["id"], "need": "food", "qty": round(max(need * 2, 0.5), 1)},
+                             f"家里断粮了，去求{k['name']}", "借口粮渡过这几旬", alt=("work", {}, "干活来不及"))
+    # Kind people with something to spare look in on hungry neighbours and kin.
+    if (acc["food"] > need * 10 or acc["money"] > 4000) and traits & {"心软", "重义", "温和", "好客"}:
+        hungry = [k for k in obs["people_you_know"] if k["household"] != hh["id"]
+                  and k["trust"] >= 10 and any(m["hunger"] for m in w.members(k["household"]))]
+        if hungry:
+            k = hungry[0]
+            if acc["food"] > need * 10:
+                return _decision("give", {"target": k["id"], "food": round(min(3.0, acc["food"] * 0.1), 1)},
+                                 f"{k['name']}家断粮了，送些米过去", "邻里有个照应")
+            return _decision("give", {"target": k["id"], "money": min(300, acc["money"] // 20)},
+                             f"{k['name']}家断粮了，送点钱过去", "邻里有个照应")
+    if p["sick"]:
+        return _decision("work", {}, "病着，在家歇着", "养好身子", serves=False)
+    return _decision("work", {}, "照常干活挣钱", "日子一点点过好")
+
+
+KIN = {"父子", "父女", "母子", "母女", "夫妻", "兄弟", "姐妹", "兄妹", "姐弟", "翁婆与儿媳", "岳家与女婿", "师徒"}

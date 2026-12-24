@@ -1,0 +1,188 @@
+{
+ "turn": 231,
+ "model": "claude",
+ "answers": {
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "受了学生的米，自己也得多教书",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱糊口"
+   },
+   "risk": {
+    "text": "收入少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "sun_xiaoman",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "刚求过"
+   }
+  },
+  "n006": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "米不到半旬，钱买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "撑几天"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米不够"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒钱"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n010",
+     "money": 0,
+     "food": 1
+    },
+    "why": "人家不缺"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "手里有两斗米，自己干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少求人"
+   },
+   "risk": {
+    "text": "活少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "刚给过"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "老骨头还能动，去田里干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "自己养活自己"
+   },
+   "risk": {
+    "text": "年纪大了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "li_shitou",
+     "money": 200,
+     "food": 0
+    },
+    "why": "徒弟家不缺"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4.0
+   },
+   "evidence": [],
+   "reason": "家里米只够一旬多，趁米价平买些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人不断粮"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米不够"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "give",
+   "args": {
+    "target": "song_huaijin",
+    "money": 0,
+    "food": 2
+   },
+   "evidence": [],
+   "reason": "先生家揭不开锅，送些米过去",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "尽弟子情分"
+   },
+   "risk": {
+    "text": "家里少点米",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "先生家更要紧"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮足了，好好干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里宽裕"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 1
+    },
+    "why": "刚帮过"
+   }
+  }
+ }
+}

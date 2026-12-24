@@ -197,6 +197,17 @@ def _template_paragraph(w: World, p: dict) -> str:
     return "".join(bits) or "是期无大事。"
 
 
+def _usage_line(info: dict, ai_in: dict, ai: dict | None) -> str:
+    """AI cost of this run, estimated by code from the size of prompts and replies."""
+    from .nature.decide import estimate_tokens
+    u = info.get("ai_usage") or {}
+    text = (f"AI 用量（代码按字数估算，不是账单）：{u.get('ai_calls', 0)} 次调用，{u.get('ai_decisions', 0)} 个岔口由 AI 定，"
+            f"{u.get('code_decisions', 0)} 个平常决定由代码定，约 {u.get('est_tokens', 0):,} token")
+    chron_in = estimate_tokens(json.dumps(ai_in, ensure_ascii=False))
+    chron_out = estimate_tokens(json.dumps(ai, ensure_ascii=False)) if ai else 0
+    return text + f"；写史书段落输入约 {chron_in:,} token" + (f"、输出约 {chron_out:,} token。" if ai else "。")
+
+
 def write_chronicle(w: World, run_dir: Path) -> Path:
     from . import storylines as sl
     info = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
@@ -216,7 +227,8 @@ def write_chronicle(w: World, run_dir: Path) -> Path:
              f"> 编年史分三层：总纲，每{'年' if step == 1 else cal.cn_num(step) + '年'}一段，最后是故事线索引。"
              "转折点由代码从事件日志里挑出，#编号可以在网页的完整日志里追查起因。",
              "> " + (f"史书段落由 {ai.get('model', 'AI')} 根据这些转折点写成，只写日志里有的事。" if ai else
-                     "史书段落还没有请 AI 写，下面是代码模板拼出来的。"), ""]
+                     "史书段落还没有请 AI 写，下面是代码模板拼出来的。"),
+             "> " + _usage_line(info, ai_in, ai), ""]
     lines += ["## 总纲", ""]
     lines.append(ai["overall"] if ai and ai.get("overall") else "（AI 总纲尚未写。）")
     lines += ["", "### 主要故事线", ""]

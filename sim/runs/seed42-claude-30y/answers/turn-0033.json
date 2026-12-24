@@ -1,0 +1,176 @@
+{
+ "turn": 33,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "米价便宜，手上的钱换成米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "冬粮多撑一旬"
+   },
+   "risk": {
+    "text": "手里没现钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "存粮不到三旬"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "腊月前多挣些钱还债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把余债还上"
+   },
+   "risk": {
+    "text": "冬天活少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 3.0
+    },
+    "why": "米贱又缺粮，不能卖"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣些活计换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮家里过冬还债"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "已经欠她太多"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "米价便宜，家里存粮不多，再买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "冬天不缺粮"
+   },
+   "risk": {
+    "text": "花钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不动活"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "媳妇病了，多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "养家攒钱"
+   },
+   "risk": {
+    "text": "东家活累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "媳妇说她去买米"
+   }
+  },
+  "niu_dali": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年前肉好卖，多做买卖",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱开春买猪崽"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "存粮够吃"
+   }
+  },
+  "tao_yiqing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天照常做功课打理庙里",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "香火不断"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "存粮够吃"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4.0
+   },
+   "evidence": [],
+   "reason": "家里米只够两旬，趁便宜再买",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人冬天有米"
+   },
+   "risk": {
+    "text": "花钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米快没了"
+   }
+  }
+ }
+}

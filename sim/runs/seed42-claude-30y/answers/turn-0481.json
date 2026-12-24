@@ -1,0 +1,190 @@
+{
+ "turn": 481,
+ "model": "claude",
+ "answers": {
+  "n018": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "饿病四旬了，曹婶待我亲厚",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "先活下来"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚求过严郎中和牛大哥，自己做豆腐挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里能买上米"
+   },
+   "risk": {
+    "text": "饿着干活累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "niu_dali",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "不好再开口"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活挣米钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里有米"
+   },
+   "risk": {
+    "text": "读书搁下",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "爹已去求曹婶"
+   }
+  },
+  "n022": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "下地干活挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里有米"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "刚求过"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "断粮了，曹婶待我亲厚",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不挨饿"
+   },
+   "risk": {
+    "text": "怕被嫌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣的不够吃"
+   }
+  },
+  "niu_dali": {
+   "action": "give",
+   "args": {
+    "target": "he_xiuying",
+    "money": 400,
+    "food": 0
+   },
+   "evidence": [],
+   "reason": "邻铺何家一直断粮，送些钱让她买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "邻里照应，也有面子"
+   },
+   "risk": {
+    "text": "花些钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "他家老断粮，光给米不够"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "家里又断粮了，张二牛待我亲厚",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家熬过这旬"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "钱太少"
+   }
+  },
+  "yan_jimin": {
+   "action": "treat",
+   "args": {
+    "target": "n018"
+   },
+   "evidence": [],
+   "reason": "汤立本饿病了四旬，得给他瞧瞧",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "治好病人，免得闹病"
+   },
+   "risk": {
+    "text": "他家付不起药钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 5.0
+    },
+    "why": "病人要紧，买米下旬再说"
+   }
+  }
+ }
+}

@@ -1,0 +1,175 @@
+{
+ "turn": 69,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病着也做些轻巧绣活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "贴补家用"
+   },
+   "risk": {
+    "text": "病拖久",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "家里钱要还债"
+   }
+  },
+  "wang_dayou": {
+   "action": "repay",
+   "args": {
+    "debt": 9,
+    "amount": 56
+   },
+   "evidence": [],
+   "reason": "债今旬到期，把手里的钱都还上",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少欠二牛"
+   },
+   "risk": {
+    "text": "家里没钱抓药",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "到期了不还说不过去"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "巧儿病了，多做活撑家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱过冬"
+   },
+   "risk": {
+    "text": "粮只够几旬",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "还没断粮"
+   }
+  },
+  "feng_si": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4.2
+   },
+   "evidence": [],
+   "reason": "病着出不了门，先把口粮备足",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "病中不断粮"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "上回上香也没好"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天照看粮行",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕被骂为富不仁"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒些家底"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮够吃"
+   }
+  },
+  "n006": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4.2
+   },
+   "evidence": [],
+   "reason": "存粮不多，冬天多备几旬",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "钱少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "冬天口粮要紧"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天照看祠堂义仓",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里太平"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "还没到开春青黄不接"
+   }
+  }
+ }
+}

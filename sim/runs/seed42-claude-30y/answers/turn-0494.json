@@ -1,0 +1,180 @@
+{
+ "turn": 494,
+ "model": "claude",
+ "answers": {
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.8
+   },
+   "evidence": [],
+   "reason": "饿病两旬，米价回落了，赶紧买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家吃上饭"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了活"
+   }
+  },
+  "zhao_liu": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "家里断粮，东家待我亲厚",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱"
+   },
+   "risk": {
+    "text": "怕东家嫌我",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着肚子没力气"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "he_xiaoshi",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "又断粮了，小石家刚收了新粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "这旬有口饭"
+   },
+   "risk": {
+    "text": "小石家也紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "老麻烦曹婶"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有粮了，多绣活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱，日后出山学手艺"
+   },
+   "risk": {
+    "text": "眼睛累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "钱留着有用"
+   }
+  },
+  "zhang_erniu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "新粮满仓，照旧下地干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多收多攒，早日翻盖房子"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 20
+    },
+    "why": "米价还在跌，晚点再卖"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "新粮入仓，盘账理仓",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "没有",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕被全村骂为富不仁"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮够钱够，照常接生说媒",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "在村里说得上话"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "家里粮够吃"
+   }
+  },
+  "n022": {
+   "action": "give",
+   "args": {
+    "target": "cao_guizhi",
+    "money": 0,
+    "food": 1.5
+   },
+   "evidence": [],
+   "reason": "曹婶荒月里接济我好几回，还她",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不欠人情"
+   },
+   "risk": {
+    "text": "自家少点粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "人情得先还"
+   }
+  }
+ }
+}

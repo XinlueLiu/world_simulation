@@ -1,0 +1,184 @@
+{
+ "turn": 52,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣活计，帮家里凑钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里少欠点"
+   },
+   "risk": {
+    "text": "手累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "玉娘帮得太多了"
+   }
+  },
+  "wang_dayou": {
+   "action": "repay",
+   "args": {
+    "debt": 1,
+    "amount": 50
+   },
+   "evidence": [],
+   "reason": "东家的债今旬到期，先还上五十文",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "让东家宽心，保住田"
+   },
+   "risk": {
+    "text": "家里又没钱了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "到期一文不还怕被收田"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米还够一旬，赶紧挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒买米钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "钱要先给当家的还债"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "一个人照常过日子",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "寂寞",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "sun_xiaoman",
+     "money": 0,
+     "food": 1
+    },
+    "why": "无端送东西不妥"
+   }
+  },
+  "zhang_erniu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "天旱，照看田里的庄稼",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多收一季"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 5
+    },
+    "why": "旱年粮要留着"
+   }
+  },
+  "qian_shouye": {
+   "action": "extend_debt",
+   "args": {
+    "debt": 1,
+    "turns": 9
+   },
+   "evidence": [],
+   "reason": "王家每回都还一点，秋收后再连本带利收",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋后收回本利"
+   },
+   "risk": {
+    "text": "晚收几旬",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 1
+    },
+    "why": "王家没钱，逼来几升米还落骂名"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常理账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不惹爹起疑"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "wang_qiaoer",
+     "money": 0,
+     "food": 1
+    },
+    "why": "上旬才送过"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4
+   },
+   "evidence": [],
+   "reason": "米只够四旬多，先买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不断粮"
+   },
+   "risk": {
+    "text": "花两百多文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先备粮"
+   }
+  }
+ }
+}

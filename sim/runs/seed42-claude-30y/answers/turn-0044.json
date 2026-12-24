@@ -1,0 +1,182 @@
+{
+ "turn": 44,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里只剩一斗米，种子粮不能动，再求张二牛",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家人不饿肚子"
+   },
+   "risk": {
+    "text": "欠张家越来越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干一旬挣的钱买不了几升米"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里快断粮了，只能再求玉娘姐",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有米下锅"
+   },
+   "risk": {
+    "text": "玉娘也许为难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣活钱来得太慢"
+   }
+  },
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "n006",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "米快吃完了，去隔壁沈梨花家借一斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里能撑过这旬"
+   },
+   "risk": {
+    "text": "邻居未必肯",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "手里没钱，干活来不及"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "王家的债已宽到六月，照看生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意照常"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "仓里陈米怕霉，该卖还得卖"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照管祠堂和义仓",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里平安"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 3,
+     "to": "village"
+    },
+    "why": "没人来求，义仓粮先留着"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "一个人照常过日子",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "寂寞",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "sun_xiaoman",
+     "money": 0,
+     "food": 1
+    },
+    "why": "无端送东西不妥"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开春农具活多，多打几件",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱换新炉"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "存粮还够好几旬"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "帮父亲抄账，攒点钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "将来出山有盘缠"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "盘缠不够，父亲也不许"
+   }
+  }
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "turn": 323,
+ "model": "claude",
+ "answers": {
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "总求人不是办法，进山找些冬药卖",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买粮"
+   },
+   "risk": {
+    "text": "冬天药少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "yan_jimin",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过严郎中和二牛"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "吃了曹婶的米，去茶棚帮工",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点钱过冬"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "刚受过接济"
+   }
+  },
+  "n014": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里只剩四升，孩子要吃，再求曹婶",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人熬过冬"
+   },
+   "risk": {
+    "text": "人情欠多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活挣不够吃"
+   }
+  },
+  "song_huaijin": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "家里只剩两斗，又闹大旱，趁便宜买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人不再断粮"
+   },
+   "risk": {
+    "text": "钱花掉大半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "荒月断粮的苦受够了"
+   }
+  },
+  "zhang_erniu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "大旱也得下地，照看水田",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多收一季翻盖房子"
+   },
+   "risk": {
+    "text": "旱情难料",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 10
+    },
+    "why": "大旱要来，粮先留着"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常磨面卖粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊撑下去"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.7
+    },
+    "why": "刚给过他米"
+   }
+  },
+  "n006": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "丈夫去买米，我操持家务做针线",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里多点进项"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "丈夫已去买"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里不缺，照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n010",
+     "money": 0,
+     "food": 1
+    },
+    "why": "邻居不缺粮"
+   }
+  }
+ }
+}

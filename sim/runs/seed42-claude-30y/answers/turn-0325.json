@@ -1,0 +1,186 @@
+{
+ "turn": 325,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿病了，小莲姐常给我剩饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "能吃上一口"
+   },
+   "risk": {
+    "text": "她也未必有余粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "lin_qing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "家里断粮，手上还有几十文先买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家先吃上饭"
+   },
+   "risk": {
+    "text": "钱就花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "yan_jimin",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过严郎中，不好再开口"
+   }
+  },
+  "n006": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里米只够一旬，多做活攒钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒钱买米"
+   },
+   "risk": {
+    "text": "累一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "米价太贵，先挣钱"
+   }
+  },
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开年先教书挣束脩，补贴家用",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "手头宽一点"
+   },
+   "risk": {
+    "text": "挣得不多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "米价高，先不买"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里还有些米，多做活攒钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒些钱防病"
+   },
+   "risk": {
+    "text": "辛苦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "米价正贵"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "一个人过日子，照常干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "sun_dehou",
+     "money": 100,
+     "food": 0
+    },
+    "why": "没人开口，不必送"
+   }
+  },
+  "n014": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里断粮，多做活挣钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱养家"
+   },
+   "risk": {
+    "text": "饿着干活吃力",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚被曹婶回绝过"
+   }
+  },
+  "bai_qiuting": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 0.5
+   },
+   "evidence": [],
+   "reason": "狗剩病饿，常来听古，给他口米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "落个好名声"
+   },
+   "risk": {
+    "text": "自家米少了些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "孩子快饿死了，看不下去"
+   }
+  }
+ }
+}

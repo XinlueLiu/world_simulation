@@ -1,0 +1,180 @@
+{
+ "turn": 76,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "米只够一旬多，手里一百文先买一斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里多撑几天"
+   },
+   "risk": {
+    "text": "米价贵，买得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "锅里要先有米"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣几件换钱，帮家里买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "补家用也攒点"
+   },
+   "risk": {
+    "text": "眼睛累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cunkou"
+    },
+    "why": "山口封了，出不去"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "暴雨天也得去田里排水干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住租的田"
+   },
+   "risk": {
+    "text": "淋雨生病",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "刚求过，不好再张口"
+   }
+  },
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 10,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "米价涨到九十八文，开义仓放十斗稳人心",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里不出乱子"
+   },
+   "risk": {
+    "text": "义仓少了粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米价太高，怕有人饿出乱子"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮已收着，照常打理账目",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "守住家业"
+   },
+   "risk": {
+    "text": "有人骂",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_qian",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "施粥亏本"
+   }
+  },
+  "niu_dali": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "暴雨封山，先把肉铺生意做好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱开春买猪崽"
+   },
+   "risk": {
+    "text": "肉卖不动",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "米太贵，存粮还够"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "山口封了，只能在家帮着做事",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里安稳"
+   },
+   "risk": {
+    "text": "心里憋闷",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cunkou"
+    },
+    "why": "下暴雨没处可去"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，出去接生说媒挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱还债"
+   },
+   "risk": {
+    "text": "雨天路滑",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "米太贵，存粮还够"
+   }
+  }
+ }
+}

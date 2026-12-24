@@ -1,0 +1,178 @@
+{
+ "turn": 608,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "曹婶刚给了米，自己也干点活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "冬天少求人"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "手里还有米"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "磨坊照常开，冬天米价要守住公道",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊撑下去"
+   },
+   "risk": {
+    "text": "钱家压价",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 1.0
+    },
+    "why": "刚给过狗剩"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "给东家好好干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住饭碗"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "上旬刚买过米"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有米，帮着干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多攒点钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "当家的刚买过"
+   }
+  },
+  "yang_xiaohe": {
+   "action": "travel",
+   "args": {
+    "place": "cunkou"
+   },
+   "evidence": [],
+   "reason": "冬天观里闷，下山去村口看看热闹",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "看看热闹解解闷"
+   },
+   "risk": {
+    "text": "师父知道了要说",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "观里活计做腻了"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "去茶棚讲古挣饭钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点名声"
+   },
+   "risk": {
+    "text": "没人听",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "家里粮还够几旬"
+   }
+  },
+  "n022": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天多干点杂活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里宽裕些"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "家里存粮够吃"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "粮只够两旬，趁米价低省着买三斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子们冬天不挨饿"
+   },
+   "risk": {
+    "text": "花掉大半的钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "入冬米价会涨"
+   }
+  }
+ }
+}

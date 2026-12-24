@@ -1,0 +1,184 @@
+{
+ "turn": 190,
+ "model": "claude",
+ "answers": {
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "施过粥，照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多攒些钱"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_hu",
+     "qty": 3,
+     "to": "village"
+    },
+    "why": "刚施过一回"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里欠了钱家的债，多绣花挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "帮家里还债买米"
+   },
+   "risk": {
+    "text": "出山的钱攒不下",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 19,
+     "amount": 20
+    },
+    "why": "钱太少，先顾吃饭"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "借来的钱买了米，多干活好还债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋后还上钱家的债"
+   },
+   "risk": {
+    "text": "到期还不上被逼",
+    "facts": [
+     "E026"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 19,
+     "amount": 20
+    },
+    "why": "手里只有二十几文"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常理事，看着义仓",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里安稳"
+   },
+   "risk": {
+    "text": "天又少雨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 10,
+     "to": "village"
+    },
+    "why": "上回施过，义仓要留着"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "米又快吃完了，求小莲姐",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不饿肚子"
+   },
+   "risk": {
+    "text": "求多了怕她烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活挣不够口粮"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常卖粮，等秋后收账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "囤粮怕被骂为富不仁"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.5
+   },
+   "evidence": [
+    "E030"
+   ],
+   "reason": "闺女没了，家里粮也快完，先买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "守住这个家"
+   },
+   "risk": {
+    "text": "钱又花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮不到两旬"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 6.0
+   },
+   "evidence": [],
+   "reason": "家里粮只够一旬，买米要紧",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "娘俩有饭吃"
+   },
+   "risk": {
+    "text": "花三百多文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "再不买就断顿"
+   }
+  }
+ }
+}

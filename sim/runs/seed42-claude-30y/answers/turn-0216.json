@@ -1,0 +1,174 @@
+{
+ "turn": 216,
+ "model": "claude",
+ "answers": {
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 10
+   },
+   "evidence": [],
+   "reason": "米价平，开春前多备些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人开春不缺粮"
+   },
+   "risk": {
+    "text": "花六百文，家里宽裕",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "春荒时米会贵"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "过年前帮人跑腿挣点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "过个饱年"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚得了米"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年底收拾家里",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 10
+    },
+    "why": "不图钱"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年底祭祖，主持族务",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "族里体面太平"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "庙远"
+   }
+  },
+  "niu_dali": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年关肉铺生意好，多卖些肉",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣钱，有面子"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "家里米够"
+   }
+  },
+  "n018": {
+   "action": "buy_food",
+   "args": {
+    "qty": 5
+   },
+   "evidence": [],
+   "reason": "家里米只够三旬，趁米价平买五斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人过年开春不断粮"
+   },
+   "risk": {
+    "text": "花三百文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米快不够了"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年关绣活多，多接几件",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱，也贴补家里"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "家里米还够"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4
+   },
+   "evidence": [],
+   "reason": "家里米只够两旬，买四斗过年",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "过年不断粮"
+   },
+   "risk": {
+    "text": "花二百多文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米快没了"
+   }
+  }
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "turn": 109,
+ "model": "claude",
+ "answers": {
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮不多，多讲几场挣饭钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣些钱买米"
+   },
+   "risk": {
+    "text": "讲不出新故事听众会少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3.0
+    },
+    "why": "秀兰去买米，我先挣钱"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "米价平稳，家里粮只够一旬多",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "钱花得只剩一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮快吃完了，先买米"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "一个人过日子，照常干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒些家底"
+   },
+   "risk": {
+    "text": "日子冷清",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "庙远，正月先干活"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "正月里求稳，照常操持",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里和义仓都稳当"
+   },
+   "risk": {
+    "text": "无大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "村里心情好，不必开仓"
+   }
+  },
+  "feng_si": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "正月走村串户卖货攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "离开铺子更近一步"
+   },
+   "risk": {
+    "text": "货卖不动",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3.0
+    },
+    "why": "存粮还够吃几旬"
+   }
+  },
+  "yang_xiaohe": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "师父不在了，自己种地看庙",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "观里粮不断"
+   },
+   "risk": {
+    "text": "活多累人",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cunkou"
+    },
+    "why": "先把观里的活干完"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "正月先把账记清，免得父亲起疑",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "父亲放心"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "liu_chunni",
+     "money": 100,
+     "food": 0
+    },
+    "why": "没听说她家缺什么"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开春农具活多，多打几件",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱换新炉"
+   },
+   "risk": {
+    "text": "炭价可能涨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3.0
+    },
+    "why": "存粮还够"
+   }
+  }
+ }
+}

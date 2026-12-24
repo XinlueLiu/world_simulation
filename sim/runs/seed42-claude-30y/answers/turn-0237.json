@@ -1,0 +1,188 @@
+{
+ "turn": 237,
+ "model": "claude",
+ "answers": {
+  "song_huaijin": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_xiaoman",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "饿病了，家里一文钱都没有，只好再求学生",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "全家有口饭"
+   },
+   "risk": {
+    "text": "失体面",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "sun_xiaoman",
+     "amount": 100
+    },
+    "why": "借了也还不上"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "he_xiaoshi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "小莲姐家也紧，找玩伴小石讨口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不再挨饿"
+   },
+   "risk": {
+    "text": "他家也未必有",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挨饿干不动活"
+   }
+  },
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.6
+   },
+   "evidence": [],
+   "reason": "断粮了，先拿手里的钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子们有口饭"
+   },
+   "risk": {
+    "text": "钱又光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "zhang_erniu",
+     "amount": 100
+    },
+    "why": "欠债已经够多"
+   }
+  },
+  "n006": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "当家的病了，我去多做活挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣几个钱买米"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "刚求过曹嫂子，不好意思再开口"
+   }
+  },
+  "n014": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里还有两旬粮，下田干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒些钱"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "刚买过米，省着点"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "家里断粮，向张二叔讨些米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里能撑一旬"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣活卖钱太慢，已断粮"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "进山采药",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "卖药换钱"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "不信这个"
+   }
+  },
+  "cao_guizhi": {
+   "action": "give",
+   "args": {
+    "target": "n006",
+    "money": 0,
+    "food": 1.5
+   },
+   "evidence": [],
+   "reason": "宋家男人饿病了，再接济沈梨花些米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "邻里有个照应"
+   },
+   "risk": {
+    "text": "自家少些粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "眼看邻居挨饿过意不去"
+   }
+  }
+ }
+}

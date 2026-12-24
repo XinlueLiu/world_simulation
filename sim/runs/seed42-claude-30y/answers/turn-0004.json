@@ -1,0 +1,176 @@
+{
+ "turn": 4,
+ "model": "claude",
+ "answers": {
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "天旱，先稳住祠堂诸事",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里多些进项"
+   },
+   "risk": {
+    "text": "旱情若重怕出乱子",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "米价尚低，义仓先留着"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常卖粮，账要算清",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多赚银钱"
+   },
+   "risk": {
+    "text": "天旱粮价会动",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕被骂为富不仁"
+   }
+  },
+  "hu_delu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "管好账，多挣些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "手头更宽裕"
+   },
+   "risk": {
+    "text": "被人查账",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "存粮还够十旬"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "帮父亲料理祠堂的事",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒点自己的钱"
+   },
+   "risk": {
+    "text": "离出山还远",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "不敢违父亲的意"
+   }
+  },
+  "huang_qi": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "天大旱，趁米价还低买粮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "冬天不挨饿"
+   },
+   "risk": {
+    "text": "钱更少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "旱了米要涨，先买粮"
+   }
+  },
+  "zhou_wenyuan": {
+   "action": "buy_food",
+   "args": {
+    "qty": 6
+   },
+   "evidence": [],
+   "reason": "天旱怕涨价，先多存些米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "平安过日子"
+   },
+   "risk": {
+    "text": "钱压在粮上",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米价还低，该先囤口粮"
+   }
+  },
+  "song_huaijin": {
+   "action": "buy_food",
+   "args": {
+    "qty": 5
+   },
+   "evidence": [],
+   "reason": "存粮不足，天又旱，先买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不断粮"
+   },
+   "risk": {
+    "text": "手头紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮快吃完了"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 5
+   },
+   "evidence": [],
+   "reason": "家里没粮了，天旱先买",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有饭吃"
+   },
+   "risk": {
+    "text": "攒钱慢了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 6
+    },
+    "why": "不必为此跟马老栓翻脸"
+   }
+  }
+ }
+}

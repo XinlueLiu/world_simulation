@@ -1,0 +1,177 @@
+{
+ "turn": 41,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "repay",
+   "args": {
+    "debt": 1,
+    "amount": 100
+   },
+   "evidence": [],
+   "reason": "钱家的债下旬就到，先还一百表个心意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少欠一点，免得被逼"
+   },
+   "risk": {
+    "text": "手里又空了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "再拖着不还，怕钱家翻脸"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活挣钱，凑钱家的债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里少欠点"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "米还够两旬，钱留着还债"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣些活，帮家里还债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里少欠点"
+   },
+   "risk": {
+    "text": "手累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "家里正难，不能这时走"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "一个人过日子，操持家务",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "寂寞",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "sun_xiaoman",
+     "money": 0,
+     "food": 1
+    },
+    "why": "无端送东西不妥"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "王家的债下旬才到，照看生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意照常"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 1
+    },
+    "why": "还没到期，不能失信"
+   }
+  },
+  "tao_yiqing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开春了，在庙田里耕种",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "庙里不断炊"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "存粮还够十来旬"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "手里没现钱，磨坊多卖些粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "回笼些现钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "缺现钱，囤不起"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照管祠堂和义仓",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里平安"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 3,
+     "to": "village"
+    },
+    "why": "眼下没灾，义仓粮留着"
+   }
+  }
+ }
+}

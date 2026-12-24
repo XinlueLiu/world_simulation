@@ -1,0 +1,186 @@
+{
+ "turn": 172,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "repay",
+   "args": {
+    "debt": 16,
+    "amount": 217
+   },
+   "evidence": [],
+   "reason": "这笔已过期，先还上免得钱家上门",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少被逼债"
+   },
+   "risk": {
+    "text": "手里只剩几文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 5.0
+    },
+    "why": "粮要留着过冬"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "娘在还债，我多接绣活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱还下一笔"
+   },
+   "risk": {
+    "text": "眼睛累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 4.0
+    },
+    "why": "粮要留着过冬"
+   }
+  },
+  "qian_shouye": {
+   "action": "press_debt",
+   "args": {
+    "debt": 15
+   },
+   "evidence": [],
+   "reason": "王家这笔已过期，欠的一定要收回",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把春贷收回来"
+   },
+   "risk": {
+    "text": "村里人说钱家刻薄",
+    "facts": [
+     "E021"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "extend_debt",
+    "args": {
+     "debt": 15,
+     "turns": 2
+    },
+    "why": "欠账宽限惯了坏规矩"
+   }
+  },
+  "zhang_erniu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收完了，收拾田地备来年",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "来年多收"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 20.0
+    },
+    "why": "米价太低卖了亏"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "还有点米，接着干零活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "自己挣口饭"
+   },
+   "risk": {
+    "text": "活不好找",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_wenyuan",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "米还够吃一旬"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "村里安稳，照管祠堂",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村子太平"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "秋后不缺粮"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常干活过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_hu",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "秋后米价低，缺粮的人少"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋后照看磨坊生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊生意稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "囤粮坏名声，粮价要公道"
+   }
+  }
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "turn": 244,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣些活计，挣钱还剩下的债",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "凑钱还债"
+   },
+   "risk": {
+    "text": "慢",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "娘已去卖粮，冬粮不能再少"
+   }
+  },
+  "liu_chunni": {
+   "action": "sell_food",
+   "args": {
+    "qty": 2.5
+   },
+   "evidence": [],
+   "reason": "卖两斗多粮，凑钱还钱家的尾账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还清欠债，免得被逼"
+   },
+   "risk": {
+    "text": "冬粮紧些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "债已过期，等不起"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有了点米，去打零工",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几个钱"
+   },
+   "risk": {
+    "text": "活少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "he_xiaoshi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚得了米"
+   }
+  },
+  "qian_shouye": {
+   "action": "extend_debt",
+   "args": {
+    "debt": 26,
+    "turns": 2
+   },
+   "evidence": [],
+   "reason": "王家刚还了大半，尾账宽限两旬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "落个好名声，钱迟早收回"
+   },
+   "risk": {
+    "text": "可能拖着不还",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 26
+    },
+    "why": "为一百多文上门，面子上不好看"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 2
+   },
+   "evidence": [],
+   "reason": "狗剩老挨饿，家里有粮，给他两斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子能过冬"
+   },
+   "risk": {
+    "text": "家里少点粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "看他饿着不忍心"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "做些活计",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shanmiao"
+    },
+    "why": "不急"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "说媒接生，照常做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "家里粮够"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "老骨头还能干，下梯田干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣些钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮够吃"
+   }
+  }
+ }
+}

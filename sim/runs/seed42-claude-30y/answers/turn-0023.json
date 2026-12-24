@@ -1,0 +1,190 @@
+{
+ "turn": 23,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "病着断粮，厚着脸皮再求二牛",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有口饭"
+   },
+   "risk": {
+    "text": "欠二牛的情还不清",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿病了干不了活"
+   }
+  },
+  "tao_yiqing": {
+   "action": "ask_help",
+   "args": {
+    "target": "lin_qing",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "钱不够买米，求采药的林青接济",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "小徒弟有口吃的"
+   },
+   "risk": {
+    "text": "交情不深",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "没钱上香"
+   }
+  },
+  "wu_popo": {
+   "action": "ask_help",
+   "args": {
+    "target": "tao_yiqing",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "饿了六旬，只能再求道长",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨口吃的"
+   },
+   "risk": {
+    "text": "庙里也断粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "liu_chunni",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "她家也断粮"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "家里又断粮，只能再求玉娘",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "爹娘弟弟有口饭"
+   },
+   "risk": {
+    "text": "欠玉娘太多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣活一时换不来米"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里一文没有，出去多做活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "饿着干活伤身",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "wu_popo",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "吴婆婆自己都断粮"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "上旬刚放过粮，先稳一稳",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "义仓留些底"
+   },
+   "risk": {
+    "text": "有人还在挨饿",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 6.0,
+     "to": "village"
+    },
+    "why": "义仓要留着过冬"
+   }
+  },
+  "zhang_erniu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活攒钱，好还钱家的贷",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱还债翻房"
+   },
+   "risk": {
+    "text": "大旱收成没准",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "家里米还够吃几旬"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常磨豆腐卖钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱供儿子读书"
+   },
+   "risk": {
+    "text": "豆价可能涨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "米还够吃"
+   }
+  }
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "turn": 627,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "曹婶给了米，赶紧干活挣点",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒几个铜板"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "周姐家也紧"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有了米，抓紧干活挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "帮娘撑家"
+   },
+   "risk": {
+    "text": "读书耽搁",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚受过帮"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有了曹婶的米，接着进山打猎",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱还人情、养家"
+   },
+   "risk": {
+    "text": "进山遇上野兽",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "米价涨了，钱也少"
+   }
+  },
+  "n011": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里刚缓过来，多干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里吃得饱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.5
+    },
+    "why": "自家也紧"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米价涨了买不起，多在茶棚干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱养家"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "家里米够一旬多"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米够两旬，多做豆腐卖钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱供儿子"
+   },
+   "risk": {
+    "text": "豆价也会涨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "米价涨了，手里没钱"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "磨坊照常卖粮，价钱公道些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊撑住，抢回生意"
+   },
+   "risk": {
+    "text": "钱家压价",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "囤粮坏良心，也和我的规矩不合"
+   }
+  },
+  "n022": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有几斗米，多下地干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒钱不欠债"
+   },
+   "risk": {
+    "text": "多雨误农活",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "米价涨了，先不买"
+   }
+  }
+ }
+}

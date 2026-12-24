@@ -1,0 +1,180 @@
+{
+ "turn": 245,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "repay",
+   "args": {
+    "debt": 27,
+    "amount": 129
+   },
+   "evidence": [],
+   "reason": "这笔已过期，先还清",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "免得钱家上门"
+   },
+   "risk": {
+    "text": "手头又紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "过期债拖不得"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣活计，凑钱还下一笔",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "下旬能还上"
+   },
+   "risk": {
+    "text": "慢",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 26,
+     "amount": 20
+    },
+    "why": "钱让娘拿去还过期的了"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照看粮行，等王家还账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "赚钱"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 27
+    },
+    "why": "刚宽限过，王家也在还"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照看祠堂族务",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "族里太平"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "眼下没听说谁家断炊"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "进山打猎",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "换钱养家"
+   },
+   "risk": {
+    "text": "山里有风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "ma_laoshuan",
+     "money": 100,
+     "food": 0
+    },
+    "why": "师傅还过得去"
+   }
+  },
+  "feng_si": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "挑担子走村串户卖货",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱"
+   },
+   "risk": {
+    "text": "山口封了货少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "粮还够吃一阵"
+   }
+  },
+  "song_huaijin": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4
+   },
+   "evidence": [],
+   "reason": "有了束脩，趁米价平多备些过冬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "冬天不断粮"
+   },
+   "risk": {
+    "text": "钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "前阵子断粮挨饿怕了"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "做些活计",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shanmiao"
+    },
+    "why": "不急"
+   }
+  }
+ }
+}

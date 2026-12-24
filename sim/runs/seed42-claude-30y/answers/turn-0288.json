@@ -1,0 +1,194 @@
+{
+ "turn": 288,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "又闹旱，多绣花挣钱备荒",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱买米"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cunkou"
+    },
+    "why": "没正事"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚买了米，接着挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "春荒有钱买米"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "手里钱不多"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "仓里还有三百多斗，照常卖粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "进钱"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "陈米放久了怕霉"
+   }
+  },
+  "lin_qing": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "严郎中病了，去求二牛",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨点米"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "yan_jimin",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "严郎中自己病着"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "曹老板娘待我好，再去求",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "吃上一口"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "刚求过小莲姐"
+   }
+  },
+  "n014": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，赶紧干活挣米钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "买米养家"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "刚求过曹桂枝"
+   }
+  },
+  "song_huaijin": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.3
+   },
+   "evidence": [],
+   "reason": "家里断粮，拿现钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃上饭"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "sun_xiaoman",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "手里有钱不必求人"
+   }
+  },
+  "yan_jimin": {
+   "action": "give",
+   "args": {
+    "target": "lin_qing",
+    "money": 70,
+    "food": 1
+   },
+   "evidence": [],
+   "reason": "林青一家又断粮病倒，送点米钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "她家熬过这旬"
+   },
+   "risk": {
+    "text": "自己存粮少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "treat",
+    "args": {
+     "target": "lin_qing"
+    },
+    "why": "她是饿病的，先得有饭吃"
+   }
+  }
+ }
+}

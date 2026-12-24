@@ -1,0 +1,184 @@
+{
+ "turn": 35,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.3
+   },
+   "evidence": [],
+   "reason": "米只剩一旬多，钱全换成米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人别断粮"
+   },
+   "risk": {
+    "text": "债还不上",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 1,
+     "amount": 80
+    },
+    "why": "先顾肚子"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣活计换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮家里撑过年关"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "玉娘已帮了太多"
+   }
+  },
+  "wang_dayou": {
+   "action": "borrow",
+   "args": {
+    "lender": "zhang_erniu",
+    "amount": 300
+   },
+   "evidence": [],
+   "reason": "春贷今天到期，向二牛借点先还上",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "免得被钱家逼债"
+   },
+   "risk": {
+    "text": "又欠二牛的",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "一旬挣不够"
+   }
+  },
+  "tao_yiqing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年关照常打理庙里",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "香火不断"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "存粮够吃"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "王家今天到期，先看他能还多少",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把余下的钱收回来"
+   },
+   "risk": {
+    "text": "再拖利钱难收",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 1
+    },
+    "why": "还没过期就逼落人话柄"
+   }
+  },
+  "hu_delu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年关把义仓账理清",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "账面干净，不怕查"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5.0,
+     "to": "village"
+    },
+    "why": "眼下没人断粮"
+   }
+  },
+  "qian_yuniang": {
+   "action": "give",
+   "args": {
+    "target": "wang_qiaoer",
+    "money": 0,
+    "food": 1.0
+   },
+   "evidence": [],
+   "reason": "巧儿家米快吃完，偷偷送一斗过年",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "好友家过个年"
+   },
+   "risk": {
+    "text": "父亲知道要说",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "见不得她家挨饿"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4.0
+   },
+   "evidence": [],
+   "reason": "家里米只够两旬，趁便宜买些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人过年有米"
+   },
+   "risk": {
+    "text": "花钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米快没了"
+   }
+  }
+ }
+}

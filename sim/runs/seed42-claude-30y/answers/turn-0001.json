@@ -1,0 +1,173 @@
+{
+ "turn": 1,
+ "model": "claude",
+ "answers": {
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多打些猎多干活，攒彩礼",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些钱攒彩礼"
+   },
+   "risk": {
+    "text": "进山怕遇野兽",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "存粮还够几旬，先挣钱"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 0.5
+   },
+   "evidence": [],
+   "reason": "狗剩没家，见不得他挨饿",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "狗剩能吃上饭"
+   },
+   "risk": {
+    "text": "家里少点存粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "茶棚的活照常干，先顾孩子"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "在茶棚多讲几场古换饭钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣些钱"
+   },
+   "risk": {
+    "text": "讲多了怕露馅",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "上香花钱，眼下不急"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣些活计，偷偷攒钱出山",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒出山的盘缠"
+   },
+   "risk": {
+    "text": "家里粮不多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "钱太少，先挣钱"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "磨坊多做生意，撑住门面",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣钱稳住磨坊"
+   },
+   "risk": {
+    "text": "钱家压价",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "粮价平稳，没必要压着"
+   }
+  },
+  "yan_jimin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "村里没人病，多做些活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多攒些钱备药"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "眼下没病没灾，不必花钱"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年初求稳，照常理事",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里多些进项"
+   },
+   "risk": {
+    "text": "旧账隐患",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "眼下米价不高，无人挨饿"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多说媒接生，攒钱还钱家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱还债"
+   },
+   "risk": {
+    "text": "离到期还早，攒得慢",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 3,
+     "amount": 300
+    },
+    "why": "手头只有六百多，留点应急"
+   }
+  }
+ }
+}

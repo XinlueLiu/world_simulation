@@ -1,0 +1,194 @@
+{
+ "turn": 375,
+ "model": "claude",
+ "answers": {
+  "n018": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有了三斗粮，撑着身子多少干点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几个钱"
+   },
+   "risk": {
+    "text": "病着干不了多少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "niu_dali",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "家里眼下有粮，不好再求人"
+   }
+  },
+  "lin_qing": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿病了家里分文没有，求二牛",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家缓口气"
+   },
+   "risk": {
+    "text": "人情欠多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "一文钱都没有"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "饿病了，求曹婶救一口",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "活下去"
+   },
+   "risk": {
+    "text": "老麻烦曹婶",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "n014": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "林青病着，家里断粮，求曹婶",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子有口吃"
+   },
+   "risk": {
+    "text": "人情欠多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米价涨了，干活也买不起"
+   }
+  },
+  "song_huaijin": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_xiaoman",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "病饿三旬，再求学生接济",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家活命"
+   },
+   "risk": {
+    "text": "脸面难看",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着教不了"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有三斗粮，赶紧做豆腐挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点钱"
+   },
+   "risk": {
+    "text": "米价涨，豆腐难卖",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "粮刚够吃，不能卖"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有粮了，多干活挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "给家里挣钱"
+   },
+   "risk": {
+    "text": "耽误读书",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "曹家说交情不够"
+   }
+  },
+  "n006": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里一粒米没有，男人又病，求曹嫂子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子们有口吃"
+   },
+   "risk": {
+    "text": "人情难还",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "liu_chunni",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "春妮家也难"
+   }
+  }
+ }
+}

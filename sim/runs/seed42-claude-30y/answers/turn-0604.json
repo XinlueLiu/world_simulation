@@ -1,0 +1,180 @@
+{
+ "turn": 604,
+ "model": "claude",
+ "answers": {
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "磨坊秋后正忙，好好做买卖",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊撑下去，不被钱家挤垮"
+   },
+   "risk": {
+    "text": "钱家压价",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 1.0
+    },
+    "why": "刚给过狗剩一斗半"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "手里还有米，能干就干",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点过冬的"
+   },
+   "risk": {
+    "text": "挣不到几个钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "米还够吃一阵"
+   }
+  },
+  "n012": {
+   "action": "buy_food",
+   "args": {
+    "qty": 8.0
+   },
+   "evidence": [],
+   "reason": "米价便宜，给一家八口存过冬粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "冬天不挨饿"
+   },
+   "risk": {
+    "text": "花掉一些盖房的钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "入冬米价会涨"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "山口封了，安心打理家事",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里安稳"
+   },
+   "risk": {
+    "text": "心里憋闷",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "li_shitou",
+     "money": 0,
+     "food": 2.0
+    },
+    "why": "石头已经还过米了"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮够，多绣活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒出山的钱"
+   },
+   "risk": {
+    "text": "累眼睛",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "家里存粮够吃"
+   }
+  },
+  "n010": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮够，安心操持家务",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家平安"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "家里存粮很多"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "去茶棚讲古挣饭钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点名声和钱"
+   },
+   "risk": {
+    "text": "没人听",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "家里粮还够"
+   }
+  },
+  "feng_si": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "山口封了，在村里卖货",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱开铺子"
+   },
+   "risk": {
+    "text": "货卖不动",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3.0
+    },
+    "why": "家里粮还够吃"
+   }
+  }
+ }
+}

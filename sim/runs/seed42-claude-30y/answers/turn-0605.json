@@ -1,0 +1,180 @@
+{
+ "turn": 605,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "米只够这一旬，小莲姐家有粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "冬天前多一口粮"
+   },
+   "risk": {
+    "text": "她家人口多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活挣不来钱"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "仓满了，守好粮行照常做买卖",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "被人说闲话",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "仓里陈米怕霉，该卖还得卖"
+   }
+  },
+  "n009": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "米价便宜，给爹娘多存点粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "冬天爹娘不挨饿"
+   },
+   "risk": {
+    "text": "花掉一些钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "入冬米价会涨"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "give",
+   "args": {
+    "target": "li_shitou",
+    "money": 300,
+    "food": 0
+   },
+   "evidence": [],
+   "reason": "徒弟一家夏天挨饿，我手里有钱帮他一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "徒弟一家过冬不愁"
+   },
+   "risk": {
+    "text": "自己钱少一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "腿脚不便，钱放着也是放着"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "入冬前多打铁挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱换新炉"
+   },
+   "risk": {
+    "text": "炭价",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3.0
+    },
+    "why": "老婆刚买过粮"
+   }
+  },
+  "n011": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "帮家里多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里过冬有余"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "家里粮够"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "茶棚多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱过冬"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 1.0
+    },
+    "why": "家里人口多要省着"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "山口封着，安心过冬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里安稳"
+   },
+   "risk": {
+    "text": "心闷",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "li_shitou",
+     "money": 0,
+     "food": 2.0
+    },
+    "why": "石头家现在有粮"
+   }
+  }
+ }
+}

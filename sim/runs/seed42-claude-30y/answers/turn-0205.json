@@ -1,0 +1,174 @@
+{
+ "turn": 205,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "sell_food",
+   "args": {
+    "qty": 12
+   },
+   "evidence": [],
+   "reason": "收了粮，卖十二斗凑钱还钱家到期的债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "下旬能把两笔债还上"
+   },
+   "risk": {
+    "text": "卖掉一些口粮，冬天要省着吃",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活凑不够五百多文"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "收成到了，接绣活多挣些钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "贴补家里还债，也攒一点"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 5
+    },
+    "why": "娘在管卖粮的事"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收后照常打理",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 10
+    },
+    "why": "不缺钱，留粮稳当"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收了，照看田里和族务",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "无事"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "去帮人秋收跑腿挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点钱过冬"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "小莲姐刚送过米"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "travel",
+   "args": {
+    "place": "shankou"
+   },
+   "evidence": [],
+   "reason": "秋收完闲些，去山口看看外头的路",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "离山外近一点，看看"
+   },
+   "risk": {
+    "text": "父亲知道了要说",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "心里总惦记山外"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 1
+   },
+   "evidence": [],
+   "reason": "狗剩常挨饿，家里有新粮，送他一斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "玩伴少挨饿"
+   },
+   "risk": {
+    "text": "家里少一斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "豆腐坊娘一个人忙得过来"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收进粮，粮行照常打理",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "秋后粮多，收着也涨不了"
+   }
+  }
+ }
+}

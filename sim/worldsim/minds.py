@@ -10,6 +10,8 @@ import json
 from . import cal
 from .actions import ACTIONS
 from .db import jdump
+from . import psyche
+from .nature import mind
 from .state import World
 
 SYSTEM_PROMPT = """你在为一个与世隔绝的小山村里的一个人做本旬（十天）的决定。
@@ -22,7 +24,9 @@ SYSTEM_PROMPT = """你在为一个与世隔绝的小山村里的一个人做本�
 规则：负担不起、到不了、或基于他不知道的事的行动会被驳回。
 敌对行动（逼债、散布伤人的消息、揭人秘密、囤粮、摊派）还必须：服务于他自己的心愿；风险引用他确实知道的消息；
 替代方案是一个他负担得起、到得了、不伤人的行动；符合他的性格或过往行为。
-【底色】写的是这个人的往事、脾气、看重什么和亲故，决定要合乎这个人的底色。"""
+【底色】写的是这个人的往事、脾气、看重什么和亲故，决定要合乎这个人的底色。
+【算账和性子】说这个人算账清不清楚、做事理不理性：算账糊涂的人看到的数是大概的，也会弄错先后；
+不太理性的人有时凭一时性子做事。【劲头】高的时候更容易做出平时不做的事。照着这个人的样子做决定，不必替他算到最优。"""
 
 
 # ---- who decides this turn --------------------------------------------------------------------
@@ -105,6 +109,12 @@ def observation(w: World, pid: str) -> dict:
     recent = w.con.execute(
         "SELECT summary FROM events WHERE turn >= ? AND (important = 1 OR kind = 'refused') AND actors LIKE ?"
         " ORDER BY id DESC LIMIT 5", (t - 2, f'%"{pid}"%')).fetchall()
+    news = w.con.execute(
+        "SELECT summary, actors FROM events WHERE turn >= ? AND kind IN ('death', 'marriage', 'birth', 'want_met',"
+        " 'venture', 'return', 'granary_open', 'hire', 'build') ORDER BY id DESC LIMIT 12", (t - 3,)).fetchall()
+    news = [n["summary"] for n in news
+            if f'"{pid}"' not in n["actors"] and any(w.is_person(a) and w.knows_person(pid, a)
+                                                    for a in json.loads(n["actors"] or "[]"))][:4]
     controls = [a["id"] for a in w.con.execute("SELECT id, controllers FROM accounts WHERE kind = 'household'"
                                                " AND closed = 0 ORDER BY id")
                 if pid in json.loads(a["controllers"])]
@@ -133,12 +143,52 @@ def observation(w: World, pid: str) -> dict:
         "travel_places": [pl for pl in places if pl != p["location"]
                           and (w.path_days(p["location"], pl) or 99) <= w.cfg["days_per_turn"]],
         "recent": [r["summary"] for r in recent],
+        "news": news,
+        "ledger": _ledger(w, acc["id"], t - 1),
+        "numeracy": p["numeracy"], "money_sense": mind.money_sense_text(p),
+        "plan": psyche.plan_text(w, p), "drive": mind.drive_label(p["drive"]),
         "my_recent": [{"turn": r["turn"], "action": json.loads(r["parsed"]).get("action"),
                        "fact": (json.loads(r["parsed"]).get("args") or {}).get("fact"), "status": r["status"],
                        "why": json.loads(r["reasons"])[0]["text"] if r["status"] == "rejected" else ""}
                       for r in w.con.execute("SELECT turn, parsed, status, reasons FROM decisions WHERE person = ?"
                                              " AND parsed IS NOT NULL ORDER BY id DESC LIMIT 6", (pid,))],
     }
+
+
+def _ledger(w: World, aid: str, turn: int) -> list[tuple[str, int, float]]:
+    return [(r["phase"], r["money"], round(r["food"], 1)) for r in w.con.execute(
+        "SELECT phase, money, food FROM flows WHERE turn = ? AND account = ? ORDER BY phase", (turn, aid))]
+
+
+def _ledger_text(obs: dict) -> str:
+    """Last turn's comings and goings, as clearly as this person keeps accounts."""
+    rows = [r for r in obs["ledger"] if r[1] or r[2]]
+    if not rows:
+        return ""
+    n = obs["numeracy"]
+    if n == 2:
+        parts = []
+        for phase, money, food in rows:
+            bits = ([f"{'+' if money > 0 else ''}{money}文"] if money else []) + \
+                   ([f"{'+' if food > 0 else ''}{food}斗"] if food else [])
+            parts.append(f"{phase}{'、'.join(bits)}")
+        return "【上一旬家里的进出】" + "；".join(parts) + "。"
+    money_in = sum(m for _, m, _ in rows if m > 0)
+    money_out = -sum(m for _, m, _ in rows if m < 0)
+    food_out = -sum(f for _, _, f in rows if f < 0)
+    if n == 1:
+        return (f"【上一旬家里的进出，大概】进了{_rough(money_in)}文，出了{_rough(money_out)}文，"
+                f"粮少了{_rough(food_out, dou=True)}。")
+    return "【上一旬家里的进出】说不清，只觉得" + ("钱不经花" if money_out > money_in else "手头还过得去") + "。"
+
+
+def _rough(x: float, dou: bool = False) -> str:
+    if dou:
+        return "一点" if x < 1 else f"{cal.cn_num(int(x))}斗多"
+    if x < 50:
+        return "几十" if x >= 10 else "几"
+    step = 100 if x < 2000 else 1000
+    return f"{cal.cn_num(int(x // step * step))}多"
 
 
 PLACE_NAMES = {}
@@ -161,6 +211,13 @@ def system_prompt() -> str:
     return SYSTEM_PROMPT + "\n\n可选行动（标【敌对】的在用来伤人时算敌对行动）：\n" + action_list()
 
 
+def _amount(obs: dict, x, dou: bool = False) -> str:
+    """Exact for careful people; for the muddled, only roughly."""
+    if obs["numeracy"] >= 1 or x == 0:
+        return f"{x}斗" if dou else f"{x}文"
+    return f"大约{_rough(x, dou=True)}" if dou else f"大约{_rough(x)}文"
+
+
 def _feels(trust: int) -> str:
     """How someone seems to treat you, as anyone in a small village can tell."""
     return "待你亲厚" if trust >= 40 else "待你还好" if trust >= 10 else "待你一般" if trust > -10 else "待你冷淡"
@@ -180,7 +237,9 @@ def render_text(w: World, obs: dict) -> str:
              f"心愿：{you['want']['text']}（类别 {you['want']['category']}）。恐惧：{you['fear']['text']}。"
              f"秘密：{you['secret'] or '无'}。",
              _background_line(w, you["id"]),
-             f"【家里】{hh['name']}（{hh['id']}）：存粮{hh['food']}斗，现钱{hh['money']}文，全家每旬吃{hh['need_per_turn']}斗，"
+             f"【算账和性子】{obs['money_sense']}。【眼下打算】{obs['plan']}。【劲头】{obs['drive']}。",
+             f"【家里】{hh['name']}（{hh['id']}）：存粮{_amount(obs, hh['food'], True)}，现钱{_amount(obs, hh['money'])}，"
+             f"全家每旬吃{hh['need_per_turn']}斗，"
              f"田{hh['land_mu']}亩。家人：{'、'.join(hh['members'])}。" + ("家里卖粮。" if hh["seller"] else "")]
     for c in obs["also_controls"]:
         lines.append(f"你还管着{c['name']}（{c['id']}）：存粮{c['food']}斗，现钱{c['money']}文。")
@@ -192,14 +251,17 @@ def render_text(w: World, obs: dict) -> str:
             who = f"你家欠{d['other']}" if d["role"] == "欠债" else f"{d['other']}欠你家"
             state = "已过期" if d["status"] == "overdue" else f"还有{d['due_in_turns']}旬到期"
             lines.append(f"- 债务编号 {d['id']}：{who}{d['balance']}文，{d['due']}到期（{state}）")
+    ledger = _ledger_text(obs)
+    if ledger:
+        lines.append(ledger)
     lines = [x for x in lines if x]
     lines.append("【认识的人】编号 名字 年龄 职业 关系 你对他的信任 他待你如何 在哪")
-    for k in obs["people_you_know"][:14]:
+    for k in obs["people_you_know"][:10]:
         extra = ("，有配偶" if k["married"] else "，单身") + ("，生病" if k["sick"] else "")
         lines.append(f"- {k['id']} {k['name']} {k['age']}岁 {k['job']} {k['relation'] or '相识'} 信任{k['trust']} {k['feels']} "
                      f"在{w.name(k['where'])}{extra}")
     lines.append("【你知道的消息】编号：内容")
-    for f in obs["facts"][:16]:
+    for f in obs["facts"][:10]:
         harm = f"（对{w.name(f['harmful_to'])}不利）" if f["harmful_to"] else ""
         lines.append(f"- {f['id']}：{f['text']}{harm}")
     lines.append(f"【这一旬能去办事的地方】{'、'.join(w.name(p) + '(' + p + ')' for p in obs['errand_places'])}")
@@ -207,10 +269,14 @@ def render_text(w: World, obs: dict) -> str:
         lines.append(f"【一旬内能走到的地方】{'、'.join(w.name(p) + '(' + p + ')' for p in obs['travel_places'])}")
     if obs["recent"]:
         lines.append("【最近和你有关的事】" + "；".join(obs["recent"][:4]))
+    if obs.get("news"):
+        lines.append("【村里最近的大事】" + "；".join(obs["news"]))
     if obs["my_recent"]:
         lines.append("【你最近的决定】" + "；".join(
             f"{cal.label(r['turn'], False)} {r['action']}{'（被拦下：' + r['why'] + '）' if r['status'] == 'rejected' else ''}"
             for r in obs["my_recent"][:4]))
+    if obs.get("fork") and obs["fork"] != "每个人都问模型":
+        lines.append(f"【这一旬要拿主意的事】{obs['fork']}")
     return "\n".join(lines)
 
 
@@ -344,18 +410,41 @@ def validate(w: World, pid: str, d: dict) -> tuple[list[dict], dict]:
 
 
 def decide_all(w: World, model) -> set[str]:
-    """Ask the model for each key person, check, resolve. Returns who acted."""
+    """Pick this turn's key people. Ordinary turns are decided by code from temperament and situation;
+    real forks go to the model, all of a turn's forks in one batch. Then check and resolve in order."""
+    from . import habits
+    from .nature.decide import estimate_tokens, record_usage
     acted = set()
     te = w.turn_event()
-    pending = []
+    mode = w.cfg.get("decision_mode", "forks")
+    pending, forks = [], []
+    system = system_prompt()
     for pid, triggers in select_key_people(w):
         obs = observation(w, pid)
-        system, user, sha = build_prompt(w, obs)
-        reply = model.complete(system, user, {"turn": w.turn, "person": pid, "sha": sha, "obs": obs,
-                                              "name": w.name(pid)})
-        pending.append((pid, triggers, sha, reply))
+        p = w.person(pid)
+        why = habits.fork_reason(w, p, obs) if mode == "forks" else "每个人都问模型"
+        if why is None:
+            pending.append([pid, triggers, "code", jdump(habits.routine(w, p, obs))])
+            continue
+        obs["fork"] = why
+        _, user, sha = build_prompt(w, obs)
+        item = {"turn": w.turn, "person": pid, "sha": sha, "obs": obs, "name": w.name(pid), "fork": why,
+                "user": user}
+        forks.append(item)
+        pending.append([pid, triggers, sha, item])
+    if forks:
+        if hasattr(model, "complete_batch"):
+            replies = model.complete_batch(system, forks)
+        else:
+            replies = {it["person"]: model.complete(system, it["user"], it) for it in forks}
+        for row in pending:
+            if isinstance(row[3], dict):
+                row[3] = replies.get(row[0], "")
     if hasattr(model, "check_complete"):
         model.check_complete(w.turn)  # a file model stops here until its answers are written
+    record_usage(w, calls=1 if forks else 0, ai_decisions=len(forks), code_decisions=len(pending) - len(forks),
+                 prompt_tokens=(estimate_tokens(system) + sum(estimate_tokens(it["user"]) for it in forks)) if forks else 0,
+                 reply_tokens=sum(estimate_tokens(r[3]) for r in pending if r[2] != "code"))
     # All replies are collected against the same state, then checked and resolved in order.
     for pid, triggers, sha, reply in pending:
         parsed, err = parse_reply(reply)
@@ -381,6 +470,8 @@ def decide_all(w: World, model) -> set[str]:
             f = w.fact(fid)
             if f and f["source_event"]:
                 causes.append(f["source_event"])
+        w.phase = ACTIONS[parsed["action"]].label
         ACTIONS[parsed["action"]].resolve(w, pid, parsed.get("args", {}), did, causes)
+        w.phase = "其他"
         acted.add(pid)
     return acted

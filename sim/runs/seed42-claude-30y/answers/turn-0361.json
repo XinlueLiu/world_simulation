@@ -1,0 +1,178 @@
+{
+ "turn": 361,
+ "model": "claude",
+ "answers": {
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里还有两斗米，先进山采药换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣些钱，盼着碰上灵药"
+   },
+   "risk": {
+    "text": "山里少雨，药不好采",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "老求人不是我的性子"
+   }
+  },
+  "n014": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.2
+   },
+   "evidence": [],
+   "reason": "米价不算高，先买些存着防断粮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里多一斗多米"
+   },
+   "risk": {
+    "text": "钱花光了手头空",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "存粮太少，怕下旬就断"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "一粒米没有，找小莲姐讨口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "这旬不挨饿"
+   },
+   "risk": {
+    "text": "总求人怕人嫌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "空着肚子干不动活"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮不够，多帮娘干活挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "给家里添点进项"
+   },
+   "risk": {
+    "text": "耽误偷听讲课",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cunkou"
+    },
+    "why": "家里紧，不能闲逛"
+   }
+  },
+  "n018": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.3
+   },
+   "evidence": [],
+   "reason": "存粮不够一旬吃，买些米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人这旬吃得上"
+   },
+   "risk": {
+    "text": "钱几乎花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先保住口粮要紧"
+   }
+  },
+  "zhang_erniu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开春了，把田拾掇好盼多收",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多收一季好盖房"
+   },
+   "risk": {
+    "text": "少雨怕旱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 10
+    },
+    "why": "粮价不高，卖了不划算"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多做豆腐卖，攒钱给儿子念书",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣几十文"
+   },
+   "risk": {
+    "text": "豆价涨就白忙",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.3
+    },
+    "why": "立本已去买米"
+   }
+  },
+  "n006": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.4
+   },
+   "evidence": [],
+   "reason": "米不够一家吃，先买些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子们不饿着"
+   },
+   "risk": {
+    "text": "手里钱就光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "眼下缺的是粮"
+   }
+  }
+ }
+}

@@ -1,0 +1,192 @@
+{
+ "turn": 565,
+ "model": "claude",
+ "answers": {
+  "n007": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "又饿病了，掌柜一向肯帮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子别饿着"
+   },
+   "risk": {
+    "text": "丢面子",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "钱留给当家的买米"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.8
+   },
+   "evidence": [],
+   "reason": "米价落了些，赶紧用这点钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃上饭"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_shouye",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "怕东家嫌我"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "give",
+   "args": {
+    "target": "niu_dali",
+    "money": 0,
+    "food": 1.0
+   },
+   "evidence": [],
+   "reason": "家里收了粮，酒友病着，送他一斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "老友熬过荒年"
+   },
+   "risk": {
+    "text": "自家粮少一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "家里粮够吃几旬"
+   }
+  },
+  "he_xiuying": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "一家都病着，去山神庙求个平安",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子们早点好起来"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "家里新收了粮够吃"
+   }
+  },
+  "yan_jimin": {
+   "action": "treat",
+   "args": {
+    "target": "he_xiuying"
+   },
+   "evidence": [],
+   "reason": "何秀英一家病倒，我得去看看",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里少些病人"
+   },
+   "risk": {
+    "text": "自己也病着",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "看病比上香实在"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "give",
+   "args": {
+    "target": "zhang_erniu",
+    "money": 0,
+    "food": 2.5
+   },
+   "evidence": [],
+   "reason": "收了粮，先还张二牛的情",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不欠人情"
+   },
+   "risk": {
+    "text": "家里粮少一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了活"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "身子好了，去帮工挣口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "自己挣吃的"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "上旬刚求过曹婶"
+   }
+  },
+  "bai_qiuting": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 0.5
+   },
+   "evidence": [],
+   "reason": "收了些粮，听古的狗剩还饿着",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "落个好名声"
+   },
+   "risk": {
+    "text": "家里粮少一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着讲不了古"
+   }
+  }
+ }
+}

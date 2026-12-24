@@ -1,0 +1,188 @@
+{
+ "turn": 595,
+ "model": "claude",
+ "answers": {
+  "li_shitou": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "家里断粮，曹桂枝向来待我亲厚",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人先有口饭吃"
+   },
+   "risk": {
+    "text": "又欠一份人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "钱只够买一斗，留给小莲去买"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "家里断粮，先买一斗米下锅",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子们这旬不挨饿"
+   },
+   "risk": {
+    "text": "钱花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "活钱来得慢，眼下要吃饭"
+   }
+  },
+  "n011": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里断粮，多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮家里挣口粮钱"
+   },
+   "risk": {
+    "text": "累一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "li_shitou",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "爹自己也没粮"
+   }
+  },
+  "he_xiuying": {
+   "action": "ask_help",
+   "args": {
+    "target": "niu_dali",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "断粮挨饿，只好厚着脸皮求邻铺",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子们有口饭吃"
+   },
+   "risk": {
+    "text": "欠人情心里不安",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "十七文买不起半斗"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里断粮，曹婶待我好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "娘和妹妹们能吃上饭"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活来钱慢，眼下饿着"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "曹婶刚帮过，自己也得挣点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点钱粮"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过人，不好老开口"
+   }
+  },
+  "n004": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.3
+   },
+   "evidence": [],
+   "reason": "家里粮快吃完，趁米价不高买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "全家这旬够吃"
+   },
+   "risk": {
+    "text": "钱花得差不多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮不够吃了，先买米"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣些活计挣钱，也偷偷攒着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里多份进项，攒出山的钱"
+   },
+   "risk": {
+    "text": "累眼睛",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "恒心已经去买米了"
+   }
+  }
+ }
+}

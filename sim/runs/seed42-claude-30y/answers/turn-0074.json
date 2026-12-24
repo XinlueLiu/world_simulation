@@ -1,0 +1,183 @@
+{
+ "turn": 74,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里只剩两斗多米，又遇大旱，只能求二牛",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "借到两斗米度日"
+   },
+   "risk": {
+    "text": "又欠二牛人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活挣的钱赶不上吃"
+   }
+  },
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "money",
+    "qty": 150
+   },
+   "evidence": [],
+   "reason": "只剩十文钱，求玉娘帮一把买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "能买两斗米"
+   },
+   "risk": {
+    "text": "玉娘也要看她爹脸色",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "十文钱连半斗都买不起"
+   }
+  },
+  "qian_shouye": {
+   "action": "hoard",
+   "args": {},
+   "evidence": [
+    "E016"
+   ],
+   "reason": "天大旱，米价要涨，仓里的粮先收着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋后粮价高，仓满钱多"
+   },
+   "risk": {
+    "text": "村里人骂为富不仁",
+    "facts": [
+     "E016",
+     "R5"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "照常卖粮赚得少"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里断钱了，多绣几件换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱补家用也攒一点"
+   },
+   "risk": {
+    "text": "眼睛累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "家里正难，走不开"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "一个人过日子，照常做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "孤单",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 5
+    },
+    "why": "家里存粮还够吃很久"
+   }
+  },
+  "feng_si": {
+   "action": "buy_food",
+   "args": {
+    "qty": 8
+   },
+   "evidence": [],
+   "reason": "大旱米价要涨，趁现在六十一文多囤些口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "省下以后的高价米钱，好攒钱开铺"
+   },
+   "risk": {
+    "text": "买早了占钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先把口粮备上再说"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 15
+   },
+   "evidence": [],
+   "reason": "家里米只够一旬，又大旱，赶紧买够吃的",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱"
+   },
+   "risk": {
+    "text": "花掉近千文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米不够吃，先买米"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "男人买米了，我在家多做些活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多攒点钱"
+   },
+   "risk": {
+    "text": "累些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 5
+    },
+    "why": "当家的已经去买了"
+   }
+  }
+ }
+}

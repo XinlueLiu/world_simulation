@@ -1,0 +1,177 @@
+{
+ "turn": 147,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "断粮挨饿了，只能求小莲姐",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "先吃上饭"
+   },
+   "risk": {
+    "text": "怕总麻烦她",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "上旬干活也没挣到饭钱"
+   }
+  },
+  "n012": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "铁生病了，去山神庙上香求平安",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "求丈夫早点好起来"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "人病着，心里不踏实"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "身上不爽利，还是守着铺子做点轻活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多攒些换炉的钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "小病，不必破费"
+   }
+  },
+  "zhang_erniu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开春前把田里的活拾掇好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多收一季"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "liu_chunni",
+     "money": 0,
+     "food": 2
+    },
+    "why": "上旬刚送过米"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "手里没钱，绣活做活都得多干",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱买米"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "zhang_erniu",
+     "amount": 200
+    },
+    "why": "刚受了他三斗米，不好再开口"
+   }
+  },
+  "zhou_wenyuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常招呼茶客",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "茶棚有人来坐"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 1
+    },
+    "why": "上旬刚给过他米"
+   }
+  },
+  "yan_jimin": {
+   "action": "treat",
+   "args": {
+    "target": "chen_tiesheng"
+   },
+   "evidence": [],
+   "reason": "铁匠病了，去给他看看",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "病早治好，不传开"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "有病人要紧，坐诊可以缓一缓"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 6
+   },
+   "evidence": [],
+   "reason": "家里米只够两旬，趁米价不高买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人不断粮"
+   },
+   "risk": {
+    "text": "手里钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先保住口粮"
+   }
+  }
+ }
+}

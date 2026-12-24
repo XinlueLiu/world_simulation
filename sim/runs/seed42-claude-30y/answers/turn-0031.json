@@ -1,0 +1,187 @@
+{
+ "turn": 31,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "债过期了，多干活挣钱补上",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱还上余下的债"
+   },
+   "risk": {
+    "text": "冬天活少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 1,
+     "amount": 160
+    },
+    "why": "钱要先买冬粮"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣些活挣钱帮家里",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮家里补上欠债"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "刚求过玉娘"
+   }
+  },
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.5
+   },
+   "evidence": [],
+   "reason": "米价便宜，先买冬粮，存粮只够三旬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人冬天有饭吃"
+   },
+   "risk": {
+    "text": "债又要拖",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 1,
+     "amount": 160
+    },
+    "why": "先顾肚子"
+   }
+  },
+  "qian_yuniang": {
+   "action": "extend_debt",
+   "args": {
+    "debt": 1,
+    "turns": 4
+   },
+   "evidence": [],
+   "reason": "巧儿家已还了大半，再宽限几旬",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "好友家安心过冬"
+   },
+   "risk": {
+    "text": "父亲会不高兴",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "wang_qiaoer",
+     "money": 100,
+     "food": 0
+    },
+    "why": "宽限更顶用"
+   }
+  },
+  "hu_delu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "义仓收完粮，把账理好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "账面好看，不怕查"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5.0,
+     "to": "village"
+    },
+    "why": "刚收了粮，不必放"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "王家已还了七成多，再等等看",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把余下的钱收回来"
+   },
+   "risk": {
+    "text": "拖久了利钱难收",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 1
+    },
+    "why": "逼得太紧落个为富不仁"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "入冬前多打些猎物换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱帮徒弟成家"
+   },
+   "risk": {
+    "text": "腿伤冬天发作",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "存粮够吃"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "米价跌到六十多文，买几斗存着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "冬天不愁吃，省下钱供儿子"
+   },
+   "risk": {
+    "text": "手头少了些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "便宜时该买"
+   }
+  }
+ }
+}

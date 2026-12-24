@@ -1,0 +1,180 @@
+{
+ "turn": 3,
+ "model": "claude",
+ "answers": {
+  "zhou_xiaolian": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 0.5
+   },
+   "evidence": [],
+   "reason": "狗剩又来要吃的，不忍心",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "狗剩不挨饿"
+   },
+   "risk": {
+    "text": "家里存粮少点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "上旬已多干了活"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常理事，祠堂诸事求稳",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里多些进项"
+   },
+   "risk": {
+    "text": "旧账隐患",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "米价便宜，无人挨饿"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮已备下，接着挣彩礼钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒彩礼"
+   },
+   "risk": {
+    "text": "进山怕野兽",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "存粮够六旬了"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常卖粮放贷记账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多赚银钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "米价在跌，囤了不划算"
+   }
+  },
+  "yan_jimin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "村里没病人，多攒些药钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "备下药钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "没病没灾不必花钱"
+   }
+  },
+  "tao_yiqing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [
+    "R6"
+   ],
+   "reason": "庙里快断炊，趁米价低买些米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "徒弟有饭吃"
+   },
+   "risk": {
+    "text": "香火钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "wu_popo",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "不愿给老人家添负担"
+   }
+  },
+  "niu_dali": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多卖肉，攒钱买好猪崽",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱买猪崽"
+   },
+   "risk": {
+    "text": "肉价跌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "存粮还够九旬"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "手里只剩七十文，多做活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣点钱贴补家用"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "粮要留着吃饱"
+   }
+  }
+ }
+}

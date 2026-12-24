@@ -1,0 +1,197 @@
+{
+ "turn": 271,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里没粮没钱，先多干活挣口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "二牛家也不宽裕，先靠自己"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里断粮，先绣花挣钱帮娘",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱贴补家里"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "家里这样，走不开"
+   }
+  },
+  "n014": {
+   "action": "borrow",
+   "args": {
+    "lender": "qian_shouye",
+    "amount": 140
+   },
+   "evidence": [],
+   "reason": "饿病了做不了工，只能借钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "先买米活命"
+   },
+   "risk": {
+    "text": "欠下钱家的债",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "曹桂枝刚拒过，交情不够"
+   }
+  },
+  "lin_qing": {
+   "action": "ask_help",
+   "args": {
+    "target": "yan_jimin",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "严郎中待我亲厚，再求他一回",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口米吃"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不动"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "bai_qiuting",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "白先生待我还好，求口饭吃",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "能吃上一顿"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "小莲姐刚说家里不宽裕"
+   }
+  },
+  "song_huaijin": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_xiaoman",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "学生小满肯帮，再托他一回",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "全家有口粮"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着教不了书"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "王家穷得精光，逼也逼不出，先管好仓里",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "照看粮仓生意"
+   },
+   "risk": {
+    "text": "王家的账一时收不回",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 26
+    },
+    "why": "王家男人刚饿死，逼债落骂名"
+   }
+  },
+  "n006": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "曹嫂子肯帮，先借口粮度日",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子有口吃的"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "liu_chunni",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刘家也断粮了"
+   }
+  }
+ }
+}

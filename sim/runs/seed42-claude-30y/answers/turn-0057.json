@@ -1,0 +1,183 @@
+{
+ "turn": 57,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里刚得了米，赶紧多绣几件换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣点钱贴补家用"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过玉娘，不好再开口"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "大旱更要守着田，多下力气",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住收成好还债"
+   },
+   "risk": {
+    "text": "旱情难收",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "欠二牛的还没还上"
+   }
+  },
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "米只够一旬，玉娘心善再求一回",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱"
+   },
+   "risk": {
+    "text": "人情越欠越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣的钱买不够米"
+   }
+  },
+  "qian_yuniang": {
+   "action": "give",
+   "args": {
+    "target": "wang_qiaoer",
+    "money": 0,
+    "food": 1
+   },
+   "evidence": [],
+   "reason": "巧儿家断粮，再送些米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮得上好姐妹"
+   },
+   "risk": {
+    "text": "被父亲知道要说",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "见不得巧儿家挨饿"
+   }
+  },
+  "zhang_erniu": {
+   "action": "extend_debt",
+   "args": {
+    "debt": 10,
+    "turns": 6
+   },
+   "evidence": [],
+   "reason": "大有家拿不出钱，宽限到秋收后",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "保住老邻田的交情"
+   },
+   "risk": {
+    "text": "钱晚些回来",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 10
+    },
+    "why": "大有家已断粮，逼也逼不出"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病着也得照看粮行",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意不乱"
+   },
+   "risk": {
+    "text": "病拖着",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕全村骂为富不仁"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒点家底"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "存粮够吃"
+   }
+  },
+  "yan_jimin": {
+   "action": "treat",
+   "args": {
+    "target": "qian_shouye"
+   },
+   "evidence": [],
+   "reason": "钱掌柜病了，上门去看",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里少一个病人"
+   },
+   "risk": {
+    "text": "病情难料",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "治病要紧"
+   }
+  }
+ }
+}

@@ -31,10 +31,18 @@ class RunTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp = Path(tempfile.mkdtemp(prefix="worldsim-test-"))
-        cls.a = engine.run(WORLD, cls.tmp / "a", seed=7, years=1, model_kind="fake", quiet=True)
-        cls.b = engine.run(WORLD, cls.tmp / "b", seed=7, years=1, model_kind="fake", quiet=True)
-        cls.c = engine.run(WORLD, cls.tmp / "c", seed=7, years=1, model_kind="replay",
+        # Every key person goes to the (fake) model here, so the interceptors see plenty of replies.
+        allw = cls.tmp / "world-all"
+        shutil.copytree(WORLD, allw)
+        cfg = json.loads((allw / "config.json").read_text(encoding="utf-8"))
+        cfg["decision_mode"] = "all"
+        (allw / "config.json").write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
+        cls.allw = allw
+        cls.a = engine.run(allw, cls.tmp / "a", seed=7, years=1, model_kind="fake", quiet=True)
+        cls.b = engine.run(allw, cls.tmp / "b", seed=7, years=1, model_kind="fake", quiet=True)
+        cls.c = engine.run(allw, cls.tmp / "c", seed=7, years=1, model_kind="replay",
                            replies_from=str(cls.tmp / "a" / "replies.jsonl"), quiet=True)
+        cls.forks = engine.run(WORLD, cls.tmp / "forks", seed=7, years=1, model_kind="fake", quiet=True)
         cls.life = engine.run(WORLD, cls.tmp / "life", seed=11, years=5, model_kind="none", quiet=True)
         cls.db = cls.tmp / "a" / "world.db"
 
@@ -61,12 +69,25 @@ class RunTests(unittest.TestCase):
         bad = self.tmp / "bad.jsonl"
         bad.write_text("\n".join([json.dumps(first, ensure_ascii=False)] + lines[1:]) + "\n", encoding="utf-8")
         with self.assertRaises(HistoryDiverged):
-            engine.run(WORLD, self.tmp / "e", seed=7, years=1, model_kind="replay", replies_from=str(bad), quiet=True)
+            engine.run(self.allw, self.tmp / "e", seed=7, years=1, model_kind="replay", replies_from=str(bad), quiet=True)
 
     def test_every_model_reply_is_saved(self):
         replies = (self.tmp / "a" / "replies.jsonl").read_text(encoding="utf-8").splitlines()
         self.assertEqual(len(replies), self.a["decisions"])
         self.assertGreater(len(replies), 0)
+
+    def test_only_forks_go_to_the_model_and_usage_is_counted(self):
+        u = self.forks["ai_usage"]
+        replies = (self.tmp / "forks" / "replies.jsonl").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(replies), u["ai_decisions"])
+        self.assertGreater(u["code_decisions"], u["ai_decisions"])  # most days are ordinary
+        self.assertEqual(u["ai_decisions"] + u["code_decisions"], self.forks["decisions"])
+        self.assertGreater(u["est_tokens"], 0)
+        self.assertLessEqual(u["ai_calls"], 36)  # at most one batched call a turn
+        # Replaying the forks' replies gives the same history (the code-made choices are deterministic).
+        again = engine.run(WORLD, self.tmp / "forks2", seed=7, years=1, model_kind="replay",
+                           replies_from=str(self.tmp / "forks" / "replies.jsonl"), quiet=True)
+        self.assertEqual(again["digest"], self.forks["digest"])
 
     # ---- no money or food from nowhere ---------------------------------------------------------
     def test_no_account_ever_negative(self):
@@ -209,6 +230,8 @@ class InterceptorTests(unittest.TestCase):
         self.assertIn("knowledge", self.tags("wang_dayou", self.decision("work", {}, evidence=["S_tao"])))
 
     def test_cannot_name_a_stranger(self):
+        # Villagers all know each other by name; someone just arrived from outside is a stranger.
+        self.w.con.execute("UPDATE people SET origin = 'outsider' WHERE id = 'lin_qing'")
         self.assertIn("knowledge", self.tags("wang_qiaoer", self.decision("give", {"target": "lin_qing", "money": 5})))
 
     def test_cannot_reach_far_places(self):

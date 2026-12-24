@@ -1,0 +1,188 @@
+{
+ "turn": 470,
+ "model": "claude",
+ "answers": {
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了的家里还缺粮，多干活挣米钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里能买上米"
+   },
+   "risk": {
+    "text": "读书的事又要往后放",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "刚求过曹婶，不好再开口"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "又断粮了，曹婶待我亲厚",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "这旬有口饭"
+   },
+   "risk": {
+    "text": "老求人怕被嫌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "冬天挣不到饭钱"
+   }
+  },
+  "n018": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，赶紧干活挣口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "全家有饭吃"
+   },
+   "risk": {
+    "text": "身子刚好，怕累着",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "niu_dali",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "老求人不是长久办法"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，做豆腐挣钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里不断粮，攒钱供儿子"
+   },
+   "risk": {
+    "text": "身子还虚",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "niu_dali",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "不肯再欠人情"
+   }
+  },
+  "yan_jimin": {
+   "action": "give",
+   "args": {
+    "target": "he_xiuying",
+    "money": 200,
+    "food": 0
+   },
+   "evidence": [],
+   "reason": "何家刚病过又缺粮，帮一把免得再病",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "她家少挨饿，村里少闹病"
+   },
+   "risk": {
+    "text": "钱花出去回不来",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里不缺钱，先顾病人"
+   }
+  },
+  "niu_dali": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开春要买猪崽，多卖肉攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒够买好猪崽"
+   },
+   "risk": {
+    "text": "冬天肉卖得慢",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n018",
+     "money": 0,
+     "food": 1.0
+    },
+    "why": "他家刚能干活了"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮钱都紧，多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不欠债，攒点钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "米价不便宜，存粮还够一旬多"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "磨坊生意要撑住",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不被钱家挤垮"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.7
+    },
+    "why": "他自己会来求，到时再帮"
+   }
+  }
+ }
+}

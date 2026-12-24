@@ -1,0 +1,175 @@
+{
+ "turn": 40,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "borrow",
+   "args": {
+    "lender": "zhang_erniu",
+    "amount": 200
+   },
+   "evidence": [],
+   "reason": "钱家的债两旬就到，先向张二牛借点凑上",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "免得被钱家逼债"
+   },
+   "risk": {
+    "text": "欠张家更多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "两旬挣不出四百文"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "玉娘给了米，眼下多挣点钱还债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "米暂时够，钱要留着还债"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣活计，帮家里凑债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里少欠点"
+   },
+   "risk": {
+    "text": "手累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "玉娘接连帮了两回，不好再求"
+   }
+  },
+  "n002": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "当家的病了，去庙里上炷香求平安",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "求丈夫早好"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "心里不踏实，先求个安心"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病着也坐着讲几段，少挣点也好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有进项"
+   },
+   "risk": {
+    "text": "病重了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "媳妇会去上香"
+   }
+  },
+  "zhang_erniu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开春整地，准备春耕",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多收一季"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 9
+    },
+    "why": "还没到期，王家是好邻居"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "丈夫没了，只能自己撑着过日子",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子能过下去"
+   },
+   "risk": {
+    "text": "心里难受",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "sun_dehou",
+     "money": 0,
+     "food": 1
+    },
+    "why": "自己也要过日子"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照看粮行，等王家到期",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意照常"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 1
+    },
+    "why": "还没到期，答应的宽限要守"
+   }
+  }
+ }
+}

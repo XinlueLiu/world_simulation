@@ -1,0 +1,169 @@
+{
+ "turn": 65,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "repay",
+   "args": {
+    "debt": 10,
+    "amount": 4
+   },
+   "evidence": [],
+   "reason": "只剩四文，还清这笔",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "清掉一笔债"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "几文钱先了结"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "玉娘病了，自己多照看粮行",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意不乱"
+   },
+   "risk": {
+    "text": "女儿病情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕被骂为富不仁"
+   }
+  },
+  "feng_si": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "病了跑不了货，去山神庙上炷香",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "早点好起来做买卖"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着挑不动货担"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣活计攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱帮家、为出山"
+   },
+   "risk": {
+    "text": "玉娘病了挂心",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "家里只剩几十文"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天多做活计",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱过冬"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮要留着过冬"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚成亲，在家帮着料理",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里和睦"
+   },
+   "risk": {
+    "text": "出山更难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cunkou"
+    },
+    "why": "没什么事要办"
+   }
+  },
+  "n010": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚嫁进门，勤快做活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "在婆家站稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "家里粮多"
+   }
+  },
+  "zhang_erniu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬前拾掇田地",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "来年多收"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 10
+    },
+    "why": "只剩四文不值当"
+   }
+  }
+ }
+}

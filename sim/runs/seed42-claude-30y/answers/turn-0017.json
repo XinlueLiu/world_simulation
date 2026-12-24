@@ -1,0 +1,186 @@
+{
+ "turn": 17,
+ "model": "claude",
+ "answers": {
+  "tao_yiqing": {
+   "action": "work",
+   "args": {},
+   "evidence": [
+    "R6"
+   ],
+   "reason": "病好了，打理庙里香火多挣些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "庙里多些进项"
+   },
+   "risk": {
+    "text": "粮只够两旬",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.9
+    },
+    "why": "钱只够买不到一斗"
+   }
+  },
+  "huang_qi": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.1
+   },
+   "evidence": [],
+   "reason": "粮只够一旬多，先买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不挨饿"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米价在涨，先买"
+   }
+  },
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "添了娃，粮只够一旬，先买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃饱"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "刚生孩子干不动活"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "money",
+    "qty": 150
+   },
+   "evidence": [],
+   "reason": "家里添了弟弟，快断粮，求玉娘姐帮忙",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里能买米"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣花钱不够一家吃"
+   }
+  },
+  "wu_popo": {
+   "action": "ask_help",
+   "args": {
+    "target": "tao_yiqing",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "又快断粮，求道长匀半斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "撑过这一旬"
+   },
+   "risk": {
+    "text": "庙里也紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "liu_chunni",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "春妮刚生孩子，不忍开口"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "repay",
+   "args": {
+    "debt": 3,
+    "amount": 500
+   },
+   "evidence": [],
+   "reason": "手头有余钱，先还一部分钱家债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少欠些债"
+   },
+   "risk": {
+    "text": "手头紧些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "钱放着不如还债"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "添了儿子，更得下田多干",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋收还贷养家"
+   },
+   "risk": {
+    "text": "家里吃紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "zhang_erniu",
+     "amount": 200
+    },
+    "why": "不想欠债"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多做活贴补家里",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里宽裕些"
+   },
+   "risk": {
+    "text": "病刚好",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "存粮还够近两旬"
+   }
+  }
+ }
+}

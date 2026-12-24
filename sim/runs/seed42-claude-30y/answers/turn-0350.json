@@ -1,0 +1,187 @@
+{
+ "turn": 350,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有粮了，绣花多挣点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "偷偷攒钱出山"
+   },
+   "risk": {
+    "text": "累些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 40,
+     "amount": 137
+    },
+    "why": "娘会去还"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，去打零工",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣口饭钱"
+   },
+   "risk": {
+    "text": "活不好找",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "刚求过"
+   }
+  },
+  "n022": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有粮了，多干活挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里宽裕些"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 40,
+     "amount": 137
+    },
+    "why": "岳母会去还"
+   }
+  },
+  "cao_guizhi": {
+   "action": "give",
+   "args": {
+    "target": "n006",
+    "money": 0,
+    "food": 1.0
+   },
+   "evidence": [],
+   "reason": "沈梨花一家饿得慌，送她一斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮好邻居撑过去"
+   },
+   "risk": {
+    "text": "少一斗粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_cao",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "粮要留着做买卖"
+   }
+  },
+  "liu_chunni": {
+   "action": "repay",
+   "args": {
+    "debt": 40,
+    "amount": 137
+   },
+   "evidence": [],
+   "reason": "下旬就到期，钱够了赶紧还清",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "免得钱家上门逼债"
+   },
+   "risk": {
+    "text": "手上钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "怕钱家又上门"
+   }
+  },
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 20,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "大旱饿死人，村里人心惶惶，开义仓施粥",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里太平，保住名声"
+   },
+   "risk": {
+    "text": "义仓少些粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "再不开仓要出乱子"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "王家的债下旬才到期，先照看粮仓",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把账收回来"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 40
+    },
+    "why": "还没到期"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，上山采药换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱，找灵药"
+   },
+   "risk": {
+    "text": "山里险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "家里还有些粮"
+   }
+  }
+ }
+}

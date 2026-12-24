@@ -1,0 +1,184 @@
+{
+ "turn": 281,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "钱家刚拉走粮，得多挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱还剩下的债"
+   },
+   "risk": {
+    "text": "钱家还会上门",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 29,
+     "amount": 21
+    },
+    "why": "二十文杯水车薪"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里又被拉走粮，接着绣花挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "帮家里还债"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cunkou"
+    },
+    "why": "没要紧事"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "王家刚收了一笔，林青那笔看她还不还",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "卖粮进钱"
+   },
+   "risk": {
+    "text": "林青那笔可能拖",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 38
+    },
+    "why": "今旬才到期，先看她还"
+   }
+  },
+  "n014": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "媳妇去还债，我多干活挣米钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "买得起米"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "钱要先还到期的债"
+   }
+  },
+  "lin_qing": {
+   "action": "repay",
+   "args": {
+    "debt": 38,
+    "amount": 106
+   },
+   "evidence": [],
+   "reason": "这旬到期，还清了钱家再无话说",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不欠钱家"
+   },
+   "risk": {
+    "text": "家里粮只够一旬",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.5
+    },
+    "why": "不还钱家会上门拉粮"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，在茶棚打打杂挣口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "自己挣钱吃饭"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "老求人不是事"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚施过粥，先料理祠堂的事",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里安稳"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "义仓得省着冬荒用"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "日子照常过，做些活计",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "安稳度日"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "cao_guizhi",
+     "money": 0,
+     "food": 1
+    },
+    "why": "交情浅不便送"
+   }
+  }
+ }
+}

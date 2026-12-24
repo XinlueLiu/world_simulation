@@ -1,0 +1,175 @@
+{
+ "turn": 386,
+ "model": "claude",
+ "answers": {
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "男人去还债，我多做些活计",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣几个钱"
+   },
+   "risk": {
+    "text": "累一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "家里粮还够几旬"
+   }
+  },
+  "bai_qiuting": {
+   "action": "repay",
+   "args": {
+    "debt": 41,
+    "amount": 206
+   },
+   "evidence": [],
+   "reason": "卖粮凑够了钱，先把钱家的债还清",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "免得被上门逼债丢脸"
+   },
+   "risk": {
+    "text": "手头只剩几十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "拖到期怕钱家上门"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "身子好了，去茶棚帮工挣口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点钱买米"
+   },
+   "risk": {
+    "text": "活不好找",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "小莲姐刚给过米"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.2
+   },
+   "evidence": [],
+   "reason": "米价落了，赶紧买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里快断粮"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "男人买米，我做活补贴",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多攒几个钱"
+   },
+   "risk": {
+    "text": "累一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "男人已去买"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋粮下来，照看粮行生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "粮行多挣钱"
+   },
+   "risk": {
+    "text": "无大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕被骂为富不仁"
+   }
+  },
+  "yang_xiaohe": {
+   "action": "travel",
+   "args": {
+    "place": "cundong"
+   },
+   "evidence": [],
+   "reason": "秋收了，下山去村东看热闹",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "看看热闹散散心"
+   },
+   "risk": {
+    "text": "观里没人照看",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "天天在观里闷得慌"
+   }
+  },
+  "n014": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，赶紧下田干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣钱买粮过冬"
+   },
+   "risk": {
+    "text": "累一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "米价还不算便宜"
+   }
+  }
+ }
+}

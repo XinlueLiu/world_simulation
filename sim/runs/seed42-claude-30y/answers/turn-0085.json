@@ -1,0 +1,176 @@
+{
+ "turn": 85,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "玉娘又送了米，我多绣几件攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒出山的盘缠，也贴补家里"
+   },
+   "risk": {
+    "text": "眼睛累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "钱还不够"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "大旱，多挑水保住庄稼",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋收有指望，保住租的田"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "上旬刚求过"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "这阵子帮得多了，先好好记账免爹起疑",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "往后还能接着帮人"
+   },
+   "risk": {
+    "text": "账目繁杂",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "liu_chunni",
+     "money": 100,
+     "food": 0
+    },
+    "why": "刚送过巧儿家米"
+   }
+  },
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.1
+   },
+   "evidence": [],
+   "reason": "又大旱，趁米价六十八文把钱换成米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里多撑几天"
+   },
+   "risk": {
+    "text": "钱又光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "旱了米要涨价"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "存粮够吃，照常做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "孤单",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "存粮还够"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病着也守着磨坊做些轻活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊不倒"
+   },
+   "risk": {
+    "text": "病拖重",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "spread_rumor",
+    "args": {
+     "fact": "E020"
+    },
+    "why": "病着没力气和钱家斗"
+   }
+  },
+  "zhang_erniu": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "又是大旱，去山神庙上香求雨",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "求场好雨保收成"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "旱成这样，光干活不顶用"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 5
+   },
+   "evidence": [],
+   "reason": "大旱米价要涨，家里米只够两旬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱"
+   },
+   "risk": {
+    "text": "钱花掉大半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先备口粮"
+   }
+  }
+ }
+}

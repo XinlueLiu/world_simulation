@@ -1,0 +1,191 @@
+{
+ "turn": 278,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "身子好了，多绣花攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱贴家，也给自己留点"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "家里还欠一屁股债"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，赶紧干活挣钱还债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "慢慢把钱家的债还上"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 26,
+     "amount": 50
+    },
+    "why": "才五十文，先留着应急"
+   }
+  },
+  "lin_qing": {
+   "action": "repay",
+   "args": {
+    "debt": 36,
+    "amount": 150
+   },
+   "evidence": [],
+   "reason": "下旬就到期，钱够先还上",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "免得钱家上门"
+   },
+   "risk": {
+    "text": "手里只剩二十多文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "拖到期会被逼债"
+   }
+  },
+  "n014": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "媳妇去还债，我接着下田干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱还后两笔"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 37,
+     "amount": 20
+    },
+    "why": "钱不够，先还最急的"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "小莲姐刚给过米，最疼我",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "吃上饭养病"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "he_xiaoshi",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "小石家也紧"
+   }
+  },
+  "qian_shouye": {
+   "action": "press_debt",
+   "args": {
+    "debt": 26
+   },
+   "evidence": [],
+   "reason": "秋粮下来了，王家的旧账过期大半年",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "收回旧账"
+   },
+   "risk": {
+    "text": "又要被说逼死人",
+    "facts": [
+     "E026",
+     "E025"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "extend_debt",
+    "args": {
+     "debt": 26,
+     "turns": 3
+    },
+    "why": "拖了大半年，再宽限说不过去"
+   }
+  },
+  "n006": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "当家的去还族长的钱，我做针线",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "贴补家用"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 35,
+     "amount": 100
+    },
+    "why": "当家的要亲自去还"
+   }
+  },
+  "song_huaijin": {
+   "action": "repay",
+   "args": {
+    "debt": 35,
+    "amount": 100
+   },
+   "evidence": [],
+   "reason": "欠族长的钱，不能让他看笑话",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少欠族长人情"
+   },
+   "risk": {
+    "text": "家里现钱见底",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "欠着族长的钱有失体面"
+   }
+  }
+ }
+}

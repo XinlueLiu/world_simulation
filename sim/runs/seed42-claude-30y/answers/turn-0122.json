@@ -1,0 +1,183 @@
+{
+ "turn": 122,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病着也得下田，旱天庄稼离不了人",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住秋收"
+   },
+   "risk": {
+    "text": "病拖重了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "刚受了二牛三斗米"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "爹病了，我多绣花挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有进项"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "爹病着不能走"
+   }
+  },
+  "liu_chunni": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "当家的病了，去山神庙上香求平安",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "求丈夫早好"
+   },
+   "risk": {
+    "text": "花掉五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.9
+    },
+    "why": "心里最怕他病倒"
+   }
+  },
+  "zhang_erniu": {
+   "action": "give",
+   "args": {
+    "target": "wang_dayou",
+    "money": 0,
+    "food": 3
+   },
+   "evidence": [],
+   "reason": "大有病了，旱年他家撑不住，再送三斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "老邻田熬过去"
+   },
+   "risk": {
+    "text": "自家粮少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "不能眼看他家挨饿"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "岳父也不宽裕，我得多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑起这个家"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "feng_si",
+     "amount": 100
+    },
+    "why": "不想欠人"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "口粮不到一旬，爹也难，自己买",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.5
+    },
+    "why": "自家都不够"
+   }
+  },
+  "lin_qing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 8.0
+   },
+   "evidence": [],
+   "reason": "家里只剩一旬口粮，大旱前多买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "安心进山采药"
+   },
+   "risk": {
+    "text": "钱少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮快吃完了"
+   }
+  },
+  "n010": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常操持家务",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里安稳"
+   },
+   "risk": {
+    "text": "大旱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "家里粮多"
+   }
+  }
+ }
+}

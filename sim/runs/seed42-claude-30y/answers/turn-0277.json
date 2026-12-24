@@ -1,0 +1,183 @@
+{
+ "turn": 277,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋粮收了，能干多少干多少攒钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒点钱"
+   },
+   "risk": {
+    "text": "身子还没好",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "娘和弟弟还病着"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "新粮进家，挣钱慢慢还钱家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少欠一点"
+   },
+   "risk": {
+    "text": "病着干不动",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "这点粮要留着过冬"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有粮了，养着身子进山采药",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱还钱家"
+   },
+   "risk": {
+    "text": "病还没好",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮只够几旬"
+   }
+  },
+  "n014": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "收了粮，接着下田干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱还债"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "家里有粮了"
+   }
+  },
+  "n006": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有粮了，做些针线挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒钱还族长"
+   },
+   "risk": {
+    "text": "病着干不多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 1.5
+    },
+    "why": "粮不多，卖了不够吃"
+   }
+  },
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有口粮了，重开私塾收点束脩",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "私塾不关门"
+   },
+   "risk": {
+    "text": "身子虚",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 35,
+     "amount": 50
+    },
+    "why": "家里没现钱"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有粮了，做点活补贴家里",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒点钱"
+   },
+   "risk": {
+    "text": "病还没好",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "money",
+     "qty": 50
+    },
+    "why": "家里有粮了不必求人"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "秋粮下来，小莲姐兴许有剩饭",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "吃上一口"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "曹老板娘不肯"
+   }
+  }
+ }
+}

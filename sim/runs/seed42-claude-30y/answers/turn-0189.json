@@ -1,0 +1,193 @@
+{
+ "turn": 189,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "borrow",
+   "args": {
+    "lender": "qian_shouye",
+    "amount": 300
+   },
+   "evidence": [
+    "E026"
+   ],
+   "reason": "家里断粮挨饿，邻居都帮不动了，只能向钱家借",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "买米救命"
+   },
+   "risk": {
+    "text": "钱家逼债凶",
+    "facts": [
+     "E026"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "n006",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "沈梨花家也快没粮了"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "天又旱了，家里粮不到两旬，先买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人有饭吃"
+   },
+   "risk": {
+    "text": "钱花掉大半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "孩子病着，粮先备上"
+   }
+  },
+  "n012": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚生了孩子，勤快干活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱盖房"
+   },
+   "risk": {
+    "text": "天旱活计少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "liu_chunni",
+     "money": 0,
+     "food": 1
+    },
+    "why": "家里添了口人，不宽裕"
+   }
+  },
+  "n005": {
+   "action": "relief",
+   "args": {
+    "account": "h_hu",
+    "qty": 4,
+    "to": "village"
+   },
+   "evidence": [
+    "E025"
+   ],
+   "reason": "又大旱了，怕再饿死人，施点粥",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "乡亲少挨饿"
+   },
+   "risk": {
+    "text": "存粮少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮多吃不完，看人挨饿难受"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "手里有点米，自己干活挣口吃",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点口粮"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "孩子病着，多做些活贴补家里",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里有钱请郎中"
+   },
+   "risk": {
+    "text": "顾不上孩子",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "山神庙这旬去不了"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "茶棚帮工撑起家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有进项"
+   },
+   "risk": {
+    "text": "天旱客少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 1
+    },
+    "why": "刚给过他米"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "张二牛不肯帮，只能拼命绣花换钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "挨饿干活",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "n012",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "杜春燕已回绝过娘"
+   }
+  }
+ }
+}

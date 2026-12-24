@@ -1,0 +1,177 @@
+{
+ "turn": 151,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚得了一斗米，这旬去跑腿挣几文",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒几文钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "小莲家也紧"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "家里米快断了，求父亲帮几斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子和一家人不挨饿"
+   },
+   "risk": {
+    "text": "父亲本不看好这门亲",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "钱只剩一百多文"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "进山打猎换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些钱买米"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "ma_laoshuan",
+     "amount": 200
+    },
+    "why": "不想欠师傅钱"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多攒些钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "这旬去不了山神庙"
+   }
+  },
+  "zhou_wenyuan": {
+   "action": "give",
+   "args": {
+    "target": "zhou_xiaolian",
+    "money": 300,
+    "food": 0
+   },
+   "evidence": [],
+   "reason": "女儿家日子紧，贴补些钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "女儿一家吃得上饭"
+   },
+   "risk": {
+    "text": "怕惯着那个猎户",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "女儿要紧，钱我有"
+   }
+  },
+  "yang_xiaohe": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "在观里干活，守着香火",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有饭吃"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "自己就住在庙里"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照看粮仓和春贷",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋后连本带利收回"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "米价跌着，囤不划算"
+   }
+  },
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "好好教书，收束脩",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "私塾开得下去"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "家里粮还够五旬"
+   }
+  }
+ }
+}

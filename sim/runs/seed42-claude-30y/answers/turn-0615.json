@@ -1,0 +1,180 @@
+{
+ "turn": 615,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "周姐刚给了米，自己也得挣几个钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒点铜板买米"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚讨过饭，不好接着求"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4.0
+   },
+   "evidence": [],
+   "reason": "一家五口存粮不到两旬，米价不高先买",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱过冬"
+   },
+   "risk": {
+    "text": "手里钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先把粮备上"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开春了，多打些猎换钱养家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里多些进项"
+   },
+   "risk": {
+    "text": "进山遇上野兽",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "ma_laoshuan",
+     "money": 50,
+     "food": 0
+    },
+    "why": "家里也紧，先顾自家"
+   }
+  },
+  "n011": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "帮家里多干活，攒下的钱不动",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里过得体面些"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "娘会去买粮"
+   }
+  },
+  "yang_xiaohe": {
+   "action": "travel",
+   "args": {
+    "place": "cunkou"
+   },
+   "evidence": [],
+   "reason": "观里粮够，想下山去村口看看热闹",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "下山看热闹"
+   },
+   "risk": {
+    "text": "观里没人看着",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "在观里坐不住"
+   }
+  },
+  "n009": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮刚买过，多干活给爹娘挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "爹娘日子好过点"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "存粮够两旬，先挣钱"
+   }
+  },
+  "n004": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮还够，多干活攒钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒钱以后学手艺"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "家里存粮还有"
+   }
+  },
+  "yan_jimin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "守着医馆，开春防病",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里少闹病"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "he_xiuying",
+     "money": 100,
+     "food": 0
+    },
+    "why": "她家刚缓过来"
+   }
+  }
+ }
+}

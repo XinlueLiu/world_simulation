@@ -1,0 +1,180 @@
+{
+ "turn": 614,
+ "model": "claude",
+ "answers": {
+  "n010": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮够，男人病着，我多操持些活计",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里日子照常过"
+   },
+   "risk": {
+    "text": "累一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 5
+    },
+    "why": "存粮还多，不必再买"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "身上有病走不远，先在家做点事",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "养着身子，日后再想出山"
+   },
+   "risk": {
+    "text": "病拖着不好",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "病着出山口太冒险"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "得了接济，赶紧买米让孩子吃饱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人这几旬不挨饿"
+   },
+   "risk": {
+    "text": "钱又花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先填肚子要紧"
+   }
+  },
+  "yan_jimin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开春易闹病，守着医馆看病抓药",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里有病早治"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "he_xiuying",
+     "money": 100,
+     "food": 0
+    },
+    "why": "刚送过，她家暂时缓过来了"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "米快吃完了，周姐常给剩饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨口饭吃不挨饿"
+   },
+   "risk": {
+    "text": "怕人嫌烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干零活挣的不够买米"
+   }
+  },
+  "niu_dali": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开春要买猪崽，铺子多做买卖",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱买好猪崽"
+   },
+   "risk": {
+    "text": "肉价跌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "chen_tiesheng",
+     "money": 100,
+     "food": 0
+    },
+    "why": "老陈不缺这个"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多接些绣活，悄悄攒出山的钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "离县城绣坊近一步"
+   },
+   "risk": {
+    "text": "手太累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "家里存粮还够几旬"
+   }
+  },
+  "n009": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4.0
+   },
+   "evidence": [],
+   "reason": "家里存粮只够一旬，先买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "爹娘不挨饿"
+   },
+   "risk": {
+    "text": "钱少了一半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮先备上再干活"
+   }
+  }
+ }
+}

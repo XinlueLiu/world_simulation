@@ -7,8 +7,9 @@ import json
 import time
 from pathlib import Path
 
-from . import cal, life, load, minds, systems
+from . import cal, economy, life, load, minds, psyche, systems, worldwill
 from .db import connect, get_meta, history_digest, jdump, set_meta
+from .nature.decide import usage_summary
 from .models import Recorder, ReplayModel, make_model
 from .state import World
 
@@ -16,31 +17,45 @@ from .state import World
 def step(w: World, model=None) -> None:
     """Advance the world by one turn (one xun)."""
     t = w.turn + 1
+
+    def do(phase, fn, *a):
+        w.phase = phase
+        out = fn(w, *a)
+        w.phase = "其他"
+        return out
+
     systems.start_turn(w, t)
     systems.aging(w)
     life.coming_of_age(w)
     systems.weather(w)
-    systems.harvest(w)
+    do("收成与交租", systems.harvest)
     systems.set_price(w)
-    systems.income(w)
-    life.illness(w)
-    life.marriage_season(w)
+    do("工钱与开销", systems.income)
+    do("长工工钱", economy.wages)
+    do("看病", life.illness)
+    do("婚事", life.marriage_season)
     life.births(w)
+    psyche.start_of_turn(w)
     acted = minds.decide_all(w, model) if model is not None else set()
-    market_ev = systems.market(w)
-    systems.orphans(w)
-    systems.eat(w, market_ev)
-    systems.debts(w)
-    systems.granary(w)
-    life.deaths(w)
-    life.split_households(w)
+    market_ev = do("集市买粮", systems.market)
+    do("义仓接济", systems.orphans)
+    do("义仓开仓", economy.granary_relief)
+    do("吃粮", systems.eat, market_ev)
+    do("到期的债", systems.debts)
+    do("义仓秋征", systems.granary)
+    do("丧事", life.deaths)
+    do("分家", life.split_households)
     life.village_year(w)
-    life.customs(w)
-    life.outsiders(w)
+    worldwill.world_will(w, model)
+    do("节令", life.customs)
+    do("大户花销", economy.rich_spending)
+    do("山外", economy.outside)
+    do("外来人", life.outsiders)
     life.immortal_sighting(w)
     systems.return_home(w, acted)
     systems.gossip(w)
     systems.fade_rumors(w)
+    psyche.end_of_turn(w)
     systems.snapshot(w)
     systems.check_invariants(w)
     w.con.commit()
@@ -168,6 +183,7 @@ def run_summary(w: World) -> dict:
         "living_named": n("SELECT COUNT(*) FROM people WHERE alive = 1"),
         "ever_named": n("SELECT COUNT(*) FROM people"),
         "village_size": c.execute("SELECT size FROM accounts WHERE id = 'g_village'").fetchone()[0],
+        "ai_usage": usage_summary(c, cal.TURNS_PER_YEAR),
     }
 
 

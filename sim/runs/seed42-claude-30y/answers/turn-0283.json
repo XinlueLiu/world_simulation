@@ -1,0 +1,183 @@
+{
+ "turn": 283,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有粮过冬，接着绣花攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点钱"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cunkou"
+    },
+    "why": "没正经事要办"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮还够吃一阵，多挣钱还债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "慢慢还钱家"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 34,
+     "amount": 25
+    },
+    "why": "二十多文先留着应急"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米价平稳，照常卖粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意进钱"
+   },
+   "risk": {
+    "text": "王家欠账还在",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 29
+    },
+    "why": "王家刚被拉过粮，再逼要落骂名"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "又断粮了，求小莲姐给口饭",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "吃上饭"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "打杂挣的不够吃"
+   }
+  },
+  "lin_qing": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "严郎中刚帮过，换去求二牛",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨点米"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "一旬挣不出米钱"
+   }
+  },
+  "n014": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "下田多干活挣米钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "买得起米"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "钱不够半斗"
+   }
+  },
+  "yan_jimin": {
+   "action": "give",
+   "args": {
+    "target": "lin_qing",
+    "money": 140,
+    "food": 0
+   },
+   "evidence": [],
+   "reason": "林青一家断粮，饿久了要生病",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "她家能买两斗米"
+   },
+   "risk": {
+    "text": "少些现钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "眼看要饿出病来"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子做活计",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "安稳度日"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "sun_dehou",
+     "money": 0,
+     "food": 1
+    },
+    "why": "族长不缺粮"
+   }
+  }
+ }
+}

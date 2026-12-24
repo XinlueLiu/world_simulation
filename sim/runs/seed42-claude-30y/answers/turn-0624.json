@@ -1,0 +1,180 @@
+{
+ "turn": 624,
+ "model": "claude",
+ "answers": {
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里刚有了米，赶紧干活挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "帮娘分担"
+   },
+   "risk": {
+    "text": "读书耽搁",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过曹婶"
+   }
+  },
+  "n004": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "暴雨天也得干活，家里钱少",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "雨大地里难干",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.9
+    },
+    "why": "钱太少，先挣"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有了几斗米，接着做豆腐卖钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点钱供儿子"
+   },
+   "risk": {
+    "text": "雨天生意差",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.8
+    },
+    "why": "米够吃一旬，先挣钱"
+   }
+  },
+  "li_shitou": {
+   "action": "ask_help",
+   "args": {
+    "target": "ma_laoshuan",
+    "need": "money",
+    "qty": 200
+   },
+   "evidence": [],
+   "reason": "米不够一旬，暴雨进不了山，只好求师傅",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里人不挨饿"
+   },
+   "risk": {
+    "text": "又欠师傅的情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "暴雨天打不了猎"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "下雨天在家多绣几件",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱养家，攒出山的钱"
+   },
+   "risk": {
+    "text": "手累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.9
+    },
+    "why": "米还够一旬多"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "米只剩一点，下大雨没活干",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "曹婶嫌烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "暴雨天零活少"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "米不够吃一旬，有几十文先补点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人少挨饿"
+   },
+   "risk": {
+    "text": "钱花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮先补上"
+   }
+  },
+  "niu_dali": {
+   "action": "buy_food",
+   "args": {
+    "qty": 5.0
+   },
+   "evidence": [],
+   "reason": "暴雨封了山口，先多存点米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不愁吃，安心做生意"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米放家里稳当"
+   }
+  }
+ }
+}

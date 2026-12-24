@@ -1,0 +1,185 @@
+{
+ "turn": 26,
+ "model": "claude",
+ "answers": {
+  "zhang_erniu": {
+   "action": "repay",
+   "args": {
+    "debt": 2,
+    "amount": 1026
+   },
+   "evidence": [],
+   "reason": "卖粮的钱够了，把钱家的贷一次还清",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "无债一身轻，好攒钱翻房"
+   },
+   "risk": {
+    "text": "现钱见底",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "下旬就到期，不能拖"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "sell_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "米价高，卖一斗半凑够最后的债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "下旬把债还清"
+   },
+   "risk": {
+    "text": "存粮少一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 3,
+     "amount": 100
+    },
+    "why": "钱不够一次还清"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "身子好了，多做活挣钱过冬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多攒钱买冬粮"
+   },
+   "risk": {
+    "text": "累些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 8,
+     "amount": 103
+    },
+    "why": "张家的不急，先攒钱"
+   }
+  },
+  "wang_dayou": {
+   "action": "repay",
+   "args": {
+    "debt": 1,
+    "amount": 800
+   },
+   "evidence": [],
+   "reason": "卖粮的钱先还钱家一大半",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少欠一点，保住租的田"
+   },
+   "risk": {
+    "text": "手头又空了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "宽限了也怕利钱滚"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋后账多，好好记账",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "帮父亲把账理清"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "extend_debt",
+    "args": {
+     "debt": 3,
+     "turns": 2
+    },
+    "why": "郑家快还清了"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收后照常理事",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里太平"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5.0,
+     "to": "village"
+    },
+    "why": "秋粮下来了，不必放粮"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋后照常磨豆腐卖",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱供儿子读书"
+   },
+   "risk": {
+    "text": "豆价高",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "存粮够吃"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "接着绣花，偷偷攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒出山的钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "qian_yuniang",
+     "money": 50,
+     "food": 0
+    },
+    "why": "家里还欠着债"
+   }
+  }
+ }
+}

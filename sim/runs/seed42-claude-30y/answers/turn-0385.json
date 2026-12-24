@@ -1,0 +1,188 @@
+{
+ "turn": 385,
+ "model": "claude",
+ "answers": {
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.4
+   },
+   "evidence": [],
+   "reason": "米价回落，赶紧多买几斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱"
+   },
+   "risk": {
+    "text": "花掉大半钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "男人买了米，我再添半斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子不挨饿"
+   },
+   "risk": {
+    "text": "钱更少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了活"
+   }
+  },
+  "n014": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "新粮到手，去山神庙求一家病好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人病早好"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "米价还高，家里有粮"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "give",
+   "args": {
+    "target": "n002",
+    "money": 0,
+    "food": 1
+   },
+   "evidence": [],
+   "reason": "冯秀兰上回求我没粮，如今有了",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "还她一份情义"
+   },
+   "risk": {
+    "text": "自己少一斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "家里粮够吃"
+   }
+  },
+  "bai_qiuting": {
+   "action": "sell_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "欠钱家二百文快到期，卖点粮凑钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒钱还债"
+   },
+   "risk": {
+    "text": "家里粮少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着讲不了古"
+   }
+  },
+  "he_xiuying": {
+   "action": "give",
+   "args": {
+    "target": "yan_jimin",
+    "money": 0,
+    "food": 1
+   },
+   "evidence": [],
+   "reason": "新粮到手，先还严郎中的情",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不欠人情"
+   },
+   "risk": {
+    "text": "家里少一斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "粮要留着吃"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 0.5
+   },
+   "evidence": [],
+   "reason": "家里有粮了，分狗剩一点",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "玩伴不挨饿"
+   },
+   "risk": {
+    "text": "家里少半斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不动"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 1
+   },
+   "evidence": [],
+   "reason": "狗剩没吃的，给他一斗米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "狗剩能活下去"
+   },
+   "risk": {
+    "text": "家里少一斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "家里粮够"
+   }
+  }
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "turn": 24,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里没钱没粮，接着出去做活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几个钱买米"
+   },
+   "risk": {
+    "text": "饿着干活伤身",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "wu_popo",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "吴婆婆自己也断粮"
+   }
+  },
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "病着断粮，只能再求二牛半斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有口饭"
+   },
+   "risk": {
+    "text": "二牛自家也不多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着下不了地"
+   }
+  },
+  "tao_yiqing": {
+   "action": "ask_help",
+   "args": {
+    "target": "niu_dali",
+    "need": "money",
+    "qty": 50
+   },
+   "evidence": [],
+   "reason": "钱不够半斗米，求肉铺牛大力帮几十文",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "凑钱买米给徒弟"
+   },
+   "risk": {
+    "text": "交情浅，多半不成",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "拿不出香钱"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "家里又吃光了，再求玉娘",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里有口饭"
+   },
+   "risk": {
+    "text": "欠玉娘太多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣活换不来眼前的米"
+   }
+  },
+  "wu_popo": {
+   "action": "ask_help",
+   "args": {
+    "target": "yang_xiaohe",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "饿了七旬，求小禾给口吃的",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨口吃的"
+   },
+   "risk": {
+    "text": "观里也断粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "liu_chunni",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "她家也断粮"
+   }
+  },
+  "zhang_erniu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "接济了王家，自家米少了，补一点",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "自家不断粮"
+   },
+   "risk": {
+    "text": "还债的钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米只够两旬"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "repay",
+   "args": {
+    "debt": 3,
+    "amount": 800
+   },
+   "evidence": [],
+   "reason": "债快到期，先还大半",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少欠钱家，心里踏实"
+   },
+   "risk": {
+    "text": "手头紧些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "拖着利钱越滚越多"
+   }
+  },
+  "niu_dali": {
+   "action": "repay",
+   "args": {
+    "debt": 4,
+    "amount": 1257
+   },
+   "evidence": [],
+   "reason": "手头有钱，把钱家的债一次还清",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "无债一身轻，开春买猪崽"
+   },
+   "risk": {
+    "text": "现钱少了一截",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "欠着债没面子"
+   }
+  }
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "turn": 30,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "money",
+    "qty": 150
+   },
+   "evidence": [],
+   "reason": "春贷今天到期还差几百文，求玉娘帮一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮爹把债还上"
+   },
+   "risk": {
+    "text": "又欠玉娘人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣活一旬挣不够"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米价跌了，多挣钱趁便宜买冬粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "冬天一家吃饱"
+   },
+   "risk": {
+    "text": "累些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 3.0
+    },
+    "why": "米贱卖粮太亏"
+   }
+  },
+  "wang_dayou": {
+   "action": "repay",
+   "args": {
+    "debt": 1,
+    "amount": 80
+   },
+   "evidence": [],
+   "reason": "债到期了，手上的钱全还上",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "表个心意，少欠一点"
+   },
+   "risk": {
+    "text": "家里没现钱了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 5.0
+    },
+    "why": "米价跌了，卖粮太亏"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "王家这几旬一直在还，先看他今天还多少",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "春贷收回来"
+   },
+   "risk": {
+    "text": "拖久了利钱难收",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 1
+    },
+    "why": "还没过期，逼债落人话柄"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 6.0
+   },
+   "evidence": [],
+   "reason": "米价跌到六十多文，多买些过冬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人冬天有米"
+   },
+   "risk": {
+    "text": "花掉不少钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "便宜时不买可惜"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 6.0
+   },
+   "evidence": [],
+   "reason": "米价便宜，趁机多买些存着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "冬天不愁吃"
+   },
+   "risk": {
+    "text": "花钱多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里米不多了"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常在茶棚讲古挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "养家糊口"
+   },
+   "risk": {
+    "text": "听众少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "媳妇已经去买米"
+   }
+  },
+  "yan_jimin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天前照常看病抓药",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里少闹病"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3.0
+    },
+    "why": "存粮够吃"
+   }
+  }
+ }
+}

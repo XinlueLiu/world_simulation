@@ -1,0 +1,177 @@
+{
+ "turn": 171,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "repay",
+   "args": {
+    "debt": 17,
+    "amount": 159
+   },
+   "evidence": [],
+   "reason": "今天到期，先用现钱还清一笔",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少一笔被逼的债"
+   },
+   "risk": {
+    "text": "手头又空",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 5.0
+    },
+    "why": "女儿去卖粮了"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "sell_food",
+   "args": {
+    "qty": 8.0
+   },
+   "evidence": [],
+   "reason": "还有两笔今天到期，卖些粮凑钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "凑钱还债"
+   },
+   "risk": {
+    "text": "冬春粮紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣活来钱太慢"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收后村里安稳，照管祠堂",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村子太平"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "秋后不缺粮"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常干活过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "山神庙路远"
+   }
+  },
+  "n012": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活攒钱盖房",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱盖房"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "上香要花钱"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有点米了，去干点零活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "自己挣口饭"
+   },
+   "risk": {
+    "text": "活不好找",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_wenyuan",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚得了周掌柜的米"
+   }
+  },
+  "yan_jimin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "村里没人病，照常行医采药",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里平安"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "没病没灾不必上香"
+   }
+  },
+  "zhang_erniu": {
+   "action": "give",
+   "args": {
+    "target": "liu_chunni",
+    "money": 0,
+    "food": 3.0
+   },
+   "evidence": [],
+   "reason": "王大有家孤儿寡母欠着债，送几斗粮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "帮老朋友家一把"
+   },
+   "risk": {
+    "text": "自家粮少一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "自家粮多，帮得起"
+   }
+  }
+ }
+}

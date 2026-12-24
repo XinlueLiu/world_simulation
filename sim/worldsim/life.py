@@ -145,8 +145,16 @@ def adult_profile(w: World, rng, pid: str) -> tuple[dict, dict, str]:
     p = w.person(pid)
     text, cat, goal = rng.choice(WANTS)
     fear_text, fear_cat = rng.choice(FEARS)
-    others = [q for q in w.people() if q["id"] != pid and not w.is_child(q)]
     template, harm = rng.choice(SECRETS)
+    # The other person in a secret has to make sense: a crush is on someone unmarried of the other sex
+    # and near in age, not family; a childhood theft is from an older neighbour's household.
+    if "喜欢" in template:
+        others = [q for q in w.people() if q["id"] != pid and q["gender"] != p["gender"] and not q["spouse"]
+                  and not w.is_child(q) and abs(q["age"] - p["age"]) <= 10 and not _close_kin(p, q)
+                  and not p["spouse"]]
+    else:
+        others = [q for q in w.people() if q["id"] != pid and not w.is_child(q) and q["age"] > p["age"]
+                  and q["household"] != p["household"]]
     other = rng.choice(others) if others else None
     if "{other}" in template and other is None:
         template, harm = SECRETS[0]
@@ -207,6 +215,9 @@ def marry(w: World, groom: str, bride: str, causes, *, decision=None, how="说�
     relate(w, groom, bride, "夫妻", 60, 60)
     for x in (groom, bride):
         settle_love_want(w, x)
+        _drop_widowhood(w, x)
+    from .economy import wedding_feast
+    wedding_feast(w, gacc)
     ev = w.event("marriage", f"{g['name']}娶{b['name']}过门（{how}），男家出彩礼{cal.cn_num(paid)}文。",
                  causes=list(causes), decision=decision, actors=[groom, bride], place=g["home"], important=True,
                  data={"bride_from": bacc, "groom_hh": gacc})
@@ -216,6 +227,15 @@ def marry(w: World, groom: str, bride: str, causes, *, decision=None, how="说�
     for q in sorted({m["id"] for m in w.members(gacc)} | {m["id"] for m in w.members(bacc)} | {groom, bride}):
         w.learn(q, fid, None, ev)
     return ev
+
+
+def _drop_widowhood(w: World, pid: str) -> None:
+    job = w.person(pid)["job"]
+    for word in ("，寡妇", "寡妇，", "，鳏夫", "寡妇", "鳏夫"):
+        if word in job:
+            job = job.replace(word, "") or "操持家务"
+            w.con.execute("UPDATE people SET job = ? WHERE id = ?", (job, pid))
+            break
 
 
 def settle_love_want(w: World, pid: str) -> None:
@@ -234,6 +254,10 @@ def _merge_household(w: World, src: str, dst: str, ev: int) -> None:
     w.con.execute("UPDATE accounts SET rice_mu = rice_mu + ?, wheat_mu = wheat_mu + ? WHERE id = ?",
                   (acc["rice_mu"], acc["wheat_mu"], dst))
     w.con.execute("UPDATE accounts SET rice_mu = 0, wheat_mu = 0, closed = 1 WHERE id = ?", (src,))
+    w.con.execute("UPDATE accounts SET landlord = ? WHERE landlord = ?", (dst, src))
+    if acc["seller"]:
+        w.con.execute("UPDATE accounts SET seller = 1, reserve = max(reserve, ?) WHERE id = ?", (acc["reserve"], dst))
+        w.con.execute("UPDATE accounts SET seller = 0 WHERE id = ?", (src,))
     w.con.execute("UPDATE debts SET lender = ? WHERE lender = ? AND status IN ('open','overdue')", (dst, src))
     w.con.execute("UPDATE debts SET borrower = ? WHERE borrower = ? AND status IN ('open','overdue')", (dst, src))
 
@@ -285,7 +309,7 @@ def marry_in(w: World, rng, pid: str, te: int) -> int | None:
     traits = pick_traits(rng)
     job = "种田" if gender == "M" else "操持家务"
     newcomer = new_person(w, name=name, gender=gender, age=age, household=p["household"], home=p["home"],
-                          work_place=p["home"], job=job, income=60 if gender == "M" else 40, traits=traits,
+                          work_place=p["home"], job=job, income=90 if gender == "M" else 70, traits=traits,
                           want=CHILD_WANT, fear=CHILD_FEAR, origin="married_in")
     want, fear, secret = adult_profile(w, rng, newcomer)
     w.con.execute("UPDATE people SET want = ?, fear = ?, secret = ? WHERE id = ?",
@@ -312,6 +336,7 @@ def marry_in(w: World, rng, pid: str, te: int) -> int | None:
     w.con.execute("UPDATE people SET spouse = ? WHERE id = ?", (groom, bride))
     relate(w, groom, bride, "夫妻", 50, 50)
     settle_love_want(w, pid)
+    _drop_widowhood(w, pid)
     for k in ("father", "mother"):
         if p[k] and w.is_person(p[k]):
             relate(w, p[k], newcomer, "翁婆与儿媳" if p["gender"] == "M" else "岳家与女婿", 20, 20)
@@ -332,7 +357,8 @@ def births(w: World) -> None:
         if mother["gender"] != "F" or not (lo <= mother["age"] <= hi) or not mother["spouse"]:
             continue
         father = w.person(mother["spouse"])
-        if not father["alive"]:
+        if not father["alive"] or w.turn - mother["last_birth"] < 30 or mother["away_until"] > w.turn \
+                or father["away_until"] > w.turn:
             continue
         rng = w.rng("birth", w.turn, mother["id"])
         if rng.random() >= p_turn:
@@ -343,6 +369,7 @@ def births(w: World) -> None:
         child = new_person(w, name=name, gender=gender, age=0, household=mother["household"], home=mother["home"],
                            work_place=mother["home"], job="孩子", income=0, traits=pick_traits(rng, [father, mother]),
                            want=CHILD_WANT, fear=CHILD_FEAR, father=father["id"], mother=mother["id"])
+        w.con.execute("UPDATE people SET last_birth = ? WHERE id = ?", (w.turn, mother["id"]))
         relate(w, father["id"], child, "父子" if gender == "M" else "父女", 80, 70)
         relate(w, mother["id"], child, "母子" if gender == "M" else "母女", 85, 75)
         ev = w.event("birth", f"{mother['name']}生下一个{'儿子' if gender == 'M' else '女儿'}，取名{name}。",
@@ -433,7 +460,7 @@ def die(w: World, pid: str, cause: str, causes) -> int:
     ev = w.event("death", f"{p['name']}{cause}，享年{cal.cn_num(p['age'])}岁。", causes=list(causes),
                  actors=[pid], place=p["home"], important=True, data={"cause": cause})
     acc = p["household"]
-    cost = life_cfg(w)["funeral_cost"]
+    cost = life_cfg(w)["funeral_cost"] + max(0, w.account(acc)["money"] - 8000) // 30  # the rich bury grandly
     paid = min(cost, w.account(acc)["money"])
     if paid:
         w.transfer(acc, "g_village", money=paid)
@@ -454,6 +481,10 @@ def die(w: World, pid: str, cause: str, causes) -> int:
     for q in sorted(set(relatives)):
         if w.is_person(q):
             w.learn(q, fid, None, fev)
+    # A death is all over the village within half a day.
+    for q in w.people():
+        if q["id"] not in relatives and not w.knows(q["id"], fid):
+            w.learn(q["id"], fid, None, fev)
     if not w.members(acc):
         inherit(w, acc, pid, fev)
     return ev
@@ -491,6 +522,13 @@ def inherit(w: World, acc_id: str, deceased: str, cause_ev: int) -> int:
     w.con.execute("UPDATE accounts SET rice_mu = 0, wheat_mu = 0, closed = 1 WHERE id = ?", (acc_id,))
     w.con.execute("UPDATE debts SET lender = ? WHERE lender = ? AND status IN ('open','overdue')", (dst, acc_id))
     w.con.execute("UPDATE debts SET borrower = ? WHERE borrower = ? AND status IN ('open','overdue')", (dst, acc_id))
+    # The trade and the tenancies pass on too: whoever inherits a grain shop keeps selling grain, and
+    # tenants pay their rent to the new owner.
+    w.con.execute("UPDATE accounts SET landlord = ? WHERE landlord = ?", (dst, acc_id))
+    if acc["seller"]:
+        w.con.execute("UPDATE accounts SET seller = 1, reserve = max(reserve, ?) WHERE id = ?",
+                      (max(acc["reserve"], 40), dst))
+        w.con.execute("UPDATE accounts SET seller = 0 WHERE id = ?", (acc_id,))
     land = acc["rice_mu"] + acc["wheat_mu"]
     what = f"{cal.cn_num(money)}文钱、{cal.cn_dou(food)}粮" + (f"、{cal.cn_num(land)}亩田" if land else "")
     who = f"由{w.name(heir)}继承" if heir else "无人继承，归了祠堂义仓"
@@ -537,10 +575,12 @@ def coming_of_age(w: World) -> None:
         want = json.loads(p["want"])
         if p["age"] >= w.cfg["min_decision_age"] and want.get("goal", {}).get("type") == "child":
             rng = w.rng("ofage", p["id"])
+            from .psyche import shape_child
+            shape_child(w, p["id"])
             new_want, fear, secret = adult_profile(w, rng, p["id"])
             job = p["job"] if p["job"] != "孩子" else ("帮家里种田" if p["gender"] == "M" else "帮家里干活")
             w.con.execute("UPDATE people SET want = ?, fear = ?, secret = ?, job = ?, income = ? WHERE id = ?",
-                          (jdump(new_want), jdump(fear), secret, job, max(p["income"], 40), p["id"]))
+                          (jdump(new_want), jdump(fear), secret, job, max(p["income"], 90 if p["gender"] == "M" else 70), p["id"]))
             ties = "、".join(f"{word}{w.name(p[k])}" for k, word in (("father", "父"), ("mother", "母")) if p[k])
             w.con.execute("UPDATE people SET background = ? WHERE id = ?",
                           (jdump(grown_background(w, p["id"], childhood(w, p["id"]), ties or "无")), p["id"]))

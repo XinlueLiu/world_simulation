@@ -1,0 +1,171 @@
+{
+ "turn": 66,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "repay",
+   "args": {
+    "debt": 9,
+    "amount": 100
+   },
+   "evidence": [],
+   "reason": "攒下一百文，先还二牛一部分",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "早日还清欠债"
+   },
+   "risk": {
+    "text": "手头又空了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "二牛帮过多回，该早还"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天多做活计",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱过冬"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "家里粮还有"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天多绣活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱帮家、为出山"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shanmiao"
+    },
+    "why": "没要紧事"
+   }
+  },
+  "yang_xiaohe": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "病了，在观里给山神上香求保佑",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "早点好起来"
+   },
+   "risk": {
+    "text": "花点香火钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不动活"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒些家底"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮够吃"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "添了儿子，多讲几场古挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多些听众和铜钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3.7
+    },
+    "why": "粮还够几旬"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天说媒接生，多挣些钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "手头宽裕"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮够吃"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天磨坊照常开",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊生意稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "囤粮不公道"
+   }
+  }
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "turn": 145,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "米快吃完了，求周掌柜给口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "怕掌柜嫌烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活一旬挣不了几个钱"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里钱粮够，照常做活打发日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多攒些钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "上香也解不了心事"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚买过米，先多做活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些钱养家"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "连着买了两回，钱要留着"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "手里只剩几十文，得多做活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点钱好买米"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮要留着过冬"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "travel",
+   "args": {
+    "place": "shankou"
+   },
+   "evidence": [],
+   "reason": "去山口看看外面的路",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "离山外近一点"
+   },
+   "risk": {
+    "text": "怕父亲说他不务正业",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里不缺钱，心在外头"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "buy_food",
+   "args": {
+    "qty": 10
+   },
+   "evidence": [],
+   "reason": "家里米不多了，趁钱宽裕多买些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "全家不断粮"
+   },
+   "risk": {
+    "text": "花掉一些攒炉子的钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米快吃完，先买米要紧"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "手头只剩一百多文，多讲几场古挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣点钱买米"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "钱太少，先挣再买"
+   }
+  },
+  "yan_jimin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开年照常坐诊看病",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里有人病了能及时治"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "眼下没人病，不必破费"
+   }
+  }
+ }
+}

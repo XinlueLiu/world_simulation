@@ -1,0 +1,182 @@
+{
+ "turn": 505,
+ "model": "claude",
+ "answers": {
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.6
+   },
+   "evidence": [],
+   "reason": "家里粮快见底，趁手里有钱先买点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有口粮，儿子安心"
+   },
+   "risk": {
+    "text": "手里钱又空了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光干活来不及，粮不够吃"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "娘太累，我多干些活补贴家用",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣几文钱"
+   },
+   "risk": {
+    "text": "没空去听课",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "刚受过曹婶的米，不好再开口"
+   }
+  },
+  "cao_guizhi": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 1.0
+   },
+   "evidence": [],
+   "reason": "狗剩没粮没钱，给他一斗米过冬",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "狗剩不至于饿死"
+   },
+   "risk": {
+    "text": "自家存粮少一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "仓里有粮，不差这点活计"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "一粒米也没了，求小莲姐给口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "这一旬有口吃的"
+   },
+   "risk": {
+    "text": "怕被嫌烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "空着肚子干不动活"
+   }
+  },
+  "n018": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里人口多，多干活挣钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "养活一家老小"
+   },
+   "risk": {
+    "text": "累一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "钱都在秀英手里，先挣钱"
+   }
+  },
+  "yan_jimin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "大旱之年，多出诊防着闹病",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里少些病人"
+   },
+   "risk": {
+    "text": "年纪大了劳累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "he_xiuying",
+     "money": 100,
+     "food": 0
+    },
+    "why": "刚送过钱，先看看"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常打理粮仓生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家业稳当"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "再囤粮怕被全村骂"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "趁腿脚还行，去梯田干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "手里多攒点"
+   },
+   "risk": {
+    "text": "腿伤犯了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "li_shitou",
+     "money": 200,
+     "food": 0
+    },
+    "why": "徒弟眼下不缺"
+   }
+  }
+ }
+}

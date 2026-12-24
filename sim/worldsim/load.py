@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import db
+from . import db, psyche
 from .state import World
 
 
@@ -67,6 +67,8 @@ def build(world_dir: str | Path, db_path: str | Path, seed: int) -> World:
              db.jdump(p["traits"]), db.jdump(p["want"]), db.jdump(p["fear"]), p.get("secret"),
              p["gender"], p.get("spouse"), p.get("father"), p.get("mother"), -p["age"] * cfg.get("turns_per_year", 36),
              db.jdump(p.get("background", {}))))
+
+    psyche.init_people(World(con, cfg))
 
     for r in read_json(world_dir / "relationships.json")["relationships"]:
         con.execute("INSERT INTO relationships VALUES (?,?,?,?)", (r["a"], r["b"], r["kind"], r["ab"]))

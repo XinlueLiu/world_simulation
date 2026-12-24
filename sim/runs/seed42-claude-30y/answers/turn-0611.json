@@ -1,0 +1,188 @@
+{
+ "turn": 611,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "米吃完了，腊月里只能求曹婶",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "过年前有口饭"
+   },
+   "risk": {
+    "text": "老求人",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活挣不来钱"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "又添了个儿子，好好顾家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家平安"
+   },
+   "risk": {
+    "text": "心里还惦记山外",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "li_shitou",
+     "money": 0,
+     "food": 2.0
+    },
+    "why": "石头家有粮"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.6
+   },
+   "evidence": [],
+   "reason": "米快吃完，剩的钱买点米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子们不断粮"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "niu_dali",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "不肯老欠人情"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里钱粮都紧，多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮娘撑过冬"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "不想再麻烦曹婶"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 1.0
+   },
+   "evidence": [],
+   "reason": "腊月里狗剩又断粮，见不得他挨饿",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "狗剩熬过冬"
+   },
+   "risk": {
+    "text": "自家粮少一斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里粮还够，先顾他"
+   }
+  },
+  "n022": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天多干点活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里宽裕些"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "家里粮够七旬"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "家里米只剩一旬，买几斗过年",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家过年不愁"
+   },
+   "risk": {
+    "text": "花掉些钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米不够吃了"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "天冷也下地活动活动",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "身子骨硬朗"
+   },
+   "risk": {
+    "text": "腿上旧伤",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "li_shitou",
+     "money": 100,
+     "food": 0
+    },
+    "why": "前阵刚给过徒弟"
+   }
+  }
+ }
+}

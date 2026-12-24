@@ -1,0 +1,178 @@
+{
+ "turn": 607,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "米快吃完了，入冬没着落，求曹婶",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "冬天有口饭吃"
+   },
+   "risk": {
+    "text": "老求人",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活挣不来钱"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天也有人家要接生说媒",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "在村里说得上话"
+   },
+   "risk": {
+    "text": "天冷路滑",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "家里粮够吃"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "家里米只剩一旬，米价还便宜",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人冬天不挨饿"
+   },
+   "risk": {
+    "text": "花掉些钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米不够吃了"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "家里粮不多了，趁便宜再买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "过冬不愁"
+   },
+   "risk": {
+    "text": "钱少一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "冬天米价会涨"
+   }
+  },
+  "n004": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮够，多干活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱学门手艺"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "家里存粮够吃"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "入冬磨坊照常开张",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意不被钱家挤垮"
+   },
+   "risk": {
+    "text": "钱家压价",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 1.0
+    },
+    "why": "狗剩自会来求"
+   }
+  },
+  "n026": {
+   "action": "buy_food",
+   "args": {
+    "qty": 10.0
+   },
+   "evidence": [],
+   "reason": "入冬前再多存些粮，图个安心",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱过冬"
+   },
+   "risk": {
+    "text": "多花些钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮只够五旬"
+   }
+  },
+  "n012": {
+   "action": "buy_food",
+   "args": {
+    "qty": 8.0
+   },
+   "evidence": [],
+   "reason": "家里人多，粮只够四旬，再存些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人过冬不愁"
+   },
+   "risk": {
+    "text": "少攒点盖房钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "冬天米会贵"
+   }
+  }
+ }
+}

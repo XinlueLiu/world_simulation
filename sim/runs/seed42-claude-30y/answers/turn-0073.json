@@ -1,0 +1,184 @@
+{
+ "turn": 73,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮快见底，开春先多干活挣点",
+   "expected_gain": {
+    "serves_want": "多挣几十文买米",
+    "text": true
+   },
+   "risk": {
+    "text": "累些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过二牛，不好再开口"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "正月里村子太平，照常料理祠堂",
+   "expected_gain": {
+    "serves_want": "稳住村里",
+    "text": true
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "眼下没人断粮，不必开仓"
+   }
+  },
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "money",
+    "qty": 150
+   },
+   "evidence": [],
+   "reason": "家里米只够一旬多，求玉娘帮衬点钱",
+   "expected_gain": {
+    "serves_want": "能买一两斗米",
+    "text": true
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.2
+    },
+    "why": "七十几文买不了多少"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣几件，补贴家里也攒点",
+   "expected_gain": {
+    "serves_want": "攒钱出山",
+    "text": true
+   },
+   "risk": {
+    "text": "",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "钱还不够出山"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "身上不好，在家做些轻活",
+   "expected_gain": {
+    "serves_want": "慢慢攒钱还债",
+    "text": true
+   },
+   "risk": {
+    "text": "病拖着",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shanmiao"
+    },
+    "why": "病着走不动山路"
+   }
+  },
+  "n010": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病着也做些家务",
+   "expected_gain": {
+    "serves_want": "家里过得去",
+    "text": false
+   },
+   "risk": {
+    "text": "病加重",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cundong"
+    },
+    "why": "身子不好不想走动"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "荷香病着，先在家帮衬",
+   "expected_gain": {
+    "serves_want": "家里安稳",
+    "text": false
+   },
+   "risk": {
+    "text": "心里憋闷",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "媳妇病着，不能走开"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "守寡一个人，做些活计过日子",
+   "expected_gain": {
+    "serves_want": "日子安稳",
+    "text": false
+   },
+   "risk": {
+    "text": "孤单",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n010",
+     "money": 0,
+     "food": 1
+    },
+    "why": "人家是族长家，不缺"
+   }
+  }
+ }
+}

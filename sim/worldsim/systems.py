@@ -5,7 +5,8 @@ from __future__ import annotations
 
 import json
 
-from . import cal
+from . import cal, psyche
+from .nature import rumor
 from .db import jdump, set_meta
 from .state import InvariantError, World, floor1
 
@@ -77,6 +78,7 @@ def _condition(w: World, window: list[int]) -> tuple[float, list[int]]:
 def produce(w: World, aid: str, food: float) -> None:
     """Grain grown on the land. Harvest is the only place food enters the town from nothing."""
     w.con.execute("UPDATE accounts SET food = round(food + ?, 3) WHERE id = ?", (round(food, 3), aid))
+    w.note_flow(aid, 0, food, "收成")
 
 
 def harvest(w: World) -> int | None:
@@ -153,7 +155,7 @@ def village_demand(w: World, turn: int) -> float:
 
 def offered_stock(w: World, turn: int) -> dict[str, float]:
     out = {}
-    for s in w.con.execute("SELECT * FROM accounts WHERE seller = 1 ORDER BY id"):
+    for s in w.con.execute("SELECT * FROM accounts WHERE seller = 1 AND closed = 0 ORDER BY id"):
         free = max(0.0, s["food"] - s["reserve"])
         if s["hoard_until"] >= turn:
             free *= 0.3
@@ -225,10 +227,10 @@ def buy(w: World, buyer: str, qty: float, price: int, offered: dict[str, float])
     for sid in sorted(offered, key=lambda s: (-offered[s], s)):
         if sid == buyer or got >= qty:
             continue
-        take = floor1(min(qty - got, offered[sid], w.account(buyer)["money"] // max(price, 1)))
+        take = floor1(min(qty - got, offered[sid], w.account(buyer)["money"] / max(price, 1)))
         if take <= 0:
             continue
-        w.transfer(buyer, sid, money=int(round(take * price)))
+        w.transfer(buyer, sid, money=min(w.account(buyer)["money"], int(round(take * price))))
         w.transfer(sid, buyer, food=take)
         offered[sid] = round(offered[sid] - take, 1)
         got = round(got + take, 1)
@@ -248,11 +250,23 @@ def market(w: World) -> int:
     for acc in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND seller = 0 AND closed = 0"
                              " ORDER BY id").fetchall():
         need = w.household_need(acc["id"])
-        if need == 0 or acc["food"] >= need * 2:
+        if need == 0:
             continue
-        # When rice is dear people buy hand to mouth.
+        # When rice is dear people buy hand to mouth; when it is cheap after harvest, the sensible lay
+        # grain in for the lean months, as far as their money and their head for accounts allow.
         cover = 3 if price <= w.cfg["base_price"] * 1.3 else 1.5
+        head = _head(w, acc["id"])
+        rng = w.rng("stock", t, acc["id"])
+        if price <= w.cfg["base_price"] * 0.85 and head is not None:
+            sensible = head["numeracy"] >= 1 and rng.random() * 100 < head["rationality"]
+            if sensible:
+                cover = 12
+            elif head["numeracy"] == 0:
+                cover = 3 * (0.4 + 0.6 * rng.random())
+        if acc["food"] >= need * min(cover, 2) * (1 if cover <= 3 else 4):
+            continue
         qty = round(need * cover - acc["food"], 1)
+        qty = round(min(qty, acc["money"] * 0.7 / price), 1) if cover > 3 else qty
         if qty <= 0:
             continue
         n = buy(w, acc["id"], qty, price, offered)
@@ -269,6 +283,8 @@ def market(w: World) -> int:
     hungry = sum(1 for h in households if any(m["hunger"] for m in w.members(h)))
     share = hungry / len(households) if households else 0
     mood -= int(round(20 * share))
+    if w.weather()["rain"] == 0:
+        mood -= 3  # a drought worries everyone, before any grain runs out
     if price < 110 and unmet == 0 and share == 0:
         mood += 4
     mood = max(0, min(100, mood))
@@ -287,6 +303,11 @@ def market(w: World) -> int:
         w.event("unrest", "几十个买不到粮的村民聚到钱家大院门口，求开仓平粜。", causes=[ev],
                 place="qianjia", important=True)
     return ev
+
+
+def _head(w: World, aid: str):
+    adults = [m for m in w.members(aid) if not w.is_child(m)]
+    return sorted(adults, key=lambda m: (-m["age"], m["id"]))[0] if adults else None
 
 
 def _mood(w: World, turn: int | None = None) -> int:
@@ -324,7 +345,7 @@ def orphans(w: World) -> None:
 
 def eat(w: World, market_event: int) -> None:
     for acc in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0 ORDER BY id").fetchall():
-        members = w.members(acc["id"])
+        members = [m for m in w.members(acc["id"]) if m["away_until"] <= w.turn]
         if not members:
             continue
         food = acc["food"]
@@ -442,7 +463,11 @@ def granary(w: World) -> int | None:
 def return_home(w: World, acted: set[str]) -> None:
     te = w.turn_event()
     for p in w.people():
-        if p["location"] == p["home"] or p["id"] in acted:
+        if p["location"] == p["home"] or p["id"] in acted or p["away_until"] > w.turn:
+            continue
+        # Someone who went somewhere on purpose stays a turn to do what they went for.
+        if w.con.execute("SELECT 1 FROM events WHERE kind = 'move' AND decision IS NOT NULL AND turn >= ?"
+                         " AND actors = ?", (w.turn - 1, jdump([p["id"]]))).fetchone():
             continue
         days = w.path_days(p["location"], p["home"])
         if days is not None and days <= w.cfg["days_per_turn"]:
@@ -462,16 +487,18 @@ def gossip(w: World) -> None:
     for place in w.con.execute("SELECT * FROM places ORDER BY id").fetchall():
         present = sorted(set(w.present_at(place["id"])) | (set(visitors) if place["id"] == "cunkou" else set()))
         learned = []
+        known = {pid: {r[0] for r in w.con.execute("SELECT fact FROM knowledge WHERE person = ?", (pid,))}
+                 for pid in present}
         for speaker in present:
             for f in w.spreading_facts(speaker, since):
                 if f["spread"] <= 0:
                     continue
                 for listener in present:
-                    if listener == speaker or w.knows(listener, f["id"]):
+                    if listener == speaker or f["id"] in known[listener]:
                         continue
                     if f["subject"] == listener:
                         continue  # nobody gossips about you to your face
-                    if rng.random() < place["gossip"] * f["spread"]:
+                    if rng.random() < place["gossip"] * f["spread"] and rumor.believes(w, listener, speaker, rng):
                         learned.append((listener, speaker, f))
         if not learned:
             continue
@@ -484,7 +511,16 @@ def gossip(w: World) -> None:
                      actors=sorted({l for l, _, _ in learned}),
                      data={"learned": [[l, s, f["id"]] for l, s, f in learned], "rumor": rumor_first})
         for listener, speaker, f in learned:
-            w.learn(listener, f["id"], speaker, ev)
+            fid = f["id"]
+            if f["kind"] in ("rumor", "secret", "deed") and f["subject"] and w.is_person(f["subject"]):
+                sp = w.person(speaker)
+                if rng.random() < rumor.distortion_chance(w, sp, w.person(f["subject"]), psyche.MOUTHY) and \
+                        not any(e in f["text"] for e in psyche.EMBELLISHMENTS):
+                    fid = rumor.distort(w, f, speaker, rng, psyche.EMBELLISHMENTS, ev)
+                    w.event("distort", f"{sp['name']}跟{w.name(listener)}说起“{f['text']}”时添了油加了醋："
+                                       f"“{w.fact(fid)['text']}”。", causes=[ev], actors=[speaker, listener],
+                            place=place["id"], data={"fact": fid, "from": f["id"]})
+            w.learn(listener, fid, speaker, ev)
 
 
 def fade_rumors(w: World) -> None:

@@ -1,0 +1,176 @@
+{
+ "turn": 541,
+ "model": "claude",
+ "answers": {
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.7
+   },
+   "evidence": [],
+   "reason": "存粮只够一旬多，先买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里接得上顿"
+   },
+   "risk": {
+    "text": "现钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光干活挣不够买米"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "男人去买米，我多做些活补家用",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣几文钱"
+   },
+   "risk": {
+    "text": "累些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "米已由当家的买"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "大旱缺粮，帮娘多挣些钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "娘少累些"
+   },
+   "risk": {
+    "text": "读书的事又搁下",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "五十文不如买米"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.8
+   },
+   "evidence": [],
+   "reason": "存粮撑不过两旬，趁手里有钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家老小有口饭"
+   },
+   "risk": {
+    "text": "钱又见底",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米不够吃，干活来不及"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.7
+   },
+   "evidence": [],
+   "reason": "家里米快吃完，先买上",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃得上饭"
+   },
+   "risk": {
+    "text": "现钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "讲古挣得太少"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "男人去买米了，我做活贴补",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多挣几文"
+   },
+   "risk": {
+    "text": "辛苦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "米已有人买"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚得了曹婶一斗米，自己也去找活干",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几文钱，少求人"
+   },
+   "risk": {
+    "text": "活不好找",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过，不好再张口"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "give",
+   "args": {
+    "target": "ma_laoshuan",
+    "money": 0,
+    "food": 1.0
+   },
+   "evidence": [],
+   "reason": "老邻居年纪大，大旱送他一斗米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "人情在，村里说得上话"
+   },
+   "risk": {
+    "text": "存粮少一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里不缺这点米"
+   }
+  }
+ }
+}

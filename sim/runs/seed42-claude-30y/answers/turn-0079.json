@@ -1,0 +1,180 @@
+{
+ "turn": 79,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "money",
+    "qty": 130
+   },
+   "evidence": [],
+   "reason": "一文钱都没了，米只剩两斗，只能再求玉娘",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "能买两斗米度日"
+   },
+   "risk": {
+    "text": "欠下人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活来钱太慢，眼下就断粮"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开春了，下田忙春耕，多挣点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住租的田，挣口粮钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "上旬刚求过二牛"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里一文没有，多绣几件换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "补家用也攒点"
+   },
+   "risk": {
+    "text": "眼睛累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "家里断粮，走不开"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常过日子做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "孤单",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "存粮还够"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "travel",
+   "args": {
+    "place": "citang"
+   },
+   "evidence": [],
+   "reason": "山口看过了，先回家，免得父亲着急",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日后再找机会出去"
+   },
+   "risk": {
+    "text": "心里不甘",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "人在山口做不了家里的活"
+   }
+  },
+  "yan_jimin": {
+   "action": "buy_food",
+   "args": {
+    "qty": 8
+   },
+   "evidence": [],
+   "reason": "米价落回六十五文，备些口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "安心行医"
+   },
+   "risk": {
+    "text": "占些钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "存粮只够十来旬"
+   }
+  },
+  "n006": {
+   "action": "buy_food",
+   "args": {
+    "qty": 8
+   },
+   "evidence": [],
+   "reason": "家里米只够两旬，米价落了买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "花去五百多文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先备口粮"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米价回落，好好经营磨坊",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊不被挤垮"
+   },
+   "risk": {
+    "text": "钱家压价",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_cao",
+     "qty": 3,
+     "to": "village"
+    },
+    "why": "米价已落，不必施粥"
+   }
+  }
+ }
+}

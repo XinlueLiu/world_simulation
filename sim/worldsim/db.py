@@ -34,6 +34,28 @@ CREATE TABLE accounts (
     hoard_until INTEGER NOT NULL DEFAULT 0, closed INTEGER NOT NULL DEFAULT 0
 );
 
+CREATE TABLE flows (
+    turn INTEGER NOT NULL, account TEXT NOT NULL, phase TEXT NOT NULL,
+    money INTEGER NOT NULL DEFAULT 0, food REAL NOT NULL DEFAULT 0,
+    PRIMARY KEY (turn, account, phase)
+);
+
+CREATE TABLE jobs (
+    id INTEGER PRIMARY KEY, employer TEXT NOT NULL, worker TEXT NOT NULL, wage INTEGER NOT NULL,
+    start INTEGER NOT NULL, ended INTEGER
+);
+
+CREATE TABLE ventures (
+    id INTEGER PRIMARY KEY, person TEXT NOT NULL, household TEXT NOT NULL, kind TEXT NOT NULL,
+    cost INTEGER NOT NULL, start INTEGER NOT NULL, due INTEGER NOT NULL, status TEXT NOT NULL,
+    origin_event INTEGER NOT NULL
+);
+
+CREATE TABLE usage (
+    turn INTEGER NOT NULL, kind TEXT NOT NULL, calls INTEGER NOT NULL, ai_decisions INTEGER NOT NULL,
+    code_decisions INTEGER NOT NULL, prompt_tokens INTEGER NOT NULL, reply_tokens INTEGER NOT NULL
+);
+
 CREATE TABLE people (
     id TEXT PRIMARY KEY, name TEXT NOT NULL, age INTEGER NOT NULL, birth_month INTEGER NOT NULL,
     job TEXT NOT NULL, home TEXT NOT NULL, work_place TEXT NOT NULL, location TEXT NOT NULL,
@@ -43,7 +65,10 @@ CREATE TABLE people (
     gender TEXT NOT NULL, alive INTEGER NOT NULL DEFAULT 1, spouse TEXT,
     father TEXT, mother TEXT, born_turn INTEGER NOT NULL DEFAULT 0,
     died_turn INTEGER, death_cause TEXT, origin TEXT NOT NULL DEFAULT 'seed',
-    background TEXT NOT NULL DEFAULT '{}'
+    background TEXT NOT NULL DEFAULT '{}',
+    numeracy INTEGER NOT NULL DEFAULT 1, rationality INTEGER NOT NULL DEFAULT 90,
+    drive INTEGER NOT NULL DEFAULT 0,
+    away_until INTEGER NOT NULL DEFAULT 0, last_birth INTEGER NOT NULL DEFAULT -999
 );
 
 CREATE TABLE relationships (
@@ -137,6 +162,7 @@ def set_meta(con: sqlite3.Connection, key: str, value) -> None:
 HISTORY_TABLES = (
     "places", "edges", "factions", "accounts", "people", "relationships", "facts",
     "knowledge", "debts", "weather", "prices", "village", "events", "decisions", "snapshots",
+    "flows", "jobs", "ventures",
 )
 
 

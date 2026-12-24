@@ -1,0 +1,192 @@
+{
+ "turn": 451,
+ "model": "claude",
+ "answers": {
+  "n018": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "病着断粮，曹家嫂子待我亲厚",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭吃养病"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "niu_dali",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "上回刚求过牛大力"
+   }
+  },
+  "he_xiuying": {
+   "action": "ask_help",
+   "args": {
+    "target": "niu_dali",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里断粮孩子小，只好厚着脸求邻铺",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "全家先吃上饭"
+   },
+   "risk": {
+    "text": "欠人情心里不安",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "钱不够买米，干活来不及"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "bai_qiuting",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "断粮了，白先生待我还好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "这旬有口吃的"
+   },
+   "risk": {
+    "text": "可能被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "曹婶刚帮过，不好老去"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里只剩三十文，得多挣钱买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱给家里买米"
+   },
+   "risk": {
+    "text": "读书的事又耽搁",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "上旬刚求过曹婶"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮不够一旬，多绣些活换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱买米也攒出山钱"
+   },
+   "risk": {
+    "text": "刚生完孩子累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "钱不够买"
+   }
+  },
+  "n022": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮快吃完，钱不够买米，先干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米养孩子"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "钱不够半斗"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮还够两旬，先多挣些钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "手头宽一点"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.5
+    },
+    "why": "米价不低，等收成后再买"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "磨坊照常开，生意要做稳",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣钱撑住磨坊"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n018",
+     "money": 0,
+     "food": 1
+    },
+    "why": "他自己会来开口"
+   }
+  }
+ }
+}

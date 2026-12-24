@@ -1,0 +1,181 @@
+{
+ "turn": 29,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "接着绣花帮家里凑钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮爹还清春贷"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "不想再欠玉娘"
+   }
+  },
+  "wang_dayou": {
+   "action": "repay",
+   "args": {
+    "debt": 1,
+    "amount": 550
+   },
+   "evidence": [],
+   "reason": "下旬就到期，手上的钱先还上",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少欠一点，免得被逼"
+   },
+   "risk": {
+    "text": "手头又空了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 5.0
+    },
+    "why": "冬粮不能再卖了"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多做活攒钱过冬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "冬天有钱买米"
+   },
+   "risk": {
+    "text": "累些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 3.0
+    },
+    "why": "粮食要留着过冬"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "刚成家，米只够两旬，先买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "两口子冬天有饭吃"
+   },
+   "risk": {
+    "text": "花一笔钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米快没了"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚嫁过来，好好操持家务",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把日子过好"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "家里存粮足"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚成家，操持家务帮衬",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子过起来"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "丈夫已经去买米"
+   }
+  },
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "成了家，好好教书挣束脩",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "私塾办下去"
+   },
+   "risk": {
+    "text": "学生交不起束脩",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "存粮还够"
+   }
+  },
+  "hu_delu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常管账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱攒人望"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5.0,
+     "to": "village"
+    },
+    "why": "秋后不缺粮"
+   }
+  }
+ }
+}

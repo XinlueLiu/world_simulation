@@ -1,0 +1,181 @@
+{
+ "turn": 241,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "sell_food",
+   "args": {
+    "qty": 12
+   },
+   "evidence": [],
+   "reason": "秋粮下来了，卖些粮凑钱还钱家的债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "到期能还上大半，免得被逼"
+   },
+   "risk": {
+    "text": "粮少了冬天紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 23,
+     "amount": 0
+    },
+    "why": "手里一文钱没有，还不了"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "sell_food",
+   "args": {
+    "qty": 8
+   },
+   "evidence": [],
+   "reason": "帮娘一起卖粮凑钱还债",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "还清钱家的债"
+   },
+   "risk": {
+    "text": "冬粮会紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了活"
+   }
+  },
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋粮有了，病中也教几个学生",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣些束脩"
+   },
+   "risk": {
+    "text": "身子虚",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮是过冬的命，不卖"
+   }
+  },
+  "n006": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有粮了，多做些活挣现钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒钱给当家的看病"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮要留着过冬"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，去打零工",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几个铜板"
+   },
+   "risk": {
+    "text": "活少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚得了米，不好再讨"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "give",
+   "args": {
+    "target": "song_huaijin",
+    "money": 150,
+    "food": 0
+   },
+   "evidence": [],
+   "reason": "先生饿病了，送些钱让他看病",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "先生早日康复"
+   },
+   "risk": {
+    "text": "花点钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先生有难不能不管"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收后做些活计",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子照旧"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shanmiao"
+    },
+    "why": "山路远，不急着上香"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收正忙，照看粮行",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多收粮赚钱"
+   },
+   "risk": {
+    "text": "没什么",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 23
+    },
+    "why": "还没到期"
+   }
+  }
+ }
+}

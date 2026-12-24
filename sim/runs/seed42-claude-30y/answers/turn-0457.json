@@ -1,0 +1,188 @@
+{
+ "turn": 457,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "饿病了，秋收了曹婶手里该有粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口吃的"
+   },
+   "risk": {
+    "text": "怕她嫌烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "小莲姐也病着"
+   }
+  },
+  "feng_si": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "刚挨过饿，手里有钱，多备几斗粮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不再断粮"
+   },
+   "risk": {
+    "text": "米价还没落",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着走不动货"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "give",
+   "args": {
+    "target": "niu_dali",
+    "money": 0,
+    "food": 1
+   },
+   "evidence": [],
+   "reason": "老酒友病着，秋收了家里有粮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "帮兄弟一把"
+   },
+   "risk": {
+    "text": "自家粮少一斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着打不了铁"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收有了粮，手里没钱，去茶棚讲古",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣些钱"
+   },
+   "risk": {
+    "text": "病着讲不动",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "粮要留着过冬"
+   }
+  },
+  "li_shitou": {
+   "action": "give",
+   "args": {
+    "target": "ma_laoshuan",
+    "money": 0,
+    "food": 2
+   },
+   "evidence": [],
+   "reason": "秋收了，师傅年老，先送些米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "师傅不挨饿"
+   },
+   "risk": {
+    "text": "自家少两斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着进不了山"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收有粮了，养好身子就去干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱让娘少累"
+   },
+   "risk": {
+    "text": "病没好",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "money",
+     "qty": 50
+    },
+    "why": "家里有粮不用再求人"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "give",
+   "args": {
+    "target": "zhang_erniu",
+    "money": 0,
+    "food": 1
+   },
+   "evidence": [],
+   "reason": "张二牛帮了好几回，收了粮先还他情",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "还人情"
+   },
+   "risk": {
+    "text": "家里少一斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了活"
+   }
+  },
+  "n022": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "收了粮，多干活攒点钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "手头宽些"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮得留着过冬"
+   }
+  }
+ }
+}

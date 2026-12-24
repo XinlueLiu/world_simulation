@@ -65,3 +65,11 @@ python3 -m unittest -v
 | `worldsim/models.py` | 假模型、重放、记录、真模型接口 |
 | `worldsim/engine.py` | 每一旬的顺序、运行和重放 |
 | `worldsim/report.py`、`site.py` | 编年史、值得关注的人物、网页 |
+
+## 12月24日晚的改动
+
+- 两层：人性层在 `worldsim/nature/`（任何世界通用），村子这层皮在其余文件，见 `docs/layers.md`。
+- 平时的事由代码按性格和处境定，只有人生岔口才问模型，一旬的岔口合成一次问（`config.json` 里 `"decision_mode": "all"` 可以改回每个人都问）。
+- `run.json` 的 `ai_usage`：AI 调用次数、岔口数、代码定的决定数、按字数估算的 token（不是账单），也按年分开。
+- 测试步骤和常见问题清单见 `docs/测试模板.md`；换模型的打算见 `docs/迁移计划.md`；世界意志的接口在 `worldsim/worldwill.py`，等 Lue 定义。
+- `runs/seed42-claude-30y` 是 12月24日用旧规则让 Claude 做决定跑的三十年，Lue 在第十七年叫停，只留作参考（新代码不能重放它）。

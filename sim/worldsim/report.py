@@ -111,8 +111,11 @@ def chronicle_lines(w: World, year: int) -> list[str]:
         if e["kind"] == "hunger":
             hunger_by_month[m][e["summary"].split("断粮")[0]] += 1
             continue
-        if e["kind"] == "sick" and "时疫" in e["summary"]:
-            sick_by_month[m].append(e["summary"].split("染上")[0])
+        if e["kind"] == "sick":
+            who = e["summary"].split("染上")[0].split("饿病")[0].split("病倒")[0]
+            sick_by_month[m].append(who + ("（时疫）" if "时疫" in e["summary"] else "（饿病）" if "饿病" in e["summary"] else ""))
+            continue
+        if e["kind"] == "price":
             continue
         if e["kind"] == "refused" and "提亲" not in e["summary"]:
             continue
@@ -120,8 +123,13 @@ def chronicle_lines(w: World, year: int) -> list[str]:
     out = []
     for m in range(1, 13):
         lines = list(by_month.get(m, []))
+        a_, b_ = lo + (m - 1) * 3, lo + m * 3 - 1
+        pr = w.con.execute("SELECT price FROM prices WHERE turn BETWEEN ? AND ? ORDER BY turn", (a_ - 1, b_)).fetchall()
+        if len(pr) >= 2 and abs(pr[-1]["price"] - pr[0]["price"]) >= max(30, pr[0]["price"] * 0.25):
+            verb = "涨" if pr[-1]["price"] > pr[0]["price"] else "落"
+            lines.insert(0, f"- 本月米价从每斗{cal.cn_num(pr[0]['price'])}文{verb}到{cal.cn_num(pr[-1]['price'])}文。")
         if sick_by_month.get(m):
-            lines.append(f"- 本月染上时疫的：{'、'.join(sick_by_month[m])}。")
+            lines.append(f"- 本月病倒的：{'、'.join(sick_by_month[m])}。")
         if hunger_by_month.get(m):
             hh = hunger_by_month[m]
             lines.append("- 本月开始断粮的人家：" + "、".join(f"{k}" for k in sorted(hh)) + "。")
@@ -161,7 +169,7 @@ def write_chronicle(w: World, run_dir: Path) -> Path:
         lines.append(f"| {cal.year_name(y)} | {int(h.get('麦', 0) * 100)}分 | {int(h.get('稻', 0) * 100)}分 | "
                      f"{s['price_top']['price'] if s['price_top'] else '-'}文 | {len(s['hungry_households'])} | "
                      f"{s['kinds']['birth']} | {s['kinds']['marriage']} | {s['kinds']['death']} | {s['events']} |")
-    lines += ["", f"全部事件 {total_events} 个，编年史收录其中 {chron_count} 条（另把断粮、时疫按月合并成一行）。"
+    lines += ["", f"全部事件 {total_events} 个，编年史收录其中 {chron_count} 条（断粮、生病、米价按月合并成一行）。"
                   "其余是日常收入、买粮、闲谈、病愈等例行事件，只留在数据库和 HTML 完整日志里。", ""]
     lines += body
     lines += rejected_appendix(w)
@@ -277,7 +285,7 @@ def choice_for(w: World, p) -> str:
     d = c.execute("SELECT * FROM debts WHERE borrower = ? AND status = 'overdue' ORDER BY balance DESC", (p["household"],)).fetchone()
     if d:
         return (f"家里欠{w.name(d['lender'])}{cal.cn_num(d['balance'])}文，已经过期。是低头去求宽限，借新债还旧债，"
-                f"还是卖掉口粮先还上？逼得太紧，{fear['text']}的事就要来了。")
+                f"还是卖掉口粮先还上？{p['name']}最怕的是{fear['text']}。")
     d = c.execute("SELECT * FROM debts WHERE lender = ? AND status = 'overdue' ORDER BY balance DESC", (p["household"],)).fetchone()
     if d and w.controls(pid, d["lender"]):
         return (f"{w.name(d['borrower'])}欠的{cal.cn_num(d['balance'])}文过期未还。上门逼债能收回本钱，却会在村里落下刻薄名声；"
@@ -297,7 +305,7 @@ def choice_for(w: World, p) -> str:
         if p["gender"] == "M" and money < price:
             return f"想成家，彩礼要{cal.cn_num(price)}文，家里只有{cal.cn_num(money)}文。是先借钱提亲，还是再攒一年？"
         return f"想{want['text']}，但还没人去提亲。是自己托媒婆上门，还是等家里做主？"
-    if want["category"] == "freedom":
+    if want["category"] == "freedom" and "山口" in want["text"]:
         open_ = w.weather()["pass_open"]
         fam = [m["name"] for m in w.members(p["household"]) if m["id"] != pid]
         left = "、".join(fam[:3]) if fam else "这个村子"

@@ -7,7 +7,7 @@ import json
 
 from . import cal
 from .db import jdump, set_meta
-from .state import InvariantError, World
+from .state import InvariantError, World, floor1
 
 RAIN_LABELS = ["大旱", "少雨", "雨水正常", "多雨", "暴雨"]
 
@@ -100,7 +100,7 @@ def harvest(w: World) -> int | None:
         per_household[acc["id"]] = amount
         total += amount
         if acc["landlord"]:
-            rent = round(amount * acc["rent_share"], 1)
+            rent = floor1(amount * acc["rent_share"])
             w.transfer(acc["id"], acc["landlord"], food=rent)
             parts.append(f"{acc['name']}交{w.name(acc['landlord'])}租子{cal.cn_num(rent)}斗")
     parts.insert(0, f"有名有姓的各家共收{crop}{cal.cn_num(total)}斗")
@@ -130,7 +130,7 @@ def _sell_to_sellers(w: World, src: str, qty: float, unit_price: int) -> float:
                 break
             can_afford = s["money"] // max(unit_price, 1)
             cap = qty * (0.7 if s["id"] == "h_qian" else 0.3) + 0.5 if share else remaining
-            take = round(min(remaining, can_afford, cap), 1)
+            take = floor1(min(remaining, can_afford, cap))
             if take <= 0:
                 continue
             w.transfer(s["id"], src, money=int(take * unit_price))
@@ -157,7 +157,7 @@ def offered_stock(w: World, turn: int) -> dict[str, float]:
         free = max(0.0, s["food"] - s["reserve"])
         if s["hoard_until"] >= turn:
             free *= 0.3
-        out[s["id"]] = round(free, 1)
+        out[s["id"]] = floor1(free)
     return out
 
 
@@ -207,8 +207,16 @@ def income(w: World) -> int:
             total += amount
     for acc in w.con.execute("SELECT * FROM accounts WHERE temple_income > 0 ORDER BY id").fetchall():
         w.transfer("g_village", acc["id"], money=acc["temple_income"])
-    return w.event("income", f"各家照常做工，工钱和香火共{cal.cn_num(total)}文入账。",
-                   causes=[w.turn_event()], data={"total": total})
+    # Salt, cloth, oil, tools: everyday costs paid to the other villagers, as far as each household can.
+    spent = 0
+    for acc in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0 ORDER BY id").fetchall():
+        cost = sum(w.cfg["living_cost_child"] if w.is_child(m) else w.cfg["living_cost_adult"] for m in w.members(acc["id"]))
+        pay = min(cost, acc["money"])
+        if pay > 0:
+            w.transfer(acc["id"], "g_village", money=pay)
+            spent += pay
+    return w.event("income", f"各家照常做工，工钱和香火共{cal.cn_num(total)}文入账；油盐布匹等日常开销共{cal.cn_num(spent)}文。",
+                   causes=[w.turn_event()], data={"total": total, "spent": spent})
 
 
 def buy(w: World, buyer: str, qty: float, price: int, offered: dict[str, float]) -> float:
@@ -217,7 +225,7 @@ def buy(w: World, buyer: str, qty: float, price: int, offered: dict[str, float])
     for sid in sorted(offered, key=lambda s: (-offered[s], s)):
         if sid == buyer or got >= qty:
             continue
-        take = round(min(qty - got, offered[sid], w.account(buyer)["money"] // max(price, 1)), 1)
+        take = floor1(min(qty - got, offered[sid], w.account(buyer)["money"] // max(price, 1)))
         if take <= 0:
             continue
         w.transfer(buyer, sid, money=int(round(take * price)))
@@ -298,7 +306,7 @@ def orphans(w: World) -> None:
         need = w.household_need(acc["id"])
         if acc["food"] >= need:
             continue
-        give = round(min(need * 2, w.account("h_yicang")["food"]), 1)
+        give = floor1(min(need * 2, w.account("h_yicang")["food"]))
         if give <= 0:
             continue
         w.transfer("h_yicang", acc["id"], food=give)
@@ -366,10 +374,12 @@ def debts(w: World) -> None:
                     w.transfer(d["borrower"], d["lender"], money=pay)
                 rest = round(balance - pay, 2)
                 w.con.execute("UPDATE debts SET balance = ?, status = 'overdue' WHERE id = ?", (rest, d["id"]))
+                first = not w.con.execute("SELECT 1 FROM events WHERE kind = 'default' AND data = ?",
+                                          (jdump({"debt": d["id"]}),)).fetchone()
                 w.event("default", f"{borrower_name}欠{lender_name}的债到期，只还得出{cal.cn_num(pay)}文，"
                                    f"尚欠{cal.cn_num(rest)}文。", causes=[te, d["origin_event"], w.price_event()],
                         actors=[m["id"] for m in w.members(d["borrower"])], data={"debt": d["id"]},
-                        important=True)
+                        important=first)
         elif d["status"] == "overdue" and borrower["money"] - keep >= int(round(balance)):
             w.transfer(d["borrower"], d["lender"], money=int(round(balance)))
             w.con.execute("UPDATE debts SET balance = 0, status = 'paid' WHERE id = ?", (d["id"],))
@@ -389,7 +399,7 @@ def granary(w: World) -> int | None:
         if not w.members(acc["id"]):
             continue
         due = round((acc["rice_mu"] + acc["wheat_mu"]) * rate, 1)
-        food_part = round(min(due, acc["food"]), 1)
+        food_part = floor1(min(due, acc["food"]))
         if food_part > 0:
             w.transfer(acc["id"], "h_yicang", food=food_part)
         rest_money = int(round((due - food_part) * price))
@@ -398,12 +408,14 @@ def granary(w: World) -> int | None:
             w.transfer(acc["id"], "h_yicang", money=paid_money)
         if paid_money < rest_money:
             short.append(acc["name"])
-        parts.append(f"{acc['name']}交{cal.cn_num(due)}斗")
+        parts.append(due)
     village_share = round(min(20 * village_scale(w), w.account("g_village")["money"] / max(price, 1)), 1)
     if village_share > 0:
         w.transfer("g_village", "h_yicang", money=int(village_share * price))
     adjust_mood(w, -8 if raised else -2)
-    summary = ("今年祠堂多收一倍，" if raised else "") + f"各家往义仓交粮，每亩{rate}斗。" + "；".join(parts) + "。"
+    sheng = cal.cn_num(round(rate * 10))
+    summary = ("今年祠堂多收一倍，" if raised else "") + \
+        f"各家往义仓交粮，每亩{sheng}升，{cal.cn_num(len(parts))}户共交{cal.cn_num(sum(parts))}斗。"
     if short:
         summary += "交不齐的：" + "、".join(short) + "。"
     causes = [w.turn_event()]

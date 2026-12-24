@@ -8,7 +8,7 @@ import json
 
 from . import cal
 from .db import jdump
-from .state import World
+from .state import World, floor1
 
 SURNAMES = "李王张刘陈杨赵黄周吴徐孙胡朱高林何郭马罗梁宋郑谢韩唐冯于董萧程曹袁邓许傅沈曾彭吕苏卢蒋蔡贾丁魏薛叶阎余潘杜戴夏钟汪田任姜范方石姚谭廖邹熊金陆郝孔白崔康毛邱秦江史顾侯邵孟龙万段雷钱汤尹黎易常武乔贺赖龚文"
 MALE_NAMES = ["大山", "石生", "长根", "守田", "春生", "秋实", "有福", "来顺", "青松", "明远", "怀安", "永年", "宝成",
@@ -180,6 +180,8 @@ def marry(w: World, groom: str, bride: str, causes, *, decision=None, how="说�
     if b["work_place"] == b["home"]:
         w.con.execute("UPDATE people SET work_place = ? WHERE id = ?", (g["home"], bride))
     relate(w, groom, bride, "夫妻", 60, 60)
+    for x in (groom, bride):
+        settle_love_want(w, x)
     ev = w.event("marriage", f"{g['name']}娶{b['name']}过门（{how}），男家出彩礼{cal.cn_num(paid)}文。",
                  causes=list(causes), decision=decision, actors=[groom, bride], place=g["home"], important=True)
     if alone and bacc != gacc:
@@ -188,6 +190,15 @@ def marry(w: World, groom: str, bride: str, causes, *, decision=None, how="说�
     for q in sorted({m["id"] for m in w.members(gacc)} | {m["id"] for m in w.members(bacc)} | {groom, bride}):
         w.learn(q, fid, None, ev)
     return ev
+
+
+def settle_love_want(w: World, pid: str) -> None:
+    """Once married, a wish to marry is fulfilled; the person now wants to keep the family going."""
+    want = json.loads(w.person(pid)["want"])
+    if want.get("goal", {}).get("type") in ("married_to", "married"):
+        new = {"text": "把这个家撑起来，一家人吃饱过冬", "category": "family", "goal": {"type": "food_secure"},
+               "was": want["text"]}
+        w.con.execute("UPDATE people SET want = ? WHERE id = ?", (jdump(new), pid))
 
 
 def _merge_household(w: World, src: str, dst: str, ev: int) -> None:
@@ -264,6 +275,7 @@ def marry_in(w: World, rng, pid: str, te: int) -> int | None:
     w.con.execute("UPDATE people SET spouse = ? WHERE id = ?", (bride, groom))
     w.con.execute("UPDATE people SET spouse = ? WHERE id = ?", (groom, bride))
     relate(w, groom, bride, "夫妻", 50, 50)
+    settle_love_want(w, pid)
     for k in ("father", "mother"):
         if p[k] and w.is_person(p[k]):
             relate(w, p[k], newcomer, "翁婆与儿媳" if p["gender"] == "M" else "岳家与女婿", 20, 20)
@@ -473,7 +485,7 @@ def split_households(w: World) -> None:
              round(acc["wheat_mu"] / 3 * 2) / 2, acc["landlord"], acc["rent_share"]))
         w.con.execute("UPDATE accounts SET rice_mu = rice_mu - ?, wheat_mu = wheat_mu - ? WHERE id = ?",
                       (round(acc["rice_mu"] / 3 * 2) / 2, round(acc["wheat_mu"] / 3 * 2) / 2, acc["id"]))
-        w.transfer(acc["id"], new_id, money=acc["money"] // 3, food=round(acc["food"] / 3, 1))
+        w.transfer(acc["id"], new_id, money=acc["money"] // 3, food=floor1(acc["food"] / 3))
         movers = [young["id"], young["spouse"]] + [m["id"] for m in members
                                                      if young["id"] in (m["father"], m["mother"])]
         for m in movers:

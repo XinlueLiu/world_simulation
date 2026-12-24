@@ -4,11 +4,17 @@ from __future__ import annotations
 
 import heapq
 import json
+import math
 import random
 import sqlite3
 
 from . import cal
 from .db import get_meta, jdump
+
+
+def floor1(x: float) -> float:
+    """Round down to one decimal, so a rounded amount never exceeds what is there."""
+    return math.floor(x * 10 + 1e-9) / 10
 
 
 class InvariantError(RuntimeError):

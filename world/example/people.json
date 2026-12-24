@@ -79,7 +79,7 @@
    "home": "qianjia",
    "work_place": "qianjia",
    "household": "h_zhao",
-   "income": 250,
+   "income": 150,
    "faction": "qianjia",
    "public": true,
    "traits": [
@@ -148,7 +148,7 @@
    "home": "citang",
    "work_place": "citang",
    "household": "h_sun",
-   "income": 200,
+   "income": 120,
    "faction": "citang",
    "public": true,
    "traits": [
@@ -215,7 +215,7 @@
    "home": "citang",
    "work_place": "citang",
    "household": "h_hu",
-   "income": 300,
+   "income": 180,
    "faction": "citang",
    "public": true,
    "traits": [
@@ -314,7 +314,7 @@
    "home": "cundong",
    "work_place": "cundong",
    "household": "h_wu",
-   "income": 40,
+   "income": 20,
    "public": false,
    "traits": [
     "节俭",
@@ -347,7 +347,7 @@
    "home": "cunkou",
    "work_place": "cunkou",
    "household": "h_zhou",
-   "income": 350,
+   "income": 210,
    "public": true,
    "traits": [
     "圆滑",
@@ -380,7 +380,7 @@
    "home": "cunkou",
    "work_place": "cunkou",
    "household": "h_bai",
-   "income": 220,
+   "income": 130,
    "public": true,
    "traits": [
     "嘴快",
@@ -447,7 +447,7 @@
    "home": "cunkou",
    "work_place": "titian",
    "household": "h_li",
-   "income": 200,
+   "income": 120,
    "public": true,
    "traits": [
     "胆大",
@@ -480,7 +480,7 @@
    "home": "cunkou",
    "work_place": "titian",
    "household": "h_ma",
-   "income": 120,
+   "income": 70,
    "public": true,
    "traits": [
     "固执",
@@ -512,7 +512,7 @@
    "home": "cunkou",
    "work_place": "cunkou",
    "household": "h_zheng",
-   "income": 200,
+   "income": 120,
    "public": true,
    "traits": [
     "泼辣",
@@ -544,7 +544,7 @@
    "home": "cundong",
    "work_place": "cundong",
    "household": "h_niu",
-   "income": 300,
+   "income": 180,
    "public": true,
    "traits": [
     "直爽",
@@ -577,7 +577,7 @@
    "home": "cundong",
    "work_place": "cundong",
    "household": "h_he",
-   "income": 180,
+   "income": 110,
    "public": true,
    "traits": [
     "坚韧",
@@ -641,7 +641,7 @@
    "home": "cundong",
    "work_place": "cunkou",
    "household": "h_feng",
-   "income": 260,
+   "income": 160,
    "public": true,
    "traits": [
     "精明",
@@ -675,7 +675,7 @@
    "home": "cundong",
    "work_place": "cundong",
    "household": "h_chen",
-   "income": 280,
+   "income": 170,
    "public": true,
    "traits": [
     "沉默",
@@ -708,7 +708,7 @@
    "home": "cundong",
    "work_place": "cundong",
    "household": "h_yan",
-   "income": 300,
+   "income": 180,
    "public": true,
    "traits": [
     "谨慎",
@@ -740,7 +740,7 @@
    "home": "cundong",
    "work_place": "cundong",
    "household": "h_song",
-   "income": 150,
+   "income": 90,
    "public": true,
    "traits": [
     "清高",
@@ -773,7 +773,7 @@
    "home": "cundong",
    "work_place": "titian",
    "household": "h_wang",
-   "income": 60,
+   "income": 40,
    "public": false,
    "traits": [
     "老实",
@@ -806,7 +806,7 @@
    "home": "cundong",
    "work_place": "cundong",
    "household": "h_wang",
-   "income": 40,
+   "income": 20,
    "public": false,
    "traits": [
     "泼辣",
@@ -838,7 +838,7 @@
    "home": "cundong",
    "work_place": "cundong",
    "household": "h_wang",
-   "income": 80,
+   "income": 50,
    "public": false,
    "traits": [
     "心灵手巧",
@@ -870,7 +870,7 @@
    "home": "cundong",
    "work_place": "titian",
    "household": "h_zhang",
-   "income": 60,
+   "income": 40,
    "public": false,
    "traits": [
     "倔强",
@@ -903,7 +903,7 @@
    "home": "titian",
    "work_place": "titian",
    "household": "h_lin",
-   "income": 150,
+   "income": 90,
    "public": false,
    "traits": [
     "独来独往",
@@ -936,7 +936,7 @@
    "home": "cundong",
    "work_place": "cundong",
    "household": "h_huang",
-   "income": 90,
+   "income": 50,
    "public": true,
    "traits": [
     "孤僻",

@@ -245,8 +245,10 @@ def validate(w: World, pid: str, d: dict) -> tuple[list[dict], dict]:
         if f is None:
             probs.append({"tag": "invalid", "text": f"没有这条消息：{fid}"})
         elif not w.knows(pid, fid):
-            probs.append({"tag": "knowledge", "text": f"他并不知道“{f['text']}”"})
-    probs += list(spec.check(w, pid, d.get("args", {})))
+            probs.append({"tag": "knowledge", "text": f"{w.name(pid)}并不知道“{f['text']}”"})
+    for p in spec.check(w, pid, d.get("args", {})):
+        if p not in probs:
+            probs.append(p)
     checks = {}
     if not probs and spec.hostile(w, pid, d.get("args", {})):
         checks = zhi_test(w, pid, d)

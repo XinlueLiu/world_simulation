@@ -7,7 +7,8 @@ from dataclasses import dataclass, field
 from typing import Callable
 
 from . import cal
-from .state import World
+from .db import jdump
+from .state import World, floor1
 
 TOWN = ("cunkou", "citang", "qianjia", "cundong")
 SHOPS = ("cundong", "qianjia")
@@ -128,7 +129,7 @@ def check_work(w, pid, a):
 
 def resolve_work(w, pid, a, d, causes):
     p = w.person(pid)
-    extra = 20 if w.is_child(p) else p["income"] // 2 + 30
+    extra = 20 if w.is_child(p) else p["income"] // 3 + 20
     extra = min(extra, w.account("g_village")["money"])
     w.transfer("g_village", p["household"], money=extra)
     return w.event("work", f"{p['name']}起早贪黑多做活计，多挣{cal.cn_num(extra)}文。", causes=causes,
@@ -331,7 +332,7 @@ def resolve_ask(w, pid, a, d, causes):
     else:
         surplus = tacc["money"] - 1500
         amount = int(min(qty, max(0, surplus) * 0.3)) if trust >= 20 else 0
-    if amount <= 0:
+    if (need == "food" and amount < 0.5) or (need == "money" and amount < 10):
         w.adjust_trust(pid, target, -3)
         why = "家里也不宽裕" if trust >= 20 else "交情不够"
         return w.event("refused", f"{w.name(pid)}向{w.name(target)}求助，{w.name(target)}{why}，没有答应。",
@@ -370,7 +371,7 @@ def resolve_travel(w, pid, a, d, causes):
     old = w.person(pid)["location"]
     w.con.execute("UPDATE people SET location = ? WHERE id = ?", (place, pid))
     return w.event("move", f"{w.name(pid)}从{w.name(old)}动身去{w.name(place)}。", causes=causes + [w.weather()["event"]],
-                   decision=d, actors=[pid], place=place, important=place in ("shanmiao", "shankou"))
+                   decision=d, actors=[pid], place=place, important=place == "shankou")
 
 
 def check_tell(w, pid, a):
@@ -419,7 +420,9 @@ def resolve_spread(w, pid, a, d, causes):
                  decision=d, actors=[pid] + ([f["subject"]] if f["subject"] else []), place=loc, important=True)
     n = _broadcast(w, pid, f, ev, 10)
     w.con.execute("UPDATE facts SET spread = max(spread, 0.5) WHERE id = ?", (f["id"],))
-    w.con.execute("UPDATE events SET data = ? WHERE id = ?", (f'{{"learned":{n}}}', ev))
+    # Only worth a chronicle line when it reached several new ears or hurts someone.
+    w.con.execute("UPDATE events SET data = ?, important = ? WHERE id = ?",
+                  (f'{{"learned":{n}}}', int(n >= 3 or bool(f["harm_to"] and n >= 1)), ev))
     return ev
 
 
@@ -471,7 +474,7 @@ def resolve_press(w, pid, a, d, causes):
     if rest > 1:
         spare = bacc["food"] - w.household_need(debt["borrower"])
         unit = w.price() * 0.8
-        seized = round(max(0.0, min(spare, rest / unit)), 1)
+        seized = floor1(max(0.0, min(spare, rest / unit)))
         if seized > 0:
             w.transfer(debt["borrower"], debt["lender"], food=seized)
             rest = round(rest - seized * unit, 2)
@@ -480,8 +483,11 @@ def resolve_press(w, pid, a, d, causes):
     took = f"逼出{cal.cn_num(pay)}文" + (f"，又拉走{cal.cn_num(seized)}斗粮抵债" if seized else "")
     tail = "，债算是清了" if status == "paid" else f"，还欠{cal.cn_num(rest)}文"
     borrowers = [m["id"] for m in w.members(debt["borrower"])]
+    first = not w.con.execute("SELECT 1 FROM events WHERE kind = 'press' AND data = ?",
+                              (jdump({"debt": debt["id"]}),)).fetchone()
     ev = w.event("press", f"{w.name(pid)}上门向{w.name(debt['borrower'])}逼债，{took}{tail}。",
-                 causes=causes + [debt["origin_event"]], decision=d, actors=[pid] + borrowers, important=True)
+                 causes=causes + [debt["origin_event"]], decision=d, actors=[pid] + borrowers,
+                 data={"debt": debt["id"]}, important=first or status == "paid" or seized > 0)
     for b in borrowers:
         w.adjust_trust(b, pid, -25)
     _deed(w, f"{w.name(pid)}上门逼{w.name(debt['borrower'])}还债", pid, ev, borrowers, harm_to=pid)
@@ -505,9 +511,11 @@ def resolve_extend(w, pid, a, d, causes):
     w.con.execute("UPDATE debts SET due = ?, status = 'open' WHERE id = ?", (due, debt["id"]))
     for m in w.members(debt["borrower"]):
         w.adjust_trust(m["id"], pid, 15)
+    first = not w.con.execute("SELECT 1 FROM events WHERE kind = 'extend' AND data = ?",
+                              (jdump({"debt": debt["id"]}),)).fetchone()
     return w.event("extend", f"{w.name(pid)}答应{w.name(debt['borrower'])}的债宽限到{cal.label(due)}。",
-                   causes=causes + [debt["origin_event"]], decision=d,
-                   actors=[pid] + [m["id"] for m in w.members(debt["borrower"])], important=True)
+                   causes=causes + [debt["origin_event"]], decision=d, data={"debt": debt["id"]},
+                   actors=[pid] + [m["id"] for m in w.members(debt["borrower"])], important=first)
 
 
 def check_hoard(w, pid, a):

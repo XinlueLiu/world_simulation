@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "两年夏天都闹饥荒，仓里有粮比什么都强；钱留着，等秋收多收些新粮填仓，荒年才不被人骂",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "仓里有粮，荒年有底"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "捐官买个虚衔，乱世里不顶饭吃"
+   }
+  }
+ }
+}

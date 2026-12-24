@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "relief",
+   "args": {
+    "account": "h_qian",
+    "qty": 10,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "米价涨到三百文，村里人都说是钱家抬的价，再不表示一下就要被戳脊梁骨；仓里只剩三十多斗，拿十斗施粥，堵住众人的嘴",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住钱家的名声，免得有人闹事"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "这时候囤粮，等于把骂名坐实了"
+   }
+  }
+ }
+}

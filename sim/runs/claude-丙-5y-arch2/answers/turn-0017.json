@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "何家娘子向来守信，到期自会还，不用去催，免得落个逼寡妇的名声",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "面子上好看"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {},
+    "why": "上门逼一个寡妇还三百文，传出去丢人"
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_sun",
+    "qty": 10,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "义仓只剩三十来斗，要留着按族规接济断粮的人家；早年从义仓挪过粮，这回从自家仓里拿十斗施粥，也算还一点旧账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里少饿死人，心里也踏实些"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "眼看米价三百多文，再不拿粮出来要出人命"
+   }
+  }
+ }
+}

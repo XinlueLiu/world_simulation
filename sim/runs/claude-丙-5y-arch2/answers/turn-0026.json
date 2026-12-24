@@ -1,0 +1,107 @@
+{
+ "answers": {
+  "liu_chunni": {
+   "action": "sell_food",
+   "args": {
+    "qty": 12
+   },
+   "evidence": [],
+   "reason": "钱家的春贷下旬就到期，家里只有两百文；新粮刚下来，卖十二斗凑钱，剩下的省着吃到明年",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "先把最急的债填上一块"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {},
+    "why": "再借新债填旧债，越滚越大"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "春妮拿主意卖粮还债，我多做些活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣几十文"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {},
+    "why": "卖多了冬天又要断粮"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "money",
+    "qty": 600
+   },
+   "evidence": [],
+   "reason": "玉娘姐偷偷借钱给穷人，又和我最要好；家里还差钱家一大截，求她先借六百文，不让钱掌柜知道",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮爹娘少卖几斗粮"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣花挣的钱太少，赶不上到期"
+   }
+  },
+  "zhang_erniu": {
+   "action": "sell_food",
+   "args": {
+    "qty": 12
+   },
+   "evidence": [],
+   "reason": "今年收了八十多斗，自家吃不完；卖十二斗凑够钱家的一千文，不欠他的",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还清钱家的债"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活挣不够一千文"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "债还有一旬才到期，先看谁家按时还；王家怕是还不上，到时再说",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "收回春贷"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {},
+    "why": "还没到期，上门逼债落人口实"
+   }
+  }
+ }
+}

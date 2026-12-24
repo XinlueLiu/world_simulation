@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "chen_tiesheng": {
+   "action": "reclaim",
+   "args": {
+    "mu": 2.0
+   },
+   "evidence": [],
+   "reason": "这两年夏天都闹饥荒，手里一万多文也买不到米；添了金凤，雇人开两亩荒，往后荒年家里有粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "荒年不挨饿"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光靠打铁，荒年钱不顶用"
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 25,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "米价涨到二百四十文，已经有人家断粮了，跟去年夏天一样；开二十五斗施粥，义仓还留五十多斗按族规接济断粮的人家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不让人饿死"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "再等就要出人命"
+   }
+  }
+ }
+}

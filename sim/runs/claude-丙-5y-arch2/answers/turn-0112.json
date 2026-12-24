@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "去年就说过了，我一辈子没出过山，外头还在打仗；家里刚缓过来，好好种田",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人安稳"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "胆子小，丢下一家出山不放心"
+   }
+  }
+ }
+}

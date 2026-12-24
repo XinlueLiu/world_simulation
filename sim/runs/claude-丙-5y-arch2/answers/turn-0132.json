@@ -1,0 +1,69 @@
+{
+ "answers": {
+  "zhao_liu": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "给钱家干了二十年，如今饿病了，只能去求东家从仓里匀两斗，工钱里扣",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "两口子活下去"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {},
+    "why": "粮铺空了，有钱也买不着"
+   }
+  },
+  "n006": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "六哥去求东家了，我病着也撑着干点活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几个钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "一家两口都去求人丢面子"
+   }
+  },
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "二牛已经帮了三回，不能再去了；只好去求东家钱掌柜，种了他二十年的田，匀一斗也好，秋收加倍还",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑到秋收"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {},
+    "why": "粮铺没米"
+   }
+  }
+ }
+}

@@ -12,6 +12,9 @@ from . import cal
 from .state import World
 
 
+KEEP = ("work", "extend_debt")   # decisions to hold off, which a quick repeat follows
+
+
 def tun(w: World) -> dict:
     t = {"threshold": 50, "repeat_window": 9, "repeat_penalty": 45, "base": {}}
     t.update(w.cfg.get("tunables", {}).get("forks", {}))
@@ -86,8 +89,10 @@ def rule_answer(w: World, p, key: str, obs: dict) -> dict:
     from . import habits
     from .actions import ACTIONS
     memo = (w.ws("fork_memo", {}) or {}).get(p["id"], {}).get(key)
-    if memo and w.turn - memo["turn"] <= tun(w)["repeat_window"] and not key.startswith("饿"):
-        # Keep to a choice about a course of life; hunger is met afresh each time by the habits below.
+    if memo and w.turn - memo["turn"] <= tun(w)["repeat_window"] and not key.startswith("饿") \
+            and memo["decision"].get("action") in KEEP:
+        # Keep to a decision to hold off (not to marry yet, not to leave, to wait on a debtor); an act such
+        # as a proposal or a request is not simply tried again: the habits below decide afresh.
         d = dict(memo["decision"])
         if d.get("action") in ACTIONS and not ACTIONS[d["action"]].check(w, p["id"], d.get("args") or {}):
             d["reason"] = f"和{cal.label(memo['turn'], False)}拿的主意一样：{d.get('reason', '')}"

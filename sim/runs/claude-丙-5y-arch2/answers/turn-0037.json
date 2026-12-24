@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "answer_refugees",
+   "args": {
+    "accept": true
+   },
+   "evidence": [],
+   "reason": "邵家是带着家财来避乱的，不吃义仓的粮，落了户还能给祠堂添一份钱粮；只怕来历不明招来山外的麻烦，先让他们住在村东，看着点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里多一户殷实人家，义仓多个出钱的"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "把有钱人家拒在门外，传出去说我们村不近人情"
+   }
+  }
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "answers": {
+  "n011": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "又是一年夏荒，曹老板娘去年帮过两回，再去求她匀一斗，钱照付双倍",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑到秋收"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {},
+    "why": "粮铺没米"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "ask_help",
+   "args": {
+    "target": "li_shitou",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "老了，饿病了，拉不下脸也得拉；石头是我徒弟，求他匀一斗，熬到新稻下来",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "活过这个夏天"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {},
+    "why": "粮铺空了"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "ask_help",
+   "args": {
+    "target": "li_shitou",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "去年夏天也求过石头，这回再去，拿钱换一斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "先活下来"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {},
+    "why": "粮铺空了"
+   }
+  },
+  "he_xiuying": {
+   "action": "ask_help",
+   "args": {
+    "target": "bai_qiuting",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "我最不愿欠人情，可小石饿得走不动了；白先生帮过我，去求他匀一斗，秋后加倍还",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "小石不饿死"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {},
+    "why": "粮铺没米"
+   }
+  },
+  "lin_qing": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "我从不求人，可饿得爬不起来了；我在张家田边借住，张家仓里有粮，拿钱换一斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑到秋收"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {},
+    "why": "粮铺没米"
+   }
+  }
+ }
+}

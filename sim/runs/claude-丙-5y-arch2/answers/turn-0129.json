@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "n011": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "听说青石镇米才一百多文，村里却涨到三百七，可山路上兵荒马乱出不去；曹记磨坊也卖粮，去求曹老板娘匀两斗，按市价给钱，多给也行",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家三口先熬过这几旬"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {},
+    "why": "粮铺早没粮卖了"
+   }
+  }
+ }
+}

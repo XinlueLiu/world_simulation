@@ -16,6 +16,11 @@ MILESTONES = ("marriage", "birth", "death", "inherit", "settle", "want_met", "ve
               "ask_help", "unrest", "bandits", "refugees_raid", "headman", "leave")
 
 
+def when(w: World, turn: int) -> str:
+    """The date, with the year when it was not this year."""
+    return cal.label(turn, cal.year_of(turn) != cal.year_of(w.turn))
+
+
 def tun(w: World) -> dict:
     t = {"max_lines": 6, "line_chars": 44, "decisions_kept": 2}
     t.update(w.cfg.get("tunables", {}).get("bio", {}))
@@ -35,7 +40,7 @@ def lines(w: World, pid: str) -> list[str]:
             continue
         seen.add(key)
         text = r["summary"].rstrip("。")
-        out.append(f"{cal.label(r['turn'], False)}，{text[:t['line_chars']]}")
+        out.append(f"{when(w, r['turn'])}，{text[:t['line_chars']]}")
         if len(out) >= t["max_lines"]:
             break
     out.reverse()
@@ -44,7 +49,7 @@ def lines(w: World, pid: str) -> list[str]:
                          "ORDER BY id DESC LIMIT ?", (pid, t["decisions_kept"])).fetchall()
     for r in reversed(mine):
         d = json.loads(r["parsed"])
-        out.append(f"{cal.label(r['turn'], False)}你拿的主意：{d.get('action')}，因为{(d.get('reason') or '')[:t['line_chars']]}")
+        out.append(f"{when(w, r['turn'])}你拿的主意：{d.get('action')}，因为{(d.get('reason') or '')[:t['line_chars']]}")
     return out
 
 

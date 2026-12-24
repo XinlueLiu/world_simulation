@@ -1,0 +1,65 @@
+{
+ "answers": {
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "去年就说过，我这把骨头刨不动荒，讲古挣钱买米也够",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子照常过"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "不划算"
+   }
+  },
+  "lin_qing": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1.0
+   },
+   "evidence": [],
+   "reason": "今年夏天有钱也买不到米，差点饿死；手里八千多文，雇人开一亩荒，地里长出来的才靠得住",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "荒年有口自家的粮"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光靠采药换钱，荒年钱买不来米"
+   }
+  },
+  "n011": {
+   "action": "reclaim",
+   "args": {
+    "mu": 2.0
+   },
+   "evidence": [],
+   "reason": "去年开的两亩还是生地，今年夏天又差点饿死；再雇人开两亩，钱放着买不来米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "荒年有自家的粮"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "钱攥在手里，荒年一斗米也换不来"
+   }
+  }
+ }
+}

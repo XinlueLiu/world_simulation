@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米价一百六十多，还没到去年夏天那么凶；义仓只剩八十多斗，先留着，真到断粮的时候再开",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "留住救命的粮"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "现在开仓，到了夏天青黄不接就没得开了"
+   }
+  }
+ }
+}

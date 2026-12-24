@@ -1,0 +1,115 @@
+{
+ "answers": {
+  "n011": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "曹老板娘上旬匀了一斗，再去求一回，钱照付双倍",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑到秋收"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {},
+    "why": "粮铺没米"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "ask_help",
+   "args": {
+    "target": "li_shitou",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "手里有钱却买不到米；石头是老邻居，打猎的人家多少有点存粮，求他匀一斗，我拿钱换",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "先活下来"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {},
+    "why": "粮铺空了"
+   }
+  },
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "二牛帮过我两回，这回实在没法子，再去求他，秋收了加倍还",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人活下去"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {},
+    "why": "有钱也买不到米"
+   }
+  },
+  "n012": {
+   "action": "ask_help",
+   "args": {
+    "target": "n016",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "当家的去求曹家了，我去求邻居陈家媳妇匀一斗，给孩子熬粥",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子不挨饿"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {},
+    "why": "粮铺没米卖"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "当家的去求二牛了，我病着也得撑着干点活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几个钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "一家子都去求人，叫人看不起"
+   }
+  }
+ }
+}

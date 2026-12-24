@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "n002": {
+   "action": "venture",
+   "args": {
+    "kind": "外出做工"
+   },
+   "evidence": [],
+   "reason": "刚从山外回来，家里一亩田只够半年口粮；外头虽乱，工钱比村里多，开春再出去一趟",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣钱，家里吃得饱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "在村里挣不了几个钱"
+   }
+  }
+ }
+}

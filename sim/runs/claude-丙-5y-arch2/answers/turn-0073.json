@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "answer_refugees",
+   "args": {
+    "accept": true
+   },
+   "evidence": [],
+   "reason": "去年收下的邵家规规矩矩，还雇了村里人做长工；陈家也是带着家财来的，不吃义仓，收下",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里多一户殷实人家"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "拒之门外不近人情，也白丢了一户出钱的"
+   }
+  }
+ }
+}

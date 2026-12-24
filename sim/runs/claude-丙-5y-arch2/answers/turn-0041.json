@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "嘴上说想出去看看，可我一辈子没出过山，外头又在打仗，一家四口还指着我；老老实实种田做工",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人有口饭吃"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "胆子小，丢下一家老小出山不放心"
+   }
+  }
+ }
+}

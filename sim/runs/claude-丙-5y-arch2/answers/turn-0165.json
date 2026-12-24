@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "zhou_wenyuan": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "手里两万多文，可粮铺没米卖；只好去求嫁出去的女儿匀一斗，石头那小子我当年看不上，如今也顾不得脸面了",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭吃，也和女儿家缓和"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {},
+    "why": "粮铺没米卖"
+   }
+  }
+ }
+}

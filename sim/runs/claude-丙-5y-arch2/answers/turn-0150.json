@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "n008": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家底这两年荒年里花得差不多了，可山外正乱，我就是从那儿逃进来的；守着开出来的三亩地，给村里人做工挣口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "在村里扎下根"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "出山就是回到乱兵堆里"
+   }
+  }
+ }
+}

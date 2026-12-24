@@ -1,0 +1,67 @@
+{
+ "answers": {
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "家里又断粮了，我饿病了；二牛去年夏天帮过一回，再厚着脸皮去求两斗，开春做工还他",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人熬过春荒"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {},
+    "why": "旧债刚还清，不想再欠钱家的"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚给邵家做长工，每旬六十文，家里正断粮，哪能这时候走",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮家里熬过春荒"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "家里离不开这份工钱"
+   }
+  },
+  "n002": {
+   "action": "venture",
+   "args": {
+    "kind": "外出做工"
+   },
+   "evidence": [],
+   "reason": "山口开了，我早就想出去看看，也给家里挣些钱；秋亭在家能照应",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "出山做工挣钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "在山口干等着什么也做不成"
+   }
+  }
+ }
+}

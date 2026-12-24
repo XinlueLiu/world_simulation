@@ -1,0 +1,105 @@
+{
+ "answers": {
+  "n009": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋实刚落地，我下不了地；开荒让当家的去",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把孩子带好"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "月子里下不了地"
+   }
+  },
+  "n008": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1.0
+   },
+   "evidence": [],
+   "reason": "家底两年荒年花光了，五张嘴就靠开出来的地；冬闲不雇人，自己再刨一亩",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "再多一亩地，荒年少挨饿"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "给人做工挣的钱，荒年买不到米"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "早说过，我这把骨头刨不动荒，讲古挣钱买米也够",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子照常过"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "刨不动"
+   }
+  },
+  "he_xiuying": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1.0
+   },
+   "evidence": [],
+   "reason": "两回荒年都是有钱买不着米；三亩田养两口人太紧，咬牙花八百文雇人开一亩，将来小石成家也多份家底",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "荒年有口粮，给小石攒家底"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "只靠豆腐坊，荒年豆子都没有"
+   }
+  },
+  "n002": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1.0
+   },
+   "evidence": [],
+   "reason": "秋亭刨不动，我拿八百文雇人再开一亩；这两年夏天都饿过，地才靠得住",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多一亩田"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "出山做工挣的钱，荒年买不到米"
+   }
+  }
+ }
+}

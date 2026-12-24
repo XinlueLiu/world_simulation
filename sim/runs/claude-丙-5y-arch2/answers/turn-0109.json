@@ -1,0 +1,84 @@
+{
+ "answers": {
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "讲古挣钱买米也够，我这把骨头刨不动荒",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子照常过"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "雇人开荒不划算"
+   }
+  },
+  "feng_si": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "我是做买卖的，钱留着进货；地交给会种的人去开",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多进货多赚钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "雇人开荒八百文一亩，几年才见收成"
+   }
+  },
+  "n011": {
+   "action": "reclaim",
+   "args": {
+    "mu": 2.0
+   },
+   "evidence": [],
+   "reason": "夏天那场饥荒，有钱也买不到米；落户一年了还没有一分地，雇人开两亩，往后荒年有口自家的粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "扎下根，荒年不挨饿"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光有钱，荒年照样饿肚子"
+   }
+  },
+  "zhao_liu": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1.0
+   },
+   "evidence": [],
+   "reason": "去年开的那亩还是生地，夏天又挨了饿；趁冬闲再和小翠开一亩，不能全靠东家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多一亩地，心里踏实"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "只靠工钱，荒年买不到米"
+   }
+  }
+ }
+}

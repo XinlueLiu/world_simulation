@@ -140,45 +140,122 @@ def chronicle_lines(w: World, year: int) -> list[str]:
     return out
 
 
+AI_INSTRUCTIONS = """你是一位修史的人。下面是一个模拟山村在一段时期里由代码记录下来的转折事件（带编号）。
+请据此写这一时期的史书段落：两到四段，共不超过三百字，用简体中文，史书笔法（如“是年”“秋”“某某卒”），
+按时间顺序，点出最要紧的几条线索之间的因果。
+规则：只写输入里有的事，不添加任何人物、事件、对话或心理活动；不评论、不抒情；人名地名照抄；
+这不是小说，不要写成场景。每段末尾可以用括号注明所依据的事件编号，如（#123）。"""
+
+AI_OVERALL = """根据下面各时期的故事线，写全部年份的总纲：一到两段，共不超过两百五十字，简体中文，史书笔法，
+只写输入里有的事，点出贯穿全程的两三条主线和它们的结局。不添加任何输入以外的内容。"""
+
+
+def _tp_line(w: World, line, e) -> str:
+    return f"- 〔{line.title}〕{cal.label(e[1])}　{e[3]}（#{e[0]}）"
+
+
+def chronicle_material(w: World, years: int) -> dict:
+    """Everything the chronicle (and the AI pass) is written from."""
+    from . import storylines as sl
+    lines = sl.build_lines(w)
+    ranked = sorted(lines.values(), key=lambda l: (-l.score, l.key))
+    out = {"periods": [], "lines": ranked, "firsts": sl.firsts(w)}
+    for i, (lo, hi, title) in enumerate(sl.periods(years), 1):
+        active = [l for l in ranked if l.turning_points(lo, hi)]
+        active.sort(key=lambda l: (-sum(e[4] for e in l.turning_points(lo, hi, cap=9)), l.key))
+        firsts = [(label, e) for label, e in out["firsts"] if lo <= e["turn"] <= hi]
+        out["periods"].append({"id": f"p{i}", "title": title, "lo": lo, "hi": hi, "lines": active[:6],
+                               "firsts": firsts, "routine": sl.routine(w, lo, hi)})
+    return out
+
+
+def ai_inputs(w: World, mat: dict) -> dict:
+    periods = []
+    for p in mat["periods"]:
+        text = [f"时期：{p['title']}", f"常事：{p['routine']}"]
+        if p["firsts"]:
+            text.append("首次：" + "；".join(f"{label}：{e['summary'].rstrip('。')}（#{e['id']}）" for label, e in p["firsts"]))
+        for line in p["lines"]:
+            text.append(f"故事线〔{line.title}〕：")
+            text += [f"  {cal.label(e[1])} {e[3]}（#{e[0]}）" for e in line.turning_points(p["lo"], p["hi"], cap=4)]
+        periods.append({"id": p["id"], "title": p["title"], "input": "\n".join(text)})
+    overall = []
+    for line in mat["lines"][:8]:
+        a, b = line.span()
+        tps = line.turning_points(cap=5)
+        overall.append(f"故事线〔{line.title}〕（{cal.label(a)}至{cal.label(b)}）：" +
+                       "；".join(f"{cal.label(e[1])}{e[3].rstrip('。')}（#{e[0]}）" for e in tps))
+    return {"instructions": AI_INSTRUCTIONS, "overall_instructions": AI_OVERALL,
+            "periods": periods, "overall": {"input": "\n".join(overall)}}
+
+
+def _template_paragraph(w: World, p: dict) -> str:
+    bits = []
+    for line in p["lines"][:3]:
+        tps = line.turning_points(p["lo"], p["hi"], cap=2)
+        bits.append(f"{line.title}一线，" + "；".join(e[3].rstrip("。") for e in tps) + "。")
+    return "".join(bits) or "是期无大事。"
+
+
 def write_chronicle(w: World, run_dir: Path) -> Path:
+    from . import storylines as sl
     info = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
     years = info["years"]
+    mat = chronicle_material(w, years)
+    ai_in = ai_inputs(w, mat)
+    (run_dir / "chronicle_ai_input.json").write_text(json.dumps(ai_in, ensure_ascii=False, indent=1), encoding="utf-8")
+    ai_path = run_dir / "chronicle_ai.json"
+    ai = json.loads(ai_path.read_text(encoding="utf-8")) if ai_path.exists() else None
+    model_name = {"fake": "假模型（规则写死，不是真的语言模型）", "replay": "保存的回复",
+                  "file": "Claude（在 Claude Duet 里按旬读文件做决定）"}.get(info["model"], info["model"])
     total_events = w.con.execute("SELECT COUNT(*) FROM events").fetchone()[0]
-    lines = [f"# 云岫村编年史（示例世界，placeholder）", "",
-             f"> 种子 {info['seed']}，跑了{cal.cn_num(years)}年（{info['turns']}旬）。"
-             f"关键人物的决定来自{'假模型（规则写死，不是真的语言模型）' if info['model'] in ('fake', 'replay') else info['model']}。",
-             "> 本编年史由代码按事件日志生成，只记事，不是小说。每条后面的 #编号 是事件编号，“起因”指向引起它的事件，"
-             "可以在 HTML 时间线里点开追查。", ""]
-    chron_count = 0
-    body = []
-    for y in range(1, years + 1):
-        body.append(f"## {cal.year_name(y)}（第{cal.cn_num(y)}年）")
-        body.append("")
-        body.append("### 年度总览")
-        body += [f"- {x}" for x in year_overview(w, y)]
-        body.append("")
-        body.append("### 大事记")
-        cl = chronicle_lines(w, y)
-        chron_count += sum(1 for x in cl if x.startswith("- "))
-        body += cl
-    # summary table
-    lines += ["## 五年一览", "", "| 年份 | 麦 | 稻 | 米价最高 | 断粮户数 | 出生 | 婚嫁 | 去世 | 事件数 |", "|---|---|---|---|---|---|---|---|---|"]
-    for y in range(1, years + 1):
-        s = year_stats(w, y)
-        h = s["harvest"]
-        lines.append(f"| {cal.year_name(y)} | {int(h.get('麦', 0) * 100)}分 | {int(h.get('稻', 0) * 100)}分 | "
-                     f"{s['price_top']['price'] if s['price_top'] else '-'}文 | {len(s['hungry_households'])} | "
-                     f"{s['kinds']['birth']} | {s['kinds']['marriage']} | {s['kinds']['death']} | {s['events']} |")
-    lines += ["", f"全部事件 {total_events} 个，编年史收录其中 {chron_count} 条（断粮、生病、米价按月合并成一行）。"
-                  "其余是日常收入、买粮、闲谈、病愈等例行事件，只留在数据库和 HTML 完整日志里。", ""]
-    lines += body
-    lines += rejected_appendix(w)
+    step = sl.period_years(years)
+    lines = ["# 云岫村编年史（示例世界，placeholder）", "",
+             f"> 种子 {info['seed']}，{cal.cn_num(years)}年（{info['turns']}旬），共 {total_events} 个事件。"
+             f"人物的决定来自{model_name}。",
+             f"> 编年史分三层：总纲，每{'年' if step == 1 else cal.cn_num(step) + '年'}一段，最后是故事线索引。"
+             "转折点由代码从事件日志里挑出，#编号可以在网页的完整日志里追查起因。",
+             "> " + (f"史书段落由 {ai.get('model', 'AI')} 根据这些转折点写成，只写日志里有的事。" if ai else
+                     "史书段落还没有请 AI 写，下面是代码模板拼出来的。"), ""]
+    lines += ["## 总纲", ""]
+    lines.append(ai["overall"] if ai and ai.get("overall") else "（AI 总纲尚未写。）")
+    lines += ["", "### 主要故事线", ""]
+    for line in mat["lines"][:8]:
+        a, b = line.span()
+        tps = line.turning_points(cap=4)
+        arc = " → ".join(e[3].rstrip("。") + f"（#{e[0]}）" for e in tps)
+        when = cal.year_name(cal.year_of(a)) + ("" if cal.year_of(a) == cal.year_of(b) else "至" + cal.year_name(cal.year_of(b)))
+        lines.append(f"- **{line.title}**（{when}）：{arc}")
+    lines.append("")
+    for p in mat["periods"]:
+        lines += [f"## {p['title']}", ""]
+        text = ai["periods"].get(p["id"]) if ai and ai.get("periods") else None
+        lines += [text if text else _template_paragraph(w, p), ""]
+        if p["lines"]:
+            lines.append("**转折**")
+            lines.append("")
+            for line in p["lines"][:5]:
+                lines += [_tp_line(w, line, e) for e in line.turning_points(p["lo"], p["hi"], cap=3)]
+            lines.append("")
+        if p["firsts"]:
+            lines.append("**首次**：" + "；".join(f"{label}——{e['summary'].rstrip('。')}（#{e['id']}）" for label, e in p["firsts"]) + "。")
+            lines.append("")
+        lines += [f"**常事**：{p['routine']}", ""]
+    lines += ["## 附录一：故事线索引", "", "按分数排，分数 = 转折点的分量加上跨越的年数。", ""]
+    for line in mat["lines"][:20]:
+        if line.score < 6:
+            break
+        a, b = line.span()
+        lines.append(f"### {line.title}（{line.score}分）")
+        lines += [_tp_line(w, line, e) for e in line.turning_points(cap=8)]
+        lines.append("")
+    lines += rejected_appendix(w, short=True)
     path = run_dir / "chronicle.md"
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return path
 
 
-def rejected_appendix(w: World) -> list[str]:
+def rejected_appendix(w: World, short: bool = False) -> list[str]:
     rows = w.con.execute("SELECT * FROM decisions WHERE status = 'rejected' ORDER BY id").fetchall()
     tags = Counter()
     for r in rows:
@@ -186,7 +263,7 @@ def rejected_appendix(w: World) -> list[str]:
             tags[t] += 1
     label = {"afford": "负担不起", "reach": "到不了", "knowledge": "基于他不知道的事", "role": "身份不符",
              "invalid": "不合规则或格式", "降智": "没过降智测试"}
-    out = ["## 附录一：被规则拦下的决定", "",
+    out = ["## 附录二：被规则拦下的决定", "",
            f"共 {len(rows)} 个。按原因（一个决定可能有几条原因）："]
     out += [f"- {label.get(t, t)}：{n}" for t, n in tags.most_common()]
     out += ["", "例子："]
@@ -202,10 +279,10 @@ def rejected_appendix(w: World) -> list[str]:
                    + "；".join(p["text"] for p in reasons))
     hostile = w.con.execute(
         "SELECT * FROM decisions WHERE checks != '{}' ORDER BY id").fetchall()
-    out += ["", "## 附录二：降智测试", "",
+    out += ["", "## 附录三：降智测试", "",
             f"敌对行动共提出 {len(hostile)} 次，通过 {sum(1 for h in hostile if h['status'] == 'accepted')} 次。"]
     names = {"gain": "收益", "risk": "风险", "alternative": "替代方案", "consistency": "一致性"}
-    for h in hostile[:12]:
+    for h in hostile[:(5 if short else 12)]:
         parsed = json.loads(h["parsed"])
         checks = json.loads(h["checks"])
         res = "；".join(f"{names[k]}{'✓' if v['ok'] else '✗'}（{v['note']}）" for k, v in checks.items())

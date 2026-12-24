@@ -34,7 +34,7 @@ class FakeModel:
         self.mistake_rate = mistake_rate
 
     def complete(self, system: str, user: str, meta: dict) -> str:
-        obs = json.loads(user)
+        obs = meta["obs"]
         rng = random.Random(f"{self.seed}:fake:{meta['turn']}:{meta['person']}")
         if rng.random() < self.mistake_rate:
             d = _mistake(obs, rng)
@@ -276,6 +276,54 @@ class ReplayModel:
         return r["reply"]
 
 
+class NeedAnswers(RuntimeError):
+    """A file model has written this turn's prompts and is waiting for the answers."""
+
+    def __init__(self, turn: int, path: Path):
+        super().__init__(f"第{turn}回合等待回答：{path}")
+        self.turn = turn
+        self.path = path
+
+
+class FileModel:
+    """The model is whoever answers files: the engine writes each turn's prompts to pending.json,
+    someone (here, Claude in Claude Duet) writes answers/turn-NNNN.json, and the run is advanced again.
+    The answers file maps person id to that person's JSON decision."""
+
+    name = "file"
+
+    def __init__(self, run_dir: str | Path, label: str = "claude-duet"):
+        self.dir = Path(run_dir)
+        (self.dir / "answers").mkdir(parents=True, exist_ok=True)
+        self.label = label
+        self.waiting: dict[int, list] = {}
+        self.system = None
+
+    def answers_for(self, turn: int) -> dict:
+        p = self.dir / "answers" / f"turn-{turn:04d}.json"
+        if not p.exists():
+            return {}
+        return json.loads(p.read_text(encoding="utf-8")).get("answers", {})
+
+    def complete(self, system: str, user: str, meta: dict) -> str:
+        ans = self.answers_for(meta["turn"]).get(meta["person"])
+        if ans is not None:
+            return ans if isinstance(ans, str) else jdump(ans)
+        self.system = system
+        self.waiting.setdefault(meta["turn"], []).append(
+            {"person": meta["person"], "name": meta.get("name", ""), "sha": meta["sha"], "prompt": user})
+        return ""
+
+    def check_complete(self, turn: int) -> None:
+        if not self.waiting.get(turn):
+            return
+        path = self.dir / "pending.json"
+        path.write_text(json.dumps({"turn": turn, "answers_file": f"answers/turn-{turn:04d}.json",
+                                    "system": self.system, "people": self.waiting[turn]},
+                                   ensure_ascii=False, indent=1), encoding="utf-8")
+        raise NeedAnswers(turn, path)
+
+
 class Recorder:
     def __init__(self, model, path: str | Path):
         self.model = model
@@ -283,8 +331,14 @@ class Recorder:
         self.path = Path(path)
         self.path.write_text("", encoding="utf-8")
 
+    def check_complete(self, turn: int) -> None:
+        if hasattr(self.model, "check_complete"):
+            self.model.check_complete(turn)
+
     def complete(self, system: str, user: str, meta: dict) -> str:
         reply = self.model.complete(system, user, meta)
+        if reply == "":
+            return reply  # a file model still waiting; nothing to record yet
         with self.path.open("a", encoding="utf-8") as f:
             f.write(jdump({"turn": meta["turn"], "person": meta["person"], "sha": meta["sha"],
                            "model": self.name, "reply": reply}) + "\n")
@@ -336,7 +390,9 @@ class AnthropicModel:
         return "".join(b.get("text", "") for b in data["content"])
 
 
-def make_model(kind: str, seed: int, replies: str | None = None):
+def make_model(kind: str, seed: int, replies: str | None = None, run_dir=None):
+    if kind == "file":
+        return FileModel(run_dir)
     if kind == "fake":
         return FakeModel(seed)
     if kind == "replay":

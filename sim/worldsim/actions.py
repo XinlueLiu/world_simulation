@@ -3,6 +3,7 @@ whether it is hostile, and how code resolves it. The model only picks among thes
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
 from typing import Callable
 
@@ -282,7 +283,8 @@ def resolve_repay(w, pid, a, d, causes):
     w.con.execute("UPDATE debts SET balance = ?, status = ? WHERE id = ?", (max(rest, 0), status, debt["id"]))
     tail = "，债还清了" if status == "paid" else f"，还欠{cal.cn_num(rest)}文"
     return w.event("repay", f"{w.name(pid)}还给{w.name(debt['lender'])}{cal.cn_num(amount)}文{tail}。",
-                   causes=causes + [debt["origin_event"]], decision=d, actors=[pid], important=status == "paid")
+                   causes=causes + [debt["origin_event"]], decision=d, actors=[pid], important=status == "paid",
+                   data={"debt": debt["id"]})
 
 
 def check_give(w, pid, a):
@@ -384,7 +386,8 @@ def check_tell(w, pid, a):
 def resolve_tell(w, pid, a, d, causes):
     target, f = a["target"], w.fact(a["fact"])
     ev = w.event("tell", f"{w.name(pid)}把“{f['text']}”告诉了{w.name(target)}。", causes=causes + [f["source_event"]],
-                 decision=d, actors=[pid, target], important=f["kind"] == "secret" or bool(f["harm_to"]))
+                 decision=d, actors=[pid, target], important=f["kind"] == "secret" or bool(f["harm_to"]),
+                 data={"fact": f["id"]})
     new = w.learn(target, f["id"], pid, ev)
     w.adjust_trust(target, pid, 3 if new else 0)
     return ev
@@ -421,8 +424,10 @@ def resolve_spread(w, pid, a, d, causes):
     n = _broadcast(w, pid, f, ev, 10)
     w.con.execute("UPDATE facts SET spread = max(spread, 0.5) WHERE id = ?", (f["id"],))
     # Only worth a chronicle line when it reached several new ears or hurts someone.
+    data = json.loads(w.con.execute("SELECT data FROM events WHERE id = ?", (ev,)).fetchone()[0])
+    data.update({"learned": n, "fact": f["id"]})
     w.con.execute("UPDATE events SET data = ?, important = ? WHERE id = ?",
-                  (f'{{"learned":{n}}}', int(n >= 3 or bool(f["harm_to"] and n >= 1)), ev))
+                  (jdump(data), int(n >= 3 or bool(f["harm_to"] and n >= 1)), ev))
     return ev
 
 
@@ -442,7 +447,7 @@ def resolve_expose(w, pid, a, d, causes):
     f = w.fact(a["fact"])
     loc = w.person(pid)["location"]
     ev = w.event("expose", f"{w.name(pid)}当众揭出：{f['text']}。", causes=causes + [f["source_event"]],
-                 decision=d, actors=[pid, f["subject"]], place=loc, important=True)
+                 decision=d, actors=[pid, f["subject"]], place=loc, important=True, data={"fact": f["id"]})
     _broadcast(w, pid, f, ev, 15)
     w.con.execute("UPDATE facts SET spread = 0.5 WHERE id = ?", (f["id"],))
     w.adjust_trust(f["subject"], pid, -40)

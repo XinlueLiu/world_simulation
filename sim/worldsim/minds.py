@@ -136,14 +136,80 @@ def observation(w: World, pid: str) -> dict:
                        "fact": (json.loads(r["parsed"]).get("args") or {}).get("fact"), "status": r["status"]}
                       for r in w.con.execute("SELECT turn, parsed, status FROM decisions WHERE person = ? AND parsed IS NOT NULL"
                                              " ORDER BY id DESC LIMIT 6", (pid,))],
-        "actions": {name: {"label": s.label, "args": s.args} for name, s in ACTIONS.items()},
     }
 
 
-def build_prompt(obs: dict) -> tuple[str, str, str]:
-    user = jdump(obs)
-    sha = hashlib.sha256((SYSTEM_PROMPT + "\n" + user).encode()).hexdigest()
-    return SYSTEM_PROMPT, user, sha
+PLACE_NAMES = {}
+
+
+def _place(w: World, pid: str) -> str:
+    return w.name(pid)
+
+
+def action_list() -> str:
+    out = []
+    for name, s in ACTIONS.items():
+        args = "，".join(f"{k}（{v}）" for k, v in s.args.items()) or "无参数"
+        hostile = "【敌对】" if s.serves else ""
+        out.append(f"- {name}：{s.label}。参数：{args}{hostile}")
+    return "\n".join(out)
+
+
+def system_prompt() -> str:
+    return SYSTEM_PROMPT + "\n\n可选行动（标【敌对】的在用来伤人时算敌对行动）：\n" + action_list()
+
+
+def render_text(w: World, obs: dict) -> str:
+    """The person's situation as plain Chinese text: this is exactly what a language model sees."""
+    you, hh = obs["you"], obs["household"]
+    g = "男" if you["gender"] == "M" else "女"
+    health = "生病" if you["sick"] else "无恙"
+    if you["hunger"]:
+        health += f"，已挨饿{you['hunger']}旬"
+    lines = [f"【时间】{obs['when']}",
+             f"【你】{you['name']}（{you['id']}），{g}，{you['age']}岁，{you['job']}。性格：{'、'.join(you['traits'])}。"
+             f"人在{w.name(you['where'])}，家在{w.name(you['home'])}，干活在{w.name(you['work_place'])}。身体：{health}。"
+             f"配偶：{you['spouse'] or '无'}。",
+             f"心愿：{you['want']['text']}（类别 {you['want']['category']}）。恐惧：{you['fear']['text']}。"
+             f"秘密：{you['secret'] or '无'}。",
+             f"【家里】{hh['name']}（{hh['id']}）：存粮{hh['food']}斗，现钱{hh['money']}文，全家每旬吃{hh['need_per_turn']}斗，"
+             f"田{hh['land_mu']}亩。家人：{'、'.join(hh['members'])}。" + ("家里卖粮。" if hh["seller"] else "")]
+    for c in obs["also_controls"]:
+        lines.append(f"你还管着{c['name']}（{c['id']}）：存粮{c['food']}斗，现钱{c['money']}文。")
+    lines.append(f"【村里】米价每斗{obs['price']}文；天气{obs['weather']}；山口{'开着' if obs['pass_open'] else '封着'}；"
+                 f"去山神庙的山路{'通' if obs['mountain_open'] else '不通'}；其余村民心情{obs['village_mood']}/100。")
+    if obs["debts"]:
+        lines.append("【债务】")
+        for d in obs["debts"]:
+            who = f"你家欠{d['other']}" if d["role"] == "欠债" else f"{d['other']}欠你家"
+            state = "已过期" if d["status"] == "overdue" else f"还有{d['due_in_turns']}旬到期"
+            lines.append(f"- 债{d['id']}：{who}{d['balance']}文，{d['due']}到期（{state}）")
+    lines.append("【认识的人】编号 名字 年龄 职业 关系 你对他的信任 在哪")
+    for k in obs["people_you_know"][:14]:
+        extra = ("，有配偶" if k["married"] else "，单身") + ("，生病" if k["sick"] else "")
+        lines.append(f"- {k['id']} {k['name']} {k['age']}岁 {k['job']} {k['relation'] or '相识'} 信任{k['trust']} "
+                     f"在{w.name(k['where'])}{extra}")
+    lines.append("【你知道的消息】编号：内容")
+    for f in obs["facts"][:16]:
+        harm = f"（对{w.name(f['harmful_to'])}不利）" if f["harmful_to"] else ""
+        lines.append(f"- {f['id']}：{f['text']}{harm}")
+    lines.append(f"【这一旬能去办事的地方】{'、'.join(w.name(p) + '(' + p + ')' for p in obs['errand_places'])}")
+    if obs["travel_places"]:
+        lines.append(f"【一旬内能走到的地方】{'、'.join(w.name(p) + '(' + p + ')' for p in obs['travel_places'])}")
+    if obs["recent"]:
+        lines.append("【最近和你有关的事】" + "；".join(obs["recent"][:4]))
+    if obs["my_recent"]:
+        lines.append("【你最近的决定】" + "；".join(
+            f"{cal.label(r['turn'], False)} {r['action']}{'（被拦下）' if r['status'] == 'rejected' else ''}"
+            for r in obs["my_recent"][:4]))
+    return "\n".join(lines)
+
+
+def build_prompt(w: World, obs: dict) -> tuple[str, str, str]:
+    system = system_prompt()
+    user = render_text(w, obs)
+    sha = hashlib.sha256((system + "\n" + user).encode()).hexdigest()
+    return system, user, sha
 
 
 # ---- checking a reply ---------------------------------------------------------------------
@@ -266,9 +332,12 @@ def decide_all(w: World, model) -> set[str]:
     pending = []
     for pid, triggers in select_key_people(w):
         obs = observation(w, pid)
-        system, user, sha = build_prompt(obs)
-        reply = model.complete(system, user, {"turn": w.turn, "person": pid, "sha": sha})
+        system, user, sha = build_prompt(w, obs)
+        reply = model.complete(system, user, {"turn": w.turn, "person": pid, "sha": sha, "obs": obs,
+                                              "name": w.name(pid)})
         pending.append((pid, triggers, sha, reply))
+    if hasattr(model, "check_complete"):
+        model.check_complete(w.turn)  # a file model stops here until its answers are written
     # All replies are collected against the same state, then checked and resolved in order.
     for pid, triggers, sha, reply in pending:
         parsed, err = parse_reply(reply)

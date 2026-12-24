@@ -267,10 +267,19 @@ class World:
         clean = sorted({int(c) for c in causes if c is not None})
         if not clean and decision is None and kind not in root_kinds:
             raise InvariantError(f"event without a cause: {kind} {summary}")
+        data = dict(data or {})
+        if actors:
+            # Remember which household each actor belonged to at the time, for story lines.
+            hh = {}
+            for a in actors:
+                row = self.con.execute("SELECT household FROM people WHERE id = ?", (a,)).fetchone()
+                if row:
+                    hh[a] = row["household"]
+            data.setdefault("hh", hh)
         cur = self.con.execute(
             "INSERT INTO events (turn, kind, place, actors, summary, data, causes, decision, important)"
             " VALUES (?,?,?,?,?,?,?,?,?)",
-            (self.turn, kind, place, jdump(actors or []), summary, jdump(data or {}),
+            (self.turn, kind, place, jdump(actors or []), summary, jdump(data),
              jdump(clean), decision, int(important)))
         return cur.lastrowid
 

@@ -343,6 +343,7 @@ def eat(w: World, market_event: int) -> None:
         if hungry:
             names = "、".join(p["name"] for p in hungry)
             ev = w.event("hunger", f"{acc['name']}断粮，{names}挨饿。", causes=[market_event, w.price_event()],
+                         data={"household": acc["id"]},
                          actors=[p["id"] for p in hungry], place=hungry[0]["home"],
                          important=any(p["hunger"] == 0 for p in hungry))
             for p in hungry:

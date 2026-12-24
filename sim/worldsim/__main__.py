@@ -26,6 +26,12 @@ def main(argv=None) -> int:
     p.add_argument("--out", required=True)
     p.add_argument("--world", default="../world/example")
 
+    v = sub.add_parser("advance", help="文件模型：按已写好的回答往前跑，停在需要回答的那一旬")
+    v.add_argument("--world", default="../world/example")
+    v.add_argument("--run", required=True)
+    v.add_argument("--seed", type=int, default=42)
+    v.add_argument("--years", type=int, default=5)
+
     o = sub.add_parser("report", help="生成编年史、HTML 和值得关注的人物")
     o.add_argument("--run", required=True)
 
@@ -40,6 +46,12 @@ def main(argv=None) -> int:
         same = info["digest"] == src["digest"]
         print(f"原运行哈希：{src['digest']}\n重放哈希：  {info['digest']}\n{'完全一致' if same else '不一致！'}")
         return 0 if same else 1
+    elif a.cmd == "advance":
+        res = engine.advance(a.world, a.run, seed=a.seed, years=a.years)
+        if res["status"] == "waiting":
+            print(f"WAITING turn={res['turn']} pending={res['pending']}")
+            return 3
+        print(f"DONE digest={res['digest']} seconds={res['seconds']}")
     elif a.cmd == "report":
         from . import report, site
         report.write_all(a.run)

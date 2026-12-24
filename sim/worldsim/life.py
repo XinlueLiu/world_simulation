@@ -183,7 +183,8 @@ def marry(w: World, groom: str, bride: str, causes, *, decision=None, how="说�
     for x in (groom, bride):
         settle_love_want(w, x)
     ev = w.event("marriage", f"{g['name']}娶{b['name']}过门（{how}），男家出彩礼{cal.cn_num(paid)}文。",
-                 causes=list(causes), decision=decision, actors=[groom, bride], place=g["home"], important=True)
+                 causes=list(causes), decision=decision, actors=[groom, bride], place=g["home"], important=True,
+                 data={"bride_from": bacc, "groom_hh": gacc})
     if alone and bacc != gacc:
         _merge_household(w, bacc, gacc, ev)
     fid = w.new_fact("deed", f"{g['name']}和{b['name']}成了亲", subject=groom, spread=0.4, source_event=ev)
@@ -459,7 +460,8 @@ def inherit(w: World, acc_id: str, deceased: str, cause_ev: int) -> int:
     what = f"{cal.cn_num(money)}文钱、{cal.cn_num(food)}斗粮" + (f"、{cal.cn_num(land)}亩田" if land else "")
     who = f"由{w.name(heir)}继承" if heir else "无人继承，归了祠堂义仓"
     return w.event("inherit", f"{acc['name']}绝了户，留下{what}，连同债务{who}。", causes=[cause_ev],
-                   actors=[deceased] + ([heir] if heir else []), important=True)
+                   actors=[deceased] + ([heir] if heir else []), important=True,
+                   data={"from": acc_id, "to": dst})
 
 
 # ---- households, coming of age, the village group ---------------------------------------
@@ -491,7 +493,8 @@ def split_households(w: World) -> None:
         for m in movers:
             w.con.execute("UPDATE people SET household = ? WHERE id = ?", (new_id, m))
         w.event("split", f"{acc['name']}分家，{young['name']}一家自立门户，分走三分之一的钱粮和田。",
-                causes=[te], actors=movers, place=young["home"], important=True)
+                causes=[te], actors=movers, place=young["home"], important=True,
+                data={"parent": acc["id"], "new": new_id})
 
 
 def coming_of_age(w: World) -> None:

@@ -60,11 +60,15 @@ def run(world_dir, out_dir, *, seed: int, years: int | None = None, model_kind: 
             if Path(replies_from).resolve() != copy.resolve():
                 copy.write_text(Path(replies_from).read_text(encoding="utf-8"), encoding="utf-8")
         else:
-            model = Recorder(make_model(model_kind, seed), out / "replies.jsonl")
+            model = Recorder(make_model(model_kind, seed, run_dir=out), out / "replies.jsonl")
     set_meta(w.con, "model", model_kind)
     started = time.time()
     for _ in range(turns):
-        step(w, model)
+        try:
+            step(w, model)
+        except Exception:
+            w.con.close()
+            raise
         if not quiet and w.turn % cal.TURNS_PER_YEAR == 0:
             print(f"  {cal.year_name(cal.year_of(w.turn))}跑完（第{w.turn}回合），用时{time.time() - started:.1f}秒",
                   flush=True)
@@ -75,7 +79,20 @@ def run(world_dir, out_dir, *, seed: int, years: int | None = None, model_kind: 
             "digest": digest, **summary}
     (out / "run.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
     w.con.close()
+    pending = out / "pending.json"
+    if pending.exists():
+        pending.unlink()
     return info
+
+
+def advance(world_dir, run_dir, *, seed: int, years: int) -> dict:
+    """Run a file-model simulation as far as the saved answers go. Deterministic, so it simply
+    replays from the start each time and stops at the first turn that still needs answers."""
+    from .models import NeedAnswers
+    try:
+        return {"status": "done", **run(world_dir, run_dir, seed=seed, years=years, model_kind="file", quiet=True)}
+    except NeedAnswers as e:
+        return {"status": "waiting", "turn": e.turn, "pending": str(e.path)}
 
 
 def run_summary(w: World) -> dict:

@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import json
 
-from . import cal, psyche
+from . import cal, land, psyche
 from .nature import rumor
 from .db import jdump, set_meta
 from .state import InvariantError, World, floor1
@@ -46,6 +46,9 @@ def weather(w: World) -> int:
     pass_open = int(rain < 4 and not winter)
     mountain_open = int(rain < 4)
     notes = []
+    if (w.ws("pass_blocked_until", 0) or 0) >= t and pass_open:
+        pass_open = 0
+        notes.append("山口被土匪占着，出不去也进不来")
     if rain == 4:
         notes.append("山洪下来，山口和去山神庙的山路都走不通")
     was_open = bool(prev["pass_open"]) if prev else True
@@ -92,12 +95,24 @@ def harvest(w: World) -> int | None:
         return None
     sale = sale * village_scale(w)
     cond, rain_events = _condition(w, window)
+    cond *= w.ws("harvest_mult", 1.0) or 1.0   # locusts and the like, set by the outside trend
+    w.set_ws("harvest_mult", 1.0)
     quality = "丰收" if cond >= 1.0 else "平收" if cond >= 0.8 else "歉收" if cond >= 0.55 else "大歉收"
+    # Rice needs the stream: more paddy than it can water in a dry year, and every field gets less.
+    water = land.water_factor(w, 0 if cond < 0.6 else 1 if cond < 0.8 else 2) if col == "rice_mu" else 1.0
+    if col == "rice_mu":
+        sale *= water
     parts, per_household, total = [], {}, 0.0
-    for acc in w.con.execute(f"SELECT * FROM accounts WHERE {col} > 0 AND closed = 0 ORDER BY id").fetchall():
+    for acc in w.con.execute(f"SELECT * FROM accounts WHERE ({col} > 0 OR young_mu > 0) AND closed = 0"
+                             " ORDER BY id").fetchall():
         if not w.members(acc["id"]):
             continue
-        amount = round(acc[col] * per_mu * cond, 1)
+        if col == "wheat_mu" and land.fallow(w, acc["id"]):
+            continue  # resting this season
+        mu = acc[col] + (acc["young_mu"] * land.young_share(w, acc) if col == "rice_mu" else 0)
+        amount = round(mu * per_mu * cond * water * land.fert_factor(acc["fertility"]), 1)
+        if amount <= 0:
+            continue
         produce(w, acc["id"], amount)
         per_household[acc["id"]] = amount
         total += amount
@@ -173,7 +188,7 @@ def set_price(w: World) -> int:
     left = max(left, 1)
     demand = sum(village_demand(w, x) for x in range(t, t + left)) + named_need * left * 0.25
     ratio = demand / offered if offered > 0 else 5.0
-    target = w.cfg["base_price"] * max(0.6, min(5.0, ratio ** 0.8))
+    target = w.cfg["base_price"] * (w.ws("price_mult", 1.0) or 1.0) * max(0.6, min(5.0, ratio ** 0.8))
     old = w.price(t - 1)
     price = int(round(0.5 * old + 0.5 * target))
     causes = [w.turn_event(), w.weather()["event"]]

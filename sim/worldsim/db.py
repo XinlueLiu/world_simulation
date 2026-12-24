@@ -31,7 +31,8 @@ CREATE TABLE accounts (
     rice_mu REAL NOT NULL DEFAULT 0, wheat_mu REAL NOT NULL DEFAULT 0,
     landlord TEXT, rent_share REAL NOT NULL DEFAULT 0,
     temple_income INTEGER NOT NULL DEFAULT 0, size INTEGER NOT NULL DEFAULT 0,
-    hoard_until INTEGER NOT NULL DEFAULT 0, closed INTEGER NOT NULL DEFAULT 0
+    hoard_until INTEGER NOT NULL DEFAULT 0, closed INTEGER NOT NULL DEFAULT 0,
+    fertility REAL NOT NULL DEFAULT 50, young_mu REAL NOT NULL DEFAULT 0, young_turn INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE flows (
@@ -55,6 +56,8 @@ CREATE TABLE usage (
     turn INTEGER NOT NULL, kind TEXT NOT NULL, calls INTEGER NOT NULL, ai_decisions INTEGER NOT NULL,
     code_decisions INTEGER NOT NULL, prompt_tokens INTEGER NOT NULL, reply_tokens INTEGER NOT NULL
 );
+
+CREATE TABLE world_state (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 
 CREATE TABLE people (
     id TEXT PRIMARY KEY, name TEXT NOT NULL, age INTEGER NOT NULL, birth_month INTEGER NOT NULL,
@@ -162,7 +165,7 @@ def set_meta(con: sqlite3.Connection, key: str, value) -> None:
 HISTORY_TABLES = (
     "places", "edges", "factions", "accounts", "people", "relationships", "facts",
     "knowledge", "debts", "weather", "prices", "village", "events", "decisions", "snapshots",
-    "flows", "jobs", "ventures",
+    "flows", "jobs", "ventures", "usage", "world_state",
 )
 
 

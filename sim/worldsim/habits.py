@@ -37,6 +37,16 @@ def fork_reason(w: World, p, obs: dict) -> str | None:
                 return "刚听说别人在背后说自己"
     if p["hunger"] >= 3:
         return "饿到走投无路"
+    from . import land
+    members = [m for m in w.members(p["household"]) if m["away_until"] <= w.turn]
+    per_head = (acc["rice_mu"] + acc["wheat_mu"] * 0.4 + acc["young_mu"]) / max(1, len(members))
+    if per_head < 1.5 and not w.is_child(p) and p["age"] <= 55 and land.reclaim_season(w) \
+            and land.land_left(w) >= 0.5 and t in (32, 1):
+        return "家里田少人多，冬闲了，要不要去开荒"
+    if per_head < 1.0 and 16 <= p["age"] <= 40 and obs["pass_open"] and t in (5, 6) \
+            and not w.con.execute("SELECT 1 FROM ventures WHERE person = ? AND status IN ('waiting','away')",
+                                  (p["id"],)).fetchone():
+        return "家里田少人多，要不要出山谋生"
     if acc["money"] > 20000 and t in (3, 21):
         return "家底厚，有大主意要拿"
     if want.get("category") == "freedom" and obs["pass_open"] and 16 <= p["age"] <= 45 and t in (4, 5):

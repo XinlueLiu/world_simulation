@@ -1,0 +1,213 @@
+{
+ "seed": 42,
+ "years": 30,
+ "trend": "丙",
+ "turns": 1080,
+ "model": "fake",
+ "seconds": 135.99,
+ "digest": "96337ad404caa2e783c24c2c538d21ec21412318ef751f45f3103fb26118a5c8",
+ "events": 25208,
+ "important_events": 4636,
+ "decisions": 8640,
+ "accepted": 7933,
+ "rejected": 707,
+ "births": 71,
+ "deaths": 71,
+ "marriages": 33,
+ "outsiders": 13,
+ "immortal_sightings": 0,
+ "living_named": 102,
+ "ever_named": 179,
+ "village_size": 204,
+ "ai_usage": {
+  "ai_calls": 386,
+  "ai_decisions": 1036,
+  "code_decisions": 7604,
+  "est_prompt_tokens": 1221453,
+  "est_reply_tokens": 74535,
+  "est_tokens": 1295988,
+  "by_year": {
+   "1": {
+    "ai_calls": 19,
+    "ai_decisions": 47,
+    "code_decisions": 241,
+    "est_tokens": 63399
+   },
+   "2": {
+    "ai_calls": 29,
+    "ai_decisions": 118,
+    "code_decisions": 170,
+    "est_tokens": 137474
+   },
+   "3": {
+    "ai_calls": 13,
+    "ai_decisions": 35,
+    "code_decisions": 253,
+    "est_tokens": 45449
+   },
+   "4": {
+    "ai_calls": 14,
+    "ai_decisions": 29,
+    "code_decisions": 259,
+    "est_tokens": 40727
+   },
+   "5": {
+    "ai_calls": 14,
+    "ai_decisions": 26,
+    "code_decisions": 262,
+    "est_tokens": 37461
+   },
+   "6": {
+    "ai_calls": 10,
+    "ai_decisions": 14,
+    "code_decisions": 274,
+    "est_tokens": 21937
+   },
+   "7": {
+    "ai_calls": 17,
+    "ai_decisions": 29,
+    "code_decisions": 259,
+    "est_tokens": 42269
+   },
+   "8": {
+    "ai_calls": 9,
+    "ai_decisions": 21,
+    "code_decisions": 267,
+    "est_tokens": 27884
+   },
+   "9": {
+    "ai_calls": 16,
+    "ai_decisions": 50,
+    "code_decisions": 238,
+    "est_tokens": 59781
+   },
+   "10": {
+    "ai_calls": 9,
+    "ai_decisions": 14,
+    "code_decisions": 274,
+    "est_tokens": 20566
+   },
+   "11": {
+    "ai_calls": 11,
+    "ai_decisions": 19,
+    "code_decisions": 269,
+    "est_tokens": 27375
+   },
+   "12": {
+    "ai_calls": 7,
+    "ai_decisions": 10,
+    "code_decisions": 278,
+    "est_tokens": 15393
+   },
+   "13": {
+    "ai_calls": 13,
+    "ai_decisions": 29,
+    "code_decisions": 259,
+    "est_tokens": 37287
+   },
+   "14": {
+    "ai_calls": 10,
+    "ai_decisions": 26,
+    "code_decisions": 262,
+    "est_tokens": 31809
+   },
+   "15": {
+    "ai_calls": 5,
+    "ai_decisions": 10,
+    "code_decisions": 278,
+    "est_tokens": 13639
+   },
+   "16": {
+    "ai_calls": 20,
+    "ai_decisions": 62,
+    "code_decisions": 226,
+    "est_tokens": 72440
+   },
+   "17": {
+    "ai_calls": 24,
+    "ai_decisions": 52,
+    "code_decisions": 236,
+    "est_tokens": 67480
+   },
+   "18": {
+    "ai_calls": 9,
+    "ai_decisions": 21,
+    "code_decisions": 267,
+    "est_tokens": 26005
+   },
+   "19": {
+    "ai_calls": 5,
+    "ai_decisions": 16,
+    "code_decisions": 272,
+    "est_tokens": 18222
+   },
+   "20": {
+    "ai_calls": 19,
+    "ai_decisions": 63,
+    "code_decisions": 225,
+    "est_tokens": 75964
+   },
+   "21": {
+    "ai_calls": 22,
+    "ai_decisions": 70,
+    "code_decisions": 218,
+    "est_tokens": 82718
+   },
+   "22": {
+    "ai_calls": 11,
+    "ai_decisions": 26,
+    "code_decisions": 262,
+    "est_tokens": 33333
+   },
+   "23": {
+    "ai_calls": 8,
+    "ai_decisions": 25,
+    "code_decisions": 263,
+    "est_tokens": 30659
+   },
+   "24": {
+    "ai_calls": 11,
+    "ai_decisions": 26,
+    "code_decisions": 262,
+    "est_tokens": 33524
+   },
+   "25": {
+    "ai_calls": 8,
+    "ai_decisions": 19,
+    "code_decisions": 269,
+    "est_tokens": 24067
+   },
+   "26": {
+    "ai_calls": 8,
+    "ai_decisions": 19,
+    "code_decisions": 269,
+    "est_tokens": 24506
+   },
+   "27": {
+    "ai_calls": 11,
+    "ai_decisions": 35,
+    "code_decisions": 253,
+    "est_tokens": 41128
+   },
+   "28": {
+    "ai_calls": 19,
+    "ai_decisions": 73,
+    "code_decisions": 215,
+    "est_tokens": 81159
+   },
+   "29": {
+    "ai_calls": 8,
+    "ai_decisions": 28,
+    "code_decisions": 260,
+    "est_tokens": 33740
+   },
+   "30": {
+    "ai_calls": 7,
+    "ai_decisions": 24,
+    "code_decisions": 264,
+    "est_tokens": 28593
+   }
+  },
+  "note": "token 数是代码按字数估算的，不是模型账单"
+ }
+}

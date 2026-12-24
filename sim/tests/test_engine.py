@@ -313,5 +313,22 @@ class ContinueTests(unittest.TestCase):
             shutil.rmtree(tmp)
 
 
+class TrendTests(unittest.TestCase):
+    """Each outside trend runs, lands its events in the village, and replays the same."""
+
+    def test_trends_run_and_replay(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            for name in ("甲", "乙", "丙"):
+                a = engine.run(WORLD, tmp / f"a{name}", seed=5, years=2, model_kind="fake", quiet=True, trend=name)
+                b = engine.run(WORLD, tmp / f"b{name}", seed=5, years=2, model_kind="replay", quiet=True, trend=name,
+                               replies_from=str(tmp / f"a{name}" / "replies.jsonl"))
+                self.assertEqual(a["digest"], b["digest"])
+                self.assertEqual(a["trend"], name)
+                self.assertGreater(q(tmp / f"a{name}" / "world.db", "SELECT COUNT(*) AS n FROM events WHERE kind = 'tax'")[0]["n"], 0)
+        finally:
+            shutil.rmtree(tmp)
+
+
 if __name__ == "__main__":
     unittest.main()

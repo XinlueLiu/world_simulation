@@ -26,8 +26,32 @@ def world_summary(w) -> str:
 def world_will(w, model) -> None:
     """Called at the end of each year. Does nothing unless the config lists allowed events and the model
     can answer a world-level question (method world_will(summary, menu) -> JSON text)."""
+    if cal.tiy(w.turn) != cal.TURNS_PER_YEAR:
+        return
+    from . import trend
+    if trend.stage(w) is not None:
+        menu = [{"event": name, "what": trend.NAMES.get(name, name)} for name, _ in trend.pool(w)]
+        if model is not None and hasattr(model, "world_will"):
+            summary = world_summary(w) + f"山外的大势：{w.ws('stage_name')}。"
+            reply = model.world_will(summary, menu)
+            record_usage(w, calls=1, ai_decisions=1, code_decisions=0,
+                         prompt_tokens=estimate_tokens(summary + json.dumps(menu, ensure_ascii=False)),
+                         reply_tokens=estimate_tokens(reply), kind="world_will")
+            try:
+                picks = json.loads(reply)
+                picks = picks if isinstance(picks, list) else [picks]
+            except (TypeError, json.JSONDecodeError):
+                picks = []
+            allowed = {m["event"] for m in menu}
+            for c in picks[:2]:
+                if isinstance(c, dict) and c.get("event") in allowed:
+                    trend.apply(w, c["event"], c.get("reason", ""))
+        else:
+            for name in trend.code_pick(w):  # no AI asked: a weighted draw by code
+                trend.apply(w, name)
+        return
     menu = w.cfg.get("world_will_menu") or []
-    if cal.tiy(w.turn) != cal.TURNS_PER_YEAR or not menu or model is None or not hasattr(model, "world_will"):
+    if not menu or model is None or not hasattr(model, "world_will"):
         return
     summary = world_summary(w)
     reply = model.world_will(summary, menu)

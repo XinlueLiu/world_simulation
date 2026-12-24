@@ -779,6 +779,8 @@ def check_venture(w, pid, a):
         probs.add("invalid", f"山外的事只有：{'、'.join(VENTURES)}")
         return probs
     label, cost, _, needs_pass = VENTURES[kind]
+    if kind == "捐官" and w.ws("cheap_office"):
+        cost //= 2
     p = w.person(pid)
     if needs_pass and not w.weather()["pass_open"]:
         probs.add("reach", "山口封着，出不去")
@@ -797,6 +799,8 @@ def resolve_venture(w, pid, a, d, causes):
     from .economy import VENTURES
     kind = a["kind"]
     label, cost, turns, _ = VENTURES[kind]
+    if kind == "捐官" and w.ws("cheap_office"):
+        cost //= 2
     p = w.person(pid)
     if cost:
         w.transfer(p["household"], "g_outside", money=cost)
@@ -834,6 +838,44 @@ def resolve_rebut(w, pid, a, d, causes):
                             + (f"，{cal.cn_num(n)}个信得过他的人不再信这话。" if n else "。"),
                    causes=causes + ([f["source_event"]] if f["source_event"] else []), decision=d, actors=[pid],
                    place=p["location"], data={"fact": fid})
+
+
+# ---- reclaiming land ------------------------------------------------------------------------
+
+def check_reclaim(w, pid, a):
+    from . import land
+    probs = Problems()
+    mu = _num(a, "mu", 0.5, 20)
+    if mu is None:
+        probs.add("invalid", "开荒亩数不对（半亩到二十亩）")
+        return probs
+    if not land.reclaim_season(w):
+        probs.add("invalid", "开荒要等冬月到正月农闲")
+    if land.land_left(w) < mu:
+        probs.add("invalid", f"能开的荒地只剩{land.land_left(w)}亩")
+    p = w.person(pid)
+    adults = [m for m in w.members(p["household"]) if not w.is_child(m) and not m["sick"] and m["away_until"] <= w.turn]
+    own = len(adults) // 2          # two able adults clear a mu in a winter
+    hired = max(0.0, mu - own)
+    if hired * land.HIRE_PER_MU > _money(w, pid):
+        probs.add("afford", f"家里人手只够开{own}亩，其余雇人每亩{land.HIRE_PER_MU}文，钱不够")
+    return probs
+
+
+def resolve_reclaim(w, pid, a, d, causes):
+    from . import land
+    mu = _num(a, "mu", 0.5, 20)
+    p = w.person(pid)
+    adults = [m for m in w.members(p["household"]) if not w.is_child(m) and not m["sick"] and m["away_until"] <= w.turn]
+    hired = max(0.0, mu - len(adults) // 2)
+    cost = int(hired * land.HIRE_PER_MU)
+    if cost:
+        w.transfer(p["household"], "g_village", money=cost)
+    where = land.reclaim(w, p["household"], mu)
+    text = f"{p['name']}家在{where}开荒{mu}亩" + (f"，雇人花了{cal.cn_num(cost)}文" if cost else "，全家一冬下地") + \
+        "，头几年收成薄，五年后才算熟田。"
+    return w.event("reclaim", text, causes=causes, decision=d, actors=[pid], place="titian", important=True,
+                   data={"mu": mu, "cost": cost})
 
 
 def _always(w, pid, a):
@@ -877,4 +919,6 @@ ACTIONS: dict[str, Spec] = {s.name: s for s in [
     Spec("venture", "托人或亲自去山外办事：捐官（五千文）、赶考（一千五百文）、请道士（八百文）、外出做工",
          {"kind": "捐官、赶考、请道士 或 外出做工"}, check_venture, resolve_venture),
     Spec("rebut", "为别人说你的闲话当众辩白", {"fact": "消息编号"}, check_rebut, resolve_rebut),
+    Spec("reclaim", "冬天农闲去南坡或河滩开荒（两个劳力一冬开一亩，人手不够每亩雇人八百文）",
+         {"mu": "亩数"}, check_reclaim, resolve_reclaim),
 ]}

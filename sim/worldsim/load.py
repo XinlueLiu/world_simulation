@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import db, psyche
+from . import db, land, psyche, trend
 from .state import World
 
 
@@ -25,9 +25,10 @@ def apply_calendar(cfg: dict) -> None:
     cal.TURNS_PER_YEAR = cfg.get("turns_per_year", 36)
 
 
-def build(world_dir: str | Path, db_path: str | Path, seed: int) -> World:
+def build(world_dir: str | Path, db_path: str | Path, seed: int, overrides: dict | None = None) -> World:
     world_dir = Path(world_dir)
     cfg = load_config(world_dir)
+    cfg.update({k: v for k, v in (overrides or {}).items() if v is not None})
     con = db.create(db_path)
     db.set_meta(con, "seed", seed)
     db.set_meta(con, "turn", 0)
@@ -69,6 +70,8 @@ def build(world_dir: str | Path, db_path: str | Path, seed: int) -> World:
              db.jdump(p.get("background", {}))))
 
     psyche.init_people(World(con, cfg))
+    land.init(World(con, cfg))
+    trend.init(World(con, cfg), trend.load_trends(world_dir))
 
     for r in read_json(world_dir / "relationships.json")["relationships"]:
         con.execute("INSERT INTO relationships VALUES (?,?,?,?)", (r["a"], r["b"], r["kind"], r["ab"]))

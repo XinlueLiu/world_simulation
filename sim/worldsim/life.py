@@ -401,7 +401,7 @@ def illness(w: World) -> None:
             how = f"请{doctor['name']}抓了药，" if treated else ""
             w.event("recover", f"{p['name']}{how}病好了。", causes=[te], actors=[p["id"]], place=p["home"])
     factor = lc["illness_winter_factor"] if cal.season(w.turn) == "winter" else 1.0
-    epidemic = rng.random() < lc["epidemic_per_turn"]
+    epidemic = rng.random() < lc["epidemic_per_turn"] or (w.ws("epidemic_turn") == w.turn)
     epi_ev = None
     if epidemic:
         epi_ev = w.event("epidemic", "村里闹起了时疫，一家传一家。", causes=[te, w.weather()["event"]], important=True)
@@ -628,7 +628,15 @@ def outsiders(w: World) -> None:
             w.con.execute("UPDATE accounts SET closed = 1 WHERE id = ?", (p["household"],))
             w.event("leave", f"外来的{p['name']}从山口出山去了。", causes=[te], actors=[p["id"]],
                     place="shankou", important=True)
-    if not w.weather()["pass_open"] or rng.random() >= lc["outsider_per_turn"]:
+    from .trend import stage
+    s = stage(w)
+    refugees = s["refugees"] if s else 1.0
+    if not w.weather()["pass_open"] or rng.random() >= lc["outsider_per_turn"] * refugees:
+        return
+    if s and refugees >= 1 and rng.random() < min(0.8, 0.3 * refugees):
+        pid = outsider_family(w, rng)  # in hard or open times, whole families come to stay
+        w.event("outsider", f"山口来了一家逃荒的人，当家的叫{w.name(pid)}，求在村里落户。", causes=[te, w.weather()["event"]],
+                actors=[pid], place="shankou", important=True)
         return
     kind, gender, traits, (want_text, cat, goal) = rng.choice(OUTSIDERS)
     stays = rng.random() < lc["outsider_stay_chance"]
@@ -724,3 +732,51 @@ def _warm_kin(w: World, delta: int) -> None:
         for q in sum(kin(w, p["id"]).values(), []):
             if w.trust(p["id"], q) < 90:
                 w.adjust_trust(p["id"], q, delta)
+
+
+def start_epidemic(w: World) -> None:
+    """An epidemic brought in from outside: it breaks out next turn."""
+    w.set_ws("epidemic_turn", w.turn + 1)
+
+
+def outsider_family(w: World, rng, rich: bool = False) -> str:
+    """A household from outside settles: refugees from famine or war, or a well-off family fleeing trouble."""
+    acc_id = f"h_in{w.turn}"
+    while w.con.execute("SELECT 1 FROM accounts WHERE id = ?", (acc_id,)).fetchone():
+        acc_id += "x"
+    gender = "M"
+    name = unique_name(w, rng, rng.choice(SURNAMES), gender)
+    money, food = (rng.randint(15000, 40000), rng.randint(20, 60)) if rich else (rng.randint(50, 400), rng.randint(1, 4))
+    w.con.execute("INSERT INTO accounts (id, name, kind, food, money) VALUES (?,?,?,0,0)",
+                  (acc_id, f"{name}家（外来）", "household"))
+    w.transfer("g_outside", acc_id, money=money, food=food)
+    traits = pick_traits(rng)
+    kind = "进山避乱的大户" if rich else "逃荒进山的流民"
+    pid = new_person(w, name=name, gender=gender, age=rng.randint(25, 45), household=acc_id, home="cundong",
+                     work_place="cundong", job=kind, income=90, traits=traits,
+                     want={"text": "在村里落下脚，一家人安稳度日", "category": "safety", "goal": {"type": "food_secure"}},
+                     fear={"text": "被村里人当成外人赶走", "category": "safety"}, origin="settler", location="cundong")
+    _, _, secret = adult_profile(w, rng, pid)
+    w.con.execute("UPDATE people SET secret = ?, background = ? WHERE id = ?", (secret, jdump(grown_background(
+        w, pid, f"{cal.year_name(cal.year_of(w.turn))}年从山外翻过山口来的{kind}", "在村里没有亲人")), pid))
+    from .psyche import SKIN
+    from .nature import mind
+    w.con.execute("UPDATE people SET numeracy = ?, rationality = ? WHERE id = ?",
+                  (mind.numeracy_from(traits, rng, SKIN), mind.rationality_from(traits, rng, SKIN), pid))
+    # "一家" means a family: a wife and, often, a child or two come with him
+    wife = new_person(w, name=unique_name(w, rng, rng.choice(SURNAMES), "F"), gender="F",
+                      age=max(18, w.person(pid)["age"] - rng.randint(0, 6)), household=acc_id, home="cundong",
+                      work_place="cundong", job="帮着家里干活", income=70, traits=pick_traits(rng),
+                      want={"text": "一家人吃饱过冬", "category": "safety", "goal": {"type": "food_secure"}},
+                      fear={"text": "孩子饿着", "category": "family"}, origin="settler", location="cundong")
+    w.con.execute("UPDATE people SET spouse = ? WHERE id = ?", (wife, pid))
+    w.con.execute("UPDATE people SET spouse = ? WHERE id = ?", (pid, wife))
+    family = w.person(pid)["name"][0]
+    for _ in range(rng.choice((0, 1, 1, 2))):
+        g = rng.choice("MF")
+        new_person(w, name=unique_name(w, rng, family, g), gender=g, age=rng.randint(1, 12), household=acc_id,
+                   home="cundong", work_place="cundong", job="孩子", income=0, traits=pick_traits(rng),
+                   want={"text": "吃饱饭", "category": "safety", "goal": {"type": "food_secure"}},
+                   fear={"text": "爹娘不要自己", "category": "family"}, father=pid, mother=wife,
+                   origin="settler", location="cundong")
+    return pid

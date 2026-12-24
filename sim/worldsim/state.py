@@ -33,6 +33,15 @@ class World:
         """A random stream fixed by the run seed and a name, so results never depend on call order."""
         return random.Random(":".join(str(p) for p in (self.seed, *parts)))
 
+    # ---- world-level state (land left to reclaim, the outside trend's dials) -
+    def ws(self, key: str, default=None):
+        row = self.con.execute("SELECT value FROM world_state WHERE key = ?", (key,)).fetchone()
+        return json.loads(row["value"]) if row else default
+
+    def set_ws(self, key: str, value) -> None:
+        self.con.execute("INSERT INTO world_state (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE"
+                         " SET value = excluded.value", (key, json.dumps(value, ensure_ascii=False)))
+
     # ---- basic reads ------------------------------------------------------
     @property
     def turn(self) -> int:

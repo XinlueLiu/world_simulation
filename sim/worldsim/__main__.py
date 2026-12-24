@@ -20,6 +20,7 @@ def main(argv=None) -> int:
     r.add_argument("--seed", type=int, default=42)
     r.add_argument("--years", type=int, default=None)
     r.add_argument("--model", default="fake", choices=["none", "fake", "openai", "anthropic"])
+    r.add_argument("--trend", default=None, help="世界大势：甲、乙或丙（见 world/example/trends.json）")
 
     p = sub.add_parser("replay", help="用保存的模型回复重跑，检查历史是否一字不差")
     p.add_argument("--from", dest="src", required=True, help="原来那次运行的文件夹")
@@ -32,23 +33,24 @@ def main(argv=None) -> int:
     v.add_argument("--seed", type=int, default=42)
     v.add_argument("--years", type=int, default=5)
     v.add_argument("--fresh", action="store_true", help="不接着存档跑，从头重放")
+    v.add_argument("--trend", default=None, help="世界大势：甲、乙或丙")
 
     o = sub.add_parser("report", help="生成编年史、HTML 和值得关注的人物")
     o.add_argument("--run", required=True)
 
     a = ap.parse_args(argv)
     if a.cmd == "run":
-        info = engine.run(a.world, a.out, seed=a.seed, years=a.years, model_kind=a.model)
+        info = engine.run(a.world, a.out, seed=a.seed, years=a.years, model_kind=a.model, trend=a.trend)
         print(json.dumps(info, ensure_ascii=False, indent=1))
     elif a.cmd == "replay":
         src = json.loads((Path(a.src) / "run.json").read_text(encoding="utf-8"))
         info = engine.run(a.world, a.out, seed=src["seed"], years=src["years"], model_kind="replay",
-                          replies_from=str(Path(a.src) / "replies.jsonl"))
+                          replies_from=str(Path(a.src) / "replies.jsonl"), trend=src.get("trend"))
         same = info["digest"] == src["digest"]
         print(f"原运行哈希：{src['digest']}\n重放哈希：  {info['digest']}\n{'完全一致' if same else '不一致！'}")
         return 0 if same else 1
     elif a.cmd == "advance":
-        res = engine.advance(a.world, a.run, seed=a.seed, years=a.years, fresh=a.fresh)
+        res = engine.advance(a.world, a.run, seed=a.seed, years=a.years, fresh=a.fresh, trend=a.trend)
         if res["status"] == "waiting":
             print(f"WAITING turn={res['turn']} pending={res['pending']}")
             return 3

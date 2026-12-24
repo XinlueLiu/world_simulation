@@ -7,7 +7,7 @@ import json
 import time
 from pathlib import Path
 
-from . import cal, economy, life, load, minds, psyche, systems, worldwill
+from . import cal, economy, land, life, load, minds, psyche, systems, trend, worldwill
 from .db import connect, get_meta, history_digest, jdump, set_meta
 from .nature.decide import usage_summary
 from .models import Recorder, ReplayModel, make_model
@@ -28,6 +28,7 @@ def step(w: World, model=None) -> None:
     systems.aging(w)
     life.coming_of_age(w)
     systems.weather(w)
+    do("山外大势", trend.each_turn)
     do("收成与交租", systems.harvest)
     systems.set_price(w)
     do("工钱与开销", systems.income)
@@ -49,6 +50,9 @@ def step(w: World, model=None) -> None:
     worldwill.world_will(w, model)
     do("节令", life.customs)
     do("大户花销", economy.rich_spending)
+    land.year_end(w)
+    do("筑堤", land.dike)
+    land.storm_damage(w)
     do("山外", economy.outside)
     do("外来人", life.outsiders)
     life.immortal_sighting(w)
@@ -62,11 +66,11 @@ def step(w: World, model=None) -> None:
 
 
 def run(world_dir, out_dir, *, seed: int, years: int | None = None, model_kind: str = "fake",
-        replies_from: str | None = None, quiet: bool = False, on_build=None) -> dict:
+        replies_from: str | None = None, quiet: bool = False, on_build=None, trend: str | None = None) -> dict:
     """Build the world from its files and run it. model_kind: none, fake, replay, openai, anthropic."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    w = load.build(world_dir, out / "world.db", seed)
+    w = load.build(world_dir, out / "world.db", seed, {"trend": trend})
     if on_build:
         on_build(w)
     years = years or w.cfg["years"]
@@ -97,7 +101,8 @@ def run(world_dir, out_dir, *, seed: int, years: int | None = None, model_kind: 
 def _finish(w: World, out: Path, *, seed: int, years: int, model_kind: str, elapsed: float) -> dict:
     digest = history_digest(w.con)
     summary = run_summary(w)
-    info = {"seed": seed, "years": years, "turns": years * cal.TURNS_PER_YEAR, "model": model_kind,
+    info = {"seed": seed, "years": years, "trend": w.cfg.get("trend"), "turns": years * cal.TURNS_PER_YEAR,
+            "model": model_kind,
             "seconds": round(elapsed, 2), "digest": digest, **summary}
     (out / "run.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
     w.con.close()
@@ -116,7 +121,7 @@ def source_hash(world_dir) -> str:
     return h.hexdigest()
 
 
-def advance(world_dir, run_dir, *, seed: int, years: int, fresh: bool = False) -> dict:
+def advance(world_dir, run_dir, *, seed: int, years: int, fresh: bool = False, trend: str | None = None) -> dict:
     """Run a file-model simulation as far as the saved answers go, stopping at the first turn that
     still needs answers. It continues from the saved database when the seed, the world files and the
     code are unchanged (every turn's randomness comes from the seed and the turn, and all state is in
@@ -125,7 +130,7 @@ def advance(world_dir, run_dir, *, seed: int, years: int, fresh: bool = False) -
     from .models import NeedAnswers
     out = Path(run_dir)
     db = out / "world.db"
-    stamp = f"{seed}:{years}:{source_hash(world_dir)}"
+    stamp = f"{seed}:{years}:{trend}:{source_hash(world_dir)}"
     if not fresh and db.exists():
         con = connect(db)
         ok = get_meta(con, "advance_stamp", "") == stamp
@@ -133,7 +138,7 @@ def advance(world_dir, run_dir, *, seed: int, years: int, fresh: bool = False) -
         if ok:
             return _continue(out, seed=seed, years=years)
     try:
-        info = run(world_dir, run_dir, seed=seed, years=years, model_kind="file", quiet=True,
+        info = run(world_dir, run_dir, seed=seed, years=years, model_kind="file", quiet=True, trend=trend,
                    on_build=lambda w: set_meta(w.con, "advance_stamp", stamp))
         return {"status": "done", **info}
     except NeedAnswers as e:

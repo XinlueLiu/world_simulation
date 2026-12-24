@@ -222,10 +222,18 @@ def peddler(w: World) -> None:
     if t < 28 and rng.random() < 0.5:
         return  # comes some turn in the window
     te = w.turn_event()
+    year = cal.year_of(w.turn)
+    if w.ws("trader_cut_year") == year:
+        return  # traders did not dare come in this year
+    from .trend import stage
+    s = stage(w)
+    mult = (s["trader"] if s else 1.0) * (1.5 if w.ws("goods_boom_year") == year else 1.0)
     sellers = [p for p in w.people() if any(k in p["job"] for k in ("猎", "药", "砍柴", "货郎")) and not p["sick"]]
+    if w.ws("beast_year") == year:
+        sellers = [p for p in sellers if "猎" not in p["job"]]  # nobody hunts with a beast in the deep hills
     paid = []
     for p in sellers:
-        amount = rng.randint(200, 700)
+        amount = int(rng.randint(200, 700) * mult)
         w.transfer("g_outside", p["household"], money=amount)
         paid.append((p, amount))
     text = "；".join(f"{p['name']}卖得{cal.cn_num(a)}文" for p, a in paid) or "没收到什么"
@@ -291,7 +299,8 @@ def resolve_ventures(w: World) -> None:
             ev = w.event("venture", text, causes=causes, actors=[p["id"]], important=True, data={"ok": ok})
             w.new_fact("deed", text.rstrip("。"), subject=p["id"], spread=0.6, source_event=ev)
         elif v["kind"] == "赶考":
-            ok = rng.random() < (0.12 if "识字" in json.loads(p["traits"]) else 0.02)
+            ok = rng.random() < (0.12 if "识字" in json.loads(p["traits"]) else 0.02) * \
+                (1.5 if w.ws("exam_year") == cal.year_of(v["start"]) else 1.0)
             text = f"{p['name']}赶考回来，{'中了秀才！' if ok else '没有考中。'}"
             if ok:
                 _add_trait(w, p["id"], "秀才")

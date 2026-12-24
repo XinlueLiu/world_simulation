@@ -36,6 +36,12 @@ class FakeModel:
     def complete(self, system: str, user: str, meta: dict) -> str:
         obs = meta["obs"]
         rng = random.Random(f"{self.seed}:fake:{meta['turn']}:{meta['person']}")
+        fork = obs.get("fork") or ""
+        # The fake model's answers to the land forks: reclaim what the household can, or go out to work.
+        if "开荒" in fork and rng.random() < 0.6:
+            return jdump(_d("reclaim", {"mu": 1.0}, "田少人多，趁冬闲开一亩荒", "几年后多一亩田"))
+        if "出山" in fork and rng.random() < 0.35:
+            return jdump(_d("venture", {"kind": "外出做工"}, "家里田不够种，出山做工挣钱捎回来", "家里少一张嘴，还能捎钱"))
         if rng.random() < self.mistake_rate:
             d = _mistake(obs, rng)
             if d:

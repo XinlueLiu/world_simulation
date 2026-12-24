@@ -21,7 +21,8 @@ SYSTEM_PROMPT = """你在为一个与世隔绝的小山村里的一个人做本�
  "rejected_alternative": {"action": "考虑过但没选的行动名", "args": {参数}, "why": "为什么没选"}}
 规则：负担不起、到不了、或基于他不知道的事的行动会被驳回。
 敌对行动（逼债、散布伤人的消息、揭人秘密、囤粮、摊派）还必须：服务于他自己的心愿；风险引用他确实知道的消息；
-替代方案是一个他负担得起、到得了、不伤人的行动；符合他的性格或过往行为。"""
+替代方案是一个他负担得起、到得了、不伤人的行动；符合他的性格或过往行为。
+【底色】写的是这个人的往事、脾气、看重什么和亲故，决定要合乎这个人的底色。"""
 
 
 # ---- who decides this turn --------------------------------------------------------------------
@@ -96,7 +97,7 @@ def observation(w: World, pid: str) -> dict:
         known.append({"id": q["id"], "name": q["name"], "age": q["age"], "gender": q["gender"], "job": q["job"],
                       "where": q["location"], "relation": rel["kind"] if rel else "",
                       "trust": rel["trust"] if rel else 0, "married": bool(q["spouse"]), "sick": bool(q["sick"]),
-                      "household": q["household"]})
+                      "household": q["household"], "feels": _feels(w.trust(q["id"], pid))})
     known.sort(key=lambda k: (-abs(k["trust"]), k["id"]))
     facts = w.known_facts(pid)
     facts = sorted(facts, key=lambda f: (f["kind"] != "secret", -f["created_turn"], f["id"]))[:30]
@@ -160,6 +161,11 @@ def system_prompt() -> str:
     return SYSTEM_PROMPT + "\n\n可选行动（标【敌对】的在用来伤人时算敌对行动）：\n" + action_list()
 
 
+def _feels(trust: int) -> str:
+    """How someone seems to treat you, as anyone in a small village can tell."""
+    return "待你亲厚" if trust >= 40 else "待你还好" if trust >= 10 else "待你一般" if trust > -10 else "待你冷淡"
+
+
 def render_text(w: World, obs: dict) -> str:
     """The person's situation as plain Chinese text: this is exactly what a language model sees."""
     you, hh = obs["you"], obs["household"]
@@ -173,6 +179,7 @@ def render_text(w: World, obs: dict) -> str:
              f"配偶：{you['spouse'] or '无'}。",
              f"心愿：{you['want']['text']}（类别 {you['want']['category']}）。恐惧：{you['fear']['text']}。"
              f"秘密：{you['secret'] or '无'}。",
+             _background_line(w, you["id"]),
              f"【家里】{hh['name']}（{hh['id']}）：存粮{hh['food']}斗，现钱{hh['money']}文，全家每旬吃{hh['need_per_turn']}斗，"
              f"田{hh['land_mu']}亩。家人：{'、'.join(hh['members'])}。" + ("家里卖粮。" if hh["seller"] else "")]
     for c in obs["also_controls"]:
@@ -185,10 +192,11 @@ def render_text(w: World, obs: dict) -> str:
             who = f"你家欠{d['other']}" if d["role"] == "欠债" else f"{d['other']}欠你家"
             state = "已过期" if d["status"] == "overdue" else f"还有{d['due_in_turns']}旬到期"
             lines.append(f"- 债务编号 {d['id']}：{who}{d['balance']}文，{d['due']}到期（{state}）")
-    lines.append("【认识的人】编号 名字 年龄 职业 关系 你对他的信任 在哪")
+    lines = [x for x in lines if x]
+    lines.append("【认识的人】编号 名字 年龄 职业 关系 你对他的信任 他待你如何 在哪")
     for k in obs["people_you_know"][:14]:
         extra = ("，有配偶" if k["married"] else "，单身") + ("，生病" if k["sick"] else "")
-        lines.append(f"- {k['id']} {k['name']} {k['age']}岁 {k['job']} {k['relation'] or '相识'} 信任{k['trust']} "
+        lines.append(f"- {k['id']} {k['name']} {k['age']}岁 {k['job']} {k['relation'] or '相识'} 信任{k['trust']} {k['feels']} "
                      f"在{w.name(k['where'])}{extra}")
     lines.append("【你知道的消息】编号：内容")
     for f in obs["facts"][:16]:
@@ -204,6 +212,15 @@ def render_text(w: World, obs: dict) -> str:
             f"{cal.label(r['turn'], False)} {r['action']}{'（被拦下：' + r['why'] + '）' if r['status'] == 'rejected' else ''}"
             for r in obs["my_recent"][:4]))
     return "\n".join(lines)
+
+
+def _background_line(w: World, pid: str) -> str:
+    bg = json.loads(w.person(pid)["background"] or "{}")
+    if not bg:
+        return ""
+    parts = [f"{label}：{bg[k]}" for k, label in (("past", "往事"), ("temper", "脾气"), ("values", "看重"),
+                                                 ("ties", "亲故")) if bg.get(k)]
+    return "【底色】" + "。".join(parts) + "。"
 
 
 def build_prompt(w: World, obs: dict) -> tuple[str, str, str]:

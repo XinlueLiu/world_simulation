@@ -21,8 +21,8 @@
   10,
   24
  ],
- "wheat_yield_per_mu": 3,
- "rice_yield_per_mu": 10,
+ "wheat_yield_per_mu": 4,
+ "rice_yield_per_mu": 12,
  "spring_loan_due": 27,
  "granary_turn": 30,
  "granary_per_mu": 0.3,
@@ -45,8 +45,8 @@
    3
   ]
  ],
- "village_wheat_sale": 100,
- "village_rice_sale": 380,
+ "village_wheat_sale": 120,
+ "village_rice_sale": 450,
  "village_income": 8000,
  "village_birth_rate": 0.032,
  "village_death_rate": 0.022,
@@ -163,6 +163,6 @@
   "immortal_per_turn": 0.0005,
   "outsider_stay_chance": 0.5
  },
- "living_cost_adult": 50,
- "living_cost_child": 20
+ "living_cost_adult": 35,
+ "living_cost_child": 12
 }

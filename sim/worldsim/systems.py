@@ -259,11 +259,17 @@ def market(w: World) -> int:
         if n:
             bought[acc["id"]] = n
     mood = _mood(w)
+    mood += int(round((60 - mood) * 0.1))  # moods drift back toward ordinary
     if unmet > 0:
         mood -= 10
     if price > 150:
         mood -= 5
-    if price < 110 and unmet == 0:
+    # Neighbours going hungry weigh on everyone, not just the other villagers' own shortfall.
+    households = [a["id"] for a in w.con.execute("SELECT id FROM accounts WHERE kind = 'household' AND closed = 0")]
+    hungry = sum(1 for h in households if any(m["hunger"] for m in w.members(h)))
+    share = hungry / len(households) if households else 0
+    mood -= int(round(20 * share))
+    if price < 110 and unmet == 0 and share == 0:
         mood += 4
     mood = max(0, min(100, mood))
     w.con.execute("INSERT INTO village VALUES (?,?,?,?)", (t, w.account("g_village")["size"], mood, unmet))
@@ -377,7 +383,14 @@ def debts(w: World) -> None:
                 w.con.execute("UPDATE debts SET balance = ?, status = 'overdue' WHERE id = ?", (rest, d["id"]))
                 first = not w.con.execute("SELECT 1 FROM events WHERE kind = 'default' AND data = ?",
                                           (jdump({"debt": d["id"]}),)).fetchone()
-                w.event("default", f"{borrower_name}欠{lender_name}的债到期，只还得出{cal.cn_num(pay)}文，"
+                since = w.con.execute("SELECT turn FROM events WHERE kind IN ('default', 'extend', 'lend', 'borrow')"
+                                      " AND data = ? ORDER BY turn DESC LIMIT 1", (jdump({"debt": d["id"]}),)).fetchone()
+                rows = w.con.execute("SELECT data FROM events WHERE kind = 'repay' AND turn > ?",
+                                     (since["turn"] if since else 0,))
+                earlier = sum(x.get("amount", 0) for x in (json.loads(r["data"]) for r in rows) if x.get("debt") == d["id"])
+                paid_text = (f"此前已陆续还了{cal.cn_num(earlier)}文，到期这一旬" if earlier else "") + \
+                    (f"只还得出{cal.cn_num(pay)}文" if pay else "再拿不出钱")
+                w.event("default", f"{borrower_name}欠{lender_name}的债到期，{paid_text}，"
                                    f"尚欠{cal.cn_num(rest)}文。", causes=[te, d["origin_event"], w.price_event()],
                         actors=[m["id"] for m in w.members(d["borrower"])], data={"debt": d["id"]},
                         important=first)

@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import time
 from pathlib import Path
 
 from . import cal, life, load, minds, systems
-from .db import connect, history_digest, jdump, set_meta
+from .db import connect, get_meta, history_digest, jdump, set_meta
 from .models import Recorder, ReplayModel, make_model
 from .state import World
 
@@ -34,6 +35,7 @@ def step(w: World, model=None) -> None:
     life.deaths(w)
     life.split_households(w)
     life.village_year(w)
+    life.customs(w)
     life.outsiders(w)
     life.immortal_sighting(w)
     systems.return_home(w, acted)
@@ -45,11 +47,13 @@ def step(w: World, model=None) -> None:
 
 
 def run(world_dir, out_dir, *, seed: int, years: int | None = None, model_kind: str = "fake",
-        replies_from: str | None = None, quiet: bool = False) -> dict:
+        replies_from: str | None = None, quiet: bool = False, on_build=None) -> dict:
     """Build the world from its files and run it. model_kind: none, fake, replay, openai, anthropic."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     w = load.build(world_dir, out / "world.db", seed)
+    if on_build:
+        on_build(w)
     years = years or w.cfg["years"]
     turns = years * cal.TURNS_PER_YEAR
     model = None
@@ -72,11 +76,14 @@ def run(world_dir, out_dir, *, seed: int, years: int | None = None, model_kind: 
         if not quiet and w.turn % cal.TURNS_PER_YEAR == 0:
             print(f"  {cal.year_name(cal.year_of(w.turn))}跑完（第{w.turn}回合），用时{time.time() - started:.1f}秒",
                   flush=True)
-    elapsed = time.time() - started
+    return _finish(w, out, seed=seed, years=years, model_kind=model_kind, elapsed=time.time() - started)
+
+
+def _finish(w: World, out: Path, *, seed: int, years: int, model_kind: str, elapsed: float) -> dict:
     digest = history_digest(w.con)
     summary = run_summary(w)
-    info = {"seed": seed, "years": years, "turns": turns, "model": model_kind, "seconds": round(elapsed, 2),
-            "digest": digest, **summary}
+    info = {"seed": seed, "years": years, "turns": years * cal.TURNS_PER_YEAR, "model": model_kind,
+            "seconds": round(elapsed, 2), "digest": digest, **summary}
     (out / "run.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
     w.con.close()
     pending = out / "pending.json"
@@ -85,14 +92,62 @@ def run(world_dir, out_dir, *, seed: int, years: int | None = None, model_kind: 
     return info
 
 
-def advance(world_dir, run_dir, *, seed: int, years: int) -> dict:
-    """Run a file-model simulation as far as the saved answers go. Deterministic, so it simply
-    replays from the start each time and stops at the first turn that still needs answers."""
+def source_hash(world_dir) -> str:
+    """Fingerprint of the world files and the engine code: a saved run can only be continued by the same."""
+    h = hashlib.sha256()
+    for path in sorted(Path(world_dir).glob("*.json")) + sorted(Path(__file__).parent.glob("*.py")):
+        h.update(path.name.encode())
+        h.update(path.read_bytes())
+    return h.hexdigest()
+
+
+def advance(world_dir, run_dir, *, seed: int, years: int, fresh: bool = False) -> dict:
+    """Run a file-model simulation as far as the saved answers go, stopping at the first turn that
+    still needs answers. It continues from the saved database when the seed, the world files and the
+    code are unchanged (every turn's randomness comes from the seed and the turn, and all state is in
+    the database, so continuing gives the same history); otherwise, or with fresh, it replays from the
+    start. Use `replay` at the end to check the whole history from scratch."""
     from .models import NeedAnswers
+    out = Path(run_dir)
+    db = out / "world.db"
+    stamp = f"{seed}:{years}:{source_hash(world_dir)}"
+    if not fresh and db.exists():
+        con = connect(db)
+        ok = get_meta(con, "advance_stamp", "") == stamp
+        con.close()
+        if ok:
+            return _continue(out, seed=seed, years=years)
     try:
-        return {"status": "done", **run(world_dir, run_dir, seed=seed, years=years, model_kind="file", quiet=True)}
+        info = run(world_dir, run_dir, seed=seed, years=years, model_kind="file", quiet=True,
+                   on_build=lambda w: set_meta(w.con, "advance_stamp", stamp))
+        return {"status": "done", **info}
     except NeedAnswers as e:
         return {"status": "waiting", "turn": e.turn, "pending": str(e.path)}
+
+
+def _continue(out: Path, *, seed: int, years: int) -> dict:
+    from .models import FileModel, NeedAnswers
+    w = open_world(out)
+    turns = years * cal.TURNS_PER_YEAR
+    replies = out / "replies.jsonl"
+    keep = [line for line in replies.read_text(encoding="utf-8").splitlines()
+            if line and json.loads(line)["turn"] <= w.turn] if replies.exists() else []
+    replies.write_text("".join(x + "\n" for x in keep), encoding="utf-8")
+    model = Recorder(FileModel(out), replies, append=True)
+    started = time.time()
+    while w.turn < turns:
+        try:
+            step(w, model)
+        except NeedAnswers as e:
+            w.con.rollback()  # the half-done turn is dropped; the database stays at the last full turn
+            w.con.close()
+            return {"status": "waiting", "turn": e.turn, "pending": str(e.path)}
+        except Exception:
+            w.con.rollback()
+            w.con.close()
+            raise
+    return {"status": "done", **_finish(w, out, seed=seed, years=years, model_kind="file",
+                                         elapsed=time.time() - started)}
 
 
 def run_summary(w: World) -> dict:

@@ -34,7 +34,13 @@
    "gender": "M",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "钱家三代守着粮仓；妻子早亡，一个人把玉娘拉扯大。早年荒年饿过肚子，从此只信仓里有粮",
+    "temper": "说话不多，算账极快，答应的事一定办，欠他的也一定要回来",
+    "values": "家业、脸面、玉娘的婚事",
+    "ties": "与胡德禄有私下的生意往来；赵六替他跑腿讨债"
+   }
   },
   {
    "id": "qian_yuniang",
@@ -68,7 +74,13 @@
    "gender": "F",
    "spouse": null,
    "father": "qian_shouye",
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "自小跟父亲学记账，娘死时她七岁；读过几本闲书，心里有自己的主意",
+    "temper": "嘴上顺着父亲，背地里自己拿主意，见不得人挨饿",
+    "values": "自己做主、帮得上的人",
+    "ties": "父亲钱守业；和周小莲、王巧儿年纪相仿，常说话"
+   }
   },
   {
    "id": "zhao_liu",
@@ -103,7 +115,13 @@
    "gender": "M",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "山外逃荒来的孤儿，十二岁进钱家当小工，没有一个亲人",
+    "temper": "见钱眼开，嘴碎，胆子小，怕丢了饭碗",
+    "values": "攒钱、成家、有个落脚处",
+    "ties": "东家钱守业；夜里在村口和人赌钱，马老栓欠他赌债"
+   }
   },
   {
    "id": "cao_guizhi",
@@ -137,7 +155,13 @@
    "gender": "F",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "丈夫死后一个人撑起磨坊十年，和钱家抢了十年生意",
+    "temper": "说话冲，记仇，算盘打得精，对穷人却舍得赊一点",
+    "values": "磨坊、公道、不低头",
+    "ties": "和钱家是对头；王大有家暗地卖过粮给她"
+   }
   },
   {
    "id": "sun_dehou",
@@ -170,7 +194,13 @@
    "gender": "M",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "当了二十年族长，管着祠堂和义仓；早年挪用义仓粮的事一直压在心上",
+    "temper": "凡事求稳，怕出乱子，最看重祖宗规矩和体面",
+    "values": "村子太平、族里的规矩、自己的名声",
+    "ties": "独子孙小满；胡德禄替他管义仓的账"
+   }
   },
   {
    "id": "sun_xiaoman",
@@ -204,7 +234,13 @@
    "gender": "M",
    "spouse": null,
    "father": "sun_dehou",
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "族长独子，读书识字，却只听冯四讲山外的事入了迷",
+    "temper": "脾气好，心不在山里，对父亲不敢顶嘴",
+    "values": "走出去、见识",
+    "ties": "父亲孙德厚；常去冯四的货担和周家茶棚"
+   }
   },
   {
    "id": "hu_delu",
@@ -237,7 +273,13 @@
    "gender": "M",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "管义仓的账十几年，和钱家暗中分利",
+    "temper": "八面玲珑，见风使舵，盼着接族长的位子",
+    "values": "钱、位子",
+    "ties": "替孙德厚管账；与钱守业有私下往来"
+   }
   },
   {
    "id": "tao_yiqing",
@@ -270,7 +312,13 @@
    "gender": "M",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "年轻时云游四方，四十岁才在山神庙落脚，收了杨小禾做徒弟",
+    "temper": "清淡寡欲，心肠软，从不与人争",
+    "values": "庙里香火不断、小徒弟有饭吃",
+    "ties": "徒弟杨小禾；吴婆婆常年来庙里帮厨"
+   }
   },
   {
    "id": "yang_xiaohe",
@@ -303,7 +351,13 @@
    "gender": "F",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "叔叔家养不起，六岁被送上山给道长当徒弟",
+    "temper": "嘴馋，好奇，坐不住，想下山看热闹",
+    "values": "吃饱、热闹",
+    "ties": "师父陶一清；吴婆婆疼她"
+   }
   },
   {
    "id": "wu_popo",
@@ -336,7 +390,13 @@
    "gender": "F",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "丈夫儿子都死在早年的瘟疫里，独自过了二十年，靠在庙里帮厨换口饭",
+    "temper": "省吃俭用，心软，怕死后没人收尸",
+    "values": "一副棺材、死后有人送终",
+    "ties": "常在山神庙；和陶一清、杨小禾最亲"
+   }
   },
   {
    "id": "zhou_wenyuan",
@@ -369,7 +429,13 @@
    "gender": "M",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "十几年前从山外来，带着女儿开了茶棚；从前的名字和营生没人知道",
+    "temper": "说话圆滑，待客热络，绝口不提过去",
+    "values": "女儿周小莲、平安过日子",
+    "ties": "女儿周小莲；白秋亭常在茶棚讲古"
+   }
   },
   {
    "id": "bai_qiuting",
@@ -403,7 +469,13 @@
    "gender": "M",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "年轻时在县城听过几年书，回山后在茶棚讲仙人故事换饭吃",
+    "temper": "爱说大话，好面子，自己也半信那些故事",
+    "values": "名声、听众、一个真的仙人故事",
+    "ties": "在周家茶棚讲古；借过钱给何秀英"
+   }
   },
   {
    "id": "zhou_xiaolian",
@@ -436,7 +508,13 @@
    "gender": "F",
    "spouse": null,
    "father": "zhou_wenyuan",
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "跟父亲从山外来，七岁起在茶棚帮工",
+    "temper": "认死理，心软，见不得人受苦",
+    "values": "李石头、自己的主意",
+    "ties": "父亲周文远；和李石头私下定了情"
+   }
   },
   {
    "id": "li_shitou",
@@ -469,7 +547,13 @@
    "gender": "M",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "父母早亡，跟马老栓学打猎长大",
+    "temper": "胆子大，讲义气，有恩必报",
+    "values": "周小莲、师傅、靠自己的本事过日子",
+    "ties": "师傅马老栓；心上人周小莲"
+   }
   },
   {
    "id": "ma_laoshuan",
@@ -501,7 +585,13 @@
    "gender": "M",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "打了四十年猎，腿上有旧伤，年轻时好赌",
+    "temper": "固执，讲义气，把徒弟当儿子",
+    "values": "徒弟成家、不让赌债的事传开",
+    "ties": "徒弟李石头；欠赵六赌债；和黄七是老相识"
+   }
   },
   {
    "id": "zheng_guixiang",
@@ -533,7 +623,13 @@
    "gender": "F",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "接生说媒二十多年，村里一半孩子是她接的；丈夫多年前离家没回来",
+    "temper": "嘴快泼辣，精于人情，欠钱家的债一直没还清",
+    "values": "还清债、在村里说得上话",
+    "ties": "欠钱家的债；各家婚事都经她的手"
+   }
   },
   {
    "id": "niu_dali",
@@ -566,7 +662,13 @@
    "gender": "M",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "子承父业当屠户，其实晕血，杀猪靠徒弟",
+    "temper": "直爽，好面子，爱请人喝酒",
+    "values": "生意、面子",
+    "ties": "常和陈铁生、张二牛喝酒"
+   }
   },
   {
    "id": "he_xiuying",
@@ -599,7 +701,13 @@
    "gender": "F",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "丈夫三年前进山砍柴摔死，一个人做豆腐养儿子",
+    "temper": "能吃苦，省到骨头里，不肯欠人情",
+    "values": "儿子读书",
+    "ties": "儿子何小石；向白秋亭借过钱"
+   }
   },
   {
    "id": "he_xiaoshi",
@@ -630,7 +738,13 @@
    "gender": "M",
    "spouse": null,
    "father": null,
-   "mother": "he_xiuying"
+   "mother": "he_xiuying",
+   "background": {
+    "past": "父亲死时六岁，常躲在私塾窗外偷听",
+    "temper": "好学，懂事，心疼娘",
+    "values": "读书、娘",
+    "ties": "母亲何秀英；宋怀瑾的私塾"
+   }
   },
   {
    "id": "feng_si",
@@ -664,7 +778,13 @@
    "gender": "M",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "走村串户卖货十年，常翻山口进出，见识最广",
+    "temper": "精明，嘴快，敢冒险，也敢说大话",
+    "values": "开一间铺子、赚钱",
+    "ties": "孙小满爱听他讲山外的事"
+   }
   },
   {
    "id": "chen_tiesheng",
@@ -697,7 +817,13 @@
    "gender": "M",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "铁匠铺是父亲传下的，打过一把来历不明的剑",
+    "temper": "寡言，讲义气，手艺好",
+    "values": "新炉子、手艺",
+    "ties": "和牛大力是酒友"
+   }
   },
   {
    "id": "yan_jimin",
@@ -729,7 +855,13 @@
    "gender": "M",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "半路学医，靠一本旧医书和自己试药行医二十年",
+    "temper": "谨慎，心软，常给穷人赊药",
+    "values": "村里不闹病",
+    "ties": "各家生病都来找他"
+   }
   },
   {
    "id": "song_huaijin",
@@ -762,7 +894,13 @@
    "gender": "M",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "年轻时出山考秀才落第，回山办私塾",
+    "temper": "清高，记仇，看不起没读过书的人",
+    "values": "学问、体面",
+    "ties": "何小石在他窗外偷听"
+   }
   },
   {
    "id": "wang_dayou",
@@ -795,7 +933,13 @@
    "gender": "M",
    "spouse": "liu_chunni",
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "租钱家的田种了二十年，从没吃饱过一年",
+    "temper": "老实，胆小，省吃俭用，藏着一斗种子粮",
+    "values": "田、家人吃饱、还清债",
+    "ties": "妻刘春妮、女儿王巧儿；欠钱家春贷"
+   }
   },
   {
    "id": "liu_chunni",
@@ -827,7 +971,13 @@
    "gender": "F",
    "spouse": "wang_dayou",
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "从邻村嫁来，陪嫁的银簪偷偷卖了贴补家用",
+    "temper": "泼辣，心细，家里大事其实是她拿主意",
+    "values": "一家人吃饱",
+    "ties": "丈夫王大有、女儿王巧儿"
+   }
   },
   {
    "id": "wang_qiaoer",
@@ -859,7 +1009,13 @@
    "gender": "F",
    "spouse": null,
    "father": "wang_dayou",
-   "mother": "liu_chunni"
+   "mother": "liu_chunni",
+   "background": {
+    "past": "跟娘学绣花，手艺村里第一",
+    "temper": "手巧，倔强，偷偷攒钱想出山",
+    "values": "手艺、出山",
+    "ties": "父母王大有、刘春妮；和钱玉娘要好"
+   }
   },
   {
    "id": "zhang_erniu",
@@ -892,7 +1048,13 @@
    "gender": "M",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "自家有几亩好田，去年为了引水和人结过怨",
+    "temper": "倔，记仇，干活不惜力",
+    "values": "田、房子",
+    "ties": "和牛大力喝酒；常帮王大有家"
+   }
   },
   {
    "id": "lin_qing",
@@ -925,7 +1087,13 @@
    "gender": "F",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "多年前独自进山采药，在村外住下，始终被当外人",
+    "temper": "独来独往，胆大，不求人",
+    "values": "药田、自由",
+    "ties": "在村里没有亲人"
+   }
   },
   {
    "id": "huang_qi",
@@ -957,7 +1125,13 @@
    "gender": "M",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "年轻时当兵，从军中逃回，打更三十年，无儿无女",
+    "temper": "孤僻，讲义气，夜里常一个人喝酒",
+    "values": "死后有人送终",
+    "ties": "和马老栓是老相识"
+   }
   },
   {
    "id": "goushen",
@@ -989,7 +1163,13 @@
    "gender": "M",
    "spouse": null,
    "father": null,
-   "mother": null
+   "mother": null,
+   "background": {
+    "past": "不知父母是谁，在茶棚檐下长大",
+    "temper": "机灵，嘴快，偷过茶棚的钱",
+    "values": "有个住处、吃饱",
+    "ties": "周文远父女时常给他口饭吃"
+   }
   }
  ]
 }

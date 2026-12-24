@@ -60,12 +60,13 @@ def build(world_dir: str | Path, db_path: str | Path, seed: int) -> World:
     for p in read_json(world_dir / "people.json")["people"]:
         con.execute(
             "INSERT INTO people (id, name, age, birth_month, job, home, work_place, location, household,"
-            " income, faction, public, traits, want, fear, secret, gender, spouse, father, mother, born_turn)"
-            " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            " income, faction, public, traits, want, fear, secret, gender, spouse, father, mother, born_turn,"
+            " background) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (p["id"], p["name"], p["age"], p["birth_month"], p["job"], p["home"], p["work_place"],
              p["home"], p["household"], p["income"], p.get("faction"), int(p["public"]),
              db.jdump(p["traits"]), db.jdump(p["want"]), db.jdump(p["fear"]), p.get("secret"),
-             p["gender"], p.get("spouse"), p.get("father"), p.get("mother"), -p["age"] * cfg.get("turns_per_year", 36)))
+             p["gender"], p.get("spouse"), p.get("father"), p.get("mother"), -p["age"] * cfg.get("turns_per_year", 36),
+             db.jdump(p.get("background", {}))))
 
     for r in read_json(world_dir / "relationships.json")["relationships"]:
         con.execute("INSERT INTO relationships VALUES (?,?,?,?)", (r["a"], r["b"], r["kind"], r["ab"]))

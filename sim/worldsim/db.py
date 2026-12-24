@@ -42,7 +42,8 @@ CREATE TABLE people (
     hunger INTEGER NOT NULL DEFAULT 0, sick INTEGER NOT NULL DEFAULT 0,
     gender TEXT NOT NULL, alive INTEGER NOT NULL DEFAULT 1, spouse TEXT,
     father TEXT, mother TEXT, born_turn INTEGER NOT NULL DEFAULT 0,
-    died_turn INTEGER, death_cause TEXT, origin TEXT NOT NULL DEFAULT 'seed'
+    died_turn INTEGER, death_cause TEXT, origin TEXT NOT NULL DEFAULT 'seed',
+    background TEXT NOT NULL DEFAULT '{}'
 );
 
 CREATE TABLE relationships (

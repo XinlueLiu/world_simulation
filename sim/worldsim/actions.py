@@ -150,6 +150,9 @@ def resolve_work(w, pid, a, d, causes):
                    decision=d, actors=[pid], place=p["work_place"])
 
 
+BUY_TURNS = 12  # enough to lay in grain after harvest for the lean months
+
+
 def check_buy(w, pid, a):
     probs = Problems()
     qty = _num(a, "qty", 0.5, 200)
@@ -157,12 +160,12 @@ def check_buy(w, pid, a):
         probs.add("invalid", "买粮数量不对")
         return probs
     _reach_any(w, pid, SHOPS, probs)
-    limit = round(w.household_need(w.person(pid)["household"]) * 6, 1)
+    limit = round(w.household_need(w.person(pid)["household"]) * BUY_TURNS, 1)
     if qty > limit:
-        probs.add("invalid", f"粮仓一次最多卖给一户六旬的口粮（{limit}斗）")
-    cost = int(round(qty * w.price()))
-    if cost > _money(w, pid):
-        probs.add("afford", f"买{qty}斗要{cost}文，家里只有{_money(w, pid)}文")
+        probs.add("invalid", f"粮仓一次最多卖给一户{cal.cn_num(BUY_TURNS)}旬的口粮（{limit}斗）")
+    # Short of the full sum, the money buys what it can; only less than half a dou is turned away.
+    if _money(w, pid) < int(round(0.5 * w.price())):
+        probs.add("afford", f"半斗米要{int(round(0.5 * w.price()))}文，家里只有{_money(w, pid)}文")
     return probs
 
 
@@ -297,7 +300,7 @@ def resolve_repay(w, pid, a, d, causes):
     tail = "，债还清了" if status == "paid" else f"，还欠{cal.cn_num(rest)}文"
     return w.event("repay", f"{w.name(pid)}还给{w.name(debt['lender'])}{cal.cn_num(amount)}文{tail}。",
                    causes=causes + [debt["origin_event"]], decision=d, actors=[pid], important=status == "paid",
-                   data={"debt": debt["id"]})
+                   data={"debt": debt["id"], "amount": amount})
 
 
 def check_give(w, pid, a):
@@ -337,19 +340,40 @@ def check_ask(w, pid, a):
     return probs
 
 
+KIND_TRAITS = {"心软": 15, "重义": 12, "温和": 8, "好客": 8, "老实": 5, "吝啬": -15, "贪财": -10, "记仇": -5}
+
+
+def willingness(w, helper: str, asker: str) -> int:
+    """How ready the helper is to help: their own feeling for the asker, family, neighbours, need and temper."""
+    from .life import kin
+    score = w.trust(helper, asker)
+    if asker in sum(kin(w, helper).values(), []):
+        score += 40
+    if w.person(helper)["home"] == w.person(asker)["home"]:
+        score += 10
+    if w.person(asker)["hunger"] >= 2:
+        score += 15  # a neighbour going hungry is hard to turn away
+    score += sum(KIND_TRAITS.get(t, 0) for t in json.loads(w.person(helper)["traits"]))
+    recent = w.con.execute("SELECT COUNT(*) FROM events WHERE kind = 'help' AND turn > ? AND actors = ?",
+                           (w.turn - 6, jdump([asker, helper]))).fetchone()[0]
+    return score - 12 * recent
+
+
 def resolve_ask(w, pid, a, d, causes):
     target, need, qty = a["target"], a["need"], _num(a, "qty", 0.5, 5000)
     tacc = w.account(w.person(target)["household"])
-    trust = w.trust(target, pid)
+    will = willingness(w, target, pid)
+    share = 0.5 if will >= 40 else 0.3
     if need == "food":
-        surplus = tacc["food"] - w.household_need(tacc["id"]) * 3
-        amount = round(min(qty, max(0, surplus) * 0.3), 1) if trust >= 20 else 0
+        surplus = tacc["food"] - w.household_need(tacc["id"]) * 2
+        amount = round(min(qty, max(0, surplus) * share), 1) if will >= 10 else 0
     else:
-        surplus = tacc["money"] - 1500
-        amount = int(min(qty, max(0, surplus) * 0.3)) if trust >= 20 else 0
+        surplus = tacc["money"] - 800
+        amount = int(min(qty, max(0, surplus) * share)) if will >= 10 else 0
     if (need == "food" and amount < 0.5) or (need == "money" and amount < 10):
-        w.adjust_trust(pid, target, -3)
-        why = "家里也不宽裕" if trust >= 20 else "交情不够"
+        if w.trust(pid, target) > 0:
+            w.adjust_trust(pid, target, -2)
+        why = "家里也不宽裕" if will >= 10 else "交情不够"
         return w.event("refused", f"{w.name(pid)}向{w.name(target)}求助，{w.name(target)}{why}，没有答应。",
                        causes=causes, decision=d, actors=[pid, target])
     if need == "food":
@@ -359,6 +383,7 @@ def resolve_ask(w, pid, a, d, causes):
         w.transfer(tacc["id"], w.person(pid)["household"], money=int(amount))
         what = f"{cal.cn_num(amount)}文钱"
     w.adjust_trust(pid, target, 15)
+    w.adjust_trust(target, pid, 3)  # helping someone ties you to them a little
     return w.event("help", f"{w.name(pid)}向{w.name(target)}求助，{w.name(target)}拿出{what}相助。",
                    causes=causes, decision=d, actors=[pid, target], important=True)
 

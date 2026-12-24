@@ -325,11 +325,12 @@ class FileModel:
 
 
 class Recorder:
-    def __init__(self, model, path: str | Path):
+    def __init__(self, model, path: str | Path, append: bool = False):
         self.model = model
         self.name = getattr(model, "name", "model")
         self.path = Path(path)
-        self.path.write_text("", encoding="utf-8")
+        if not append:
+            self.path.write_text("", encoding="utf-8")
 
     def check_complete(self, turn: int) -> None:
         if hasattr(self.model, "check_complete"):

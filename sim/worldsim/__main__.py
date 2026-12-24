@@ -31,6 +31,7 @@ def main(argv=None) -> int:
     v.add_argument("--run", required=True)
     v.add_argument("--seed", type=int, default=42)
     v.add_argument("--years", type=int, default=5)
+    v.add_argument("--fresh", action="store_true", help="不接着存档跑，从头重放")
 
     o = sub.add_parser("report", help="生成编年史、HTML 和值得关注的人物")
     o.add_argument("--run", required=True)
@@ -47,7 +48,7 @@ def main(argv=None) -> int:
         print(f"原运行哈希：{src['digest']}\n重放哈希：  {info['digest']}\n{'完全一致' if same else '不一致！'}")
         return 0 if same else 1
     elif a.cmd == "advance":
-        res = engine.advance(a.world, a.run, seed=a.seed, years=a.years)
+        res = engine.advance(a.world, a.run, seed=a.seed, years=a.years, fresh=a.fresh)
         if res["status"] == "waiting":
             print(f"WAITING turn={res['turn']} pending={res['pending']}")
             return 3

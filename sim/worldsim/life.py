@@ -102,17 +102,42 @@ def pick_traits(rng, parents=()) -> list[str]:
 
 
 def new_person(w: World, *, name, gender, age, household, home, work_place, job, income, traits,
-               want, fear, secret=None, father=None, mother=None, origin="born", location=None) -> str:
+               want, fear, secret=None, father=None, mother=None, origin="born", location=None,
+               background=None) -> str:
     n = w.con.execute("SELECT COUNT(*) FROM people WHERE id LIKE 'n%'").fetchone()[0]
     pid = f"n{n + 1:03d}"
     w.con.execute(
         "INSERT INTO people (id, name, age, birth_month, job, home, work_place, location, household, income,"
-        " faction, public, traits, want, fear, secret, gender, father, mother, born_turn, origin)"
-        " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        " faction, public, traits, want, fear, secret, gender, father, mother, born_turn, origin, background)"
+        " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
         (pid, name, age, cal.month_of(w.turn), job, home, work_place, location or home, household, income,
          None, 0, jdump(traits), jdump(want), jdump(fear), secret, gender, father, mother,
-         w.turn - age * cal.TURNS_PER_YEAR, origin))
+         w.turn - age * cal.TURNS_PER_YEAR, origin, jdump(background or {})))
     return pid
+
+
+def grown_background(w: World, pid: str, past: str, ties: str) -> dict:
+    """Background for someone generated during the run: what happened to them, from the log, not invented."""
+    p = w.person(pid)
+    want = json.loads(p["want"])
+    return {"past": past, "temper": "、".join(json.loads(p["traits"])),
+            "values": want.get("text", ""), "ties": ties}
+
+
+def childhood(w: World, pid: str) -> str:
+    """What the log says happened around a child while growing up."""
+    p = w.person(pid)
+    parts = [f"{cal.year_name(cal.year_of(max(p['born_turn'], 1)))}年生在{w.name(p['household'])}"]
+    for k, word in (("father", "父亲"), ("mother", "母亲")):
+        if p[k]:
+            q = w.person(p[k])
+            if not q["alive"] and q["died_turn"] and q["died_turn"] > p["born_turn"]:
+                parts.append(f"{cal.year_name(cal.year_of(q['died_turn']))}年{word}{q['name']}{q['death_cause']}")
+    hungry = w.con.execute("SELECT COUNT(*) FROM events WHERE kind = 'hunger' AND actors LIKE ?",
+                           (f'%"{pid}"%',)).fetchone()[0]
+    if hungry >= 6:
+        parts.append(f"小时候挨饿{cal.cn_num(hungry)}旬")
+    return "，".join(parts)
 
 
 def adult_profile(w: World, rng, pid: str) -> tuple[dict, dict, str]:
@@ -196,7 +221,8 @@ def marry(w: World, groom: str, bride: str, causes, *, decision=None, how="说�
 def settle_love_want(w: World, pid: str) -> None:
     """Once married, a wish to marry is fulfilled; the person now wants to keep the family going."""
     want = json.loads(w.person(pid)["want"])
-    if want.get("goal", {}).get("type") in ("married_to", "married"):
+    if want.get("goal", {}).get("type") in ("married_to", "married") or any(
+            k in want.get("text", "") for k in ("娶", "嫁", "亲事", "成亲", "彩礼")):
         new = {"text": "把这个家撑起来，一家人吃饱过冬", "category": "family", "goal": {"type": "food_secure"},
                "was": want["text"]}
         w.con.execute("UPDATE people SET want = ? WHERE id = ?", (jdump(new), pid))
@@ -265,6 +291,15 @@ def marry_in(w: World, rng, pid: str, te: int) -> int | None:
     w.con.execute("UPDATE people SET want = ?, fear = ?, secret = ? WHERE id = ?",
                   (jdump(want), jdump(fear), secret, newcomer))
     w.con.execute("UPDATE accounts SET size = size - 1 WHERE id = 'g_village'")
+    side = "嫁进" if gender == "F" else "入赘到"
+    w.con.execute("UPDATE people SET background = ? WHERE id = ?", (jdump(grown_background(
+        w, newcomer, f"村里{family}姓人家的{'女儿' if gender == 'F' else '儿子'}，"
+                     f"{cal.year_name(cal.year_of(w.turn))}年{side}{w.name(p['household'])}",
+        f"配偶{p['name']}；娘家是村里其余人家" if gender == "F" else f"配偶{p['name']}；本家是村里其余人家")),
+        newcomer))
+    for q in w.people():  # the neighbours have known the family for years
+        if q["id"] not in (newcomer, pid) and q["home"] == p["home"] and not w.is_child(q):
+            relate(w, q["id"], newcomer, "邻居", 10, 10)
     price = lc["bride_price"]
     groom, bride = (pid, newcomer) if p["gender"] == "M" else (newcomer, pid)
     if p["gender"] == "M":
@@ -506,6 +541,9 @@ def coming_of_age(w: World) -> None:
             job = p["job"] if p["job"] != "孩子" else ("帮家里种田" if p["gender"] == "M" else "帮家里干活")
             w.con.execute("UPDATE people SET want = ?, fear = ?, secret = ?, job = ?, income = ? WHERE id = ?",
                           (jdump(new_want), jdump(fear), secret, job, max(p["income"], 40), p["id"]))
+            ties = "、".join(f"{word}{w.name(p[k])}" for k, word in (("father", "父"), ("mother", "母")) if p[k])
+            w.con.execute("UPDATE people SET background = ? WHERE id = ?",
+                          (jdump(grown_background(w, p["id"], childhood(w, p["id"]), ties or "无")), p["id"]))
             w.event("of_age", f"{p['name']}长大成人，心里想的是{new_want['text']}。", causes=[w.turn_event()],
                     actors=[p["id"]], place=p["home"])
 
@@ -565,7 +603,8 @@ def outsiders(w: World) -> None:
                      want={"text": want_text, "category": cat, "goal": goal}, fear={"text": "被村里人当成贼", "category": "safety"},
                      origin="outsider", location="shankou")
     _, _, secret = adult_profile(w, rng, pid)
-    w.con.execute("UPDATE people SET secret = ? WHERE id = ?", (secret, pid))
+    w.con.execute("UPDATE people SET secret = ?, background = ? WHERE id = ?", (secret, jdump(grown_background(
+        w, pid, f"{cal.year_name(cal.year_of(w.turn))}年从山外翻过山口来的{kind}", "在村里没有亲人")), pid))
     ev = w.event("outsider", f"山口来了一个{kind}，叫{name}，{'打算在村里住下' if stays else '说是歇几天就走'}。",
                  causes=[te, w.weather()["event"]], actors=[pid], place="shankou", important=True)
     news, truth = rng.choice(OUTSIDE_NEWS)
@@ -587,3 +626,61 @@ def immortal_sighting(w: World) -> None:
     fid = w.new_fact("rumor", f"{witness['name']}在后山亲眼看见仙人踏云而过", subject=witness["id"], truth=1,
                      spread=0.6, source_event=ev)
     w.learn(witness["id"], fid, None, ev)
+
+
+# ---- customs: the year's gatherings -------------------------------------------------------
+
+def customs(w: World) -> None:
+    """Festivals that bring people together: they cost a little, warm family ties, and lift spirits."""
+    from .systems import adjust_mood
+    t = cal.tiy(w.turn)
+    te = w.turn_event()
+    if t == 7 and w.weather()["mountain_open"]:  # 二月 temple fair at the mountain shrine
+        gift = min(300, w.account("g_village")["money"])
+        if gift > 0 and not w.account("h_guan")["closed"]:
+            w.transfer("g_village", "h_guan", money=gift)
+            w.event("custom", f"二月山神庙会，村民上山烧香，庙里收香火钱{cal.cn_num(gift)}文。", causes=[te],
+                    place="shanmiao", data={"gift": gift})
+            adjust_mood(w, 2)
+    elif t == 10:  # 清明 at the ancestral hall
+        given = 0
+        for acc in _open_households(w):
+            share = min(20, acc["money"])
+            if share > 0:
+                w.transfer(acc["id"], "h_yicang", money=share)
+                given += share
+        _warm_kin(w, 2)
+        w.event("custom", f"清明，各家到祠堂祭祖，凑了香烛钱{cal.cn_num(given)}文。", causes=[te], place="citang",
+                data={"given": given})
+        adjust_mood(w, 2)
+    elif t == 24:  # 中秋
+        _warm_kin(w, 2)
+        w.event("custom", "中秋，各家团圆，走动亲戚。", causes=[te])
+        adjust_mood(w, 3)
+    elif t == 35:  # 腊月 New Year preparations
+        spent, short = 0, []
+        for acc in _open_households(w):
+            cost = min(60, acc["money"] // 10)
+            if cost > 0:
+                w.transfer(acc["id"], "g_village", money=cost)
+                spent += cost
+            if acc["food"] < w.household_need(acc["id"]) * 2:
+                short.append(acc["name"])
+        _warm_kin(w, 3)
+        text = f"腊月办年货，各家共花{cal.cn_num(spent)}文。"
+        if short:
+            text += f"{'、'.join(short[:6])}{'等' if len(short) > 6 else ''}家里缺粮，年关难过。"
+        w.event("custom", text, causes=[te], data={"spent": spent, "short": len(short)})
+        adjust_mood(w, 3)
+
+
+def _open_households(w: World):
+    return [a for a in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0 AND seller = 0"
+                                     " ORDER BY id").fetchall() if w.members(a["id"])]
+
+
+def _warm_kin(w: World, delta: int) -> None:
+    for p in w.people():
+        for q in sum(kin(w, p["id"]).values(), []):
+            if w.trust(p["id"], q) < 90:
+                w.adjust_trust(p["id"], q, delta)

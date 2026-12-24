@@ -251,5 +251,44 @@ class InterceptorTests(unittest.TestCase):
         self.assertTrue(err)
 
 
+class ContinueTests(unittest.TestCase):
+    """A file-model run continued turn by turn from its saved database matches a replay from scratch."""
+
+    def answer(self, run_dir: Path, turn: int) -> None:
+        pending = json.loads((run_dir / "pending.json").read_text(encoding="utf-8"))
+        self.assertEqual(pending["turn"], turn)
+        answers = {}
+        for i, p in enumerate(pending["people"]):
+            act = "work" if (turn + i) % 3 else "ask_help"
+            args = {} if act == "work" else {"target": "zhang_erniu", "need": "food", "qty": 1}
+            answers[p["person"]] = {"action": act, "args": args, "evidence": [], "reason": "测试",
+                                    "expected_gain": {"serves_want": True, "text": "测试"},
+                                    "risk": {"text": "测试", "facts": []},
+                                    "rejected_alternative": {"action": "work", "args": {}, "why": "测试"}}
+        (run_dir / pending["answers_file"]).write_text(json.dumps({"turn": turn, "answers": answers},
+                                                                  ensure_ascii=False), encoding="utf-8")
+
+    def test_continuing_matches_fresh_replay(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            a = tmp / "a"
+            res = engine.advance(WORLD, a, seed=3, years=1)
+            steps = 0
+            while res["status"] == "waiting":
+                self.answer(a, res["turn"])
+                res = engine.advance(WORLD, a, seed=3, years=1)
+                steps += 1
+            self.assertGreater(steps, 20)
+            b = tmp / "b"
+            shutil.copytree(a / "answers", b / "answers")
+            fresh = engine.advance(WORLD, b, seed=3, years=1, fresh=True)
+            self.assertEqual(fresh["status"], "done")
+            self.assertEqual(res["digest"], fresh["digest"])
+            self.assertEqual((a / "replies.jsonl").read_text(encoding="utf-8"),
+                             (b / "replies.jsonl").read_text(encoding="utf-8"))
+        finally:
+            shutil.rmtree(tmp)
+
+
 if __name__ == "__main__":
     unittest.main()

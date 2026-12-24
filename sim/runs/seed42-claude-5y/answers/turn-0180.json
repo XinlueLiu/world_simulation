@@ -1,0 +1,184 @@
+{
+ "turn": 180,
+ "model": "claude",
+ "answers": {
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮够一旬，多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱还债娶亲"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "粮还够"
+   }
+  },
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "粮只剩一旬，再求二牛帮一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家熬过年关"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣不到钱买米"
+   }
+  },
+  "n013": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里多些进项"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "没钱"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活挣点钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃饱过冬"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "交情浅求不来"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "病了干不动，家里粮将尽，求玉娘",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里过年有口吃的"
+   },
+   "risk": {
+    "text": "总麻烦好友",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了多少"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "粮又没了，求周掌柜口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不挨饿过年"
+   },
+   "risk": {
+    "text": "掌柜嫌我",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活挣不够吃"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n010",
+     "money": 0,
+     "food": 1
+    },
+    "why": "人家不缺"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活攒钱过冬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃饱过冬"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "钱太少"
+   }
+  }
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "turn": 129,
+ "model": "claude",
+ "answers": {
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.6
+   },
+   "evidence": [],
+   "reason": "家里有了一百三十文，先买点米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "全家先不挨饿"
+   },
+   "risk": {
+    "text": "钱又花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "连求两回都没答应"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "身子好了，接着干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些钱"
+   },
+   "risk": {
+    "text": "米价涨得快",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.6
+    },
+    "why": "钱少，先挣再说"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "家里断粮男人病着，求爹帮一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "让孩子和男人吃上饭"
+   },
+   "risk": {
+    "text": "爹不喜欢石头",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活来钱太慢"
+   }
+  },
+  "li_shitou": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "师傅不宽裕，只有曹桂枝肯帮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家有口饭吃"
+   },
+   "risk": {
+    "text": "人情越欠越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "ma_laoshuan",
+     "need": "food",
+     "qty": 1.5
+    },
+    "why": "师傅家也紧"
+   }
+  },
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "病没好断粮，再求二牛",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "熬过这一旬"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "lin_qing": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "郎中家也紧，试试钱家账房",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "先活下去"
+   },
+   "risk": {
+    "text": "不熟可能被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "yan_jimin",
+     "need": "food",
+     "qty": 0.7
+    },
+    "why": "他说家里不宽裕"
+   }
+  },
+  "he_xiuying": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "邻里都不宽裕，钱家有粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "让儿子有饭吃"
+   },
+   "risk": {
+    "text": "钱家可能不理",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "niu_dali",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "他家也不宽裕"
+   }
+  },
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "族长不理，只好去钱家求",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "让孩子有口吃的"
+   },
+   "risk": {
+    "text": "多半被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "sun_dehou",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "连求两回没答应"
+   }
+  }
+ }
+}

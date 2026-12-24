@@ -1,0 +1,182 @@
+{
+ "turn": 33,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮又见底，多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "换几升米"
+   },
+   "risk": {
+    "text": "冬天活少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_shouye",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "不想再欠钱家"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "债下旬到期，多干活挣几文",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "能还一点是一点"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚受过二牛的米"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里不到一斗米了，再求玉娘",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人这旬不挨饿"
+   },
+   "risk": {
+    "text": "怕玉娘为难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣的钱买不来米"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "粮只够一旬，再买一斗半",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子不断粮"
+   },
+   "risk": {
+    "text": "钱又少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "怕断粮"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天接着讲古挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "养家"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "秀兰去买米"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病不重，能做点就做点",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "贴补家用"
+   },
+   "risk": {
+    "text": "病着累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "男人会去买米"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "家里粮只够两旬，媳妇又病了，先买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不缺吃"
+   },
+   "risk": {
+    "text": "花些钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮快不够了"
+   }
+  },
+  "niu_dali": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天杀猪卖肉的多，多做买卖",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱开春买猪崽"
+   },
+   "risk": {
+    "text": "肉价跌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "he_xiuying",
+     "money": 0,
+     "food": 1
+    },
+    "why": "她没开口"
+   }
+  }
+ }
+}

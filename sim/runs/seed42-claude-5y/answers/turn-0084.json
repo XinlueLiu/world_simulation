@@ -1,0 +1,190 @@
+{
+ "turn": 84,
+ "model": "claude",
+ "answers": {
+  "li_shitou": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "病饿八旬，再求曹桂枝一回",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "两口子活下去"
+   },
+   "risk": {
+    "text": "欠她人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "sun_xiaoman",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "小满刚帮过"
+   }
+  },
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "he_xiuying",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "丈夫饿死了，求何秀英给孩子口吃的",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子活下去"
+   },
+   "risk": {
+    "text": "多半被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.9
+   },
+   "evidence": [],
+   "reason": "米价降了，钱够买一旬的",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人吃饱"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先顾吃饭"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "爹不肯帮，自己多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "饿着干活",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_wenyuan",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "爹刚回绝过"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有点粮了，赶紧下地",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住租的田"
+   },
+   "risk": {
+    "text": "身子虚",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "二牛刚帮过"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多做活计挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有进项"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚被回绝"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "玉娘刚帮过，自己多绣花",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "贴补家里"
+   },
+   "risk": {
+    "text": "攒路费更慢",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过"
+   }
+  },
+  "lin_qing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.6
+   },
+   "evidence": [],
+   "reason": "存粮不够一旬，补一些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不挨饿"
+   },
+   "risk": {
+    "text": "钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先保住吃的"
+   }
+  }
+ }
+}

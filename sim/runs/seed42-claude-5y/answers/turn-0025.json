@@ -1,0 +1,181 @@
+{
+ "turn": 25,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "sell_food",
+   "args": {
+    "qty": 10
+   },
+   "evidence": [],
+   "reason": "秋粮收上来了，卖些粮凑钱还债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "下旬能把过期的债和一部分春贷还上"
+   },
+   "risk": {
+    "text": "留的粮少了，冬天紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 8,
+     "amount": 0
+    },
+    "why": "手上没现钱，得先卖粮"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有了新粮，我多绣活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点私房钱"
+   },
+   "risk": {
+    "text": "爹还病着要人照看",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "家里有粮了，不必再求玉娘"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "新粮到家了，男人病着，我多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣几文给男人抓药"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮得留着过冬"
+   }
+  },
+  "zhang_erniu": {
+   "action": "sell_food",
+   "args": {
+    "qty": 12
+   },
+   "evidence": [],
+   "reason": "春贷快到期了，卖粮凑钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有钱还钱家的债"
+   },
+   "risk": {
+    "text": "卖多了粮价低时吃亏",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "债要到期，等不起涨价"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有了粮，能做点就做点",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "贴补家用"
+   },
+   "risk": {
+    "text": "病着做不动",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "家里有粮了"
+   }
+  },
+  "huang_qi": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 1
+   },
+   "evidence": [],
+   "reason": "收了新粮，分狗剩一斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子有口饭吃，将来也有个念想"
+   },
+   "risk": {
+    "text": "自家粮少了一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有了粮，养好身子多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点钱"
+   },
+   "risk": {
+    "text": "病着干不动",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮得留着过冬"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有粮了，先养着身子干点活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣点钱养家"
+   },
+   "risk": {
+    "text": "病着干不动",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮价会落，先留着"
+   }
+  }
+ }
+}

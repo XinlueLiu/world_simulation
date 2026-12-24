@@ -1,0 +1,196 @@
+{
+ "turn": 59,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "饿病了，家里又断粮，只能求二牛",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "全家撑下去"
+   },
+   "risk": {
+    "text": "人情难还",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "qian_shouye",
+     "amount": 200
+    },
+    "why": "怕再欠钱家"
+   }
+  },
+  "li_shitou": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_xiaoman",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "米价飞涨，只有小满肯帮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "熬过这旬"
+   },
+   "risk": {
+    "text": "欠情太多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "feng_si",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "冯四家也不宽裕"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "爹饿病了家里断粮，求玉娘救急",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "全家有米下锅"
+   },
+   "risk": {
+    "text": "总麻烦好友",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米太贵，绣活挣的不够"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "丈夫病倒，我得多干活撑家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣点钱"
+   },
+   "risk": {
+    "text": "米价太贵",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "qian_shouye",
+     "amount": 200
+    },
+    "why": "再欠钱家怕逼出事"
+   }
+  },
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "chen_tiesheng",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "再找没求过的铁匠试试",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "讨口饭"
+   },
+   "risk": {
+    "text": "不熟",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "lin_qing": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_xiaoman",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "求族长之子帮一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "先活下来"
+   },
+   "risk": {
+    "text": "不熟多半被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着进不了山"
+   }
+  },
+  "he_xiuying": {
+   "action": "ask_help",
+   "args": {
+    "target": "feng_si",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "娘俩病饿，找货郎冯四试试",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "不熟",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了豆腐"
+   }
+  },
+  "n006": {
+   "action": "ask_help",
+   "args": {
+    "target": "niu_dali",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "再找屠户牛大力试试",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "不熟",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病了做不了工"
+   }
+  }
+ }
+}

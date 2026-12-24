@@ -1,0 +1,190 @@
+{
+ "turn": 168,
+ "model": "claude",
+ "answers": {
+  "zhao_liu": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "病着挣不了钱，求掌柜再给口粮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "我和细妹有口吃的"
+   },
+   "risk": {
+    "text": "掌柜嫌我麻烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "li_shitou": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "曹家肯帮，再求一斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家先吃上饭"
+   },
+   "risk": {
+    "text": "人情难还",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿病了做不了工"
+   }
+  },
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "li_shitou",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "村东都拒了，试试李石头",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有口吃的"
+   },
+   "risk": {
+    "text": "他家也断粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "二牛一向肯帮，先求口粮活命",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家熬过这旬"
+   },
+   "risk": {
+    "text": "欠人情越来越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿病了做不了工"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "玉娘是好友，再求口粮救家里",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里先有吃的"
+   },
+   "risk": {
+    "text": "总求人不好意思",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "一家断粮，干活来不及"
+   }
+  },
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhao_liu",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "赵六在钱家吃得上，再求他",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "先不饿死"
+   },
+   "risk": {
+    "text": "多半被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "ask_help",
+   "args": {
+    "target": "feng_si",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "货郎走南闯北，或许肯帮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子有饭吃"
+   },
+   "risk": {
+    "text": "交情浅被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿病了干不动"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "feng_si",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "去求货郎冯四给口吃的",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不饿死"
+   },
+   "risk": {
+    "text": "人家不理",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不动"
+   }
+  }
+ }
+}

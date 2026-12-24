@@ -1,0 +1,190 @@
+{
+ "turn": 161,
+ "model": "claude",
+ "answers": {
+  "zhao_liu": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "病还没好，家里没米，再求掌柜",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人熬过这旬"
+   },
+   "risk": {
+    "text": "掌柜嫌我没用",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "n007": {
+   "action": "ask_help",
+   "args": {
+    "target": "zheng_guixiang",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "玉娘和何秀英都不肯，去求郑婆",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子有口吃的"
+   },
+   "risk": {
+    "text": "丢面子",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "一文钱都没有"
+   }
+  },
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "又断粮，干活也没挣到钱，求张二牛",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里别饿垮"
+   },
+   "risk": {
+    "text": "人情越欠越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "上旬干了也没剩钱"
+   }
+  },
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhao_liu",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "饿了二十一旬，再求赵六",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "活下去"
+   },
+   "risk": {
+    "text": "人家不理",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "没钱上香"
+   }
+  },
+  "li_shitou": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.6
+   },
+   "evidence": [],
+   "reason": "挣了六十文，先买六升米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人有口吃的"
+   },
+   "risk": {
+    "text": "钱又花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里已经断粮"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "小莲姐家也难，再求周掌柜",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "活过这旬"
+   },
+   "risk": {
+    "text": "掌柜嫌烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了活"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "身子好了，去茶棚多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_wenyuan",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "爹也难，能干活就自己挣"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，赶紧干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "chen_tiesheng",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "求人总被拒"
+   }
+  }
+ }
+}

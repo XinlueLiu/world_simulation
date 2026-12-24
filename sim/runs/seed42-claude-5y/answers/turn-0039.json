@@ -1,0 +1,180 @@
+{
+ "turn": 39,
+ "model": "claude",
+ "answers": {
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.8
+   },
+   "evidence": [],
+   "reason": "家里断粮挨饿，先买点米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人有口饭"
+   },
+   "risk": {
+    "text": "钱差不多花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着肚子讲古挣不来几文"
+   }
+  },
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里又断粮，只能再求二牛",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人撑过这旬"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "暴雨下地挣不来钱"
+   }
+  },
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "玉娘心善，替家里求一斗米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子不挨饿"
+   },
+   "risk": {
+    "text": "被钱家看不起",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里一粒米没有，等不及"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "玉娘帮了太多，自己多绣活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣点钱"
+   },
+   "risk": {
+    "text": "米价贵挣的不够",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过，不好老麻烦她"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "在茶棚多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "贴补家里"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "让石头去买米"
+   }
+  },
+  "li_shitou": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "存粮不够一旬，补一点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家不挨饿"
+   },
+   "risk": {
+    "text": "米价高钱少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "暴雨进不了山，先保口粮"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米价涨了，照常经营卖米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多赚些钱"
+   },
+   "risk": {
+    "text": "被人骂",
+    "facts": [
+     "E014"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "已经收过了，再收怕挨骂"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "丈夫去买米，自己多做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "贴补家用"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "钱不够两人都买"
+   }
+  }
+ }
+}

@@ -1,0 +1,194 @@
+{
+ "turn": 60,
+ "model": "claude",
+ "answers": {
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "丈夫病着，我在茶棚多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "米价太高挣的不够",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_wenyuan",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "爹那边也难，不想总开口"
+   }
+  },
+  "li_shitou": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "小满家也紧了，求有交情的曹桂枝",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "熬过这旬"
+   },
+   "risk": {
+    "text": "她未必肯给",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "sun_xiaoman",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "小满刚说家里不宽裕"
+   }
+  },
+  "n006": {
+   "action": "ask_help",
+   "args": {
+    "target": "chen_tiesheng",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "四处求不到，找铁匠试试",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "不熟",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病了做不了工"
+   }
+  },
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "feng_si",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "再找货郎冯四试试",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "讨口饭"
+   },
+   "risk": {
+    "text": "不熟",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有了点米，多做绣活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮家里挣钱"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "刚求过玉娘"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了些，家里有点米，赶紧干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米还债"
+   },
+   "risk": {
+    "text": "米价太高",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "已求了二牛好几回"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有点米了，多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱"
+   },
+   "risk": {
+    "text": "米价太高",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_shouye",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "钱家是债主，不想求"
+   }
+  },
+  "bai_qiuting": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "老相识都不肯，找卖粮的曹桂枝",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "讨口吃的"
+   },
+   "risk": {
+    "text": "不熟",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着讲不动古"
+   }
+  }
+ }
+}

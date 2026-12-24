@@ -1,0 +1,190 @@
+{
+ "turn": 97,
+ "model": "claude",
+ "answers": {
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "手里有点钱，先买米给孩子吃",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃上饭"
+   },
+   "risk": {
+    "text": "钱花完",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 9,
+     "amount": 160
+    },
+    "why": "人都饿病了"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收了，多给掌柜干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱还债买米"
+   },
+   "risk": {
+    "text": "饿着干活",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 9,
+     "amount": 100
+    },
+    "why": "先顾吃饭"
+   }
+  },
+  "lin_qing": {
+   "action": "sell_food",
+   "args": {
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "有了粮，卖一斗凑钱还钱家的债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "到期能还上债"
+   },
+   "risk": {
+    "text": "粮少一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 8,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "刚秋收，再施一回粥稳住人心",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里不出乱子"
+   },
+   "risk": {
+    "text": "义仓少些粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "家里已有存粮"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "give",
+   "args": {
+    "target": "niu_dali",
+    "money": 0,
+    "food": 1.5
+   },
+   "evidence": [],
+   "reason": "酒友病着，我有余粮分他些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮朋友渡难关"
+   },
+   "risk": {
+    "text": "自己粮少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着打不了铁"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "give",
+   "args": {
+    "target": "qian_yuniang",
+    "money": 0,
+    "food": 1.5
+   },
+   "evidence": [],
+   "reason": "玉娘接济过我家，如今她病了",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还玉娘的情"
+   },
+   "risk": {
+    "text": "家里粮少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着绣不了花"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 0.5
+   },
+   "evidence": [],
+   "reason": "家里有粮了，分点给狗剩",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子别饿死"
+   },
+   "risk": {
+    "text": "自家少一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了活"
+   }
+  },
+  "wang_dayou": {
+   "action": "give",
+   "args": {
+    "target": "zhang_erniu",
+    "money": 0,
+    "food": 1.5
+   },
+   "evidence": [],
+   "reason": "二牛帮了我好几回，秋收了还他",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不欠人情"
+   },
+   "risk": {
+    "text": "家里粮少一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着下不了田"
+   }
+  }
+ }
+}

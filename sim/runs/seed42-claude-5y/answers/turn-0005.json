@@ -1,0 +1,181 @@
+{
+ "turn": 5,
+ "model": "claude",
+ "answers": {
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [
+    "E004"
+   ],
+   "reason": "米价涨到八十四，拿些米出来卖个好价",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "趁价高出手，也堵堵村里人的嘴"
+   },
+   "risk": {
+    "text": "仓里少些存粮",
+    "facts": [
+     "E004"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "囤粮的事已经传开，再囤要挨骂"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "家里米只够两旬，天旱米价还在涨",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里有米吃"
+   },
+   "risk": {
+    "text": "钱花去一小半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米快没了，先买米要紧"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "去茶棚讲古挣几个钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "新成了家，得挣钱养家"
+   },
+   "risk": {
+    "text": "天旱听古的人少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "上回上香没见着什么，钱紧"
+   }
+  },
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里没钱，米只剩一旬",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "向邻田二牛借两斗米度日"
+   },
+   "risk": {
+    "text": "欠下人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "zhang_erniu",
+     "amount": 200
+    },
+    "why": "借钱还得付利，米价又高"
+   }
+  },
+  "li_shitou": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4
+   },
+   "evidence": [],
+   "reason": "成了家两张嘴，米只够两旬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "小两口有饭吃"
+   },
+   "risk": {
+    "text": "钱少了一截",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "天旱米价在涨，早买为好"
+   }
+  },
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "wu_popo",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里一文钱没有，米快吃完",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "向老邻居讨两斗米救急"
+   },
+   "risk": {
+    "text": "吴婆婆也不宽裕",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活挣钱来不及，眼下就要断粮"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里没钱了，多绣些活卖钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "先帮家里度过难关"
+   },
+   "risk": {
+    "text": "攒路费的事要往后拖",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "家里正难，身上也没钱"
+   }
+  },
+  "lin_qing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "米只够两旬，天旱米贵",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "有口粮好进山采药"
+   },
+   "risk": {
+    "text": "花掉一些钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先备口粮再进山"
+   }
+  }
+ }
+}

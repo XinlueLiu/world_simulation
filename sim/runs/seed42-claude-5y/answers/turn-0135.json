@@ -1,0 +1,179 @@
+{
+ "turn": 135,
+ "model": "claude",
+ "answers": {
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "身子好了，干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些钱"
+   },
+   "risk": {
+    "text": "米钱紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.9
+    },
+    "why": "先挣钱"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.9
+   },
+   "evidence": [],
+   "reason": "米价便宜了，买些存着",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "全家吃饱"
+   },
+   "risk": {
+    "text": "钱又花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里快没米了"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常打理粮行",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多进账"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 9
+    },
+    "why": "赵六还在给我干活，逼他没好处"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "跑腿打杂挣几个钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点钱过冬"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "刚求过她"
+   }
+  },
+  "qian_yuniang": {
+   "action": "extend_debt",
+   "args": {
+    "debt": 9,
+    "turns": 6
+   },
+   "evidence": [],
+   "reason": "赵六家刚熬过饥荒，宽限些日子",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "让他家喘口气"
+   },
+   "risk": {
+    "text": "爹会不高兴",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "这事更要紧"
+   }
+  },
+  "n012": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，勤快干活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱盖房"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "he_xiuying",
+     "money": 0,
+     "food": 0.5
+    },
+    "why": "上回给过了"
+   }
+  },
+  "niu_dali": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋后肉好卖，多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱买猪崽"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "没必要"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有粮了，多绣花挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱去县城"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "不好老麻烦她"
+   }
+  }
+ }
+}

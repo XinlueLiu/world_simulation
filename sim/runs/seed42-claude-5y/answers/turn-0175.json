@@ -1,0 +1,188 @@
+{
+ "turn": 175,
+ "model": "claude",
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "小莲家粮也少了，求周掌柜",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不饿死"
+   },
+   "risk": {
+    "text": "掌柜嫌我",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_xiaolian",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "她家粮快见底了"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮还够一旬，多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱还债娶亲"
+   },
+   "risk": {
+    "text": "债快到期",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "粮还能撑一旬"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活攒钱过冬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃饱过冬"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "先攒钱"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病着也得干，撑起这个家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱过冬"
+   },
+   "risk": {
+    "text": "病着吃力",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "家里还有粮"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "义仓充实，照常管事",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "眼下村里还过得去"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常开磨坊卖粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意不被挤垮"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 5
+    },
+    "why": "自家卖粮不必折价"
+   }
+  },
+  "zhou_wenyuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常开茶棚",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "茶棚有人来坐"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.5
+    },
+    "why": "让他住檐下已够意思"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "give",
+   "args": {
+    "target": "li_shitou",
+    "money": 0,
+    "food": 1
+   },
+   "evidence": [],
+   "reason": "徒弟病了，送斗米帮他过冬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "徒弟一家撑下去"
+   },
+   "risk": {
+    "text": "自家粮少点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "徒弟家更要紧"
+   }
+  }
+ }
+}

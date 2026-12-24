@@ -1,0 +1,190 @@
+{
+ "turn": 48,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里断粮，又求二牛",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "熬到夏收"
+   },
+   "risk": {
+    "text": "欠情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着干活要病倒"
+   }
+  },
+  "song_huaijin": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_xiaoman",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "病还没好，小满肯帮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "养好病"
+   },
+   "risk": {
+    "text": "丢面子",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着教不了书"
+   }
+  },
+  "li_shitou": {
+   "action": "ask_help",
+   "args": {
+    "target": "ma_laoshuan",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿病六旬，再求师傅",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "活下去"
+   },
+   "risk": {
+    "text": "师傅也难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "he_xiuying",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "夫妻饿病，求豆腐坊何秀英",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "有口吃的"
+   },
+   "risk": {
+    "text": "不熟被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "bai_qiuting": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "实在没法，求周掌柜给半斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "活下去"
+   },
+   "risk": {
+    "text": "又被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着讲不了古"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里断粮，求玉娘",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家人有饭吃"
+   },
+   "risk": {
+    "text": "欠情太多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣活挣不来米"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "她不肯帮我"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "石头病了六旬，求爹救命",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "石头能活下去"
+   },
+   "risk": {
+    "text": "爹不情愿",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "工钱买不起米"
+   }
+  }
+ }
+}

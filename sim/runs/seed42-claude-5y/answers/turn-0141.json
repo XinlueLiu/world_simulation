@@ -1,0 +1,182 @@
+{
+ "turn": 141,
+ "model": "claude",
+ "answers": {
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "断粮了，只能多干活挣点钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "给孩子买米"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "sun_dehou",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "求人总被拒"
+   }
+  },
+  "zhao_liu": {
+   "action": "repay",
+   "args": {
+    "debt": 9,
+    "amount": 50
+   },
+   "evidence": [],
+   "reason": "债到期了，先还一点表个心",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "免得东家生气"
+   },
+   "risk": {
+    "text": "手头更紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "到期不还怕被辞"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "家里米只剩半斗，先买一斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "债还不上",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 9,
+     "amount": 100
+    },
+    "why": "全家要吃饭"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "断粮了，掌柜一直肯帮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不挨饿"
+   },
+   "risk": {
+    "text": "掌柜嫌烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣的不够吃"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮不多，多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃饱过冬"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "钱留着"
+   }
+  },
+  "niu_dali": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "病了，去山神庙上炷香",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "求病快好"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活挣钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃饱过冬"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "钱先留着"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多攒点钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n010",
+     "money": 0,
+     "food": 0.5
+    },
+    "why": "她家不缺"
+   }
+  }
+ }
+}

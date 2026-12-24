@@ -1,0 +1,184 @@
+{
+ "turn": 102,
+ "model": "claude",
+ "answers": {
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.1
+   },
+   "evidence": [],
+   "reason": "米价低，趁便宜多买点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有口粮"
+   },
+   "risk": {
+    "text": "没钱还债",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里粮快没了"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活挣钱还债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱还债"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "不想再欠人情"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "村里秋收后还算安稳，打理族务",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里平安"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "义仓要留着过冬"
+   }
+  },
+  "n010": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有粮，照常干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多攒点"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "sun_xiaoman",
+     "money": 0,
+     "food": 0.5
+    },
+    "why": "一家人不用"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活挣钱，备粮过冬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.5
+    },
+    "why": "自家粮也不多"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常接生说媒挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多攒钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "家里粮够"
+   }
+  },
+  "li_shitou": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "米价便宜，买点粮备冬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家过冬有粮"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮不多得先备上"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "sun_dehou",
+     "money": 0,
+     "food": 1
+    },
+    "why": "没必要"
+   }
+  }
+ }
+}

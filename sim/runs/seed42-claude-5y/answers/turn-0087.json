@@ -1,0 +1,186 @@
+{
+ "turn": 87,
+ "model": "claude",
+ "answers": {
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "孩子病饿，再求卖粮的曹桂枝",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子活下去"
+   },
+   "risk": {
+    "text": "多半被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "lin_qing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.9
+   },
+   "evidence": [],
+   "reason": "断粮了，米贵也得买",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不再挨饿"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "yan_jimin",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "郎中上回说不宽裕"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有点粮了，多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱养孩子"
+   },
+   "risk": {
+    "text": "刚生完孩子累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "存粮够一旬"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了有粮了，赶紧干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑起这个家"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "家里暂时有粮"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有粮了，多绣花攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱去县城"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "家里暂时有粮"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有粮了，赶紧下地干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住租的田"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "家里暂时有粮"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.9
+   },
+   "evidence": [],
+   "reason": "存粮不够一旬，米贵也买一点",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人少挨饿"
+   },
+   "risk": {
+    "text": "钱又少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先顾吃饭"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有粮了，多做活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "防着再断粮"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "没钱"
+   }
+  }
+ }
+}

@@ -1,0 +1,188 @@
+{
+ "turn": 148,
+ "model": "claude",
+ "answers": {
+  "n007": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "钱不够买半斗，只好求玉娘帮一把",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子有口吃的"
+   },
+   "risk": {
+    "text": "丢面子",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "三十二文不够买"
+   }
+  },
+  "li_shitou": {
+   "action": "ask_help",
+   "args": {
+    "target": "ma_laoshuan",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "病还没好，再求师傅接济",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人熬过这旬"
+   },
+   "risk": {
+    "text": "师傅也吃紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "zhao_liu": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "家里断粮，求掌柜先支点米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人吃上饭"
+   },
+   "risk": {
+    "text": "掌柜嫌我没用",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活的钱不够买米"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "爹和师傅都难，求卖粮的曹桂枝",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子有口吃的"
+   },
+   "risk": {
+    "text": "人家不认得我",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "wang_dayou": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3.3
+   },
+   "evidence": [],
+   "reason": "家里有了钱，先买够这旬口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人不再挨饿"
+   },
+   "risk": {
+    "text": "钱花得快",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {},
+    "why": "眼下没欠账，先顾吃"
+   }
+  },
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 6.0
+   },
+   "evidence": [],
+   "reason": "手头有钱了，多买些米免得再断粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "全家吃饱"
+   },
+   "risk": {
+    "text": "钱用掉一大半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着干活不顶用"
+   }
+  },
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "饿了八旬，向卖粮的曹桂枝讨点米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "娘俩活命"
+   },
+   "risk": {
+    "text": "人家不理",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "没钱上香"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "ma_laoshuan",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "周掌柜也难，求马老栓给口吃的",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "活过这旬"
+   },
+   "risk": {
+    "text": "老人不理我",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了活"
+   }
+  }
+ }
+}

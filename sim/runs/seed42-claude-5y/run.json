@@ -1,0 +1,21 @@
+{
+ "seed": 42,
+ "years": 5,
+ "turns": 180,
+ "model": "file",
+ "seconds": 4.89,
+ "digest": "170eddab9d7ba682d4164a977e902c635515598c03eb7f7c8287f788e84ebd2d",
+ "events": 3758,
+ "important_events": 763,
+ "decisions": 1440,
+ "accepted": 1434,
+ "rejected": 6,
+ "births": 5,
+ "deaths": 11,
+ "marriages": 8,
+ "outsiders": 0,
+ "immortal_sightings": 0,
+ "living_named": 31,
+ "ever_named": 42,
+ "village_size": 199
+}

@@ -1,0 +1,189 @@
+{
+ "turn": 149,
+ "model": "claude",
+ "answers": {
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "掌柜刚帮过，再多干活挣点钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱养家"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_shouye",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "老求掌柜怕被嫌弃"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.9
+   },
+   "evidence": [],
+   "reason": "手里六十二文，先买九升米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人有口吃的"
+   },
+   "risk": {
+    "text": "债还拖着",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 9,
+     "amount": 60
+    },
+    "why": "还了就断顿"
+   }
+  },
+  "li_shitou": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "病没好，再向曹桂枝讨一斗米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人熬过这旬"
+   },
+   "risk": {
+    "text": "人情越欠越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "饿了九旬，向钱家账房讨点米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "娘俩活下去"
+   },
+   "risk": {
+    "text": "人家不理",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "没钱上香"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "niu_dali",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "熟人都难，去求屠户牛大力",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "活过这旬"
+   },
+   "risk": {
+    "text": "被骂走",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了活"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "别人都不理，还得求爹",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子有口吃的"
+   },
+   "risk": {
+    "text": "爹也难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有了米，多绣花攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点私房钱"
+   },
+   "risk": {
+    "text": "累一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "liu_chunni",
+     "money": 50,
+     "food": 0
+    },
+    "why": "家里眼下够吃"
+   }
+  },
+  "n013": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚进门，多下地干活养家",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里多些进项"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "刚成亲不好乱跑"
+   }
+  }
+ }
+}

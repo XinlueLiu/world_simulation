@@ -1,0 +1,182 @@
+{
+ "turn": 68,
+ "model": "claude",
+ "answers": {
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.95
+   },
+   "evidence": [],
+   "reason": "米又见底，钱不多，能买多少买多少",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "娘俩吃饱"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "孩子小"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "在钱家好好干活，攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱"
+   },
+   "risk": {
+    "text": "没什么大险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "小翠管买米"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "上旬刚施过粥，先照看祠堂",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "义仓不空"
+   },
+   "risk": {
+    "text": "有人缺粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 10,
+     "to": "village"
+    },
+    "why": "刚施过，义仓也要留底"
+   }
+  },
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里米只够一旬，去求心善的玉娘",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人过冬"
+   },
+   "risk": {
+    "text": "人家未必肯",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "手里只三文，挣钱来不及"
+   }
+  },
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "米又快断了，再求二牛",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "全家撑过冬"
+   },
+   "risk": {
+    "text": "欠情太多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣的钱买不起几升"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "讲古挣钱养家",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "养活一家三口"
+   },
+   "risk": {
+    "text": "听众少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "秀兰在买米"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多做绣活补贴家里",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱"
+   },
+   "risk": {
+    "text": "挣得慢",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "娘已经去求玉娘了"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.75
+   },
+   "evidence": [],
+   "reason": "米快吃完，接着买",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子有饭吃"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "孩子太小"
+   }
+  }
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "turn": 43,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "债快到期，拼命干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多少攒点还贷"
+   },
+   "risk": {
+    "text": "还是不够还",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "money",
+     "qty": 100
+    },
+    "why": "二牛帮了太多回"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有米了，多绣活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱贴补家里"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过玉娘"
+   }
+  },
+  "li_shitou": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "家里断粮，米价降了先买",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "小莲不挨饿"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着干不动"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "债要到期了，多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣几文"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "上次没答应"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "刚得了接济，再买些米撑着",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不再断粮"
+   },
+   "risk": {
+    "text": "钱又花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先保住口粮"
+   }
+  },
+  "n006": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "存粮够一旬，多做活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里宽裕些"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "钱少，先挣"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "日子照常过，做些活计",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "心里有个寄托"
+   },
+   "risk": {
+    "text": "孤单",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "bai_qiuting",
+     "money": 0,
+     "food": 1
+    },
+    "why": "刚送过米"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "石头去买米，我多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "贴补家用"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_wenyuan",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "爹家也不宽裕"
+   }
+  }
+ }
+}

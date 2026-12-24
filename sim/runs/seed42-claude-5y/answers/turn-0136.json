@@ -1,0 +1,182 @@
+{
+ "turn": 136,
+ "model": "claude",
+ "answers": {
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "米价跌到九十四文，买一斗半",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "全家吃饱"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "能自己买就不求人"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "干活挣钱，债宽限了更要攒",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些钱"
+   },
+   "risk": {
+    "text": "大旱米价会涨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.5
+    },
+    "why": "先挣钱"
+   }
+  },
+  "yang_xiaohe": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "病着干不了活，给山神上炷香",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "求病快好"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cundong"
+    },
+    "why": "病着走不动"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "粮快吃完了，求小莲姐",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不挨饿"
+   },
+   "risk": {
+    "text": "老麻烦她",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣的钱买不了几口"
+   }
+  },
+  "qian_yuniang": {
+   "action": "give",
+   "args": {
+    "target": "n007",
+    "money": 0,
+    "food": 1.0
+   },
+   "evidence": [],
+   "reason": "毛小翠家又断粮，送她一斗米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "帮她家渡过难关"
+   },
+   "risk": {
+    "text": "爹知道会骂",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "人饿着更要紧"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里粮够，照常干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多攒点钱"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "n010",
+     "money": 0,
+     "food": 0.5
+    },
+    "why": "她家不缺粮"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了家里有粮，做豆腐挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱供儿子读书"
+   },
+   "risk": {
+    "text": "大旱豆价涨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1.0
+    },
+    "why": "家里粮还够"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常打理粮行",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多进账"
+   },
+   "risk": {
+    "text": "大旱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "怕被骂为富不仁"
+   }
+  }
+ }
+}

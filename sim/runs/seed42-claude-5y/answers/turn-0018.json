@@ -1,0 +1,192 @@
+{
+ "turn": 18,
+ "model": "claude",
+ "answers": {
+  "huang_qi": {
+   "action": "ask_help",
+   "args": {
+    "target": "chen_tiesheng",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿病了两旬，一文没有，求敬重我的铁生",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "讨一斗米撑过去"
+   },
+   "risk": {
+    "text": "拉下老脸求人",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "song_huaijin",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "宋先生自己也不宽裕"
+   }
+  },
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里米只剩一斗多，四张嘴，一文没有",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "求二牛匀一斗米"
+   },
+   "risk": {
+    "text": "三百文到期还不上，怕被逼",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "暴雨下不了田，干活也挣不来"
+   }
+  },
+  "wu_popo": {
+   "action": "ask_help",
+   "args": {
+    "target": "liu_chunni",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "饿了七旬，只能再求邻居",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨半斗米活命"
+   },
+   "risk": {
+    "text": "春妮家也难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "huang_qi",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "黄七自己也饿病了"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里只剩一斗米，多做活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "暴雨天活计少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "wu_popo",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "吴婆婆自己饿病了"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "添了弟弟，家里只剩一斗米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里撑过这一旬"
+   },
+   "risk": {
+    "text": "欠玉娘的三百文到期还不上",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "暴雨天绣活卖不出去"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "还了债，米只剩半斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "娘俩有口饭吃"
+   },
+   "risk": {
+    "text": "手头只剩二十几文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米眼看要断，先买米"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，去茶棚帮工挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里多些进项"
+   },
+   "risk": {
+    "text": "暴雨客少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "米还够一旬多，钱只有四十几文"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米够一旬多，钱快没了，多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑起这个家"
+   },
+   "risk": {
+    "text": "暴雨天干活难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "钱太少，先挣些"
+   }
+  }
+ }
+}

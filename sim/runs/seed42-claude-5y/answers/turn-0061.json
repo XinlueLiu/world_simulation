@@ -1,0 +1,179 @@
+{
+ "turn": 61,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋收有了粮，趁天好多干活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱过冬还债"
+   },
+   "risk": {
+    "text": "钱家催债",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 5
+    },
+    "why": "粮要留着过冬"
+   }
+  },
+  "wang_dayou": {
+   "action": "repay",
+   "args": {
+    "debt": 1,
+    "amount": 30
+   },
+   "evidence": [],
+   "reason": "秋收了先还一点，表个诚意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少欠一点免被逼"
+   },
+   "risk": {
+    "text": "手头没钱了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "债拖太久怕被逼"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有粮了，养着身子能干就干",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些过冬"
+   },
+   "risk": {
+    "text": "病还没好",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "sun_xiaoman",
+     "money": 0,
+     "food": 1
+    },
+    "why": "粮还不够自家过冬"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有粮了，想把豆腐坊撑起来",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱供儿子读书"
+   },
+   "risk": {
+    "text": "身子还病着",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮得留着过冬"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有粮了，进山采药挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱，盼采到灵药"
+   },
+   "risk": {
+    "text": "病没好利索",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "手里没钱"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮钱都够，接着做媒接生",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多攒点钱"
+   },
+   "risk": {
+    "text": "没什么大险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "存粮还够吃"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋后有粮，接着干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱帮衬徒弟"
+   },
+   "risk": {
+    "text": "年纪大了累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "li_shitou",
+     "money": 100,
+     "food": 0
+    },
+    "why": "徒弟家刚分了粮，先顾自己"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "终于有粮了，养养身子干点活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣点钱"
+   },
+   "risk": {
+    "text": "病还没好",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "粮不多不敢卖"
+   }
+  }
+ }
+}

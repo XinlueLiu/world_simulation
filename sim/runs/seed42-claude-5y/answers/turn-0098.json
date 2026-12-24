@@ -1,0 +1,192 @@
+{
+ "turn": 98,
+ "model": "claude",
+ "answers": {
+  "zhao_liu": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "病着断粮，再求东家赏口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家吃上饭"
+   },
+   "risk": {
+    "text": "掌柜嫌我",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "n007": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_dehou",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "族长在施粥，去求一口",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子有口吃的"
+   },
+   "risk": {
+    "text": "丢面子",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_shouye",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "东家刚拒绝过"
+   }
+  },
+  "lin_qing": {
+   "action": "repay",
+   "args": {
+    "debt": 10,
+    "amount": 168
+   },
+   "evidence": [],
+   "reason": "手头有钱，到期前把钱家的债还清",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不欠钱家，免得被赶"
+   },
+   "risk": {
+    "text": "手里钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "债快到期了"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，村里也秋收了，先理事",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把族里事务打理好"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "刚施过粥，义仓要留底"
+   }
+  },
+  "qian_yuniang": {
+   "action": "extend_debt",
+   "args": {
+    "debt": 9,
+    "turns": 6
+   },
+   "evidence": [],
+   "reason": "赵六一家病饿，宽限些日子",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "让他们缓口气"
+   },
+   "risk": {
+    "text": "账上晚收钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 9
+    },
+    "why": "不忍逼病人"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了有粮，下田干活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱帮徒弟"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "li_shitou",
+     "money": 100,
+     "food": 0
+    },
+    "why": "徒弟家已有粮"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "总算有粮了，干活挣点钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点钱"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "goushen",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "家里有粮不用求人"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有粮了，趁身子好多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱过冬"
+   },
+   "risk": {
+    "text": "累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 2.0
+    },
+    "why": "粮要留着过冬"
+   }
+  }
+ }
+}

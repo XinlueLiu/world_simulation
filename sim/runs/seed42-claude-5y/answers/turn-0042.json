@@ -1,0 +1,190 @@
+{
+ "turn": 42,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里又断粮，求二牛救急",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家撑到春耕"
+   },
+   "risk": {
+    "text": "欠情太多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着干活又要病倒"
+   }
+  },
+  "bai_qiuting": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "全家饿了四旬，再求周掌柜",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家有口饭"
+   },
+   "risk": {
+    "text": "老脸挂不住",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着讲不了古"
+   }
+  },
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "ma_laoshuan",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里饿病，听说马老栓肯帮人",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子有口吃的"
+   },
+   "risk": {
+    "text": "不熟怕被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里又断粮，只能求玉娘",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家人不挨饿"
+   },
+   "risk": {
+    "text": "欠情越来越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣活挣不来米"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活挣钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人有饭吃"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "上回她没答应"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，赶紧干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "ma_laoshuan",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "师傅刚帮过"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "在茶棚多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "贴补家用"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_wenyuan",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "爹刚帮过"
+   }
+  },
+  "n005": {
+   "action": "give",
+   "args": {
+    "target": "bai_qiuting",
+    "money": 0,
+    "food": 2
+   },
+   "evidence": [],
+   "reason": "白家饿病了，家里有余粮送些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "心里踏实"
+   },
+   "risk": {
+    "text": "自家存粮少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "眼看邻里饿着过意不去"
+   }
+  }
+ }
+}

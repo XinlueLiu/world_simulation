@@ -1,0 +1,194 @@
+{
+ "turn": 57,
+ "model": "claude",
+ "answers": {
+  "lin_qing": {
+   "action": "ask_help",
+   "args": {
+    "target": "yan_jimin",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "钱不够买米，求常收我草药的严郎中",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "先填饱肚子"
+   },
+   "risk": {
+    "text": "郎中也紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着进不了山"
+   }
+  },
+  "n006": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "病饿交加，去钱家求账房玉娘",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "交情浅",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿病了做不了工"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里断粮丈夫病着，回去求爹",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "两口子先吃上饭"
+   },
+   "risk": {
+    "text": "爹本就不看好这门亲",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣钱来不及买米"
+   }
+  },
+  "li_shitou": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_xiaoman",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "师傅也难，只能再求小满",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑过这一旬"
+   },
+   "risk": {
+    "text": "欠小满太多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "feng_si",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "冯四交情不如小满"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有了点米，赶紧干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱还债买米"
+   },
+   "risk": {
+    "text": "大旱活少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "已连着求了二牛两回"
+   }
+  },
+  "bai_qiuting": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "再求茶棚老东家周文远",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "讨口吃的"
+   },
+   "risk": {
+    "text": "他也不宽裕",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着讲不动古"
+   }
+  },
+  "he_xiuying": {
+   "action": "ask_help",
+   "args": {
+    "target": "chen_tiesheng",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "儿子也病了，去求铁匠帮一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "娘俩活下去"
+   },
+   "risk": {
+    "text": "交情浅多半被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不动"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有点米了，多做绣活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮家里挣钱"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "刚求过玉娘"
+   }
+  }
+ }
+}

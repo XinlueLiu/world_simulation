@@ -1,0 +1,185 @@
+{
+ "turn": 16,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "染了时疫也得撑着做活，家里没钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几个钱买米"
+   },
+   "risk": {
+    "text": "病着干活怕更重",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "wu_popo",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "吴婆婆自己病饿交加"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "money",
+    "qty": 200
+   },
+   "evidence": [],
+   "reason": "爹娘都染了时疫，家里一文没有",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "有钱抓药买米"
+   },
+   "risk": {
+    "text": "欠玉娘越来越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣活钱来得慢，爹娘等不起"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病了也得下田，秋收要紧",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住秋收，还上春贷"
+   },
+   "risk": {
+    "text": "带病干活怕病重",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "二牛帮了太多回"
+   }
+  },
+  "wu_popo": {
+   "action": "ask_help",
+   "args": {
+    "target": "huang_qi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿了五旬，只能再求黄七",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨口米活命"
+   },
+   "risk": {
+    "text": "黄七多半没余粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "liu_chunni",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "春妮一家都病了"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "秀兰病了，米只够一旬",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮，好让秀兰养病"
+   },
+   "risk": {
+    "text": "钱几乎花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米快没了，先买米"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病着也做些轻活，家里缺钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "帮衬家里"
+   },
+   "risk": {
+    "text": "病情加重",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "家里拿不出五十文"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "两旬后要还白家三百多文，多做豆腐",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "凑够钱按期还债"
+   },
+   "risk": {
+    "text": "时疫流行，买豆腐的人少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 5,
+     "amount": 289
+    },
+    "why": "手头还差一些，凑齐再还"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "染了时疫，先在祠堂做些抄写",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "养好身子再说出山的事"
+   },
+   "risk": {
+    "text": "病情难料",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "病着走不了远路"
+   }
+  }
+ }
+}

@@ -3,13 +3,13 @@
  "years": 5,
  "turns": 180,
  "model": "fake",
- "seconds": 8.34,
- "digest": "ec6391a0ffa431e260e8728c3069f62f1c31bd35e41e9f7c7a8c03b70314d1f1",
- "events": 4571,
- "important_events": 676,
+ "seconds": 6.58,
+ "digest": "a7c4ac35a9b68f97217dcecde22476be57c686151314d5f9bce05b9b3dcbe30e",
+ "events": 4557,
+ "important_events": 1149,
  "decisions": 1440,
- "accepted": 1300,
- "rejected": 140,
+ "accepted": 1309,
+ "rejected": 131,
  "births": 10,
  "deaths": 14,
  "marriages": 10,
@@ -17,5 +17,5 @@
  "immortal_sightings": 1,
  "living_named": 37,
  "ever_named": 51,
- "village_size": 198
+ "village_size": 199
 }

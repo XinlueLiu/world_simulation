@@ -1,0 +1,186 @@
+{
+ "turn": 54,
+ "model": "claude",
+ "answers": {
+  "song_huaijin": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_xiaoman",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "病还没好，再求小满",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "熬过去"
+   },
+   "risk": {
+    "text": "丢面子",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着教不了书"
+   }
+  },
+  "bai_qiuting": {
+   "action": "ask_help",
+   "args": {
+    "target": "he_xiuying",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "饿病十一旬，再求何秀英半斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "活下去"
+   },
+   "risk": {
+    "text": "被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着讲不了古"
+   }
+  },
+  "li_shitou": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_xiaoman",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "又饿病了，求好友小满",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "养好病撑家"
+   },
+   "risk": {
+    "text": "欠情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里米不够一旬，求玉娘",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家人不挨饿"
+   },
+   "risk": {
+    "text": "欠情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "大旱米贵，绣活挣不够"
+   }
+  },
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_dehou",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "没人可求，再求族长",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "有口吃的"
+   },
+   "risk": {
+    "text": "被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.2
+   },
+   "evidence": [],
+   "reason": "家里断粮，大旱米贵也得买",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "娘俩不挨饿"
+   },
+   "risk": {
+    "text": "钱几乎花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着磨不了豆腐"
+   }
+  },
+  "lin_qing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.1
+   },
+   "evidence": [],
+   "reason": "断粮了，先买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不挨饿再进山"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着进不了山"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "大旱米贵",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "她不肯帮我"
+   }
+  }
+ }
+}

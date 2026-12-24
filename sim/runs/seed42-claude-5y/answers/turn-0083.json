@@ -1,0 +1,200 @@
+{
+ "turn": 83,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "丈夫又饿病了，再厚脸求玉娘",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人有口饭"
+   },
+   "risk": {
+    "text": "可能又被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活顶不上眼前的饿"
+   }
+  },
+  "li_shitou": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_xiaoman",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "师傅不宽裕，再求好友小满",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "两口子撑过这旬"
+   },
+   "risk": {
+    "text": "欠兄弟人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "曹桂枝刚帮过"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "爹不肯帮，只能多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣点钱买米"
+   },
+   "risk": {
+    "text": "饿着干活",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "goushen",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "狗剩没粮"
+   }
+  },
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "饿病了，只能再求二牛",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人熬过去"
+   },
+   "risk": {
+    "text": "欠二牛太多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "niu_dali",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "一家病饿，求家底厚的牛屠户",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子有口吃的"
+   },
+   "risk": {
+    "text": "多半被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "bai_qiuting": {
+   "action": "ask_help",
+   "args": {
+    "target": "goushen",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "能求的都求遍了，问问狗剩",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子有口吃的"
+   },
+   "risk": {
+    "text": "狗剩也没有",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhou_wenyuan",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "周掌柜连着回绝"
+   }
+  },
+  "lin_qing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.3
+   },
+   "evidence": [],
+   "reason": "断粮了，米价降了多买些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不再挨饿"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "yan_jimin",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "郎中说家里也不宽裕"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里又断粮，爹病了，求玉娘",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "全家不挨饿"
+   },
+   "risk": {
+    "text": "总麻烦她",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣花来钱慢"
+   }
+  }
+ }
+}

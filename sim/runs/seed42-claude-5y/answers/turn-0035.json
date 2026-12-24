@@ -1,0 +1,187 @@
+{
+ "turn": 35,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "债过期了还不上，只能多干活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒一点先还上"
+   },
+   "risk": {
+    "text": "冬天活少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚受了二牛两斗米"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年关了家里还缺粮，多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几文买米过年"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_shouye",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "还欠着钱家的债，开不了口"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "玉娘刚送了米，我多绣活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "贴补家里，也攒一点"
+   },
+   "risk": {
+    "text": "家里粮还紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "刚受了她的米"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "连送了两回米，这旬先把年底的账理好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不让爹看出来"
+   },
+   "risk": {
+    "text": "巧儿家年关难过",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "wang_qiaoer",
+     "money": 0,
+     "food": 1
+    },
+    "why": "送得太勤怕被发现"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "年关前多讲几场古",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱过年"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.9
+    },
+    "why": "秀兰去买米"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [
+    "E004"
+   ],
+   "reason": "王家拿不出钱，逼也没用，年后再说",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "照常卖粮进账"
+   },
+   "risk": {
+    "text": "债拖着收不回",
+    "facts": [
+     "E004",
+     "R5"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 1
+    },
+    "why": "年关上门拉粮，全村都要骂我"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮钱都少，去采些草药卖给郎中",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "换钱买米"
+   },
+   "risk": {
+    "text": "冬天草药少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "钱太少"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.9
+   },
+   "evidence": [],
+   "reason": "粮只够一旬多，再买些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子不断粮"
+   },
+   "risk": {
+    "text": "钱几乎用光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "怕断粮"
+   }
+  }
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "turn": 4,
+ "model": "claude",
+ "answers": {
+  "sun_dehou": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "开春大旱，族长该去山神庙求雨",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "求个风调雨顺，村里安稳"
+   },
+   "risk": {
+    "text": "花五十文，雨未必来",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "大旱当头，族长不出面说不过去"
+   }
+  },
+  "qian_shouye": {
+   "action": "hoard",
+   "args": {},
+   "evidence": [],
+   "reason": "天旱了米价必涨，先把米收起来少卖",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋后米价高，仓里粮更值钱"
+   },
+   "risk": {
+    "text": "村里人会骂为富不仁",
+    "facts": [
+     "R5"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "照常卖米眼下价太低，亏了"
+   }
+  },
+  "hu_delu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常管账，不惹人注意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子安稳，慢慢往上走"
+   },
+   "risk": {
+    "text": "无大碍",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "求雨的事轮不到我出面"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "先帮家里干活，攒点见识和盘缠",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "将来有机会走出山口"
+   },
+   "risk": {
+    "text": "一时出不去",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "天旱家里离不开人，现在走不是时候"
+   }
+  },
+  "huang_qi": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "米快吃完了，天又旱，先买三斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "冬前不至于饿着"
+   },
+   "risk": {
+    "text": "钱就剩一半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米只够两三旬，等不得"
+   }
+  },
+  "zhou_wenyuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "女儿出嫁了，茶棚得自己撑着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "茶棚照常有客"
+   },
+   "risk": {
+    "text": "天旱客少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "家里米还够几旬"
+   }
+  },
+  "song_huaijin": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "米不多了，天旱怕涨价",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "有米度日，安心教书"
+   },
+   "risk": {
+    "text": "手头钱少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米只够四旬，旱年得先备着"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4
+   },
+   "evidence": [],
+   "reason": "家里只剩一旬口粮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "先把肚子顾上"
+   },
+   "risk": {
+    "text": "攒娶亲钱慢了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 6
+    },
+    "why": "马老栓的债还没到期"
+   }
+  }
+ }
+}

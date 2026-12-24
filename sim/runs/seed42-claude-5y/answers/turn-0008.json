@@ -1,0 +1,182 @@
+{
+ "turn": 8,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里米不到一斗，一文钱也没有",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "求二牛匀两斗米救急"
+   },
+   "risk": {
+    "text": "人情越欠越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活的钱来不及买米，家里就要断顿"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里快断粮了，只能再求玉娘",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里能撑过这一旬"
+   },
+   "risk": {
+    "text": "欠玉娘的人情更重",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣活卖不了几个钱，等不及"
+   }
+  },
+  "liu_chunni": {
+   "action": "ask_help",
+   "args": {
+    "target": "wu_popo",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里快断顿，厚着脸皮再求吴婆婆",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨一斗米给家里垫垫"
+   },
+   "risk": {
+    "text": "吴婆婆未必肯",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "做活换钱太慢，眼下就没米了"
+   }
+  },
+  "tao_yiqing": {
+   "action": "ask_help",
+   "args": {
+    "target": "wu_popo",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [
+    "R6"
+   ],
+   "reason": "庙里米只剩两旬，钱也没了",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "老香客帮衬些米，小徒弟不挨饿"
+   },
+   "risk": {
+    "text": "吴婆婆年纪大也不宽裕",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "庙里香火钱少，干活也换不来米"
+   }
+  },
+  "feng_si": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "债还清了，接着走村串户卖货",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒本钱开杂货铺"
+   },
+   "risk": {
+    "text": "货卖不动",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "米还够四旬"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "添了儿子，去茶棚讲古多挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "养活妻儿"
+   },
+   "risk": {
+    "text": "听古的人给钱少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "家里添丁，钱得省着用"
+   }
+  },
+  "huang_qi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "打更挣点口粮钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子过得下去"
+   },
+   "risk": {
+    "text": "年老体衰",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "米还够三旬，钱留着防冬"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "添了孩子，米只够两旬",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "钱花去一半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "刚生孩子，先顾吃饭"
+   }
+  }
+ }
+}

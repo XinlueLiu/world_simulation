@@ -234,8 +234,12 @@ def write_chronicle(w: World, run_dir: Path) -> Path:
         if p["lines"]:
             lines.append("**转折**")
             lines.append("")
+            seen = set()  # one event can be a turning point of several lines; list it once
             for line in p["lines"][:5]:
-                lines += [_tp_line(w, line, e) for e in line.turning_points(p["lo"], p["hi"], cap=3)]
+                for e in line.turning_points(p["lo"], p["hi"], cap=3):
+                    if e[0] not in seen:
+                        seen.add(e[0])
+                        lines.append(_tp_line(w, line, e))
             lines.append("")
         if p["firsts"]:
             lines.append("**首次**：" + "；".join(f"{label}——{e['summary'].rstrip('。')}（#{e['id']}）" for label, e in p["firsts"]) + "。")

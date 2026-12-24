@@ -1,0 +1,190 @@
+{
+ "turn": 9,
+ "model": "claude",
+ "answers": {
+  "ma_laoshuan": {
+   "action": "repay",
+   "args": {
+    "debt": 6,
+    "amount": 703
+   },
+   "evidence": [],
+   "reason": "赌债三旬到期，趁手里有钱还清",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "了结赵六的债，免得传出去"
+   },
+   "risk": {
+    "text": "手头只剩一百多文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "拖到期赵六上门，事就闹大了"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "玉娘帮了好几回，自己也得多绣活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱帮家里买米"
+   },
+   "risk": {
+    "text": "攒路费又往后拖",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "已经求了玉娘三回，不好意思"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "天又旱，得去田里多挑水保苗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住秋收，还上春贷"
+   },
+   "risk": {
+    "text": "家里米只剩一斗多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "二牛自家米也不多了"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里没钱没米，多做活计换口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几个钱买米"
+   },
+   "risk": {
+    "text": "累病了更糟",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "wu_popo",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "吴婆婆两回都没帮上"
+   }
+  },
+  "tao_yiqing": {
+   "action": "ask_help",
+   "args": {
+    "target": "lin_qing",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [
+    "R6"
+   ],
+   "reason": "庙里米不到一斗，香客也帮不上了",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "求林青匀一斗米给小徒弟"
+   },
+   "risk": {
+    "text": "林青自己也不宽裕",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "庙里没香火，干活换不来米"
+   }
+  },
+  "zhang_erniu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "天又旱，米只够三旬，趁价低买些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "有口粮撑到秋收"
+   },
+   "risk": {
+    "text": "钱少了一小半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "旱了收成难说，先备粮"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常料理族务，看看旱情",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里安稳"
+   },
+   "risk": {
+    "text": "旱情若重，怕有人说闲话",
+    "facts": [
+     "R7"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 10,
+     "to": "village"
+    },
+    "why": "旱情刚起，还没到开仓的时候"
+   }
+  },
+  "qian_yuniang": {
+   "action": "lend",
+   "args": {
+    "target": "wang_qiaoer",
+    "amount": 300
+   },
+   "evidence": [],
+   "reason": "巧儿家断了钱，悄悄借她些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "好友一家能熬过春荒"
+   },
+   "risk": {
+    "text": "被爹发现要挨骂",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "巧儿家一文钱没有，不帮不行"
+   }
+  }
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "turn": 30,
+ "model": "claude",
+ "answers": {
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬闲多讲几场古，挣些铜钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "养家糊口"
+   },
+   "risk": {
+    "text": "挣得不多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "秀兰去买米"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里粮不到两旬，趁米价低买两斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子冬天有饭吃"
+   },
+   "risk": {
+    "text": "钱几乎用光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米价低时该多备"
+   }
+  },
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.8
+   },
+   "evidence": [],
+   "reason": "粮快见底，趁米价低先买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人冬天别断粮"
+   },
+   "risk": {
+    "text": "钱就花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮食先要紧"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里又缺粮，多绣活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "贴补家里吃用"
+   },
+   "risk": {
+    "text": "攒不下钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "还能撑一阵，不想总求人"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天也去找些活干，攒钱还债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "腊月前多还一些"
+   },
+   "risk": {
+    "text": "冬天活少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "家里粮已不够吃"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天照常卖粮，腊月再收王家的账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "钱粮进账"
+   },
+   "risk": {
+    "text": "陈米积压",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 1
+    },
+    "why": "已答应宽限到腊月"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有粮有钱，冬天多干点活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱，将来帮衬徒弟"
+   },
+   "risk": {
+    "text": "年纪大",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "li_shitou",
+     "money": 0,
+     "food": 1
+    },
+    "why": "徒弟家秋后有粮"
+   }
+  },
+  "n006": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里还过得去，多做活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "粮还够吃"
+   }
+  }
+ }
+}

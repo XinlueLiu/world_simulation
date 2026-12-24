@@ -1,0 +1,181 @@
+{
+ "turn": 63,
+ "model": "claude",
+ "answers": {
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "春贷基本收回，照看粮行生意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把粮仓填满"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 1
+    },
+    "why": "只剩七文，不值得再上门"
+   }
+  },
+  "qian_yuniang": {
+   "action": "give",
+   "args": {
+    "target": "wang_qiaoer",
+    "money": 0,
+    "food": 3
+   },
+   "evidence": [],
+   "reason": "爹拉走巧儿家的粮，偷偷补她几斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "巧儿家能过冬"
+   },
+   "risk": {
+    "text": "被爹发现会挨骂",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "看着好友挨饿不忍心"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮被拉走一半，得多做绣活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱贴补家里"
+   },
+   "risk": {
+    "text": "挣得慢",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "不想总求玉娘"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "债快还清了，多干活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还清春贷保住田"
+   },
+   "risk": {
+    "text": "粮不够过冬",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 1,
+     "amount": 7
+    },
+    "why": "手头一文也没有"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮被拉走大半，得多挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人过冬"
+   },
+   "risk": {
+    "text": "粮撑不到开春",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "刚被钱家逼债，不好开口"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "钱粮够用，照常做媒接生",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多攒点钱"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "存粮够吃"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋后粮价回落，照常经营磨坊",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊生意兴旺"
+   },
+   "risk": {
+    "text": "钱家压价",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 10
+    },
+    "why": "粮价还在跌，不急着卖"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多打铁攒钱换新炉",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱换炉"
+   },
+   "risk": {
+    "text": "炭价涨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "存粮还够"
+   }
+  }
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "turn": 64,
+ "model": "claude",
+ "answers": {
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2.4
+   },
+   "evidence": [],
+   "reason": "刚生了孩子，米价回落，趁机买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "娘俩吃得饱"
+   },
+   "risk": {
+    "text": "钱就花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "刚生完孩子干不动"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "添了儿子，得多讲古挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "养家糊口"
+   },
+   "risk": {
+    "text": "听古的人少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "秀兰在管买米的事"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里米快吃完，米价低先买",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家三口有饭吃"
+   },
+   "risk": {
+    "text": "手里钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "孩子小走不开"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "在钱家好好干活，攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱"
+   },
+   "risk": {
+    "text": "被掌柜嫌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "小翠去买米了"
+   }
+  },
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "日子还过得去，安心干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒点家底"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "qian_yuniang",
+     "money": 0,
+     "food": 1
+    },
+    "why": "不熟"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "病倒了，去山神庙上柱香求平安",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "病早点好，看徒弟成家"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着进不了山"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "管好账房，日子平稳",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒些私房钱"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "wang_qiaoer",
+     "money": 0,
+     "food": 2
+    },
+    "why": "刚送过巧儿"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "春贷收回，照看粮行",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把粮仓填满"
+   },
+   "risk": {
+    "text": "陈米放久会霉",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 1
+    },
+    "why": "只剩七文，还没到期"
+   }
+  }
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "turn": 26,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "repay",
+   "args": {
+    "debt": 1,
+    "amount": 600
+   },
+   "evidence": [],
+   "reason": "春贷下旬就到期，先把卖粮的钱还上",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少欠一些，免得被逼债"
+   },
+   "risk": {
+    "text": "手里又没钱了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 10
+    },
+    "why": "再卖粮冬天就不够吃"
+   }
+  },
+  "zhang_erniu": {
+   "action": "repay",
+   "args": {
+    "debt": 2,
+    "amount": 1026
+   },
+   "evidence": [],
+   "reason": "卖粮的钱够还春贷，一次还清",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不再欠钱家的"
+   },
+   "risk": {
+    "text": "手头只剩几十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "债要到期，先还了省心"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "repay",
+   "args": {
+    "debt": 3,
+    "amount": 1500
+   },
+   "evidence": [],
+   "reason": "债下旬到期，先还大头",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少欠钱家，心里踏实"
+   },
+   "risk": {
+    "text": "现钱用光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "还债要紧"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "男人病好了，我也接着干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多攒点过冬"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "粮要留着过冬"
+   }
+  },
+  "niu_dali": {
+   "action": "repay",
+   "args": {
+    "debt": 4,
+    "amount": 1282
+   },
+   "evidence": [],
+   "reason": "钱够了，把春贷一次还清",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不欠债，开春好买猪崽"
+   },
+   "risk": {
+    "text": "钱少了一截",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "欠着债不体面"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有粮了，我多接绣活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱学手艺"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "qian_yuniang",
+     "money": 0,
+     "food": 1
+    },
+    "why": "家里还欠着债"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "春贷下旬到期，先照常做买卖",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "到期收账，仓里进粮"
+   },
+   "risk": {
+    "text": "有人还不上",
+    "facts": [
+     "E004"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 1
+    },
+    "why": "还没到期，逼债落人话柄"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有了新粮，豆腐坊重新开张",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱供儿子读书"
+   },
+   "risk": {
+    "text": "豆价高",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "粮得留着吃"
+   }
+  }
+ }
+}

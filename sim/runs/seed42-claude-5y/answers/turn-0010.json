@@ -1,0 +1,188 @@
+{
+ "turn": 10,
+ "model": "claude",
+ "answers": {
+  "tao_yiqing": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [
+    "R6"
+   ],
+   "reason": "庙里断粮，香客们也帮不上，只好求卖粮的曹家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨两斗米，师徒俩不至饿死"
+   },
+   "risk": {
+    "text": "素无来往，未必肯给",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "wu_popo",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "吴婆婆自己也快没米了"
+   }
+  },
+  "wu_popo": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里只剩一旬口粮，得多做活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣口饭吃，攒点棺材钱"
+   },
+   "risk": {
+    "text": "年纪大，做不动",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "yang_xiaohe",
+     "money": 0,
+     "food": 0.5
+    },
+    "why": "自己都快断粮，帮不了庙里"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有了几斗米，抓紧绣活还玉娘的钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "六月前还上玉娘的三百文"
+   },
+   "risk": {
+    "text": "攒路费的事又搁下",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "欠着债，家里也离不开"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常记账，免得爹查出借钱的事",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "安稳过日子"
+   },
+   "risk": {
+    "text": "无大碍",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "lend",
+    "args": {
+     "target": "wang_qiaoer",
+     "amount": 200
+    },
+    "why": "刚借过巧儿三百文"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "米只够两旬，趁米价低买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口粮好过日子"
+   },
+   "risk": {
+    "text": "钱几乎花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "还了债手头紧，先保口粮"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "雨水回来了，照常料理族务",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里安稳"
+   },
+   "risk": {
+    "text": "庙里断炊的事怕有人说族长不管",
+    "facts": [
+     "R6",
+     "R7"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "村里人心尚好，义仓粮要留着防大荒"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常卖米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "钱粮周转"
+   },
+   "risk": {
+    "text": "无大碍",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "雨水正常，米价起不来"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有几斗米了，多做活计挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱买米，慢慢还债"
+   },
+   "risk": {
+    "text": "活累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "家里只有二十几文"
+   }
+  }
+ }
+}

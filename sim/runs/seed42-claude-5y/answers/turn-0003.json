@@ -1,0 +1,180 @@
+{
+ "turn": 3,
+ "model": "claude",
+ "answers": {
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "茶棚帮工，攒点体己",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日后成亲有些底子"
+   },
+   "risk": {
+    "text": "无大碍",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 1
+    },
+    "why": "上旬刚给过狗剩"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常料理族中事务",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里安稳"
+   },
+   "risk": {
+    "text": "无大碍",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "眼下太平，不必破费"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活攒彩礼",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "离娶小莲更近一步"
+   },
+   "risk": {
+    "text": "进山怕遇野兽",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {
+     "target": "zhou_xiaolian"
+    },
+    "why": "钱还不够，周掌柜不看好我"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常卖米，把陈米慢慢出手",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "钱粮周转，不叫米霉"
+   },
+   "risk": {
+    "text": "米价跌赚得少",
+    "facts": [
+     "R5"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "米价在跌，囤着反倒亏"
+   }
+  },
+  "yan_jimin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常坐堂行医",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒些药钱以备荒年"
+   },
+   "risk": {
+    "text": "无大碍",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "村里无病，不必上香"
+   }
+  },
+  "tao_yiqing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4
+   },
+   "evidence": [
+    "R6"
+   ],
+   "reason": "庙里米只够三旬，趁米贱买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "小徒弟有口饭吃"
+   },
+   "risk": {
+    "text": "现钱几乎花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "wu_popo",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "吴婆婆也不宽裕，先自己想办法"
+   }
+  },
+  "niu_dali": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "肉铺多做买卖",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱买猪崽"
+   },
+   "risk": {
+    "text": "肉价跌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "家里米还够"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里没钱了，多做些活计",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米过日子"
+   },
+   "risk": {
+    "text": "活多累人",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "wu_popo",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "米还能撑两三旬，先自己挣"
+   }
+  }
+ }
+}

@@ -1,0 +1,187 @@
+{
+ "turn": 23,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里断粮，没人肯帮，只能多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几文换口米"
+   },
+   "risk": {
+    "text": "饿着干活伤身",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "曹桂枝靠不住"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里断粮挨饿，只有玉娘肯帮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人有口饭吃"
+   },
+   "risk": {
+    "text": "欠玉娘太多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣的钱连一升米都买不起"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "二牛帮不上了，去田里多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米，熬到秋收"
+   },
+   "risk": {
+    "text": "饿着干活伤身",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "target": "qian_shouye",
+     "amount": 100
+    },
+    "why": "再欠钱家更还不清"
+   }
+  },
+  "he_xiuying": {
+   "action": "ask_help",
+   "args": {
+    "target": "bai_qiuting",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "母子都饿病了，去求以前借过钱的白秋亭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨口米救孩子"
+   },
+   "risk": {
+    "text": "白家未必肯",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里快断粮，回去求爹帮一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "两口子撑过这旬"
+   },
+   "risk": {
+    "text": "爹本来不看好石头",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣得太慢赶不上吃"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里存粮也在少，先管好账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不惹爹起疑"
+   },
+   "risk": {
+    "text": "巧儿家还在挨饿",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "wang_qiaoer",
+     "money": 0,
+     "food": 1
+    },
+    "why": "送得太勤怕被发现"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "钱不够买米，多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱买粮"
+   },
+   "risk": {
+    "text": "饿着干活",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.3
+    },
+    "why": "买那点米不顶用"
+   }
+  },
+  "huang_qi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，打更多挣几文",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒钱买米"
+   },
+   "risk": {
+    "text": "年纪大身子弱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "chen_tiesheng",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "铁生上回也没答应"
+   }
+  }
+ }
+}

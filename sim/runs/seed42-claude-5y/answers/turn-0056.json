@@ -1,0 +1,192 @@
+{
+ "turn": 56,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "大旱断粮，只好再求二牛",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "全家撑过这旬"
+   },
+   "risk": {
+    "text": "人情越欠越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣的钱不够买米"
+   }
+  },
+  "he_xiuying": {
+   "action": "ask_help",
+   "args": {
+    "target": "yan_jimin",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "牛大力不肯，去求常打交道的严郎中",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "娘俩有口吃的"
+   },
+   "risk": {
+    "text": "郎中未必肯给",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "li_shitou": {
+   "action": "ask_help",
+   "args": {
+    "target": "ma_laoshuan",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "不好老麻烦小满，求师傅接济",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "先活下来"
+   },
+   "risk": {
+    "text": "师傅也不宽裕",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "sun_xiaoman",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "已连求小满两回"
+   }
+  },
+  "bai_qiuting": {
+   "action": "ask_help",
+   "args": {
+    "target": "n005",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "冯四也不肯，换方荷香试试",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "讨口吃的"
+   },
+   "risk": {
+    "text": "多半被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着讲不动古"
+   }
+  },
+  "n006": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里断粮，多干活挣钱买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱糊口"
+   },
+   "risk": {
+    "text": "大旱活计少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_shouye",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "跟钱家不和"
+   }
+  },
+  "lin_qing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.85
+   },
+   "evidence": [],
+   "reason": "断粮了，用手上的钱买点米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "先吃饱"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着肚子干不动"
+   }
+  },
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "yan_jimin",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "四处求不到，去求严郎中",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "讨口饭"
+   },
+   "risk": {
+    "text": "交情浅",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "大旱家里断粮，求好友玉娘",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "全家有米下锅"
+   },
+   "risk": {
+    "text": "总麻烦玉娘",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣活挣得太少"
+   }
+  }
+ }
+}

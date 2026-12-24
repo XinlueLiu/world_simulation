@@ -1,0 +1,184 @@
+{
+ "turn": 20,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里只剩八升米，只能再求玉娘",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人先不挨饿"
+   },
+   "risk": {
+    "text": "欠玉娘的人情越来越重",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣活挣的几文买不来米"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "二牛也没余粮了，只能去田里多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几文钱买米"
+   },
+   "risk": {
+    "text": "挣得少不够吃",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "二牛刚说家里也不宽裕"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里只剩两文钱，多做活补贴",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "换点米过这旬"
+   },
+   "risk": {
+    "text": "身子累垮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "信不过曹桂枝"
+   }
+  },
+  "he_xiuying": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.3
+   },
+   "evidence": [],
+   "reason": "断粮挨饿了，先买米让孩子吃饱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "母子俩这旬有饭吃"
+   },
+   "risk": {
+    "text": "钱又花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "孩子已经饿了一旬"
+   }
+  },
+  "li_shitou": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里粮不够这旬，先买一斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "两口子吃得上饭"
+   },
+   "risk": {
+    "text": "手头剩不下几文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "粮先得备上"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "家里添了孩子，粮刚够一旬，先备些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家三口不断粮"
+   },
+   "risk": {
+    "text": "钱少了一半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "讲古挣得慢，先保吃的"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "上旬已送了米，这旬好好管账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不让爹起疑"
+   },
+   "risk": {
+    "text": "巧儿家还缺粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "wang_qiaoer",
+     "money": 0,
+     "food": 2
+    },
+    "why": "连着送怕被爹看出来"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "义仓刚拨过粮，先照常管事",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里平稳，义仓不再少"
+   },
+   "risk": {
+    "text": "还有人挨饿",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {
+     "account": "h_yicang",
+     "qty": 5,
+     "to": "village"
+    },
+    "why": "义仓要留着秋后用"
+   }
+  }
+ }
+}

@@ -1,0 +1,189 @@
+{
+ "turn": 145,
+ "model": "claude",
+ "answers": {
+  "zhou_xiaolian": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "家里断粮，只能再求爹帮一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "先让一家人有口饭"
+   },
+   "risk": {
+    "text": "爹也不宽裕",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活来钱慢，孩子等不得"
+   }
+  },
+  "li_shitou": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "病着做不了工，找信得过的曹桂枝讨点粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里能熬过这一旬"
+   },
+   "risk": {
+    "text": "欠下人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不动活"
+   }
+  },
+  "lin_qing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "手里四十文，先买半斗米垫肚子",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不再挨饿"
+   },
+   "risk": {
+    "text": "钱就花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着没力气进山"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "周掌柜心善，再求点剩饭",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "今旬不挨饿"
+   },
+   "risk": {
+    "text": "掌柜嫌我烦赶我走",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "没人雇我这样的孩子"
+   }
+  },
+  "n002": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_dehou",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "饿了好几旬，求族长施舍点粮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "娘俩活下去"
+   },
+   "risk": {
+    "text": "族长未必理我",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了活"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里没米没钱，多做活挣几个钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "手头还是紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "wang_qiaoer",
+     "need": "food",
+     "qty": 1.0
+    },
+    "why": "自家人也没粮"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.3
+   },
+   "evidence": [],
+   "reason": "米快吃完了，先买够这旬的",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人吃饱"
+   },
+   "risk": {
+    "text": "欠债仍没还",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 9,
+     "amount": 90
+    },
+    "why": "钱太少还不上多少，先顾肚子"
+   }
+  },
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "断粮了，向邻田张二牛借点粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人别饿垮"
+   },
+   "risk": {
+    "text": "欠人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着干活也挣不够"
+   }
+  }
+ }
+}

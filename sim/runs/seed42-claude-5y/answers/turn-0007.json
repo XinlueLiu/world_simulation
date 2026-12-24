@@ -1,0 +1,187 @@
+{
+ "turn": 7,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣活计换钱，帮家里撑过去",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里有钱买米"
+   },
+   "risk": {
+    "text": "攒路费又得往后放",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 200
+    },
+    "why": "刚受了玉娘的钱，不好再开口"
+   }
+  },
+  "feng_si": {
+   "action": "repay",
+   "args": {
+    "debt": 7,
+    "amount": 515
+   },
+   "evidence": [],
+   "reason": "曹家的债两旬就到期，手头有钱先还",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不欠人情，生意往来照旧"
+   },
+   "risk": {
+    "text": "本钱少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "拖到期曹桂枝要上门闹"
+   }
+  },
+  "wang_dayou": {
+   "action": "borrow",
+   "args": {
+    "lender": "zhang_erniu",
+    "amount": 150
+   },
+   "evidence": [],
+   "reason": "家里米只够一旬，向二牛借点钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑到秋收"
+   },
+   "risk": {
+    "text": "又欠一笔债",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "白拿人家米不好意思，借了日后还"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [
+    "E004"
+   ],
+   "reason": "照常开仓卖米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "钱粮周转"
+   },
+   "risk": {
+    "text": "天又旱，米价难说",
+    "facts": [
+     "E004"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "上回囤粮已招人议论"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里只剩三十几文，多做活计",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "活累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "wu_popo",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "吴婆婆上回没帮上，不好再求"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常记账，不叫爹起疑",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "安稳过日子"
+   },
+   "risk": {
+    "text": "无大碍",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "lend",
+    "args": {
+     "target": "wang_qiaoer",
+     "amount": 200
+    },
+    "why": "刚给过巧儿二百文"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "给东家好好干活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "早日攒够娶亲钱"
+   },
+   "risk": {
+    "text": "无大碍",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 6
+    },
+    "why": "马老栓的债还没到期"
+   }
+  },
+  "yan_jimin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常坐堂看病",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里有病能及时治"
+   },
+   "risk": {
+    "text": "天旱怕闹病",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "米还够八旬"
+   }
+  }
+ }
+}

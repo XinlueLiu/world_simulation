@@ -1,0 +1,175 @@
+{
+ "turn": 2,
+ "model": "claude",
+ "answers": {
+  "zhou_xiaolian": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 1
+   },
+   "evidence": [],
+   "reason": "狗剩没吃的，家里米还够",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "狗剩能吃上几顿"
+   },
+   "risk": {
+    "text": "家里少一斗米",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米够吃，先顾一下孩子"
+   }
+  },
+  "li_shitou": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "米价跌到七十，家里米快没了",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "买下一个月口粮"
+   },
+   "risk": {
+    "text": "花掉些彩礼钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米只够三旬，得先备粮"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常开仓卖米放贷",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "陈米卖出去，不至霉烂"
+   },
+   "risk": {
+    "text": "米价低赚得少",
+    "facts": [
+     "R5"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "陈米压久了怕霉，眼下不宜囤"
+   }
+  },
+  "bai_qiuting": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "人在山神庙，上炷香求个仙缘",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "兴许能遇见真仙人的兆头"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "人在庙里，回村讲古还得走一旬"
+   }
+  },
+  "liu_chunni": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "米只够两三旬，趁米价低买些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人有饭吃"
+   },
+   "risk": {
+    "text": "钱几乎花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米眼看要吃完，等不得"
+   }
+  },
+  "niu_dali": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "肉铺多做生意攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "开春买猪崽"
+   },
+   "risk": {
+    "text": "肉价跌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "lender": "chen_tiesheng",
+     "amount": 300
+    },
+    "why": "还不急着借钱"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常料理族中事务",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里平安"
+   },
+   "risk": {
+    "text": "无大碍",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "眼下无事"
+   }
+  },
+  "huang_qi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "打更挣点口粮钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "日子过得下去"
+   },
+   "risk": {
+    "text": "年老体衰",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "goushen",
+     "money": 0,
+     "food": 0.5
+    },
+    "why": "自己米也不多"
+   }
+  }
+ }
+}

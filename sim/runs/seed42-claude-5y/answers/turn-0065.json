@@ -1,0 +1,175 @@
+{
+ "turn": 65,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多做绣活，悄悄攒点钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒出山的盘缠"
+   },
+   "risk": {
+    "text": "挣得慢",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "五十文舍不得"
+   }
+  },
+  "n010": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚进门，勤快干活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "在婆家站稳"
+   },
+   "risk": {
+    "text": "没什么风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "家里粮多"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活，攒钱还清最后的债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还清春贷"
+   },
+   "risk": {
+    "text": "粮不太够过冬",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 1,
+     "amount": 7
+    },
+    "why": "手里没钱"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚成亲，爹又病了，先撑起家",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里安稳"
+   },
+   "risk": {
+    "text": "困在山里",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "li_shitou",
+     "money": 100,
+     "food": 0
+    },
+    "why": "石头家眼下过得去"
+   }
+  },
+  "feng_si": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "病着出不了货，米价低多存点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "病中不缺吃"
+   },
+   "risk": {
+    "text": "花点本钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着走不动"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.8
+   },
+   "evidence": [],
+   "reason": "家里添了娃，米价低赶紧买",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家三口有饭吃"
+   },
+   "risk": {
+    "text": "钱又花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米快吃完了"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮被拉走，得多干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人过冬"
+   },
+   "risk": {
+    "text": "粮不够吃到开春",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "手里没钱"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.85
+   },
+   "evidence": [],
+   "reason": "米又快吃完，趁便宜再买",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子有饭吃"
+   },
+   "risk": {
+    "text": "钱花完",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "孩子太小"
+   }
+  }
+ }
+}

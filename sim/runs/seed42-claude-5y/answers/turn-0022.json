@@ -1,0 +1,186 @@
+{
+ "turn": 22,
+ "model": "claude",
+ "answers": {
+  "he_xiuying": {
+   "action": "ask_help",
+   "args": {
+    "target": "niu_dali",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿了三旬又病着，求邻铺牛大力救急",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨点米让孩子吃上"
+   },
+   "risk": {
+    "text": "牛家也欠着债，未必给",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了活"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "连着求了玉娘两回，这旬自己多绣活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几文补贴家里"
+   },
+   "risk": {
+    "text": "家里粮不够",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "不好意思再开口"
+   }
+  },
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里又快断粮，厚着脸再求二牛",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人挨过这旬"
+   },
+   "risk": {
+    "text": "二牛家也紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活挣的买不起米"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "胡账房不帮忙，只能自己多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几文买米"
+   },
+   "risk": {
+    "text": "还是不够吃",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "cao_guizhi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "信不过曹桂枝"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "已送了几回米，这旬先管好账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不让爹看出亏空"
+   },
+   "risk": {
+    "text": "巧儿家可能还缺",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "wang_qiaoer",
+     "money": 0,
+     "food": 1
+    },
+    "why": "连着送太显眼"
+   }
+  },
+  "li_shitou": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.9
+   },
+   "evidence": [],
+   "reason": "家里断粮挨饿了，先买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "两口子吃上饭"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "已经饿了一旬"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "石头去买米，我去茶棚多做工",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱补贴家里"
+   },
+   "risk": {
+    "text": "饿着干活累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.9
+    },
+    "why": "钱只够一次买米"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "give",
+   "args": {
+    "target": "li_shitou",
+    "money": 0,
+    "food": 0.5
+   },
+   "evidence": [],
+   "reason": "徒弟家断粮了，分他半斗米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "徒弟两口子撑过去"
+   },
+   "risk": {
+    "text": "自家粮也不多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "徒弟挨饿不能不管"
+   }
+  }
+ }
+}

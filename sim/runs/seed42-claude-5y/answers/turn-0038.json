@@ -1,0 +1,186 @@
+{
+ "turn": 38,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "存粮不够，多下地干活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米保住田"
+   },
+   "risk": {
+    "text": "大旱收成难说",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚求过二牛，不好再开口"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里米不够一旬，只能再求玉娘",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家人少挨饿"
+   },
+   "risk": {
+    "text": "欠玉娘人情越来越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣活挣得太慢，家里等米下锅"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多做活挣钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣几文"
+   },
+   "risk": {
+    "text": "大旱米价要涨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_shouye",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "钱家是债主，求也白求"
+   }
+  },
+  "qian_yuniang": {
+   "action": "extend_debt",
+   "args": {
+    "debt": 1,
+    "turns": 6
+   },
+   "evidence": [],
+   "reason": "巧儿家断粮，宽限他们还债",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "好友一家喘口气"
+   },
+   "risk": {
+    "text": "父亲会不高兴",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "wang_qiaoer",
+     "money": 0,
+     "food": 1
+    },
+    "why": "送米救一时，宽限更长久"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.2
+   },
+   "evidence": [],
+   "reason": "存粮不够一旬，先买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家不挨饿"
+   },
+   "risk": {
+    "text": "钱更少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "大旱怕米价涨，先买为好"
+   }
+  },
+  "li_shitou": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "大旱米价要涨，先多备点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里多一旬口粮"
+   },
+   "risk": {
+    "text": "钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先把粮备上更稳"
+   }
+  },
+  "qian_shouye": {
+   "action": "hoard",
+   "args": {},
+   "evidence": [],
+   "reason": "大旱米价要涨，先把粮收着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "等涨价多赚"
+   },
+   "risk": {
+    "text": "被村里骂为富不仁",
+    "facts": [
+     "E004",
+     "R5"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "照常卖米赚得少"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "口粮够，多干活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "手头宽些"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.5
+    },
+    "why": "存粮够这旬"
+   }
+  }
+ }
+}

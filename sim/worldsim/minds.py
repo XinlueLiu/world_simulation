@@ -102,8 +102,8 @@ def observation(w: World, pid: str) -> dict:
     facts = sorted(facts, key=lambda f: (f["kind"] != "secret", -f["created_turn"], f["id"]))[:30]
     places = [r["id"] for r in w.con.execute("SELECT id FROM places ORDER BY id")]
     recent = w.con.execute(
-        "SELECT summary FROM events WHERE turn >= ? AND important = 1 AND actors LIKE ? ORDER BY id DESC LIMIT 5",
-        (t - 2, f'%"{pid}"%')).fetchall()
+        "SELECT summary FROM events WHERE turn >= ? AND (important = 1 OR kind = 'refused') AND actors LIKE ?"
+        " ORDER BY id DESC LIMIT 5", (t - 2, f'%"{pid}"%')).fetchall()
     controls = [a["id"] for a in w.con.execute("SELECT id, controllers FROM accounts WHERE kind = 'household'"
                                                " AND closed = 0 ORDER BY id")
                 if pid in json.loads(a["controllers"])]
@@ -114,11 +114,11 @@ def observation(w: World, pid: str) -> dict:
                 "secret": secret["text"] if secret else None, "where": p["location"], "home": p["home"],
                 "work_place": p["work_place"], "sick": bool(p["sick"]), "hunger": p["hunger"],
                 "spouse": w.name(p["spouse"]) if p["spouse"] else None, "spouse_id": p["spouse"]},
-        "household": {"id": acc["id"], "name": acc["name"], "food": acc["food"], "money": acc["money"],
-                      "need_per_turn": w.household_need(acc["id"]), "seller": bool(acc["seller"]),
+        "household": {"id": acc["id"], "name": acc["name"], "food": round(acc["food"], 1), "money": acc["money"],
+                      "need_per_turn": round(w.household_need(acc["id"]), 2), "seller": bool(acc["seller"]),
                       "members": [m["name"] for m in w.members(acc["id"])],
                       "land_mu": acc["rice_mu"] + acc["wheat_mu"]},
-        "also_controls": [{"id": c, "name": w.name(c), "food": w.account(c)["food"],
+        "also_controls": [{"id": c, "name": w.name(c), "food": round(w.account(c)["food"], 1),
                            "money": w.account(c)["money"]} for c in controls],
         "price": w.price(), "weather": weather["label"], "pass_open": bool(weather["pass_open"]),
         "mountain_open": bool(weather["mountain_open"]),
@@ -133,9 +133,10 @@ def observation(w: World, pid: str) -> dict:
                           and (w.path_days(p["location"], pl) or 99) <= w.cfg["days_per_turn"]],
         "recent": [r["summary"] for r in recent],
         "my_recent": [{"turn": r["turn"], "action": json.loads(r["parsed"]).get("action"),
-                       "fact": (json.loads(r["parsed"]).get("args") or {}).get("fact"), "status": r["status"]}
-                      for r in w.con.execute("SELECT turn, parsed, status FROM decisions WHERE person = ? AND parsed IS NOT NULL"
-                                             " ORDER BY id DESC LIMIT 6", (pid,))],
+                       "fact": (json.loads(r["parsed"]).get("args") or {}).get("fact"), "status": r["status"],
+                       "why": json.loads(r["reasons"])[0]["text"] if r["status"] == "rejected" else ""}
+                      for r in w.con.execute("SELECT turn, parsed, status, reasons FROM decisions WHERE person = ?"
+                                             " AND parsed IS NOT NULL ORDER BY id DESC LIMIT 6", (pid,))],
     }
 
 
@@ -200,7 +201,7 @@ def render_text(w: World, obs: dict) -> str:
         lines.append("【最近和你有关的事】" + "；".join(obs["recent"][:4]))
     if obs["my_recent"]:
         lines.append("【你最近的决定】" + "；".join(
-            f"{cal.label(r['turn'], False)} {r['action']}{'（被拦下）' if r['status'] == 'rejected' else ''}"
+            f"{cal.label(r['turn'], False)} {r['action']}{'（被拦下：' + r['why'] + '）' if r['status'] == 'rejected' else ''}"
             for r in obs["my_recent"][:4]))
     return "\n".join(lines)
 

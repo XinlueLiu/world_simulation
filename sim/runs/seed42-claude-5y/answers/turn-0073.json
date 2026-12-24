@@ -1,0 +1,178 @@
+{
+ "turn": 73,
+ "model": "claude",
+ "answers": {
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "家里粮只够这一旬，先买点米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "下旬还有饭吃"
+   },
+   "risk": {
+    "text": "钱几乎花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干活挣得少"
+   }
+  },
+  "lin_qing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "存粮不够一旬，先买半斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "这旬不挨饿"
+   },
+   "risk": {
+    "text": "钱快用完了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "先得吃饱才能进山"
+   }
+  },
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "家里断粮，只能再求二牛兄弟",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人能吃上饭"
+   },
+   "risk": {
+    "text": "欠人情越来越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活来钱慢，眼下就要饿肚子"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣些花挣钱，贴补家里",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣点钱买米"
+   },
+   "risk": {
+    "text": "攒钱的事更慢了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "上旬刚求过玉娘，不好再开口"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活挣钱，撑起这个家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些钱买粮"
+   },
+   "risk": {
+    "text": "累一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "冬天进山太险"
+   }
+  },
+  "n007": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.4
+   },
+   "evidence": [],
+   "reason": "存粮不够一旬，买米顶上",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人吃饱"
+   },
+   "risk": {
+    "text": "钱又少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "家里断粮更要紧"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多做活计挣几个钱买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有点进项"
+   },
+   "risk": {
+    "text": "饿着干活累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "跟玉娘不算熟"
+   }
+  },
+  "niu_dali": {
+   "action": "pray",
+   "args": {},
+   "evidence": [],
+   "reason": "身子病着，去山神庙上炷香求个平安",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "病早点好"
+   },
+   "risk": {
+    "text": "花五十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着先顾身子"
+   }
+  }
+ }
+}

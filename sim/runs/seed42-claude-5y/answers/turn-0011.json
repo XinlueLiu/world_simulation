@@ -1,0 +1,182 @@
+{
+ "turn": 11,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "又旱了，家里米只够一旬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "求二牛再匀一斗米"
+   },
+   "risk": {
+    "text": "人情欠得多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "手里五十文买不了多少米"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里米又见底，多做活换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "活累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.8
+    },
+    "why": "钱太少，先挣些再买"
+   }
+  },
+  "zhao_liu": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4
+   },
+   "evidence": [],
+   "reason": "病了，米也只剩一旬",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "先把口粮备足养病"
+   },
+   "risk": {
+    "text": "花掉些娶亲钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不动活"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣活挣钱，还玉娘的三百文",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "按期还上玉娘的钱"
+   },
+   "risk": {
+    "text": "攒路费又搁下",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "已欠玉娘太多"
+   }
+  },
+  "wu_popo": {
+   "action": "ask_help",
+   "args": {
+    "target": "huang_qi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里一粒米都没了",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "老邻居黄七匀一斗米救命"
+   },
+   "risk": {
+    "text": "黄七也不宽裕",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着肚子干不动活"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [
+    "E004"
+   ],
+   "reason": "照常卖米，赵六病了自己多盯着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "钱粮周转"
+   },
+   "risk": {
+    "text": "天旱米价难说",
+    "facts": [
+     "E004"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "囤粮的名声已经不好听"
+   }
+  },
+  "niu_dali": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4
+   },
+   "evidence": [],
+   "reason": "家里米只剩一旬多",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "先备口粮，再攒猪崽钱"
+   },
+   "risk": {
+    "text": "花掉两百多文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米快吃完，先买米"
+   }
+  },
+  "li_shitou": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "米只够两旬，天又旱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人有饭吃"
+   },
+   "risk": {
+    "text": "手里只剩两百文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米价不高，先买下稳妥"
+   }
+  }
+ }
+}

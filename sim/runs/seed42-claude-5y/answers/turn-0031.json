@@ -1,0 +1,186 @@
+{
+ "turn": 31,
+ "model": "claude",
+ "answers": {
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "交了义仓粮，家里又空了，多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几文换米"
+   },
+   "risk": {
+    "text": "冬天活少挣不够",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "hu_delu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "上回求他没答应"
+   }
+  },
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里断粮了，秋后二牛该有些粮，求他帮一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人挨过冬月"
+   },
+   "risk": {
+    "text": "欠二牛人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "冬天活少，挣不来几文"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里一粒米都没了，只能求玉娘",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人不挨饿"
+   },
+   "risk": {
+    "text": "怕玉娘被她爹说",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "挣的钱不够买米"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1.5
+   },
+   "evidence": [],
+   "reason": "粮只够一旬多，再买一斗半",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子冬天不断粮"
+   },
+   "risk": {
+    "text": "钱又少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "怕断粮"
+   }
+  },
+  "hu_delu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "义仓收齐了，照常记账管事",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "账面干净，不招人查"
+   },
+   "risk": {
+    "text": "王家没交齐",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "levy_extra",
+    "args": {
+     "target": "wang_dayou"
+    },
+    "why": "王家拿不出，逼了也白搭还招怨"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天接着讲古挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "养活一家三口"
+   },
+   "risk": {
+    "text": "挣得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "秀兰在买米"
+   }
+  },
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 5,
+    "to": "village"
+   },
+   "evidence": [
+    "R7"
+   ],
+   "reason": "义仓今年收满了，冬月施点粥",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "免得冬天饿死人，堵住旧话"
+   },
+   "risk": {
+    "text": "义仓少些存粮",
+    "facts": [
+     "R7"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "村里传前年冬天没开义仓"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "冬天照常卖粮，腊月再收王家的账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "钱粮进账"
+   },
+   "risk": {
+    "text": "陈米积压",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 1
+    },
+    "why": "答应宽限到腊月，不好反悔"
+   }
+  }
+ }
+}

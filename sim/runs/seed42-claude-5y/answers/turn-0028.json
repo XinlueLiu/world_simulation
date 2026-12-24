@@ -1,0 +1,188 @@
+{
+ "turn": 28,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里欠债又缺粮，我多接绣活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱贴补家里"
+   },
+   "risk": {
+    "text": "攒不下私房钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "秋后家里还有点粮，先不求人"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "repay",
+   "args": {
+    "debt": 3,
+    "amount": 49
+   },
+   "evidence": [],
+   "reason": "只差四十九文，还了就清了",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "彻底还清钱家的债"
+   },
+   "risk": {
+    "text": "无",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "债清了心里才踏实"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮又不多了，多干活攒钱过冬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "冬天能买得起米"
+   },
+   "risk": {
+    "text": "冬天活少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 3
+    },
+    "why": "钱要先留着，看男人怎么还债"
+   }
+  },
+  "wang_dayou": {
+   "action": "repay",
+   "args": {
+    "debt": 1,
+    "amount": 300
+   },
+   "evidence": [],
+   "reason": "债过期了，先还一部分表个心意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "钱家别上门逼债"
+   },
+   "risk": {
+    "text": "家里钱粮更紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "拖着不还怕被逼债收田"
+   }
+  },
+  "qian_shouye": {
+   "action": "extend_debt",
+   "args": {
+    "debt": 1,
+    "turns": 6
+   },
+   "evidence": [
+    "E004"
+   ],
+   "reason": "王家实在拿不出，宽限几旬照样计利",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "钱照收，也不落为富不仁的骂名"
+   },
+   "risk": {
+    "text": "拖久了怕收不回",
+    "facts": [
+     "E004",
+     "R5"
+    ]
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {
+     "debt": 1
+    },
+    "why": "刚有人传我囤粮，逼债更招骂"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋后账多，先把账理清",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不让爹起疑"
+   },
+   "risk": {
+    "text": "巧儿家还欠着债",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "wang_qiaoer",
+     "money": 0,
+     "food": 1
+    },
+    "why": "巧儿家秋后有点粮了"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里粮只够一旬多，先买两斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "孩子冬天不挨饿"
+   },
+   "risk": {
+    "text": "钱少了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "怕又断粮饿病"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秋后人闲，多讲几场古挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "养家糊口"
+   },
+   "risk": {
+    "text": "听的人给钱少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "秀兰会去买米"
+   }
+  }
+ }
+}

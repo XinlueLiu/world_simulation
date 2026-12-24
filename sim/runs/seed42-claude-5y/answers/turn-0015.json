@@ -1,0 +1,186 @@
+{
+ "turn": 15,
+ "model": "claude",
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有了几斗米，抓紧绣活攒钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "六月底还上玉娘的三百文"
+   },
+   "risk": {
+    "text": "攒路费的事又往后放",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 2
+    },
+    "why": "家里眼下有米，不能再麻烦玉娘"
+   }
+  },
+  "wu_popo": {
+   "action": "ask_help",
+   "args": {
+    "target": "liu_chunni",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿了四旬，病得起不来，再求邻居春妮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨口米活命"
+   },
+   "risk": {
+    "text": "春妮家也紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "huang_qi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "黄七两回都没帮"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里暂时有米，下田多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住秋收，还上春贷"
+   },
+   "risk": {
+    "text": "雨多怕涝",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚有了米，不好再求二牛"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有了几斗米，抓紧做活挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒些钱买米备粮"
+   },
+   "risk": {
+    "text": "活累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "家里一文钱没有"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "豆腐坊多做买卖，三旬后要还白家的债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "按期还债，攒钱供儿子读书"
+   },
+   "risk": {
+    "text": "钱不够还",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 5,
+     "amount": 150
+    },
+    "why": "手头钱少，先挣够再一起还"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秀兰病了，得多挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里有钱抓药买米"
+   },
+   "risk": {
+    "text": "手头只剩一百文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "上香要五十文，家里拿不出"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常记账，巧儿家眼下有米了",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不叫爹察觉借钱的事"
+   },
+   "risk": {
+    "text": "无大碍",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "lend",
+    "args": {
+     "target": "wang_qiaoer",
+     "amount": 200
+    },
+    "why": "巧儿上回的三百文还没到期"
+   }
+  },
+  "huang_qi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "手里只剩五文，得打更挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣口粮钱"
+   },
+   "risk": {
+    "text": "年老体衰",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "wu_popo",
+     "money": 0,
+     "food": 0.3
+    },
+    "why": "自己只剩一斗米，帮不了"
+   }
+  }
+ }
+}

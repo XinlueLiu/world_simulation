@@ -1,0 +1,186 @@
+{
+ "turn": 169,
+ "model": "claude",
+ "answers": {
+  "zhao_liu": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里没收成，求掌柜再给口粮",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "我和细妹有口吃的"
+   },
+   "risk": {
+    "text": "掌柜嫌我麻烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "he_xiaoshi",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "小石家收了粮，求玩伴分口吃的",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不饿死"
+   },
+   "risk": {
+    "text": "他娘未必肯",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不动"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有了粮，赶紧干活挣钱还贷",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱保住租田"
+   },
+   "risk": {
+    "text": "病着身子吃不消",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "zhang_erniu",
+     "money": 0,
+     "food": 1.5
+    },
+    "why": "粮要留着过冬"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "收了粮，干活挣钱撑起这个家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒些钱过冬"
+   },
+   "risk": {
+    "text": "病没好透",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "cao_guizhi",
+     "money": 0,
+     "food": 1
+    },
+    "why": "先顾自家过冬"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有了点粮，干点活挣几文",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "攒点钱"
+   },
+   "risk": {
+    "text": "病着干不了多少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "粮要留着吃"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有粮了，帮娘干活挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "娘少累些"
+   },
+   "risk": {
+    "text": "病没好",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "goushen",
+     "need": "money",
+     "qty": 10
+    },
+    "why": "狗剩自己都没吃的"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "give",
+   "args": {
+    "target": "goushen",
+    "money": 0,
+    "food": 0.5
+   },
+   "evidence": [],
+   "reason": "狗剩饿了很久，家里有粮分他些",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "狗剩不饿死"
+   },
+   "risk": {
+    "text": "自家粮少一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "狗剩快撑不住了"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "有粮了，干活挣些钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱进山找药"
+   },
+   "risk": {
+    "text": "病没好透",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "粮要留着吃"
+   }
+  }
+ }
+}

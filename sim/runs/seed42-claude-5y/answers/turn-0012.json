@@ -1,0 +1,184 @@
+{
+ "turn": 12,
+ "model": "claude",
+ "answers": {
+  "wu_popo": {
+   "action": "ask_help",
+   "args": {
+    "target": "liu_chunni",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "已经饿了一旬，只好求邻居春妮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨一斗米活命"
+   },
+   "risk": {
+    "text": "春妮家也穷",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "huang_qi",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "上旬求过黄七没成"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "雨水回来了，下田多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住秋收，还上春贷"
+   },
+   "risk": {
+    "text": "家里米不多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "刚受了二牛的米，他自家也不多"
+   }
+  },
+  "zhang_erniu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "雨水好，抓紧侍弄田地",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多收一季，攒钱盖房"
+   },
+   "risk": {
+    "text": "自家米也不多了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "米还够三四旬"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里只剩十几文，多做活计",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米"
+   },
+   "risk": {
+    "text": "活累",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "wu_popo",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "吴婆婆自己也断粮了"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣活攒钱，六月要还玉娘",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "按期还上玉娘的钱"
+   },
+   "risk": {
+    "text": "攒路费又搁下",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "欠玉娘太多，不好再开口"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常卖米，等秋后收账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "钱粮周转"
+   },
+   "risk": {
+    "text": "无大碍",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "雨水正常，囤了也涨不上去"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4
+   },
+   "evidence": [],
+   "reason": "米只够一旬，孩子还小",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "钱花去大半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米快没了，先买米"
+   }
+  },
+  "niu_dali": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "肉铺好好做买卖，攒猪崽钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "早日买头好猪崽"
+   },
+   "risk": {
+    "text": "肉价跌",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 2
+    },
+    "why": "米还够六旬"
+   }
+  }
+ }
+}

@@ -1,0 +1,193 @@
+{
+ "turn": 24,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "饿病了干不动，只能再求二牛给口吃的",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挨过这旬，等秋收"
+   },
+   "risk": {
+    "text": "二牛家也难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {
+     "target": "qian_shouye",
+     "amount": 100
+    },
+    "why": "不敢再欠钱家的"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "爹饿病了，家里颗粒无存，求玉娘",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "全家有口饭吃"
+   },
+   "risk": {
+    "text": "玉娘家也在少粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米价翻倍，挣的不顶用"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "男人病倒了，我得多干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几文贴补家里"
+   },
+   "risk": {
+    "text": "米价太贵买不了多少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "hu_delu",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "上回求他没答应"
+   }
+  },
+  "he_xiuying": {
+   "action": "ask_help",
+   "args": {
+    "target": "hu_delu",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿了五旬，去祠堂求管义仓的胡账房",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨口粮救儿子"
+   },
+   "risk": {
+    "text": "胡账房不熟，未必答应",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了工"
+   }
+  },
+  "ma_laoshuan": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "断粮了，拿仅有的钱买半斗",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "自己不饿倒"
+   },
+   "risk": {
+    "text": "钱花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "已经饿了一旬"
+   }
+  },
+  "li_shitou": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_xiaoman",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里断粮，求好友孙小满帮一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "两口子挨过这旬"
+   },
+   "risk": {
+    "text": "欠族长家人情",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 0.1
+    },
+    "why": "二十文买不了几口米"
+   }
+  },
+  "n002": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.8
+   },
+   "evidence": [],
+   "reason": "家里断粮，孩子还小，先买米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "一家人别饿病"
+   },
+   "risk": {
+    "text": "钱几乎花光",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "孩子不能挨饿"
+   }
+  },
+  "huang_qi": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.2
+   },
+   "evidence": [],
+   "reason": "断粮了，有几文先买点米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不饿倒"
+   },
+   "risk": {
+    "text": "钱花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "song_huaijin",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "不愿总求人"
+   }
+  }
+ }
+}

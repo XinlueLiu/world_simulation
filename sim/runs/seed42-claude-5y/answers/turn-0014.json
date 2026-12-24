@@ -1,0 +1,187 @@
+{
+ "turn": 14,
+ "model": "claude",
+ "answers": {
+  "wu_popo": {
+   "action": "ask_help",
+   "args": {
+    "target": "cao_guizhi",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿病三旬，老邻居都帮不上，只好求曹家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨一斗米救命"
+   },
+   "risk": {
+    "text": "素不往来，怕被拒",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "liu_chunni",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "春妮家也断粮了"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里又只剩几升米",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "玉娘再帮一回，家里不断顿"
+   },
+   "risk": {
+    "text": "欠玉娘的人情更重",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣活钱来不及买米"
+   }
+  },
+  "huang_qi": {
+   "action": "buy_food",
+   "args": {
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "米只剩一旬，手里六十几文",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "先保住自己的口粮"
+   },
+   "risk": {
+    "text": "钱花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {
+     "target": "wu_popo",
+     "money": 0,
+     "food": 0.5
+    },
+    "why": "自己也只剩一旬米，帮不动"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "曹家不肯帮，只能自己多做活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣几个钱买米"
+   },
+   "risk": {
+    "text": "饿着干活伤身",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "wu_popo",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "吴婆婆自己也饿病了"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常记账，巧儿的事已帮过几回",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "不叫爹看出破绽"
+   },
+   "risk": {
+    "text": "无大碍",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "lend",
+    "args": {
+     "target": "wang_qiaoer",
+     "amount": 200
+    },
+    "why": "上回借的还没还，再借怕爹察觉"
+   }
+  },
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "家里只剩几升米，一文钱没有",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "求二牛再匀一斗"
+   },
+   "risk": {
+    "text": "人情越欠越重",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活的钱来不及"
+   }
+  },
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "雨水足，照常卖米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "钱粮周转，等秋后收账"
+   },
+   "risk": {
+    "text": "无大碍",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "雨水足米价起不来"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "雨水足，磨坊照常开工",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意稳当"
+   },
+   "risk": {
+    "text": "钱家压价",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "雨水好，囤粮没赚头"
+   }
+  }
+ }
+}

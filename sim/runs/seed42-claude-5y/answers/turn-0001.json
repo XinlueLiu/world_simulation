@@ -1,0 +1,171 @@
+{
+ "turn": 1,
+ "model": "claude",
+ "answers": {
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活攒彩礼",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多攒些钱好娶小莲"
+   },
+   "risk": {
+    "text": "进山怕遇野兽",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {
+     "target": "zhou_xiaolian"
+    },
+    "why": "钱还不够，周掌柜未必答应"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "在茶棚多帮工，攒点体己",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒些钱，日后成亲用"
+   },
+   "risk": {
+    "text": "累一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "cundong"
+    },
+    "why": "没什么事要去村东"
+   }
+  },
+  "bai_qiuting": {
+   "action": "travel",
+   "args": {
+    "place": "shanmiao"
+   },
+   "evidence": [
+    "R1"
+   ],
+   "reason": "去山神庙问道长后山夜光的事",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "也许能听到真仙人故事"
+   },
+   "risk": {
+    "text": "道长说法不同，可能被泼冷水",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "讲古挣不了几个钱，不如去打听"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣些活计，偷偷攒路费",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱去县城绣坊"
+   },
+   "risk": {
+    "text": "家里钱粮紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {
+     "place": "shankou"
+    },
+    "why": "钱太少，现在走不了"
+   }
+  },
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "磨坊照常开工挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意稳住"
+   },
+   "risk": {
+    "text": "钱家压价",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "刚开春米价平，不值得囤"
+   }
+  },
+  "yan_jimin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照常行医采药",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多攒些药钱"
+   },
+   "risk": {
+    "text": "无大碍",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "村里眼下没病"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "照料祠堂和家里田地",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里平安"
+   },
+   "risk": {
+    "text": "无大碍",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "开春无事，不必花钱上香"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多接活挣钱还债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "早点还上钱家的债"
+   },
+   "risk": {
+    "text": "无大碍",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {
+     "debt": 3,
+     "amount": 300
+    },
+    "why": "手头钱少，先攒着"
+   }
+  }
+ }
+}

@@ -1,0 +1,187 @@
+{
+ "turn": 17,
+ "model": "claude",
+ "answers": {
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "添了儿子，病也好了，赶紧下田",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住秋收，还上春贷"
+   },
+   "risk": {
+    "text": "下旬那笔三百文还不上",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "zhang_erniu",
+     "need": "money",
+     "qty": 300
+    },
+    "why": "二牛自家也紧，不好再开口"
+   }
+  },
+  "huang_qi": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "已经饿了一旬，手里只有四十来文",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "先买半斗米垫肚子"
+   },
+   "risk": {
+    "text": "钱就花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着打不了更"
+   }
+  },
+  "wu_popo": {
+   "action": "ask_help",
+   "args": {
+    "target": "liu_chunni",
+    "need": "food",
+    "qty": 0.5
+   },
+   "evidence": [],
+   "reason": "饿了六旬，只能再求邻居",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨半斗米活命"
+   },
+   "risk": {
+    "text": "春妮家刚添丁也难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "huang_qi",
+     "need": "food",
+     "qty": 0.5
+    },
+    "why": "黄七自己也断粮了"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "添了弟弟，家里更紧，多绣活挣钱",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "挣钱帮家里，还玉娘的钱"
+   },
+   "risk": {
+    "text": "下旬还不上那三百文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "qian_yuniang",
+     "need": "money",
+     "qty": 200
+    },
+    "why": "刚受了玉娘二百文"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚添了儿子，家里多张嘴，得多做活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱买米，一家吃饱"
+   },
+   "risk": {
+    "text": "产后体弱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {
+     "target": "wu_popo",
+     "need": "food",
+     "qty": 1
+    },
+    "why": "吴婆婆自己饿病了"
+   }
+  },
+  "he_xiuying": {
+   "action": "repay",
+   "args": {
+    "debt": 5,
+    "amount": 325
+   },
+   "evidence": [],
+   "reason": "白家的债下旬到期，手头凑够了",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "按期还清，不欠人情"
+   },
+   "risk": {
+    "text": "手头只剩几十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "拖过期限丢脸，还可能被逼债"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病好了，帮家里做些活",
+   "expected_gain": {
+    "serves_want": false,
+    "text": "多些进项"
+   },
+   "risk": {
+    "text": "孩子还小",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {
+     "qty": 1
+    },
+    "why": "米还够一旬多，钱少"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "米只剩一旬，又染了时疫",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有口粮，好养病"
+   },
+   "risk": {
+    "text": "钱少了一大半",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了多少活，先备粮"
+   }
+  }
+ }
+}

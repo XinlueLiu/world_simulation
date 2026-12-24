@@ -1,0 +1,720 @@
+"""The action catalog. Each action says what it costs, where it happens, what the actor must know,
+whether it is hostile, and how code resolves it. The model only picks among these."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Callable
+
+from . import cal
+from .state import World
+
+TOWN = ("cunkou", "citang", "qianjia", "cundong")
+SHOPS = ("cundong", "qianjia")
+
+
+class Problems(list):
+    """Reasons an action is refused, each tagged: afford, reach, knowledge, role or invalid."""
+
+    def add(self, tag: str, text: str) -> None:
+        self.append({"tag": tag, "text": text})
+
+
+@dataclass
+class Spec:
+    name: str
+    label: str
+    args: dict
+    check: Callable
+    resolve: Callable
+    hostile: Callable = field(default=lambda w, pid, a: False)
+    serves: frozenset = frozenset()
+    traits: frozenset = frozenset()
+
+
+# ---- shared checks --------------------------------------------------------------------------
+
+def _int(args, key, lo=1, hi=10 ** 9):
+    v = args.get(key)
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or v != int(v) or not lo <= int(v) <= hi:
+        return None
+    return int(v)
+
+
+def _num(args, key, lo=0.1, hi=10 ** 6):
+    v = args.get(key)
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not lo <= float(v) <= hi:
+        return None
+    return round(float(v), 1)
+
+
+def _target(w: World, pid: str, args: dict, probs: Problems, key: str = "target"):
+    t = args.get(key)
+    if not w.is_person(t):
+        probs.add("invalid", f"没有这个人：{t}")
+        return None
+    if t == pid:
+        probs.add("invalid", "对象不能是自己")
+        return None
+    if not w.knows_person(pid, t):
+        probs.add("knowledge", f"{w.name(pid)}不认识{w.name(t)}")
+        return None
+    if not w.can_reach(pid, w.person(t)["location"]):
+        probs.add("reach", f"{w.name(t)}在{w.name(w.person(t)['location'])}，这一旬去不了")
+    return t
+
+
+def _fact(w: World, pid: str, args: dict, probs: Problems):
+    fid = args.get("fact")
+    f = w.fact(fid)
+    if f is None:
+        probs.add("invalid", f"没有这条消息：{fid}")
+        return None
+    if not w.knows(pid, fid):
+        probs.add("knowledge", f"{w.name(pid)}并不知道“{f['text']}”")
+        return None
+    return f
+
+
+def _debt(w: World, args: dict, probs: Problems):
+    did = _int(args, "debt")
+    row = w.con.execute("SELECT * FROM debts WHERE id = ?", (did,)).fetchone() if did else None
+    if row is None:
+        probs.add("invalid", f"没有这笔债：{args.get('debt')}")
+    elif row["status"] not in ("open", "overdue"):
+        probs.add("invalid", "这笔债已经了结")
+        return None
+    return row
+
+
+def _money(w: World, pid: str) -> int:
+    return w.account(w.person(pid)["household"])["money"]
+
+
+def _food(w: World, pid: str) -> float:
+    return w.account(w.person(pid)["household"])["food"]
+
+
+def _reach_any(w: World, pid: str, places, probs: Problems):
+    for pl in places:
+        if w.can_reach(pid, pl):
+            return pl
+    probs.add("reach", f"这一旬到不了{'或'.join(w.name(p) for p in places)}")
+    return None
+
+
+def _deed(w: World, text: str, actor: str, ev: int, witnesses, harm_to=None) -> str:
+    """A thing someone did becomes a piece of news that can travel."""
+    fid = w.new_fact("deed", text, subject=actor, harm_to=harm_to, spread=0.4, source_event=ev)
+    for p in sorted(set(witnesses) | {actor}):
+        w.learn(p, fid, None, ev)
+    return fid
+
+
+def _harmful(w: World, pid: str, args: dict) -> bool:
+    f = w.fact(args.get("fact"))
+    return bool(f and f["harm_to"] and f["harm_to"] != pid and f["harm_to"] != args.get("target"))
+
+
+# ---- actions --------------------------------------------------------------------------------
+
+def check_work(w, pid, a):
+    probs = Problems()
+    p = w.person(pid)
+    if not w.can_reach(pid, p["work_place"]):
+        probs.add("reach", f"离{w.name(p['work_place'])}太远，做不了本行")
+    return probs
+
+
+def resolve_work(w, pid, a, d, causes):
+    p = w.person(pid)
+    extra = 20 if w.is_child(p) else p["income"] // 2 + 30
+    extra = min(extra, w.account("g_village")["money"])
+    w.transfer("g_village", p["household"], money=extra)
+    return w.event("work", f"{p['name']}起早贪黑多做活计，多挣{cal.cn_num(extra)}文。", causes=causes,
+                   decision=d, actors=[pid], place=p["work_place"])
+
+
+def check_buy(w, pid, a):
+    probs = Problems()
+    qty = _num(a, "qty", 0.5, 200)
+    if qty is None:
+        probs.add("invalid", "买粮数量不对")
+        return probs
+    _reach_any(w, pid, SHOPS, probs)
+    limit = round(w.household_need(w.person(pid)["household"]) * 6, 1)
+    if qty > limit:
+        probs.add("invalid", f"粮仓一次最多卖给一户六旬的口粮（{limit}斗）")
+    cost = int(round(qty * w.price()))
+    if cost > _money(w, pid):
+        probs.add("afford", f"买{qty}斗要{cost}文，家里只有{_money(w, pid)}文")
+    return probs
+
+
+def resolve_buy(w, pid, a, d, causes):
+    from .systems import buy, offered_stock
+    qty = _num(a, "qty", 0.5, 200)
+    p = w.person(pid)
+    got = buy(w, p["household"], qty, w.price(), offered_stock(w, w.turn))
+    note = "" if got >= qty else f"（只买到{cal.cn_num(got)}斗）"
+    return w.event("buy", f"{p['name']}去买米{cal.cn_num(got)}斗，每斗{cal.cn_num(w.price())}文{note}。",
+                   causes=causes + [w.price_event()], decision=d, actors=[pid], place="qianjia",
+                   data={"qty": got})
+
+
+def check_sell(w, pid, a):
+    probs = Problems()
+    qty = _num(a, "qty", 0.5, 500)
+    if qty is None:
+        probs.add("invalid", "卖粮数量不对")
+        return probs
+    _reach_any(w, pid, SHOPS, probs)
+    if qty > _food(w, pid):
+        probs.add("afford", f"家里只有{_food(w, pid)}斗粮")
+    return probs
+
+
+def resolve_sell(w, pid, a, d, causes):
+    from .systems import _sell_to_sellers
+    qty = _num(a, "qty", 0.5, 500)
+    p = w.person(pid)
+    sold = _sell_to_sellers(w, p["household"], qty, int(w.price() * 0.8))
+    return w.event("sell", f"{p['name']}把{cal.cn_num(sold)}斗粮卖给粮仓。", causes=causes + [w.price_event()],
+                   decision=d, actors=[pid], place="qianjia", data={"qty": sold})
+
+
+def check_borrow(w, pid, a):
+    probs = Problems()
+    lender = _target(w, pid, a, probs, "lender")
+    amount = _int(a, "amount", 50, 20000)
+    if amount is None:
+        probs.add("invalid", "借款数目不对")
+    if lender and w.person(lender)["household"] == w.person(pid)["household"]:
+        probs.add("invalid", "不能向自家人借钱")
+    return probs
+
+
+def resolve_borrow(w, pid, a, d, causes):
+    t = w.turn
+    lender = a["lender"]
+    amount = int(a["amount"])
+    lacc = w.person(lender)["household"]
+    bacc = w.person(pid)["household"]
+    acc = w.account(lacc)
+    b = w.account(bacc)
+    if lacc == "h_qian":
+        ok = amount <= 3000 and acc["money"] >= amount and (b["rice_mu"] > 0 or w.trust(lender, pid) >= -10)
+        year_due = cal.abs_turn(cal.year_of(t), w.cfg["spring_loan_due"])
+        rate, due = 0.01, max(t + 6, year_due if cal.tiy(t) < 24 else t + 9)
+    else:
+        ok = w.trust(lender, pid) >= 30 and amount <= acc["money"] * 0.3
+        rate, due = 0.005, t + 9
+    if not ok:
+        w.adjust_trust(pid, lender, -5)
+        return w.event("refused", f"{w.name(pid)}向{w.name(lender)}借{cal.cn_num(amount)}文，被婉拒了。",
+                       causes=causes, decision=d, actors=[pid, lender])
+    w.transfer(lacc, bacc, money=amount)
+    ev = w.event("borrow", f"{w.name(pid)}向{w.name(lender)}借{cal.cn_num(amount)}文，"
+                           f"每旬利息{rate * 100:g}分，{cal.label(due)}还。",
+                 causes=causes, decision=d, actors=[pid, lender], important=amount >= 1000)
+    w.con.execute("INSERT INTO debts (lender, borrower, principal, balance, rate, due, status, note, created_turn,"
+                  " origin_event) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                  (lacc, bacc, amount, float(amount), rate, due, "open", "借款", t, ev))
+    return ev
+
+
+def check_lend(w, pid, a):
+    probs = Problems()
+    target = _target(w, pid, a, probs)
+    amount = _int(a, "amount", 50, 20000)
+    if amount is None:
+        probs.add("invalid", "借出数目不对")
+    elif amount > _money(w, pid):
+        probs.add("afford", f"家里只有{_money(w, pid)}文")
+    if target and w.person(target)["household"] == w.person(pid)["household"]:
+        probs.add("invalid", "不能借给自家人")
+    return probs
+
+
+def resolve_lend(w, pid, a, d, causes):
+    t = w.turn
+    target, amount = a["target"], int(a["amount"])
+    tacc = w.person(target)["household"]
+    if w.account(tacc)["money"] >= 2000:
+        return w.event("refused", f"{w.name(pid)}要借钱给{w.name(target)}，对方说不缺钱。",
+                       causes=causes, decision=d, actors=[pid, target])
+    rate = 0.0 if "心软" in w.traits(pid) else 0.005
+    w.transfer(w.person(pid)["household"], tacc, money=amount)
+    ev = w.event("lend", f"{w.name(pid)}借给{w.name(target)}{cal.cn_num(amount)}文"
+                         f"{'，不要利息' if rate == 0 else ''}，{cal.label(t + 9)}还。",
+                 causes=causes, decision=d, actors=[pid, target], important=True)
+    w.con.execute("INSERT INTO debts (lender, borrower, principal, balance, rate, due, status, note, created_turn,"
+                  " origin_event) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                  (w.person(pid)["household"], tacc, amount, float(amount), rate, t + 9, "open", "借款", t, ev))
+    w.adjust_trust(target, pid, 15)
+    return ev
+
+
+def check_repay(w, pid, a):
+    probs = Problems()
+    debt = _debt(w, a, probs)
+    amount = _int(a, "amount", 1, 10 ** 7)
+    if amount is None:
+        probs.add("invalid", "还款数目不对")
+    if debt is None or amount is None:
+        return probs
+    if debt["borrower"] != w.person(pid)["household"]:
+        probs.add("role", "这不是他家欠的债")
+    if amount > _money(w, pid):
+        probs.add("afford", f"家里只有{_money(w, pid)}文")
+    if amount > debt["balance"] + 1:
+        probs.add("invalid", "还的比欠的多")
+    return probs
+
+
+def resolve_repay(w, pid, a, d, causes):
+    debt = w.con.execute("SELECT * FROM debts WHERE id = ?", (int(a["debt"]),)).fetchone()
+    amount = min(int(a["amount"]), int(round(debt["balance"])))
+    w.transfer(debt["borrower"], debt["lender"], money=amount)
+    rest = round(debt["balance"] - amount, 2)
+    status = "paid" if rest < 1 else debt["status"]
+    w.con.execute("UPDATE debts SET balance = ?, status = ? WHERE id = ?", (max(rest, 0), status, debt["id"]))
+    tail = "，债还清了" if status == "paid" else f"，还欠{cal.cn_num(rest)}文"
+    return w.event("repay", f"{w.name(pid)}还给{w.name(debt['lender'])}{cal.cn_num(amount)}文{tail}。",
+                   causes=causes + [debt["origin_event"]], decision=d, actors=[pid], important=status == "paid")
+
+
+def check_give(w, pid, a):
+    probs = Problems()
+    _target(w, pid, a, probs)
+    money = _int(a, "money", 0, 10 ** 7) if "money" in a else 0
+    food = _num(a, "food", 0, 1000) if "food" in a else 0
+    if money is None or food is None or (money == 0 and food == 0):
+        probs.add("invalid", "送的东西不对")
+        return probs
+    if money > _money(w, pid):
+        probs.add("afford", f"家里只有{_money(w, pid)}文")
+    if food > _food(w, pid):
+        probs.add("afford", f"家里只有{_food(w, pid)}斗粮")
+    return probs
+
+
+def resolve_give(w, pid, a, d, causes):
+    target = a["target"]
+    money = int(a.get("money", 0) or 0)
+    food = float(a.get("food", 0) or 0)
+    w.transfer(w.person(pid)["household"], w.person(target)["household"], money=money, food=food)
+    w.adjust_trust(target, pid, 10 + money // 200 + int(food * 3))
+    what = "、".join(x for x in (f"{cal.cn_num(money)}文钱" if money else "",
+                                 f"{cal.cn_num(food)}斗米" if food else "") if x)
+    return w.event("give", f"{w.name(pid)}送给{w.name(target)}{what}。", causes=causes, decision=d,
+                   actors=[pid, target], important=money >= 200 or food >= 2)
+
+
+def check_ask(w, pid, a):
+    probs = Problems()
+    _target(w, pid, a, probs)
+    if a.get("need") not in ("food", "money"):
+        probs.add("invalid", "求助只能求粮或求钱")
+    if _num(a, "qty", 0.5, 5000) is None:
+        probs.add("invalid", "求助数量不对")
+    return probs
+
+
+def resolve_ask(w, pid, a, d, causes):
+    target, need, qty = a["target"], a["need"], _num(a, "qty", 0.5, 5000)
+    tacc = w.account(w.person(target)["household"])
+    trust = w.trust(target, pid)
+    if need == "food":
+        surplus = tacc["food"] - w.household_need(tacc["id"]) * 3
+        amount = round(min(qty, max(0, surplus) * 0.3), 1) if trust >= 20 else 0
+    else:
+        surplus = tacc["money"] - 1500
+        amount = int(min(qty, max(0, surplus) * 0.3)) if trust >= 20 else 0
+    if amount <= 0:
+        w.adjust_trust(pid, target, -3)
+        why = "家里也不宽裕" if trust >= 20 else "交情不够"
+        return w.event("refused", f"{w.name(pid)}向{w.name(target)}求助，{w.name(target)}{why}，没有答应。",
+                       causes=causes, decision=d, actors=[pid, target])
+    if need == "food":
+        w.transfer(tacc["id"], w.person(pid)["household"], food=amount)
+        what = f"{cal.cn_num(amount)}斗米"
+    else:
+        w.transfer(tacc["id"], w.person(pid)["household"], money=int(amount))
+        what = f"{cal.cn_num(amount)}文钱"
+    w.adjust_trust(pid, target, 15)
+    return w.event("help", f"{w.name(pid)}向{w.name(target)}求助，{w.name(target)}拿出{what}相助。",
+                   causes=causes, decision=d, actors=[pid, target], important=True)
+
+
+def check_travel(w, pid, a):
+    probs = Problems()
+    place = a.get("place")
+    if not w.con.execute("SELECT 1 FROM places WHERE id = ?", (place,)).fetchone():
+        probs.add("invalid", f"没有这个地方：{place}")
+        return probs
+    loc = w.person(pid)["location"]
+    if place == loc:
+        probs.add("invalid", "已经在那里了")
+        return probs
+    days = w.path_days(loc, place)
+    if days is None:
+        probs.add("reach", f"去{w.name(place)}的路断了")
+    elif days > w.cfg["days_per_turn"]:
+        probs.add("reach", f"去{w.name(place)}要{days}天，一旬走不到")
+    return probs
+
+
+def resolve_travel(w, pid, a, d, causes):
+    place = a["place"]
+    old = w.person(pid)["location"]
+    w.con.execute("UPDATE people SET location = ? WHERE id = ?", (place, pid))
+    return w.event("move", f"{w.name(pid)}从{w.name(old)}动身去{w.name(place)}。", causes=causes + [w.weather()["event"]],
+                   decision=d, actors=[pid], place=place, important=place in ("shanmiao", "shankou"))
+
+
+def check_tell(w, pid, a):
+    probs = Problems()
+    _target(w, pid, a, probs)
+    _fact(w, pid, a, probs)
+    return probs
+
+
+def resolve_tell(w, pid, a, d, causes):
+    target, f = a["target"], w.fact(a["fact"])
+    ev = w.event("tell", f"{w.name(pid)}把“{f['text']}”告诉了{w.name(target)}。", causes=causes + [f["source_event"]],
+                 decision=d, actors=[pid, target], important=f["kind"] == "secret" or bool(f["harm_to"]))
+    new = w.learn(target, f["id"], pid, ev)
+    w.adjust_trust(target, pid, 3 if new else 0)
+    return ev
+
+
+def check_spread(w, pid, a):
+    probs = Problems()
+    _fact(w, pid, a, probs)
+    loc = w.person(pid)["location"]
+    if loc not in TOWN:
+        probs.add("reach", "这里没什么人，传不开")
+    return probs
+
+
+def _broadcast(w, pid, f, ev, penalty):
+    loc = w.person(pid)["location"]
+    learners = [x for x in w.present_at(loc) if x != pid and x != f["subject"]]
+    if loc != "cunkou":
+        learners += [x for x in w.present_at("cunkou") if x not in learners and x != pid and x != f["subject"]]
+    n = 0
+    for x in sorted(learners):
+        if w.learn(x, f["id"], pid, ev):
+            n += 1
+            if f["harm_to"] and penalty:
+                w.adjust_trust(x, f["harm_to"], -penalty)
+    return n
+
+
+def resolve_spread(w, pid, a, d, causes):
+    f = w.fact(a["fact"])
+    loc = w.person(pid)["location"]
+    ev = w.event("spread", f"{w.name(pid)}在{w.name(loc)}到处说“{f['text']}”。", causes=causes + [f["source_event"]],
+                 decision=d, actors=[pid] + ([f["subject"]] if f["subject"] else []), place=loc, important=True)
+    n = _broadcast(w, pid, f, ev, 10)
+    w.con.execute("UPDATE facts SET spread = max(spread, 0.5) WHERE id = ?", (f["id"],))
+    w.con.execute("UPDATE events SET data = ? WHERE id = ?", (f'{{"learned":{n}}}', ev))
+    return ev
+
+
+def check_expose(w, pid, a):
+    probs = Problems()
+    f = _fact(w, pid, a, probs)
+    if f is not None and f["kind"] != "secret":
+        probs.add("invalid", "这不是谁的秘密")
+    if f is not None and f["subject"] == pid:
+        probs.add("invalid", "不能揭自己的短")
+    if w.person(pid)["location"] not in TOWN:
+        probs.add("reach", "这里没什么人，传不开")
+    return probs
+
+
+def resolve_expose(w, pid, a, d, causes):
+    f = w.fact(a["fact"])
+    loc = w.person(pid)["location"]
+    ev = w.event("expose", f"{w.name(pid)}当众揭出：{f['text']}。", causes=causes + [f["source_event"]],
+                 decision=d, actors=[pid, f["subject"]], place=loc, important=True)
+    _broadcast(w, pid, f, ev, 15)
+    w.con.execute("UPDATE facts SET spread = 0.5 WHERE id = ?", (f["id"],))
+    w.adjust_trust(f["subject"], pid, -40)
+    _deed(w, f"{w.name(pid)}当众揭了{w.name(f['subject'])}的短", pid, ev, [f["subject"]], harm_to=pid)
+    return ev
+
+
+def check_press(w, pid, a):
+    probs = Problems()
+    debt = _debt(w, a, probs)
+    if debt is None:
+        return probs
+    if not w.controls(pid, debt["lender"]):
+        probs.add("role", "这笔债不归他管")
+    members = w.members(debt["borrower"])
+    if members and not any(w.can_reach(pid, m["location"]) for m in members):
+        probs.add("reach", "欠债的人这一旬找不到")
+    return probs
+
+
+def resolve_press(w, pid, a, d, causes):
+    debt = w.con.execute("SELECT * FROM debts WHERE id = ?", (int(a["debt"]),)).fetchone()
+    bacc = w.account(debt["borrower"])
+    pay = int(min(debt["balance"], bacc["money"] * 0.7))
+    if pay > 0:
+        w.transfer(debt["borrower"], debt["lender"], money=pay)
+    rest = round(debt["balance"] - pay, 2)
+    seized = 0.0
+    if rest > 1:
+        spare = bacc["food"] - w.household_need(debt["borrower"])
+        unit = w.price() * 0.8
+        seized = round(max(0.0, min(spare, rest / unit)), 1)
+        if seized > 0:
+            w.transfer(debt["borrower"], debt["lender"], food=seized)
+            rest = round(rest - seized * unit, 2)
+    status = "paid" if rest < 1 else debt["status"]
+    w.con.execute("UPDATE debts SET balance = ?, status = ? WHERE id = ?", (max(rest, 0), status, debt["id"]))
+    took = f"逼出{cal.cn_num(pay)}文" + (f"，又拉走{cal.cn_num(seized)}斗粮抵债" if seized else "")
+    tail = "，债算是清了" if status == "paid" else f"，还欠{cal.cn_num(rest)}文"
+    borrowers = [m["id"] for m in w.members(debt["borrower"])]
+    ev = w.event("press", f"{w.name(pid)}上门向{w.name(debt['borrower'])}逼债，{took}{tail}。",
+                 causes=causes + [debt["origin_event"]], decision=d, actors=[pid] + borrowers, important=True)
+    for b in borrowers:
+        w.adjust_trust(b, pid, -25)
+    _deed(w, f"{w.name(pid)}上门逼{w.name(debt['borrower'])}还债", pid, ev, borrowers, harm_to=pid)
+    return ev
+
+
+def check_extend(w, pid, a):
+    probs = Problems()
+    debt = _debt(w, a, probs)
+    if _int(a, "turns", 1, 9) is None:
+        probs.add("invalid", "宽限只能一到九旬")
+    if debt is not None and not w.controls(pid, debt["lender"]):
+        probs.add("role", "这笔债不归他管")
+    return probs
+
+
+def resolve_extend(w, pid, a, d, causes):
+    debt = w.con.execute("SELECT * FROM debts WHERE id = ?", (int(a["debt"]),)).fetchone()
+    turns = int(a["turns"])
+    due = max(debt["due"], w.turn) + turns
+    w.con.execute("UPDATE debts SET due = ?, status = 'open' WHERE id = ?", (due, debt["id"]))
+    for m in w.members(debt["borrower"]):
+        w.adjust_trust(m["id"], pid, 15)
+    return w.event("extend", f"{w.name(pid)}答应{w.name(debt['borrower'])}的债宽限到{cal.label(due)}。",
+                   causes=causes + [debt["origin_event"]], decision=d,
+                   actors=[pid] + [m["id"] for m in w.members(debt["borrower"])], important=True)
+
+
+def check_hoard(w, pid, a):
+    probs = Problems()
+    acc = w.account(w.person(pid)["household"])
+    if not acc["seller"]:
+        probs.add("role", "他家不卖粮，谈不上囤粮")
+    return probs
+
+
+def resolve_hoard(w, pid, a, d, causes):
+    acc = w.person(pid)["household"]
+    w.con.execute("UPDATE accounts SET hoard_until = ? WHERE id = ?", (w.turn + 2, acc))
+    ev = w.event("hoard", f"{w.name(acc)}把存粮收进后仓，只拿三成出来卖。", causes=causes, decision=d,
+                 actors=[pid], place="qianjia", important=True)
+    witnesses = [m["id"] for m in w.members(acc)] + w.present_at(w.person(pid)["work_place"])
+    _deed(w, f"{w.name(acc)}把存粮收起来不卖，等着涨价", pid, ev, witnesses, harm_to=pid)
+    return ev
+
+
+def check_relief(w, pid, a):
+    probs = Problems()
+    aid = a.get("account") or w.person(pid)["household"]
+    try:
+        acc = w.account(aid)
+    except KeyError:
+        probs.add("invalid", f"没有这个账户：{aid}")
+        return probs
+    if acc["kind"] != "household" or not w.controls(pid, aid):
+        probs.add("role", f"{w.name(pid)}做不了{acc['name']}的主")
+    qty = _num(a, "qty", 0.5, 2000)
+    if qty is None:
+        probs.add("invalid", "施粮数量不对")
+    elif qty > acc["food"]:
+        probs.add("afford", f"{acc['name']}只有{acc['food']}斗粮")
+    to = a.get("to", "village")
+    if to != "village":
+        _target(w, pid, {"target": to}, probs)
+    elif not w.can_reach(pid, "citang") and not w.can_reach(pid, "shanmiao"):
+        probs.add("reach", "到不了能施粥的地方")
+    return probs
+
+
+def resolve_relief(w, pid, a, d, causes):
+    from .systems import adjust_mood
+    aid = a.get("account") or w.person(pid)["household"]
+    qty = _num(a, "qty", 0.5, 2000)
+    to = a.get("to", "village")
+    if to == "village":
+        w.transfer(aid, "g_village", food=qty)
+        w.consume("g_village", qty)
+        adjust_mood(w, int(qty // 5) + 2)
+        text = f"{w.name(pid)}从{w.name(aid)}拿出{cal.cn_num(qty)}斗米施粥，接济缺粮的村民。"
+        actors = [pid]
+    else:
+        w.transfer(aid, w.person(to)["household"], food=qty)
+        w.adjust_trust(to, pid, 15)
+        text = f"{w.name(pid)}从{w.name(aid)}拨出{cal.cn_num(qty)}斗米接济{w.name(to)}。"
+        actors = [pid, to]
+    return w.event("relief", text, causes=causes, decision=d, actors=actors, important=True)
+
+
+def check_pray(w, pid, a):
+    probs = Problems()
+    if not w.can_reach(pid, "shanmiao"):
+        probs.add("reach", "到不了山神庙")
+    if _money(w, pid) < 50:
+        probs.add("afford", "连五十文香火钱都拿不出")
+    if w.person(pid)["household"] == "h_guan":
+        probs.add("invalid", "观里的人不用给自己上香火")
+    return probs
+
+
+def resolve_pray(w, pid, a, d, causes):
+    w.transfer(w.person(pid)["household"], "h_guan", money=50)
+    w.adjust_trust(pid, "tao_yiqing", 5)
+    w.adjust_trust("tao_yiqing", pid, 5)
+    return w.event("pray", f"{w.name(pid)}到山神庙上香，添了五十文香火钱。", causes=causes, decision=d,
+                   actors=[pid, "tao_yiqing"], place="shanmiao")
+
+
+def check_levy(w, pid, a):
+    probs = Problems()
+    if not w.controls(pid, "h_yicang"):
+        probs.add("role", "只有管义仓的人能摊派")
+    if cal.tiy(w.turn) < 25:
+        probs.add("role", "秋收之前没有名目摊派")
+    target = _target(w, pid, a, probs)
+    if target and _money(w, target) < 200:
+        probs.add("afford", f"{w.name(target)}家拿不出二百文")
+    return probs
+
+
+def resolve_levy(w, pid, a, d, causes):
+    target = a["target"]
+    tacc = w.person(target)["household"]
+    w.transfer(tacc, w.person(pid)["household"], money=200)
+    victims = [m["id"] for m in w.members(tacc)]
+    ev = w.event("levy", f"{w.name(pid)}以“补交义仓”的名义向{w.name(tacc)}多收了二百文。", causes=causes,
+                 decision=d, actors=[pid] + victims, important=True)
+    for v in victims:
+        w.adjust_trust(v, pid, -30)
+    _deed(w, f"{w.name(pid)}借义仓的名义向{w.name(tacc)}多要钱", pid, ev, victims, harm_to=pid)
+    return ev
+
+
+def _eligible(w, p) -> bool:
+    lo, hi = w.cfg["life"]["marriage_age_f" if p["gender"] == "F" else "marriage_age_m"]
+    return p["spouse"] is None and lo <= p["age"] <= hi
+
+
+def check_propose(w, pid, a):
+    probs = Problems()
+    target = _target(w, pid, a, probs)
+    me = w.person(pid)
+    if not _eligible(w, me):
+        probs.add("role", f"{me['name']}眼下不能议亲")
+    if target:
+        t = w.person(target)
+        if t["gender"] == me["gender"]:
+            probs.add("invalid", "只能和异性议亲")
+        elif not _eligible(w, t):
+            probs.add("invalid", f"{t['name']}眼下不能议亲")
+        elif target in (me["father"], me["mother"]) or pid in (t["father"], t["mother"]) or (
+                me["father"] and me["father"] == t["father"]) or (me["mother"] and me["mother"] == t["mother"]):
+            probs.add("invalid", "近亲不能成婚")
+        groom = pid if me["gender"] == "M" else target
+        price = w.cfg["life"]["bride_price"]
+        if me["gender"] == "M" and _money(w, groom) < price:
+            probs.add("afford", f"彩礼要{price}文，家里只有{_money(w, groom)}文")
+    return probs
+
+
+def resolve_propose(w, pid, a, d, causes):
+    from .life import marry
+    target = a["target"]
+    me, t = w.person(pid), w.person(target)
+    groom = pid if me["gender"] == "M" else target
+    price = w.cfg["life"]["bride_price"]
+    heads = [m["id"] for m in w.members(t["household"]) if m["id"] != target and not w.is_child(m)]
+    family_ok = all(w.trust(h, pid) >= 0 for h in heads)
+    if w.trust(target, pid) < 40 or not family_ok or _money(w, groom) < price:
+        why = "对方没看上" if w.trust(target, pid) < 40 else "家里长辈不答应" if not family_ok else "男家拿不出彩礼"
+        w.adjust_trust(pid, target, -5)
+        return w.event("refused", f"{w.name(pid)}托郑桂香去向{w.name(target)}提亲，{why}。", causes=causes,
+                       decision=d, actors=[pid, target], important=True)
+    return marry(w, groom, pid if groom != pid else target, causes, decision=d, how="提亲")
+
+
+def check_treat(w, pid, a):
+    probs = Problems()
+    if "郎中" not in w.person(pid)["job"]:
+        probs.add("role", "他不会看病")
+    target = _target(w, pid, a, probs)
+    if target and not w.person(target)["sick"]:
+        probs.add("invalid", f"{w.name(target)}没有生病")
+    return probs
+
+
+def resolve_treat(w, pid, a, d, causes):
+    target = a["target"]
+    t = w.person(target)
+    fee = min(w.cfg["life"]["doctor_fee"], w.account(t["household"])["money"])
+    if fee > 0 and t["household"] != w.person(pid)["household"]:
+        w.transfer(t["household"], w.person(pid)["household"], money=fee)
+    cured = w.rng("treat", w.turn, target).random() < w.cfg["life"]["recover_treated"]
+    if cured:
+        w.con.execute("UPDATE people SET sick = 0 WHERE id = ?", (target,))
+    w.adjust_trust(target, pid, 10)
+    text = f"{w.name(pid)}给{w.name(target)}看病，收了{cal.cn_num(fee)}文" + ("，病见好了。" if cured else "，病还没好。")
+    return w.event("treat", text, causes=causes, decision=d, actors=[pid, target], important=True)
+
+
+def _always(w, pid, a):
+    return True
+
+
+ACTIONS: dict[str, Spec] = {s.name: s for s in [
+    Spec("work", "多做活计，多挣些钱", {}, check_work, resolve_work),
+    Spec("buy_food", "去粮铺买米", {"qty": "斗"}, check_buy, resolve_buy),
+    Spec("sell_food", "把粮卖给粮铺（八折）", {"qty": "斗"}, check_sell, resolve_sell),
+    Spec("borrow", "向某人借钱", {"lender": "人物编号", "amount": "文"}, check_borrow, resolve_borrow),
+    Spec("lend", "借钱给某人", {"target": "人物编号", "amount": "文"}, check_lend, resolve_lend),
+    Spec("repay", "还债", {"debt": "债务编号", "amount": "文"}, check_repay, resolve_repay),
+    Spec("give", "送钱或送米给某人", {"target": "人物编号", "money": "文", "food": "斗"}, check_give, resolve_give),
+    Spec("ask_help", "向某人求助", {"target": "人物编号", "need": "food 或 money", "qty": "数量"}, check_ask, resolve_ask),
+    Spec("travel", "动身去另一个地方", {"place": "地点编号"}, check_travel, resolve_travel),
+    Spec("tell", "把一条消息告诉某人", {"target": "人物编号", "fact": "消息编号"}, check_tell, resolve_tell,
+         hostile=_harmful, serves=frozenset({"status", "money", "safety", "love", "family"}),
+         traits=frozenset({"嘴快", "记仇", "精明", "泼辣"})),
+    Spec("spread_rumor", "在人多的地方散布一条消息", {"fact": "消息编号"}, check_spread, resolve_spread,
+         hostile=_harmful, serves=frozenset({"status", "money", "love", "knowledge"}),
+         traits=frozenset({"嘴快", "记仇", "好面子", "泼辣"})),
+    Spec("expose_secret", "当众揭别人的秘密", {"fact": "消息编号"}, check_expose, resolve_expose,
+         hostile=_always, serves=frozenset({"status", "safety", "money"}),
+         traits=frozenset({"记仇", "强硬", "嘴快", "泼辣"})),
+    Spec("press_debt", "上门逼债（拿钱，不够就拉粮）", {"debt": "债务编号"}, check_press, resolve_press,
+         hostile=_always, serves=frozenset({"money", "safety", "family"}),
+         traits=frozenset({"精明", "强硬", "贪财", "泼辣"})),
+    Spec("extend_debt", "答应宽限还债日期", {"debt": "债务编号", "turns": "旬数1-9"}, check_extend, resolve_extend),
+    Spec("hoard", "把存粮收起来少卖，等涨价", {}, check_hoard, resolve_hoard,
+         hostile=_always, serves=frozenset({"money", "status"}), traits=frozenset({"精明", "贪财", "吝啬"})),
+    Spec("relief", "拿粮施粥或接济某人", {"account": "账户编号", "qty": "斗", "to": "village 或 人物编号"},
+         check_relief, resolve_relief),
+    Spec("pray", "去山神庙上香（五十文）", {}, check_pray, resolve_pray),
+    Spec("propose", "向某人提亲（男方出彩礼）", {"target": "人物编号"}, check_propose, resolve_propose),
+    Spec("treat", "给病人看病（郎中）", {"target": "人物编号"}, check_treat, resolve_treat),
+    Spec("levy_extra", "借义仓的名义多摊派二百文", {"target": "人物编号"}, check_levy, resolve_levy,
+         hostile=_always, serves=frozenset({"money", "status"}), traits=frozenset({"贪财", "好面子"})),
+]}

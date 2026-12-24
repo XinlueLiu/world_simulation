@@ -1,0 +1,481 @@
+"""Code-driven systems: calendar, weather, harvest, prices, income, market, food, debts, tax,
+movement and gossip. The language model never touches any of this."""
+
+from __future__ import annotations
+
+import json
+
+from . import cal
+from .db import jdump, set_meta
+from .state import InvariantError, World
+
+RAIN_LABELS = ["大旱", "少雨", "雨水正常", "多雨", "暴雨"]
+
+
+def start_turn(w: World, turn: int) -> int:
+    set_meta(w.con, "turn", turn)
+    return w.event("turn", f"{cal.label(turn)}开始。", causes=[])
+
+
+def aging(w: World) -> None:
+    t = w.turn
+    if cal.xun_of(t) != 0:
+        return
+    month = cal.month_of(t)
+    te = w.turn_event()
+    for p in w.people():
+        if p["birth_month"] == month:
+            w.con.execute("UPDATE people SET age = age + 1 WHERE id = ?", (p["id"],))
+            w.event("age", f"{p['name']}满{cal.cn_num(p['age'] + 1)}岁。", causes=[te],
+                    actors=[p["id"]], place=p["home"])
+
+
+def weather(w: World) -> int:
+    t = w.turn
+    probs = w.cfg["rain_probs"][cal.season(t)]
+    r = w.rng("weather", t).random()
+    rain, acc = len(probs) - 1, 0.0
+    for i, p in enumerate(probs):
+        acc += p
+        if r < acc:
+            rain = i
+            break
+    prev = w.weather(t - 1)
+    winter = cal.season(t) == "winter"
+    pass_open = int(rain < 4 and not winter)
+    mountain_open = int(rain < 4)
+    notes = []
+    if rain == 4:
+        notes.append("山洪下来，山口和去山神庙的山路都走不通")
+    was_open = bool(prev["pass_open"]) if prev else True
+    if winter and was_open and rain < 4:
+        notes.append("入冬，大雪封了山口")
+    if not winter and not was_open and pass_open:
+        notes.append("山口重新能走了")
+    summary = f"{RAIN_LABELS[rain]}。" + ("；".join(notes) + "。" if notes else "")
+    causes = [w.turn_event()]
+    prev_rain = prev["rain"] if prev else 2
+    ev = w.event("weather", summary, causes=causes, data={"rain": rain},
+                 important=rain == 4 or (rain == 0 and prev_rain != 0) or bool(notes))
+    w.con.execute("INSERT INTO weather VALUES (?,?,?,?,?,?)",
+                  (t, rain, RAIN_LABELS[rain], pass_open, mountain_open, ev))
+    return ev
+
+
+def _condition(w: World, window: list[int]) -> tuple[float, list[int]]:
+    year = cal.year_of(w.turn)
+    lo, hi = cal.abs_turn(year, window[0]), cal.abs_turn(year, window[1])
+    rows = w.con.execute("SELECT rain, event FROM weather WHERE turn BETWEEN ? AND ? ORDER BY turn",
+                         (lo, hi)).fetchall()
+    if not rows:
+        return 1.0, []
+    avg = sum(r["rain"] for r in rows) / len(rows)
+    cond = max(0.3, min(1.1, 1.0 - abs(avg - 2.2) * 0.35))
+    return round(cond, 3), [r["event"] for r in rows]
+
+
+def produce(w: World, aid: str, food: float) -> None:
+    """Grain grown on the land. Harvest is the only place food enters the town from nothing."""
+    w.con.execute("UPDATE accounts SET food = round(food + ?, 3) WHERE id = ?", (round(food, 3), aid))
+
+
+def harvest(w: World) -> int | None:
+    t = cal.tiy(w.turn)
+    cfg = w.cfg
+    if t == cfg["wheat_harvest_turn"]:
+        crop, col, per_mu, window, sale = "麦", "wheat_mu", cfg["wheat_yield_per_mu"], cfg["wheat_window"], cfg["village_wheat_sale"]
+    elif t == cfg["rice_harvest_turn"]:
+        crop, col, per_mu, window, sale = "稻", "rice_mu", cfg["rice_yield_per_mu"], cfg["rice_window"], cfg["village_rice_sale"]
+    else:
+        return None
+    sale = sale * village_scale(w)
+    cond, rain_events = _condition(w, window)
+    quality = "丰收" if cond >= 1.0 else "平收" if cond >= 0.8 else "歉收" if cond >= 0.55 else "大歉收"
+    parts, per_household, total = [], {}, 0.0
+    for acc in w.con.execute(f"SELECT * FROM accounts WHERE {col} > 0 AND closed = 0 ORDER BY id").fetchall():
+        if not w.members(acc["id"]):
+            continue
+        amount = round(acc[col] * per_mu * cond, 1)
+        produce(w, acc["id"], amount)
+        per_household[acc["id"]] = amount
+        total += amount
+        if acc["landlord"]:
+            rent = round(amount * acc["rent_share"], 1)
+            w.transfer(acc["id"], acc["landlord"], food=rent)
+            parts.append(f"{acc['name']}交{w.name(acc['landlord'])}租子{cal.cn_num(rent)}斗")
+    parts.insert(0, f"有名有姓的各家共收{crop}{cal.cn_num(total)}斗")
+    # The other villagers sell part of their own harvest to the grain sellers.
+    village_sale = round(sale * cond, 1)
+    produce(w, "g_village", village_sale)
+    # New grain floods in at harvest, so it changes hands near the ordinary price, not the hungry-season price.
+    sold = _sell_to_sellers(w, "g_village", village_sale, int(min(w.price(), w.cfg["base_price"]) * 0.7))
+    parts.append(f"其余村民把{cal.cn_num(sold)}斗新粮卖给粮仓和磨坊")
+    leftover = w.account("g_village")["food"]
+    if leftover > 0:
+        w.consume("g_village", leftover)  # kept for their own tables
+    ev = w.event("harvest", f"{crop}熟，{quality}（年景{int(cond * 100)}分）。" + "；".join(parts) + "。",
+                 causes=[w.turn_event()] + rain_events,
+                 data={"crop": crop, "condition": cond, "households": per_household, "village_sold": sold},
+                 important=True)
+    return ev
+
+
+def _sell_to_sellers(w: World, src: str, qty: float, unit_price: int) -> float:
+    remaining = qty
+    for share in (True, False):  # first each seller takes its share, then whoever has money takes the rest
+        sellers = w.con.execute("SELECT * FROM accounts WHERE seller = 1 AND closed = 0 AND id != ?"
+                                " ORDER BY money DESC, id", (src,)).fetchall()
+        for s in sellers:
+            if remaining <= 0:
+                break
+            can_afford = s["money"] // max(unit_price, 1)
+            cap = qty * (0.7 if s["id"] == "h_qian" else 0.3) + 0.5 if share else remaining
+            take = round(min(remaining, can_afford, cap), 1)
+            if take <= 0:
+                continue
+            w.transfer(s["id"], src, money=int(take * unit_price))
+            w.transfer(src, s["id"], food=take)
+            remaining = round(remaining - take, 1)
+    return round(qty - remaining, 1)
+
+
+def village_scale(w: World) -> float:
+    return w.account("g_village")["size"] / w.cfg["village_base_size"]
+
+
+def village_demand(w: World, turn: int) -> float:
+    t = cal.tiy(turn)
+    for lo, hi, amount in w.cfg["village_demand"]:
+        if lo <= t <= hi:
+            return round(float(amount) * village_scale(w), 1)
+    return 0.0
+
+
+def offered_stock(w: World, turn: int) -> dict[str, float]:
+    out = {}
+    for s in w.con.execute("SELECT * FROM accounts WHERE seller = 1 ORDER BY id"):
+        free = max(0.0, s["food"] - s["reserve"])
+        if s["hoard_until"] >= turn:
+            free *= 0.3
+        out[s["id"]] = round(free, 1)
+    return out
+
+
+def set_price(w: World) -> int:
+    t = w.turn
+    offered = sum(offered_stock(w, t).values())
+    named_need = sum(w.need(p) for p in w.people())
+    k = cal.tiy(t)
+    wheat, rice = w.cfg["wheat_harvest_turn"], w.cfg["rice_harvest_turn"]
+    left = (wheat - k) if k < wheat else (rice - k) if k < rice else (cal.TURNS_PER_YEAR - k + wheat)
+    left = max(left, 1)
+    demand = sum(village_demand(w, x) for x in range(t, t + left)) + named_need * left * 0.25
+    ratio = demand / offered if offered > 0 else 5.0
+    target = w.cfg["base_price"] * max(0.6, min(5.0, ratio ** 0.8))
+    old = w.price(t - 1)
+    price = int(round(0.5 * old + 0.5 * target))
+    causes = [w.turn_event(), w.weather()["event"]]
+    prev_ev = w.price_event(t - 1)
+    if prev_ev:
+        causes.append(prev_ev)
+    harvest_ev = w.con.execute("SELECT id FROM events WHERE turn = ? AND kind = 'harvest'", (t,)).fetchone()
+    if harvest_ev:
+        causes.append(harvest_ev["id"])
+    for h in w.con.execute("SELECT id FROM events WHERE kind = 'hoard' AND turn >= ?", (t - 2,)):
+        causes.append(h["id"])
+    change = (price - old) / old if old else 0
+    trend = "涨" if price > old else "落" if price < old else "平"
+    ev = w.event("price", f"米价每斗{cal.cn_num(price)}文（{trend}）；粮仓和磨坊可卖存粮{cal.cn_num(offered)}斗。",
+                 causes=causes, data={"price": price, "offered": offered, "demand": demand},
+                 important=abs(change) >= 0.15)
+    w.con.execute("INSERT INTO prices VALUES (?,?,?,?,?)", (t, price, offered, demand, ev))
+    return ev
+
+
+def income(w: World) -> int:
+    t = w.turn
+    w.transfer("g_outside", "g_village", money=int(w.cfg["village_income"] * village_scale(w)))
+    total = 0
+    for p in w.people():
+        if p["sick"] or p["income"] <= 0:
+            continue
+        amount = p["income"]
+        if p["id"] == "lin_qing" and cal.season(t) == "winter":
+            amount = 0  # no herbs in winter
+        if amount and w.account("g_village")["money"] >= amount:
+            w.transfer("g_village", p["household"], money=amount)
+            total += amount
+    for acc in w.con.execute("SELECT * FROM accounts WHERE temple_income > 0 ORDER BY id").fetchall():
+        w.transfer("g_village", acc["id"], money=acc["temple_income"])
+    return w.event("income", f"各家照常做工，工钱和香火共{cal.cn_num(total)}文入账。",
+                   causes=[w.turn_event()], data={"total": total})
+
+
+def buy(w: World, buyer: str, qty: float, price: int, offered: dict[str, float]) -> float:
+    """Buy up to qty from the sellers at price, spreading across whoever has stock."""
+    got = 0.0
+    for sid in sorted(offered, key=lambda s: (-offered[s], s)):
+        if sid == buyer or got >= qty:
+            continue
+        take = round(min(qty - got, offered[sid], w.account(buyer)["money"] // max(price, 1)), 1)
+        if take <= 0:
+            continue
+        w.transfer(buyer, sid, money=int(round(take * price)))
+        w.transfer(sid, buyer, food=take)
+        offered[sid] = round(offered[sid] - take, 1)
+        got = round(got + take, 1)
+    return got
+
+
+def market(w: World) -> int:
+    t = w.turn
+    price = w.price()
+    offered = offered_stock(w, t)
+    # The other villagers tighten their belts (wild greens, roots) when rice is dear.
+    want = round(village_demand(w, t) * min(1.0, w.cfg["base_price"] / price) ** 0.8, 1)
+    got = buy(w, "g_village", want, price, offered)
+    w.consume("g_village", w.account("g_village")["food"])
+    unmet = round(want - got, 1)
+    bought = {}
+    for acc in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND seller = 0 AND closed = 0"
+                             " ORDER BY id").fetchall():
+        need = w.household_need(acc["id"])
+        if need == 0 or acc["food"] >= need * 2:
+            continue
+        # When rice is dear people buy hand to mouth.
+        cover = 3 if price <= w.cfg["base_price"] * 1.3 else 1.5
+        qty = round(need * cover - acc["food"], 1)
+        if qty <= 0:
+            continue
+        n = buy(w, acc["id"], qty, price, offered)
+        if n:
+            bought[acc["id"]] = n
+    mood = _mood(w)
+    if unmet > 0:
+        mood -= 10
+    if price > 150:
+        mood -= 5
+    if price < 110 and unmet == 0:
+        mood += 4
+    mood = max(0, min(100, mood))
+    w.con.execute("INSERT INTO village VALUES (?,?,?,?)", (t, w.account("g_village")["size"], mood, unmet))
+    summary = f"其余村民买粮{cal.cn_num(got)}斗"
+    if unmet > 0:
+        summary += f"，还有{cal.cn_num(unmet)}斗买不到"
+    summary += f"；各家共买粮{cal.cn_num(sum(bought.values()))}斗。"
+    prev_unmet = w.con.execute("SELECT unmet FROM village WHERE turn = ?", (t - 1,)).fetchone()
+    ev = w.event("market", summary, causes=[w.turn_event(), w.price_event()],
+                 data={"village": got, "unmet": unmet, "households": bought},
+                 important=unmet > 0 and not (prev_unmet and prev_unmet["unmet"] > 0))
+    if mood < 30 and _mood(w, t - 1) >= 30:
+        w.event("unrest", "村里怨声四起，都说粮价是被人抬起来的。", causes=[ev], important=True)
+    if mood < 15 and _mood(w, t - 1) >= 15:
+        w.event("unrest", "几十个买不到粮的村民聚到钱家大院门口，求开仓平粜。", causes=[ev],
+                place="qianjia", important=True)
+    return ev
+
+
+def _mood(w: World, turn: int | None = None) -> int:
+    turn = w.turn if turn is None else turn
+    row = w.con.execute("SELECT mood FROM village WHERE turn <= ? ORDER BY turn DESC LIMIT 1",
+                        (turn,)).fetchone()
+    return row["mood"] if row else 60
+
+
+def adjust_mood(w: World, delta: int) -> None:
+    t = w.turn
+    row = w.con.execute("SELECT mood FROM village WHERE turn = ?", (t,)).fetchone()
+    if row:
+        w.con.execute("UPDATE village SET mood = ? WHERE turn = ?", (max(0, min(100, row["mood"] + delta)), t))
+
+
+def orphans(w: World) -> None:
+    """Households of children only are fed from the clan granary while it has grain."""
+    for acc in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0 ORDER BY id").fetchall():
+        members = w.members(acc["id"])
+        if not members or any(not w.is_child(m) for m in members):
+            continue
+        need = w.household_need(acc["id"])
+        if acc["food"] >= need:
+            continue
+        give = round(min(need * 2, w.account("h_yicang")["food"]), 1)
+        if give <= 0:
+            continue
+        w.transfer("h_yicang", acc["id"], food=give)
+        first = not w.con.execute("SELECT 1 FROM events WHERE kind = 'orphan_care' AND actors LIKE ?",
+                                  (f'%"{members[0]["id"]}"%',)).fetchone()
+        w.event("orphan_care", f"祠堂按族规从义仓拨{cal.cn_num(give)}斗米给无依无靠的{'、'.join(m['name'] for m in members)}。",
+                causes=[w.turn_event()], actors=[m["id"] for m in members], place="citang", important=first)
+
+
+def eat(w: World, market_event: int) -> None:
+    for acc in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0 ORDER BY id").fetchall():
+        members = w.members(acc["id"])
+        if not members:
+            continue
+        food = acc["food"]
+        # Children eat first, then adults by age.
+        order = sorted(members, key=lambda p: (not w.is_child(p), p["age"], p["id"]))
+        hungry = []
+        eaten = 0.0
+        for p in order:
+            need = w.need(p)
+            if food - eaten + 1e-9 >= need:
+                eaten += need
+                if p["hunger"]:
+                    w.con.execute("UPDATE people SET hunger = 0 WHERE id = ?", (p["id"],))
+                if p["sick"]:
+                    w.con.execute("UPDATE people SET sick = 0 WHERE id = ?", (p["id"],))
+                    w.event("recover", f"{p['name']}吃饱了饭，病好了。", causes=[market_event],
+                            actors=[p["id"]], place=p["home"])
+            else:
+                eaten += max(0.0, food - eaten)
+                hungry.append(p)
+        w.consume(acc["id"], round(min(eaten, food), 3))
+        if hungry:
+            names = "、".join(p["name"] for p in hungry)
+            ev = w.event("hunger", f"{acc['name']}断粮，{names}挨饿。", causes=[market_event, w.price_event()],
+                         actors=[p["id"] for p in hungry], place=hungry[0]["home"],
+                         important=any(p["hunger"] == 0 for p in hungry))
+            for p in hungry:
+                w.con.execute("UPDATE people SET hunger = hunger + 1 WHERE id = ?", (p["id"],))
+                if p["hunger"] + 1 >= 2 and not p["sick"]:
+                    w.con.execute("UPDATE people SET sick = 1 WHERE id = ?", (p["id"],))
+                    w.event("sick", f"{p['name']}饿病了，做不了工。", causes=[ev], actors=[p["id"]],
+                            place=p["home"], important=True)
+
+
+def debts(w: World) -> None:
+    t = w.turn
+    te = w.turn_event()
+    for d in w.con.execute("SELECT * FROM debts WHERE status IN ('open', 'overdue') ORDER BY id").fetchall():
+        balance = round(d["balance"] * (1 + d["rate"]), 2)
+        w.con.execute("UPDATE debts SET balance = ? WHERE id = ?", (balance, d["id"]))
+        borrower = w.account(d["borrower"])
+        lender_name, borrower_name = w.name(d["lender"]), w.name(d["borrower"])
+        keep = int(w.household_need(d["borrower"]) * w.price() * 2)
+        if d["status"] == "open" and d["due"] == t:
+            pay = min(int(round(balance)), max(0, borrower["money"] - keep))
+            if pay >= int(round(balance)):
+                w.transfer(d["borrower"], d["lender"], money=int(round(balance)))
+                w.con.execute("UPDATE debts SET balance = 0, status = 'paid' WHERE id = ?", (d["id"],))
+                w.event("debt_paid", f"{borrower_name}到期还清欠{lender_name}的{cal.cn_num(balance)}文。",
+                        causes=[te, d["origin_event"]], data={"debt": d["id"]})
+            else:
+                if pay > 0:
+                    w.transfer(d["borrower"], d["lender"], money=pay)
+                rest = round(balance - pay, 2)
+                w.con.execute("UPDATE debts SET balance = ?, status = 'overdue' WHERE id = ?", (rest, d["id"]))
+                w.event("default", f"{borrower_name}欠{lender_name}的债到期，只还得出{cal.cn_num(pay)}文，"
+                                   f"尚欠{cal.cn_num(rest)}文。", causes=[te, d["origin_event"], w.price_event()],
+                        actors=[m["id"] for m in w.members(d["borrower"])], data={"debt": d["id"]},
+                        important=True)
+        elif d["status"] == "overdue" and borrower["money"] - keep >= int(round(balance)):
+            w.transfer(d["borrower"], d["lender"], money=int(round(balance)))
+            w.con.execute("UPDATE debts SET balance = 0, status = 'paid' WHERE id = ?", (d["id"],))
+            w.event("debt_paid", f"{borrower_name}凑够了钱，还清拖欠{lender_name}的{cal.cn_num(balance)}文。",
+                    causes=[te, d["origin_event"]], data={"debt": d["id"]}, important=True)
+
+
+def granary(w: World) -> int | None:
+    """Each autumn the farming households give grain to the clan granary (义仓)."""
+    if cal.tiy(w.turn) != w.cfg["granary_turn"]:
+        return None
+    raised = w.fact("R4")["truth"] == 1 and cal.year_of(w.turn) == 1
+    rate = w.cfg["granary_raised_per_mu"] if raised else w.cfg["granary_per_mu"]
+    price = w.price()
+    parts, short = [], []
+    for acc in w.con.execute("SELECT * FROM accounts WHERE rice_mu + wheat_mu > 0 AND closed = 0 ORDER BY id").fetchall():
+        if not w.members(acc["id"]):
+            continue
+        due = round((acc["rice_mu"] + acc["wheat_mu"]) * rate, 1)
+        food_part = round(min(due, acc["food"]), 1)
+        if food_part > 0:
+            w.transfer(acc["id"], "h_yicang", food=food_part)
+        rest_money = int(round((due - food_part) * price))
+        paid_money = min(rest_money, acc["money"])
+        if paid_money > 0:
+            w.transfer(acc["id"], "h_yicang", money=paid_money)
+        if paid_money < rest_money:
+            short.append(acc["name"])
+        parts.append(f"{acc['name']}交{cal.cn_num(due)}斗")
+    village_share = round(min(20 * village_scale(w), w.account("g_village")["money"] / max(price, 1)), 1)
+    if village_share > 0:
+        w.transfer("g_village", "h_yicang", money=int(village_share * price))
+    adjust_mood(w, -8 if raised else -2)
+    summary = ("今年祠堂多收一倍，" if raised else "") + f"各家往义仓交粮，每亩{rate}斗。" + "；".join(parts) + "。"
+    if short:
+        summary += "交不齐的：" + "、".join(short) + "。"
+    causes = [w.turn_event()]
+    r4 = w.fact("R4")
+    if raised and r4["source_event"]:
+        causes.append(r4["source_event"])
+    return w.event("granary", summary, causes=causes, actors=["hu_delu"], place="citang", important=True)
+
+
+def return_home(w: World, acted: set[str]) -> None:
+    te = w.turn_event()
+    for p in w.people():
+        if p["location"] == p["home"] or p["id"] in acted:
+            continue
+        days = w.path_days(p["location"], p["home"])
+        if days is not None and days <= w.cfg["days_per_turn"]:
+            w.con.execute("UPDATE people SET location = home WHERE id = ?", (p["id"],))
+            w.event("move", f"{p['name']}从{w.name(p['location'])}回到{w.name(p['home'])}。",
+                    causes=[te, w.weather()["event"]], actors=[p["id"]], place=p["home"])
+
+
+def gossip(w: World) -> None:
+    t = w.turn
+    rng = w.rng("gossip", t)
+    te = w.turn_event()
+    town = {"cunkou", "citang", "qianjia", "cundong"}
+    visitors = [p["id"] for p in w.people()
+                if p["location"] in town and not w.is_child(p) and rng.random() < 0.25]
+    since = w.turn - 18
+    for place in w.con.execute("SELECT * FROM places ORDER BY id").fetchall():
+        present = sorted(set(w.present_at(place["id"])) | (set(visitors) if place["id"] == "cunkou" else set()))
+        learned = []
+        for speaker in present:
+            for f in w.spreading_facts(speaker, since):
+                if f["spread"] <= 0:
+                    continue
+                for listener in present:
+                    if listener == speaker or w.knows(listener, f["id"]):
+                        continue
+                    if f["subject"] == listener:
+                        continue  # nobody gossips about you to your face
+                    if rng.random() < place["gossip"] * f["spread"]:
+                        learned.append((listener, speaker, f))
+        if not learned:
+            continue
+        causes = sorted({te} | {f["source_event"] for _, _, f in learned if f["source_event"]})
+        text = "；".join(f"{w.name(l)}从{w.name(s)}那里听说“{f['text']}”" for l, s, f in learned[:6])
+        if len(learned) > 6:
+            text += f"等{cal.cn_num(len(learned))}件"
+        rumor_first = any(f["kind"] in ("rumor", "deed") for _, _, f in learned)
+        ev = w.event("gossip", f"{place['name']}：{text}。", causes=causes, place=place["id"],
+                     actors=sorted({l for l, _, _ in learned}),
+                     data={"learned": [[l, s, f["id"]] for l, s, f in learned], "rumor": rumor_first})
+        for listener, speaker, f in learned:
+            w.learn(listener, f["id"], speaker, ev)
+
+
+def fade_rumors(w: World) -> None:
+    """Old rumors are talked about less and less."""
+    w.con.execute("UPDATE facts SET spread = round(spread * 0.97, 4) WHERE kind = 'rumor' AND spread > 0.02")
+
+
+def snapshot(w: World) -> None:
+    for acc in w.con.execute("SELECT * FROM accounts WHERE (kind != 'group' AND closed = 0) OR id = 'g_village'"
+                             " ORDER BY id"):
+        w.con.execute("INSERT INTO snapshots VALUES (?,?,?,?)", (w.turn, acc["id"], acc["food"], acc["money"]))
+
+
+def check_invariants(w: World) -> None:
+    bad = w.con.execute("SELECT id, food, money FROM accounts WHERE food < -1e-6 OR money < 0").fetchall()
+    if bad:
+        raise InvariantError("negative account: " + jdump([dict(r) for r in bad]))
+    for e in w.con.execute("SELECT id, kind, causes, decision FROM events WHERE turn = ?", (w.turn,)):
+        if e["kind"] not in ("turn", "seed") and not json.loads(e["causes"]) and e["decision"] is None:
+            raise InvariantError(f"event {e['id']} has no cause")

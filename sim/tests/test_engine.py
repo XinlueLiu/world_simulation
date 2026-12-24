@@ -1,0 +1,254 @@
+"""Tests for the example world. Run from sim/:  python -m unittest -v"""
+
+from __future__ import annotations
+
+import json
+import random
+import shutil
+import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
+
+from worldsim import engine, load, minds
+from worldsim.models import HistoryDiverged, ReplayModel
+from worldsim.state import World
+
+WORLD = Path(__file__).resolve().parents[2] / "world" / "example"
+
+
+def q(path, sql, *args):
+    con = sqlite3.connect(path)
+    con.row_factory = sqlite3.Row
+    rows = con.execute(sql, args).fetchall()
+    con.close()
+    return rows
+
+
+class RunTests(unittest.TestCase):
+    """One fake-model year run twice plus a replay, and a five-year code-only run."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp(prefix="worldsim-test-"))
+        cls.a = engine.run(WORLD, cls.tmp / "a", seed=7, years=1, model_kind="fake", quiet=True)
+        cls.b = engine.run(WORLD, cls.tmp / "b", seed=7, years=1, model_kind="fake", quiet=True)
+        cls.c = engine.run(WORLD, cls.tmp / "c", seed=7, years=1, model_kind="replay",
+                           replies_from=str(cls.tmp / "a" / "replies.jsonl"), quiet=True)
+        cls.life = engine.run(WORLD, cls.tmp / "life", seed=11, years=5, model_kind="none", quiet=True)
+        cls.db = cls.tmp / "a" / "world.db"
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    # ---- reproducibility --------------------------------------------------------------------
+    def test_same_seed_gives_same_history(self):
+        self.assertEqual(self.a["digest"], self.b["digest"])
+
+    def test_replay_of_saved_replies_gives_same_history(self):
+        self.assertEqual(self.a["digest"], self.c["digest"])
+
+    def test_different_seed_gives_different_history(self):
+        other = engine.run(WORLD, self.tmp / "d", seed=8, years=1, model_kind="fake", quiet=True)
+        self.assertNotEqual(self.a["digest"], other["digest"])
+
+    def test_replay_refuses_changed_input(self):
+        src = self.tmp / "a" / "replies.jsonl"
+        lines = src.read_text(encoding="utf-8").splitlines()
+        first = json.loads(lines[0])
+        first["sha"] = "0" * 64
+        bad = self.tmp / "bad.jsonl"
+        bad.write_text("\n".join([json.dumps(first, ensure_ascii=False)] + lines[1:]) + "\n", encoding="utf-8")
+        with self.assertRaises(HistoryDiverged):
+            engine.run(WORLD, self.tmp / "e", seed=7, years=1, model_kind="replay", replies_from=str(bad), quiet=True)
+
+    def test_every_model_reply_is_saved(self):
+        replies = (self.tmp / "a" / "replies.jsonl").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(replies), self.a["decisions"])
+        self.assertGreater(len(replies), 0)
+
+    # ---- no money or food from nowhere ---------------------------------------------------------
+    def test_no_account_ever_negative(self):
+        for db in (self.db, self.tmp / "life" / "world.db"):
+            self.assertEqual(q(db, "SELECT COUNT(*) FROM snapshots WHERE food < -1e-6 OR money < 0")[0][0], 0)
+            self.assertEqual(q(db, "SELECT COUNT(*) FROM accounts WHERE food < -1e-6 OR money < 0")[0][0], 0)
+
+    # ---- every event has a cause ---------------------------------------------------------------
+    def test_every_event_names_earlier_causes(self):
+        rows = q(self.db, "SELECT id, kind, causes, decision FROM events")
+        for r in rows:
+            causes = json.loads(r["causes"])
+            if r["kind"] in ("turn", "seed"):
+                continue
+            self.assertTrue(causes or r["decision"], f"event {r['id']} has no cause")
+            for c in causes:
+                self.assertLess(c, r["id"], f"event {r['id']} cites a later event {c}")
+
+    def test_causes_trace_back_to_a_root(self):
+        con = sqlite3.connect(self.db)
+        con.row_factory = sqlite3.Row
+        ids = [r[0] for r in con.execute("SELECT id FROM events WHERE important = 1")]
+        for eid in random.Random(1).sample(ids, min(60, len(ids))):
+            frontier, seen, reached = [eid], set(), False
+            while frontier and not reached:
+                cur = frontier.pop()
+                if cur in seen:
+                    continue
+                seen.add(cur)
+                row = con.execute("SELECT kind, causes, decision FROM events WHERE id = ?", (cur,)).fetchone()
+                if row["kind"] in ("turn", "seed"):
+                    reached = True
+                    break
+                frontier += json.loads(row["causes"])
+                if row["decision"]:
+                    trig = con.execute("SELECT trigger_events FROM decisions WHERE id = ?", (row["decision"],)).fetchone()
+                    frontier += json.loads(trig[0])
+            self.assertTrue(reached, f"event {eid} does not trace back to a turn or the seed")
+        con.close()
+
+    # ---- nobody acts on what they do not know ------------------------------------------------------
+    def test_accepted_decisions_only_use_known_facts(self):
+        con = sqlite3.connect(self.db)
+        con.row_factory = sqlite3.Row
+        for d in con.execute("SELECT * FROM decisions WHERE status = 'accepted'"):
+            parsed = json.loads(d["parsed"])
+            first_ev = con.execute("SELECT MIN(id) FROM events WHERE decision = ?", (d["id"],)).fetchone()[0]
+            facts = list(parsed.get("evidence", [])) + list((parsed.get("risk") or {}).get("facts", []))
+            if (parsed.get("args") or {}).get("fact"):
+                facts.append(parsed["args"]["fact"])
+            for fid in facts:
+                k = con.execute("SELECT via_event FROM knowledge WHERE person = ? AND fact = ?",
+                                (d["person"], fid)).fetchone()
+                self.assertIsNotNone(k, f"D{d['id']} used unknown fact {fid}")
+                if k["via_event"] is not None:
+                    self.assertLess(k["via_event"], first_ev, f"D{d['id']} used {fid} before learning it")
+        con.close()
+
+    def test_rejections_happen_for_each_reason(self):
+        tags = set()
+        for r in q(self.db, "SELECT reasons FROM decisions WHERE status = 'rejected'"):
+            tags |= {p["tag"] for p in json.loads(r["reasons"])}
+        self.assertTrue({"afford", "knowledge", "invalid"} <= tags, tags)
+
+    # ---- life and death ------------------------------------------------------------------------
+    def test_life_events_happen_in_five_years(self):
+        self.assertGreater(self.life["marriages"], 0)
+        self.assertGreater(self.life["births"], 0)
+        self.assertGreater(self.life["deaths"], 0)
+
+    def test_spouses_match_and_dead_have_no_spouse_left(self):
+        db = self.tmp / "life" / "world.db"
+        for p in q(db, "SELECT id, spouse FROM people WHERE alive = 1 AND spouse IS NOT NULL"):
+            other = q(db, "SELECT spouse, alive FROM people WHERE id = ?", p["spouse"])[0]
+            self.assertEqual(other["spouse"], p["id"])
+            self.assertEqual(other["alive"], 1)
+
+    def test_closed_households_have_no_living_members_and_nothing_left(self):
+        db = self.tmp / "life" / "world.db"
+        for a in q(db, "SELECT * FROM accounts WHERE closed = 1"):
+            self.assertEqual(q(db, "SELECT COUNT(*) FROM people WHERE alive = 1 AND household = ?", a["id"])[0][0], 0)
+            self.assertEqual(a["money"], 0)
+            self.assertLess(a["food"], 1e-6)
+            self.assertEqual(q(db, "SELECT COUNT(*) FROM debts WHERE status IN ('open','overdue') AND (lender = ? OR"
+                                   " borrower = ?)", a["id"], a["id"])[0][0], 0)
+
+    def test_children_have_living_or_recorded_parents(self):
+        db = self.tmp / "life" / "world.db"
+        for p in q(db, "SELECT * FROM people WHERE origin = 'born'"):
+            self.assertIsNotNone(p["father"])
+            self.assertIsNotNone(p["mother"])
+
+    # ---- outputs --------------------------------------------------------------------------------
+    def test_reports_and_site_build(self):
+        from worldsim import report, site
+        report.write_all(self.tmp / "a")
+        index = site.write_site(self.tmp / "a")
+        text = (self.tmp / "a" / "chronicle.md").read_text(encoding="utf-8")
+        self.assertIn("年度总览", text)
+        self.assertTrue(index.exists())
+        follow = (self.tmp / "a" / "people_worth_following.md").read_text(encoding="utf-8")
+        self.assertEqual(follow.count("**面临的抉择**"), 5)
+        people = list((self.tmp / "a" / "site" / "people").glob("*.html"))
+        self.assertGreaterEqual(len(people), 30)
+
+
+class InterceptorTests(unittest.TestCase):
+    """Hand-made decisions against a freshly built world."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="worldsim-int-"))
+        self.w: World = load.build(WORLD, self.tmp / "w.db", seed=3)
+        from worldsim import systems
+        systems.start_turn(self.w, 1)
+        systems.weather(self.w)
+        systems.set_price(self.w)
+
+    def tearDown(self):
+        self.w.con.close()
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def decision(self, action, args, **kw):
+        d = {"action": action, "args": args, "evidence": kw.get("evidence", []), "reason": "测试",
+             "expected_gain": {"serves_want": kw.get("serves", True), "text": "测试"},
+             "risk": {"text": "测试", "facts": kw.get("risk_facts", [])},
+             "rejected_alternative": kw.get("alt", {"action": "work", "args": {}, "why": "测试"})}
+        return d
+
+    def tags(self, pid, d):
+        probs, _ = minds.validate(self.w, pid, d)
+        return {p["tag"] for p in probs}
+
+    def test_cannot_buy_what_you_cannot_afford(self):
+        self.assertIn("afford", self.tags("goushen", self.decision("buy_food", {"qty": 3})))
+
+    def test_cannot_act_on_unknown_fact(self):
+        self.assertIn("knowledge", self.tags("wang_dayou", self.decision(
+            "tell", {"target": "liu_chunni", "fact": "S_qian_shouye"})))
+        self.assertIn("knowledge", self.tags("wang_dayou", self.decision("work", {}, evidence=["S_tao"])))
+
+    def test_cannot_name_a_stranger(self):
+        self.assertIn("knowledge", self.tags("wang_qiaoer", self.decision("give", {"target": "lin_qing", "money": 5})))
+
+    def test_cannot_reach_far_places(self):
+        self.assertIn("reach", self.tags("qian_shouye", self.decision("pray", {})))
+
+    def test_only_the_lender_can_press(self):
+        self.w.con.execute("UPDATE debts SET status = 'overdue' WHERE id = 1")
+        self.assertIn("role", self.tags("cao_guizhi", self.decision("press_debt", {"debt": 1})))
+
+    def test_hostile_act_without_reasons_fails_zhi_test(self):
+        self.w.con.execute("UPDATE debts SET status = 'overdue' WHERE id = 1")
+        d = self.decision("press_debt", {"debt": 1}, serves=False,
+                          alt={"action": "press_debt", "args": {"debt": 1}, "why": ""})
+        probs, checks = minds.validate(self.w, "qian_shouye", d)
+        self.assertEqual({p["tag"] for p in probs}, {"降智"})
+        self.assertFalse(checks["gain"]["ok"])
+        self.assertFalse(checks["risk"]["ok"])
+        self.assertFalse(checks["alternative"]["ok"])
+
+    def test_reasoned_hostile_act_passes(self):
+        self.w.con.execute("UPDATE debts SET status = 'overdue' WHERE id = 1")
+        d = self.decision("press_debt", {"debt": 1}, risk_facts=["R5"],
+                          alt={"action": "extend_debt", "args": {"debt": 1, "turns": 3}, "why": "宽限只会越拖越久"})
+        probs, checks = minds.validate(self.w, "qian_shouye", d)
+        self.assertEqual(probs, [])
+        self.assertTrue(all(c["ok"] for c in checks.values()))
+
+    def test_out_of_character_hostility_fails_consistency(self):
+        # 王大有 is 老实、怕事、节俭: spreading a harmful rumour is not like him.
+        self.w.learn("wang_dayou", "R5", None, None)
+        d = self.decision("spread_rumor", {"fact": "R5"}, risk_facts=["R5"], evidence=["R5"],
+                          alt={"action": "work", "args": {}, "why": "干活解决不了"})
+        self.w.con.execute("UPDATE people SET location = 'cundong' WHERE id = 'wang_dayou'")
+        probs, checks = minds.validate(self.w, "wang_dayou", d)
+        self.assertFalse(checks["consistency"]["ok"])
+
+    def test_bad_json_is_rejected(self):
+        obj, err = minds.parse_reply("我想去买米")
+        self.assertIsNone(obj)
+        self.assertTrue(err)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,52 @@
+"""Command line: python -m worldsim <command> ...  (run from the sim/ folder)."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from . import engine
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="worldsim", description="世界模拟引擎")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    r = sub.add_parser("run", help="从世界文件开始跑一次模拟")
+    r.add_argument("--world", default="../world/example")
+    r.add_argument("--out", required=True, help="输出文件夹，比如 runs/seed42")
+    r.add_argument("--seed", type=int, default=42)
+    r.add_argument("--years", type=int, default=None)
+    r.add_argument("--model", default="fake", choices=["none", "fake", "openai", "anthropic"])
+
+    p = sub.add_parser("replay", help="用保存的模型回复重跑，检查历史是否一字不差")
+    p.add_argument("--from", dest="src", required=True, help="原来那次运行的文件夹")
+    p.add_argument("--out", required=True)
+    p.add_argument("--world", default="../world/example")
+
+    o = sub.add_parser("report", help="生成编年史、HTML 和值得关注的人物")
+    o.add_argument("--run", required=True)
+
+    a = ap.parse_args(argv)
+    if a.cmd == "run":
+        info = engine.run(a.world, a.out, seed=a.seed, years=a.years, model_kind=a.model)
+        print(json.dumps(info, ensure_ascii=False, indent=1))
+    elif a.cmd == "replay":
+        src = json.loads((Path(a.src) / "run.json").read_text(encoding="utf-8"))
+        info = engine.run(a.world, a.out, seed=src["seed"], years=src["years"], model_kind="replay",
+                          replies_from=str(Path(a.src) / "replies.jsonl"))
+        same = info["digest"] == src["digest"]
+        print(f"原运行哈希：{src['digest']}\n重放哈希：  {info['digest']}\n{'完全一致' if same else '不一致！'}")
+        return 0 if same else 1
+    elif a.cmd == "report":
+        from . import report, site
+        report.write_all(a.run)
+        site.write_site(a.run)
+        print(f"已生成：{a.run}/chronicle.md、{a.run}/people_worth_following.md、{a.run}/site/index.html")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

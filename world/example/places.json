@@ -1,0 +1,19 @@
+{
+  "places": [
+    {"id": "cunkou", "name": "村口老槐树", "desc": "闲谈、讲古，消息传得最快的地方；旁边是周家茶棚", "x": 330, "y": 230, "gossip": 0.30},
+    {"id": "citang", "name": "祠堂", "desc": "族长家、晒谷场和义仓", "x": 330, "y": 110, "gossip": 0.15},
+    {"id": "qianjia", "name": "钱家大院", "desc": "钱家住处和粮仓", "x": 500, "y": 90, "gossip": 0.08},
+    {"id": "cundong", "name": "村东", "desc": "多数农户和手艺人住这里，有磨坊、铁匠铺、郎中家", "x": 170, "y": 260, "gossip": 0.12},
+    {"id": "titian", "name": "梯田", "desc": "稻田和麦地", "x": 150, "y": 420, "gossip": 0.05},
+    {"id": "shanmiao", "name": "山神庙（清虚观）", "desc": "半山腰的小观，离村子三天山路", "x": 70, "y": 580, "gossip": 0.05},
+    {"id": "shankou", "name": "山口", "desc": "出山的唯一小路，冬天和暴雨时封闭", "x": 560, "y": 400, "gossip": 0.02}
+  ],
+  "edges": [
+    {"a": "cunkou", "b": "citang", "days": 0.5, "kind": "road"},
+    {"a": "citang", "b": "qianjia", "days": 0.5, "kind": "road"},
+    {"a": "cunkou", "b": "cundong", "days": 0.5, "kind": "road"},
+    {"a": "cundong", "b": "titian", "days": 1, "kind": "road"},
+    {"a": "titian", "b": "shanmiao", "days": 3, "kind": "mountain"},
+    {"a": "cunkou", "b": "shankou", "days": 2, "kind": "pass"}
+  ]
+}

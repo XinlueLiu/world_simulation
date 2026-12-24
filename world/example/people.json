@@ -1,0 +1,995 @@
+{
+ "people": [
+  {
+   "id": "qian_shouye",
+   "name": "钱守业",
+   "age": 50,
+   "birth_month": 3,
+   "job": "钱家掌柜，放粮贷",
+   "home": "qianjia",
+   "work_place": "qianjia",
+   "household": "h_qian",
+   "income": 0,
+   "faction": "qianjia",
+   "public": true,
+   "traits": [
+    "精明",
+    "强硬",
+    "好面子",
+    "吝啬"
+   ],
+   "want": {
+    "text": "秋后把春贷连本带利收回来，把粮仓填满",
+    "category": "money",
+    "goal": {
+     "type": "money_at_least",
+     "value": 30000
+    }
+   },
+   "fear": {
+    "text": "被全村骂为富不仁，仓里的陈米霉烂",
+    "category": "status"
+   },
+   "secret": "S_qian_shouye",
+   "gender": "M",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "qian_yuniang",
+   "name": "钱玉娘",
+   "age": 19,
+   "birth_month": 7,
+   "job": "钱家账房",
+   "home": "qianjia",
+   "work_place": "qianjia",
+   "household": "h_qian",
+   "income": 0,
+   "faction": "qianjia",
+   "public": true,
+   "traits": [
+    "心软",
+    "倔强",
+    "识字"
+   ],
+   "want": {
+    "text": "自己做主婚事，不被许给胡家侄子",
+    "category": "freedom",
+    "goal": {
+     "type": "none"
+    }
+   },
+   "fear": {
+    "text": "被父亲许给胡书办的侄子",
+    "category": "freedom"
+   },
+   "secret": "S_qian_yuniang",
+   "gender": "F",
+   "spouse": null,
+   "father": "qian_shouye",
+   "mother": null
+  },
+  {
+   "id": "zhao_liu",
+   "name": "赵六",
+   "age": 30,
+   "birth_month": 11,
+   "job": "钱家长工，兼管讨债",
+   "home": "qianjia",
+   "work_place": "qianjia",
+   "household": "h_zhao",
+   "income": 250,
+   "faction": "qianjia",
+   "public": true,
+   "traits": [
+    "贪财",
+    "嘴快",
+    "怕事"
+   ],
+   "want": {
+    "text": "攒够五千文娶亲",
+    "category": "money",
+    "goal": {
+     "type": "money_at_least",
+     "value": 5000
+    }
+   },
+   "fear": {
+    "text": "被掌柜辞退",
+    "category": "safety"
+   },
+   "secret": "S_zhao_liu",
+   "gender": "M",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "cao_guizhi",
+   "name": "曹桂枝",
+   "age": 41,
+   "birth_month": 5,
+   "job": "磨坊老板娘，也卖粮",
+   "home": "cundong",
+   "work_place": "cundong",
+   "household": "h_cao",
+   "income": 0,
+   "public": true,
+   "traits": [
+    "精明",
+    "泼辣",
+    "记仇"
+   ],
+   "want": {
+    "text": "磨坊不被钱家挤垮，粮价公道",
+    "category": "money",
+    "goal": {
+     "type": "money_at_least",
+     "value": 6000
+    }
+   },
+   "fear": {
+    "text": "钱家压价断了她的生意",
+    "category": "money"
+   },
+   "secret": "S_cao",
+   "gender": "F",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "sun_dehou",
+   "name": "孙德厚",
+   "age": 55,
+   "birth_month": 9,
+   "job": "族长",
+   "home": "citang",
+   "work_place": "citang",
+   "household": "h_sun",
+   "income": 200,
+   "faction": "citang",
+   "public": true,
+   "traits": [
+    "谨慎",
+    "好面子"
+   ],
+   "want": {
+    "text": "义仓不空，村里平平安安不出乱子",
+    "category": "safety",
+    "goal": {
+     "type": "none"
+    }
+   },
+   "fear": {
+    "text": "旧账被人翻出来，丢了族长的脸面",
+    "category": "status"
+   },
+   "secret": "S_sun_dehou",
+   "gender": "M",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "sun_xiaoman",
+   "name": "孙小满",
+   "age": 22,
+   "birth_month": 2,
+   "job": "族长之子，识字",
+   "home": "citang",
+   "work_place": "citang",
+   "household": "h_sun",
+   "income": 0,
+   "faction": "citang",
+   "public": true,
+   "traits": [
+    "温和",
+    "识字",
+    "心野"
+   ],
+   "want": {
+    "text": "走出山口，去外面看看",
+    "category": "freedom",
+    "goal": {
+     "type": "none"
+    }
+   },
+   "fear": {
+    "text": "一辈子困在山里",
+    "category": "freedom"
+   },
+   "secret": "S_sun_xiaoman",
+   "gender": "M",
+   "spouse": null,
+   "father": "sun_dehou",
+   "mother": null
+  },
+  {
+   "id": "hu_delu",
+   "name": "胡德禄",
+   "age": 44,
+   "birth_month": 6,
+   "job": "管义仓的账房",
+   "home": "citang",
+   "work_place": "citang",
+   "household": "h_hu",
+   "income": 300,
+   "faction": "citang",
+   "public": true,
+   "traits": [
+    "贪财",
+    "圆滑"
+   ],
+   "want": {
+    "text": "将来接族长的位子",
+    "category": "status",
+    "goal": {
+     "type": "none"
+    }
+   },
+   "fear": {
+    "text": "被人查账",
+    "category": "safety"
+   },
+   "secret": "S_hu",
+   "gender": "M",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "tao_yiqing",
+   "name": "陶一清（静虚道长）",
+   "age": 68,
+   "birth_month": 1,
+   "job": "山神庙道士",
+   "home": "shanmiao",
+   "work_place": "shanmiao",
+   "household": "h_guan",
+   "income": 0,
+   "faction": "shanmiao",
+   "public": true,
+   "traits": [
+    "淡泊",
+    "心软"
+   ],
+   "want": {
+    "text": "庙里撑过荒年，不断炊",
+    "category": "food",
+    "goal": {
+     "type": "food_secure"
+    }
+   },
+   "fear": {
+    "text": "庙里断炊，小徒弟挨饿",
+    "category": "food"
+   },
+   "secret": "S_tao",
+   "gender": "M",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "yang_xiaohe",
+   "name": "杨小禾",
+   "age": 12,
+   "birth_month": 8,
+   "job": "小道姑",
+   "home": "shanmiao",
+   "work_place": "shanmiao",
+   "household": "h_guan",
+   "income": 0,
+   "faction": "shanmiao",
+   "public": false,
+   "traits": [
+    "贪嘴",
+    "好奇"
+   ],
+   "want": {
+    "text": "吃饱饭，下山看热闹",
+    "category": "food",
+    "goal": {
+     "type": "food_secure"
+    }
+   },
+   "fear": {
+    "text": "被送回叔叔家",
+    "category": "safety"
+   },
+   "secret": "S_yang",
+   "gender": "F",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "wu_popo",
+   "name": "吴婆婆",
+   "age": 70,
+   "birth_month": 12,
+   "job": "庙里帮厨的老香客",
+   "home": "cundong",
+   "work_place": "cundong",
+   "household": "h_wu",
+   "income": 40,
+   "public": false,
+   "traits": [
+    "节俭",
+    "心软"
+   ],
+   "want": {
+    "text": "入冬前攒够一副棺材钱",
+    "category": "safety",
+    "goal": {
+     "type": "money_at_least",
+     "value": 1500
+    }
+   },
+   "fear": {
+    "text": "冬天里孤零零地死去",
+    "category": "safety"
+   },
+   "secret": "S_wu",
+   "gender": "F",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "zhou_wenyuan",
+   "name": "周文远",
+   "age": 45,
+   "birth_month": 4,
+   "job": "村口茶棚掌柜",
+   "home": "cunkou",
+   "work_place": "cunkou",
+   "household": "h_zhou",
+   "income": 350,
+   "public": true,
+   "traits": [
+    "圆滑",
+    "好客"
+   ],
+   "want": {
+    "text": "茶棚天天有人来坐",
+    "category": "money",
+    "goal": {
+     "type": "money_at_least",
+     "value": 4000
+    }
+   },
+   "fear": {
+    "text": "旧日身份被人认出",
+    "category": "status"
+   },
+   "secret": "S_zhou_wenyuan",
+   "gender": "M",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "bai_qiuting",
+   "name": "白秋亭",
+   "age": 40,
+   "birth_month": 10,
+   "job": "讲古的人",
+   "home": "cunkou",
+   "work_place": "cunkou",
+   "household": "h_bai",
+   "income": 220,
+   "public": true,
+   "traits": [
+    "嘴快",
+    "好面子",
+    "爱幻想"
+   ],
+   "want": {
+    "text": "找到一个真的仙人故事",
+    "category": "knowledge",
+    "goal": {
+     "type": "know_fact",
+     "fact": "S_tao"
+    }
+   },
+   "fear": {
+    "text": "被当众拆穿是骗子",
+    "category": "status"
+   },
+   "secret": "S_bai",
+   "gender": "M",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "zhou_xiaolian",
+   "name": "周小莲",
+   "age": 17,
+   "birth_month": 3,
+   "job": "茶棚帮工",
+   "home": "cunkou",
+   "work_place": "cunkou",
+   "household": "h_zhou",
+   "income": 0,
+   "public": true,
+   "traits": [
+    "倔强",
+    "心软"
+   ],
+   "want": {
+    "text": "嫁给李石头",
+    "category": "love",
+    "goal": {
+     "type": "married_to",
+     "person": "li_shitou"
+    }
+   },
+   "fear": {
+    "text": "父亲不答应这门亲事",
+    "category": "love"
+   },
+   "secret": "S_zhou_xiaolian",
+   "gender": "F",
+   "spouse": null,
+   "father": "zhou_wenyuan",
+   "mother": null
+  },
+  {
+   "id": "li_shitou",
+   "name": "李石头",
+   "age": 24,
+   "birth_month": 6,
+   "job": "猎户",
+   "home": "cunkou",
+   "work_place": "titian",
+   "household": "h_li",
+   "income": 200,
+   "public": true,
+   "traits": [
+    "胆大",
+    "重义"
+   ],
+   "want": {
+    "text": "攒够彩礼，娶周小莲",
+    "category": "love",
+    "goal": {
+     "type": "married_to",
+     "person": "zhou_xiaolian"
+    }
+   },
+   "fear": {
+    "text": "进山打猎遇上野兽",
+    "category": "safety"
+   },
+   "secret": "S_li_shitou",
+   "gender": "M",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "ma_laoshuan",
+   "name": "马老栓",
+   "age": 60,
+   "birth_month": 2,
+   "job": "老猎户，李石头的师傅",
+   "home": "cunkou",
+   "work_place": "titian",
+   "household": "h_ma",
+   "income": 120,
+   "public": true,
+   "traits": [
+    "固执",
+    "重义"
+   ],
+   "want": {
+    "text": "看着徒弟成家立业",
+    "category": "family",
+    "goal": {
+     "type": "debt_free"
+    }
+   },
+   "fear": {
+    "text": "赌债的事传出去",
+    "category": "status"
+   },
+   "secret": "S_ma",
+   "gender": "M",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "zheng_guixiang",
+   "name": "郑桂香",
+   "age": 48,
+   "birth_month": 8,
+   "job": "媒婆兼接生婆",
+   "home": "cunkou",
+   "work_place": "cunkou",
+   "household": "h_zheng",
+   "income": 200,
+   "public": true,
+   "traits": [
+    "泼辣",
+    "精明"
+   ],
+   "want": {
+    "text": "还清欠钱家的债",
+    "category": "money",
+    "goal": {
+     "type": "debt_free"
+    }
+   },
+   "fear": {
+    "text": "接生出了人命",
+    "category": "status"
+   },
+   "secret": "S_zheng",
+   "gender": "F",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "niu_dali",
+   "name": "牛大力",
+   "age": 35,
+   "birth_month": 1,
+   "job": "屠户",
+   "home": "cundong",
+   "work_place": "cundong",
+   "household": "h_niu",
+   "income": 300,
+   "public": true,
+   "traits": [
+    "直爽",
+    "好面子"
+   ],
+   "want": {
+    "text": "开春买头好猪崽",
+    "category": "money",
+    "goal": {
+     "type": "money_at_least",
+     "value": 3000
+    }
+   },
+   "fear": {
+    "text": "肉价跌，没人买肉",
+    "category": "money"
+   },
+   "secret": "S_niu",
+   "gender": "M",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "he_xiuying",
+   "name": "何秀英",
+   "age": 28,
+   "birth_month": 9,
+   "job": "豆腐坊，寡妇",
+   "home": "cundong",
+   "work_place": "cundong",
+   "household": "h_he",
+   "income": 180,
+   "public": true,
+   "traits": [
+    "坚韧",
+    "节俭"
+   ],
+   "want": {
+    "text": "供儿子进私塾读书",
+    "category": "family",
+    "goal": {
+     "type": "money_at_least",
+     "value": 1500
+    }
+   },
+   "fear": {
+    "text": "豆价涨了，豆腐卖不出价",
+    "category": "money"
+   },
+   "secret": "S_he_xiuying",
+   "gender": "F",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "he_xiaoshi",
+   "name": "何小石",
+   "age": 9,
+   "birth_month": 5,
+   "job": "何秀英之子",
+   "home": "cundong",
+   "work_place": "cundong",
+   "household": "h_he",
+   "income": 0,
+   "public": false,
+   "traits": [
+    "好学"
+   ],
+   "want": {
+    "text": "进私塾读书",
+    "category": "knowledge",
+    "goal": {
+     "type": "none"
+    }
+   },
+   "fear": {
+    "text": "娘太累病倒",
+    "category": "family"
+   },
+   "secret": "S_he_xiaoshi",
+   "gender": "M",
+   "spouse": null,
+   "father": null,
+   "mother": "he_xiuying"
+  },
+  {
+   "id": "feng_si",
+   "name": "冯四",
+   "age": 33,
+   "birth_month": 7,
+   "job": "走家串户的货郎",
+   "home": "cundong",
+   "work_place": "cunkou",
+   "household": "h_feng",
+   "income": 260,
+   "public": true,
+   "traits": [
+    "精明",
+    "嘴快",
+    "胆大"
+   ],
+   "want": {
+    "text": "在村口开一间自己的杂货铺",
+    "category": "money",
+    "goal": {
+     "type": "money_at_least",
+     "value": 6000
+    }
+   },
+   "fear": {
+    "text": "货卖不出去",
+    "category": "money"
+   },
+   "secret": "S_feng",
+   "gender": "M",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "chen_tiesheng",
+   "name": "陈铁生",
+   "age": 40,
+   "birth_month": 11,
+   "job": "铁匠",
+   "home": "cundong",
+   "work_place": "cundong",
+   "household": "h_chen",
+   "income": 280,
+   "public": true,
+   "traits": [
+    "沉默",
+    "重义"
+   ],
+   "want": {
+    "text": "攒钱换一座新炉",
+    "category": "money",
+    "goal": {
+     "type": "money_at_least",
+     "value": 3000
+    }
+   },
+   "fear": {
+    "text": "炭价涨上去",
+    "category": "money"
+   },
+   "secret": "S_chen",
+   "gender": "M",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "yan_jimin",
+   "name": "严济民",
+   "age": 50,
+   "birth_month": 4,
+   "job": "郎中",
+   "home": "cundong",
+   "work_place": "cundong",
+   "household": "h_yan",
+   "income": 300,
+   "public": true,
+   "traits": [
+    "谨慎",
+    "心软"
+   ],
+   "want": {
+    "text": "村里不闹病",
+    "category": "safety",
+    "goal": {
+     "type": "none"
+    }
+   },
+   "fear": {
+    "text": "饥荒之后闹瘟疫",
+    "category": "safety"
+   },
+   "secret": "S_yan",
+   "gender": "M",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "song_huaijin",
+   "name": "宋怀瑾",
+   "age": 34,
+   "birth_month": 10,
+   "job": "教书先生",
+   "home": "cundong",
+   "work_place": "cundong",
+   "household": "h_song",
+   "income": 150,
+   "public": true,
+   "traits": [
+    "清高",
+    "识字",
+    "记仇"
+   ],
+   "want": {
+    "text": "教出一个秀才",
+    "category": "status",
+    "goal": {
+     "type": "none"
+    }
+   },
+   "fear": {
+    "text": "学生交不起束脩，私塾关门",
+    "category": "money"
+   },
+   "secret": "S_song",
+   "gender": "M",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "wang_dayou",
+   "name": "王大有",
+   "age": 42,
+   "birth_month": 12,
+   "job": "佃农（租钱家的田）",
+   "home": "cundong",
+   "work_place": "titian",
+   "household": "h_wang",
+   "income": 60,
+   "public": false,
+   "traits": [
+    "老实",
+    "怕事",
+    "节俭"
+   ],
+   "want": {
+    "text": "还清春贷，保住租的田",
+    "category": "safety",
+    "goal": {
+     "type": "debt_free"
+    }
+   },
+   "fear": {
+    "text": "秋收不好，被粮行逼债",
+    "category": "safety"
+   },
+   "secret": "S_wang_dayou",
+   "gender": "M",
+   "spouse": "liu_chunni",
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "liu_chunni",
+   "name": "刘春妮",
+   "age": 39,
+   "birth_month": 3,
+   "job": "王大有之妻",
+   "home": "cundong",
+   "work_place": "cundong",
+   "household": "h_wang",
+   "income": 40,
+   "public": false,
+   "traits": [
+    "泼辣",
+    "心细"
+   ],
+   "want": {
+    "text": "一家人吃饱过冬",
+    "category": "food",
+    "goal": {
+     "type": "food_secure"
+    }
+   },
+   "fear": {
+    "text": "丈夫被逼债逼出病来",
+    "category": "family"
+   },
+   "secret": "S_liu",
+   "gender": "F",
+   "spouse": "wang_dayou",
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "wang_qiaoer",
+   "name": "王巧儿",
+   "age": 16,
+   "birth_month": 6,
+   "job": "绣花",
+   "home": "cundong",
+   "work_place": "cundong",
+   "household": "h_wang",
+   "income": 80,
+   "public": false,
+   "traits": [
+    "心灵手巧",
+    "倔强"
+   ],
+   "want": {
+    "text": "走出山去县城绣坊学手艺",
+    "category": "freedom",
+    "goal": {
+     "type": "none"
+    }
+   },
+   "fear": {
+    "text": "被许给不认识的人家",
+    "category": "freedom"
+   },
+   "secret": "S_wang_qiaoer",
+   "gender": "F",
+   "spouse": null,
+   "father": "wang_dayou",
+   "mother": "liu_chunni"
+  },
+  {
+   "id": "zhang_erniu",
+   "name": "张二牛",
+   "age": 36,
+   "birth_month": 8,
+   "job": "自耕农",
+   "home": "cundong",
+   "work_place": "titian",
+   "household": "h_zhang",
+   "income": 60,
+   "public": false,
+   "traits": [
+    "倔强",
+    "记仇"
+   ],
+   "want": {
+    "text": "多收一季，翻盖房子",
+    "category": "money",
+    "goal": {
+     "type": "money_at_least",
+     "value": 3000
+    }
+   },
+   "fear": {
+    "text": "大旱，地里颗粒无收",
+    "category": "food"
+   },
+   "secret": "S_zhang",
+   "gender": "M",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "lin_qing",
+   "name": "林青",
+   "age": 27,
+   "birth_month": 4,
+   "job": "多年前进山的外乡采药女",
+   "home": "titian",
+   "work_place": "titian",
+   "household": "h_lin",
+   "income": 150,
+   "public": false,
+   "traits": [
+    "独来独往",
+    "胆大"
+   ],
+   "want": {
+    "text": "采到一株能卖大钱的灵药",
+    "category": "money",
+    "goal": {
+     "type": "money_at_least",
+     "value": 3000
+    }
+   },
+   "fear": {
+    "text": "被村里人当成外人赶走",
+    "category": "safety"
+   },
+   "secret": "S_lin",
+   "gender": "F",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "huang_qi",
+   "name": "黄七",
+   "age": 64,
+   "birth_month": 7,
+   "job": "更夫，老兵",
+   "home": "cundong",
+   "work_place": "cundong",
+   "household": "h_huang",
+   "income": 90,
+   "public": true,
+   "traits": [
+    "孤僻",
+    "重义"
+   ],
+   "want": {
+    "text": "将来有人给他送终",
+    "category": "family",
+    "goal": {
+     "type": "none"
+    }
+   },
+   "fear": {
+    "text": "孤独地死在冬天",
+    "category": "safety"
+   },
+   "secret": "S_huang",
+   "gender": "M",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  },
+  {
+   "id": "goushen",
+   "name": "狗剩",
+   "age": 10,
+   "birth_month": 9,
+   "job": "无家可归的孩子",
+   "home": "cunkou",
+   "work_place": "cunkou",
+   "household": "h_goushen",
+   "income": 10,
+   "public": false,
+   "traits": [
+    "机灵",
+    "嘴快"
+   ],
+   "want": {
+    "text": "冬天有个能住的地方",
+    "category": "safety",
+    "goal": {
+     "type": "food_secure"
+    }
+   },
+   "fear": {
+    "text": "被人从茶棚檐下赶走",
+    "category": "safety"
+   },
+   "secret": "S_goushen",
+   "gender": "M",
+   "spouse": null,
+   "father": null,
+   "mother": null
+  }
+ ]
+}

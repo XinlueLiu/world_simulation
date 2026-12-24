@@ -1,0 +1,12 @@
+{
+  "_note": "开局时已有的债，都是去年借下的。rate 为每旬利率，due 为到期回合。",
+  "debts": [
+    {"lender": "h_qian", "borrower": "h_wang", "principal": 1500, "rate": 0.01, "due": 27, "note": "去年秋借的春贷"},
+    {"lender": "h_qian", "borrower": "h_zhang", "principal": 800, "rate": 0.01, "due": 27, "note": "去年秋借的春贷"},
+    {"lender": "h_qian", "borrower": "h_zheng", "principal": 2000, "rate": 0.01, "due": 27, "note": "修缮客栈借的钱"},
+    {"lender": "h_qian", "borrower": "h_niu", "principal": 1000, "rate": 0.01, "due": 27, "note": "买猪崽借的钱"},
+    {"lender": "h_bai", "borrower": "h_he", "principal": 300, "rate": 0.005, "due": 18, "note": "私下借的钱"},
+    {"lender": "h_zhao", "borrower": "h_ma", "principal": 600, "rate": 0.02, "due": 12, "note": "赌债"},
+    {"lender": "h_cao", "borrower": "h_feng", "principal": 500, "rate": 0.005, "due": 9, "note": "货款"}
+  ]
+}

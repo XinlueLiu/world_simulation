@@ -1,0 +1,241 @@
+{
+ "households": [
+  {
+   "id": "h_qian",
+   "name": "钱家（粮仓）",
+   "food": 450,
+   "money": 25000,
+   "seller": true,
+   "reserve": 40,
+   "faction": "qianjia",
+   "rice_mu": 10,
+   "wheat_mu": 2
+  },
+  {
+   "id": "h_zhao",
+   "name": "赵六家",
+   "food": 2,
+   "money": 900
+  },
+  {
+   "id": "h_cao",
+   "name": "曹记磨坊",
+   "food": 70,
+   "money": 3500,
+   "seller": true,
+   "reserve": 6,
+   "rice_mu": 3,
+   "wheat_mu": 1
+  },
+  {
+   "id": "h_sun",
+   "name": "孙家（族长）",
+   "food": 30,
+   "money": 4000,
+   "faction": "citang",
+   "rice_mu": 8,
+   "wheat_mu": 2
+  },
+  {
+   "id": "h_yicang",
+   "name": "祠堂义仓",
+   "food": 150,
+   "money": 0,
+   "controllers": [
+    "sun_dehou",
+    "hu_delu"
+   ],
+   "faction": "citang"
+  },
+  {
+   "id": "h_hu",
+   "name": "胡家",
+   "food": 10,
+   "money": 2500,
+   "faction": "citang",
+   "rice_mu": 4,
+   "wheat_mu": 1
+  },
+  {
+   "id": "h_guan",
+   "name": "山神庙",
+   "food": 6,
+   "money": 300,
+   "faction": "shanmiao",
+   "income_from_townsfolk": 60,
+   "rice_mu": 3,
+   "wheat_mu": 1
+  },
+  {
+   "id": "h_wu",
+   "name": "吴婆婆家",
+   "food": 3,
+   "money": 600,
+   "rice_mu": 1,
+   "wheat_mu": 0
+  },
+  {
+   "id": "h_zhou",
+   "name": "周家（茶棚）",
+   "food": 12,
+   "money": 1800,
+   "rice_mu": 2,
+   "wheat_mu": 0
+  },
+  {
+   "id": "h_bai",
+   "name": "白秋亭",
+   "food": 4,
+   "money": 1200,
+   "rice_mu": 1,
+   "wheat_mu": 0
+  },
+  {
+   "id": "h_li",
+   "name": "李石头家",
+   "food": 3,
+   "money": 1500,
+   "rice_mu": 2,
+   "wheat_mu": 1
+  },
+  {
+   "id": "h_ma",
+   "name": "马老栓家",
+   "food": 8,
+   "money": 700,
+   "rice_mu": 2,
+   "wheat_mu": 1
+  },
+  {
+   "id": "h_zheng",
+   "name": "郑家",
+   "food": 10,
+   "money": 600,
+   "rice_mu": 2,
+   "wheat_mu": 0
+  },
+  {
+   "id": "h_niu",
+   "name": "牛家肉铺",
+   "food": 8,
+   "money": 1600,
+   "rice_mu": 2,
+   "wheat_mu": 1
+  },
+  {
+   "id": "h_he",
+   "name": "何家豆腐坊",
+   "food": 5,
+   "money": 500,
+   "rice_mu": 2,
+   "wheat_mu": 1
+  },
+  {
+   "id": "h_feng",
+   "name": "冯四",
+   "food": 3,
+   "money": 2200,
+   "rice_mu": 1,
+   "wheat_mu": 0
+  },
+  {
+   "id": "h_chen",
+   "name": "陈家铁匠铺",
+   "food": 8,
+   "money": 1400,
+   "rice_mu": 2,
+   "wheat_mu": 1
+  },
+  {
+   "id": "h_yan",
+   "name": "严家医馆",
+   "food": 10,
+   "money": 2600,
+   "rice_mu": 2,
+   "wheat_mu": 1
+  },
+  {
+   "id": "h_song",
+   "name": "宋家",
+   "food": 5,
+   "money": 700,
+   "rice_mu": 2,
+   "wheat_mu": 0
+  },
+  {
+   "id": "h_wang",
+   "name": "王家",
+   "food": 8,
+   "money": 300,
+   "rice_mu": 8,
+   "wheat_mu": 3,
+   "landlord": "h_qian",
+   "rent_share": 0.5
+  },
+  {
+   "id": "h_zhang",
+   "name": "张家",
+   "food": 10,
+   "money": 500,
+   "rice_mu": 8,
+   "wheat_mu": 3
+  },
+  {
+   "id": "h_lin",
+   "name": "林青",
+   "food": 2,
+   "money": 400,
+   "rice_mu": 1,
+   "wheat_mu": 0
+  },
+  {
+   "id": "h_huang",
+   "name": "黄七",
+   "food": 4,
+   "money": 350,
+   "rice_mu": 1,
+   "wheat_mu": 0
+  },
+  {
+   "id": "h_goushen",
+   "name": "狗剩",
+   "food": 0,
+   "money": 20
+  }
+ ],
+ "groups": [
+  {
+   "id": "g_village",
+   "name": "其余村民",
+   "food": 0,
+   "money": 150000,
+   "size": 200
+  },
+  {
+   "id": "g_outside",
+   "name": "山外（不建模）",
+   "food": 1000000000,
+   "money": 1000000000
+  }
+ ],
+ "factions": [
+  {
+   "id": "qianjia",
+   "name": "钱家（粮仓）",
+   "goal": "秋后收回春贷，把粮仓填满",
+   "head": "qian_shouye"
+  },
+  {
+   "id": "citang",
+   "name": "祠堂",
+   "goal": "义仓不空，村里不出乱子",
+   "head": "sun_dehou"
+  },
+  {
+   "id": "shanmiao",
+   "name": "山神庙",
+   "goal": "香火不断，庙里不断炊",
+   "head": "tao_yiqing"
+  }
+ ]
+}

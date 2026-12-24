@@ -1,0 +1,574 @@
+"""Life and death: marriage, birth, illness, death, funerals, inheritance, splitting households,
+coming of age, the other villagers as a group, and the rare outsider or immortal sighting.
+All of it is code; the model never decides who lives or dies."""
+
+from __future__ import annotations
+
+import json
+
+from . import cal
+from .db import jdump
+from .state import World
+
+SURNAMES = "李王张刘陈杨赵黄周吴徐孙胡朱高林何郭马罗梁宋郑谢韩唐冯于董萧程曹袁邓许傅沈曾彭吕苏卢蒋蔡贾丁魏薛叶阎余潘杜戴夏钟汪田任姜范方石姚谭廖邹熊金陆郝孔白崔康毛邱秦江史顾侯邵孟龙万段雷钱汤尹黎易常武乔贺赖龚文"
+MALE_NAMES = ["大山", "石生", "长根", "守田", "春生", "秋实", "有福", "来顺", "青松", "明远", "怀安", "永年", "宝成",
+              "树德", "云生", "满仓", "铁柱", "冬生", "水生", "建业", "振声", "德胜", "广田", "小虎", "二狗", "金锁",
+              "栓柱", "山娃", "远志", "承业", "思齐", "立本", "茂林", "世昌", "恒心", "鹤年", "岱宗", "雨亭"]
+FEMALE_NAMES = ["春花", "秀兰", "小翠", "月娥", "杏儿", "桂英", "素琴", "巧云", "玉兰", "冬梅", "荷香", "采薇", "金凤",
+                "银杏", "小满", "招娣", "凤仙", "灵芝", "彩霞", "芳草", "如意", "雪梅", "翠屏", "水仙", "兰芝", "细妹",
+                "小燕", "绣娥", "云英", "宝珠", "春燕", "秋菊", "梨花", "惜春", "若兰", "婉清"]
+TRAITS = ["勤快", "老实", "心软", "倔强", "节俭", "直爽", "温和", "好客", "胆大", "怕事", "机灵", "沉默", "爱说笑",
+          "重义", "好强", "心细", "精明", "嘴快", "记仇", "好面子", "贪财", "强硬", "泼辣", "吝啬"]
+TRAIT_WEIGHTS = [6, 6, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1]
+
+WANTS = [
+    ("攒钱盖一间自己的房子", "money", {"type": "money_at_least", "value": 3000}),
+    ("娶（嫁）个知冷知热的人", "love", {"type": "married"}),
+    ("一家人吃饱过冬", "food", {"type": "food_secure"}),
+    ("还清家里的债", "safety", {"type": "debt_free"}),
+    ("走出山口，看看外面", "freedom", {"type": "none"}),
+    ("让村里人高看一眼", "status", {"type": "none"}),
+    ("学一门手艺", "knowledge", {"type": "none"}),
+    ("把爹娘照顾到老", "family", {"type": "none"}),
+]
+FEARS = [
+    ("荒年断粮", "food"), ("被人看不起", "status"), ("家里有人病倒", "family"), ("欠债还不上", "money"),
+    ("一辈子困在山里", "freedom"), ("孤零零一个人", "safety"),
+]
+SECRETS = [
+    ("{name}偷偷攒了一小罐铜钱，谁也没告诉", None),
+    ("{name}其实很怕走夜路", None),
+    ("{name}心里一直想走出山口，不再回来", None),
+    ("{name}小时候偷过{other}家的鸡", "self"),
+    ("{name}暗暗喜欢{other}", None),
+    ("{name}背地里说过族长的坏话", "self"),
+]
+OUTSIDERS = [
+    ("迷路的采药人", "M", ["胆大", "独来独往"], ("采到好药材再出山", "money", {"type": "money_at_least", "value": 1500})),
+    ("逃荒进山的妇人", "F", ["坚韧", "心细"], ("找个能落脚的地方", "safety", {"type": "food_secure"})),
+    ("游方郎中", "M", ["温和", "精明"], ("攒些盘缠继续云游", "money", {"type": "money_at_least", "value": 1000})),
+    ("收山货的货郎", "M", ["精明", "嘴快"], ("收一担好山货出山", "money", {"type": "money_at_least", "value": 2000})),
+]
+OUTSIDE_NEWS = [
+    ("山外今年也闹旱，粮价翻了一番", 1),
+    ("山外的县城换了新县令", 1),
+    ("山外有人说，往西三百里的仙山上住着神仙", None),
+    ("山外在打仗，不少人往山里逃", 0),
+]
+
+CHILD_WANT = {"text": "吃饱长大", "category": "food", "goal": {"type": "child"}}
+CHILD_FEAR = {"text": "天黑和山里的野兽", "category": "safety"}
+
+
+def per_turn(p_year: float) -> float:
+    p_year = min(max(p_year, 0.0), 0.95)
+    return 1 - (1 - p_year) ** (1 / cal.TURNS_PER_YEAR)
+
+
+def life_cfg(w: World) -> dict:
+    return w.cfg["life"]
+
+
+# ---- people -------------------------------------------------------------------------------
+
+def surname(p) -> str:
+    name = p["name"]
+    return name[0] if len(name) >= 2 and name[0] in SURNAMES else ""
+
+
+def unique_name(w: World, rng, family: str, gender: str) -> str:
+    pool = MALE_NAMES if gender == "M" else FEMALE_NAMES
+    used = {r["name"] for r in w.con.execute("SELECT name FROM people WHERE alive = 1")}
+    for _ in range(40):
+        name = family + rng.choice(pool)
+        if name not in used:
+            return name
+    n = 2
+    while f"{family}{pool[0]}{n}" in used:
+        n += 1
+    return f"{family}{pool[0]}{n}"
+
+
+def pick_traits(rng, parents=()) -> list[str]:
+    out = []
+    inherited = [t for p in parents if p is not None for t in json.loads(p["traits"]) if t in TRAITS]
+    if inherited and rng.random() < 0.5:
+        out.append(rng.choice(sorted(inherited)))
+    while len(out) < 2:
+        t = rng.choices(TRAITS, weights=TRAIT_WEIGHTS)[0]
+        if t not in out:
+            out.append(t)
+    return out
+
+
+def new_person(w: World, *, name, gender, age, household, home, work_place, job, income, traits,
+               want, fear, secret=None, father=None, mother=None, origin="born", location=None) -> str:
+    n = w.con.execute("SELECT COUNT(*) FROM people WHERE id LIKE 'n%'").fetchone()[0]
+    pid = f"n{n + 1:03d}"
+    w.con.execute(
+        "INSERT INTO people (id, name, age, birth_month, job, home, work_place, location, household, income,"
+        " faction, public, traits, want, fear, secret, gender, father, mother, born_turn, origin)"
+        " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        (pid, name, age, cal.month_of(w.turn), job, home, work_place, location or home, household, income,
+         None, 0, jdump(traits), jdump(want), jdump(fear), secret, gender, father, mother,
+         w.turn - age * cal.TURNS_PER_YEAR, origin))
+    return pid
+
+
+def adult_profile(w: World, rng, pid: str) -> tuple[dict, dict, str]:
+    """Want, fear and a secret for someone who has just come of age (or arrived grown)."""
+    p = w.person(pid)
+    text, cat, goal = rng.choice(WANTS)
+    fear_text, fear_cat = rng.choice(FEARS)
+    others = [q for q in w.people() if q["id"] != pid and not w.is_child(q)]
+    template, harm = rng.choice(SECRETS)
+    other = rng.choice(others) if others else None
+    if "{other}" in template and other is None:
+        template, harm = SECRETS[0]
+    secret_text = template.format(name=p["name"], other=other["name"] if other else "")
+    fid = w.new_fact("secret", secret_text, subject=pid, harm_to=pid if harm == "self" else None, spread=0.0)
+    w.learn(pid, fid, None, None)
+    return {"text": text, "category": cat, "goal": goal}, {"text": fear_text, "category": fear_cat}, fid
+
+
+def relate(w: World, a: str, b: str, kind: str, ab: int, ba: int) -> None:
+    for x, y, t in ((a, b, ab), (b, a, ba)):
+        row = w.con.execute("SELECT trust FROM relationships WHERE a = ? AND b = ?", (x, y)).fetchone()
+        if row:
+            w.con.execute("UPDATE relationships SET kind = ?, trust = max(trust, ?) WHERE a = ? AND b = ?",
+                          (kind, t, x, y))
+        else:
+            w.con.execute("INSERT INTO relationships VALUES (?,?,?,?)", (x, y, kind, t))
+
+
+def kin(w: World, pid: str) -> dict[str, list[str]]:
+    """Living close family by kind, worked out from parent and spouse links plus seeded family ties."""
+    p = w.person(pid)
+    alive = {r["id"]: r for r in w.people()}
+    children = [q for q in alive if pid in (alive[q]["father"], alive[q]["mother"])]
+    parents = [x for x in (p["father"], p["mother"]) if x in alive]
+    siblings = [q for q in alive if q != pid and (
+        (p["father"] and alive[q]["father"] == p["father"]) or (p["mother"] and alive[q]["mother"] == p["mother"]))]
+    spouse = [p["spouse"]] if p["spouse"] in alive else []
+    return {"children": sorted(children, key=lambda q: (-alive[q]["age"], q)), "spouse": spouse,
+            "parents": parents, "siblings": sorted(siblings, key=lambda q: (-alive[q]["age"], q))}
+
+
+# ---- marriage -----------------------------------------------------------------------------
+
+def _eligible(w: World, p) -> bool:
+    lo, hi = life_cfg(w)["marriage_age_f" if p["gender"] == "F" else "marriage_age_m"]
+    return bool(p["alive"]) and p["spouse"] is None and lo <= p["age"] <= hi and "道" not in p["job"]
+
+
+def _close_kin(a, b) -> bool:
+    return (a["id"] in (b["father"], b["mother"]) or b["id"] in (a["father"], a["mother"])
+            or (a["father"] and a["father"] == b["father"]) or (a["mother"] and a["mother"] == b["mother"]))
+
+
+def marry(w: World, groom: str, bride: str, causes, *, decision=None, how="说媒") -> int:
+    g, b = w.person(groom), w.person(bride)
+    price = life_cfg(w)["bride_price"]
+    gacc, bacc = g["household"], b["household"]
+    paid = min(price, w.account(gacc)["money"])
+    if paid and gacc != bacc:
+        w.transfer(gacc, bacc, money=paid)
+    alone = len(w.members(bacc)) == 1
+    w.con.execute("UPDATE people SET spouse = ? WHERE id = ?", (bride, groom))
+    w.con.execute("UPDATE people SET spouse = ?, household = ?, home = ?, location = ? WHERE id = ?",
+                  (groom, gacc, g["home"], g["home"], bride))
+    if b["work_place"] == b["home"]:
+        w.con.execute("UPDATE people SET work_place = ? WHERE id = ?", (g["home"], bride))
+    relate(w, groom, bride, "夫妻", 60, 60)
+    ev = w.event("marriage", f"{g['name']}娶{b['name']}过门（{how}），男家出彩礼{cal.cn_num(paid)}文。",
+                 causes=list(causes), decision=decision, actors=[groom, bride], place=g["home"], important=True)
+    if alone and bacc != gacc:
+        _merge_household(w, bacc, gacc, ev)
+    fid = w.new_fact("deed", f"{g['name']}和{b['name']}成了亲", subject=groom, spread=0.4, source_event=ev)
+    for q in sorted({m["id"] for m in w.members(gacc)} | {m["id"] for m in w.members(bacc)} | {groom, bride}):
+        w.learn(q, fid, None, ev)
+    return ev
+
+
+def _merge_household(w: World, src: str, dst: str, ev: int) -> None:
+    acc = w.account(src)
+    w.transfer(src, dst, money=acc["money"], food=acc["food"])
+    w.con.execute("UPDATE accounts SET rice_mu = rice_mu + ?, wheat_mu = wheat_mu + ? WHERE id = ?",
+                  (acc["rice_mu"], acc["wheat_mu"], dst))
+    w.con.execute("UPDATE accounts SET rice_mu = 0, wheat_mu = 0, closed = 1 WHERE id = ?", (src,))
+    w.con.execute("UPDATE debts SET lender = ? WHERE lender = ? AND status IN ('open','overdue')", (dst, src))
+    w.con.execute("UPDATE debts SET borrower = ? WHERE borrower = ? AND status IN ('open','overdue')", (dst, src))
+
+
+def marriage_season(w: World) -> None:
+    lc = life_cfg(w)
+    if cal.tiy(w.turn) not in lc["marriage_turns"]:
+        return
+    rng = w.rng("marriage", w.turn)
+    te = w.turn_event()
+    done: set[str] = set()
+    for p in w.people():
+        if p["id"] in done or not _eligible(w, p) or rng.random() >= lc["marriage_chance"]:
+            continue
+        best, best_score = None, 0
+        for q in w.people():
+            if q["id"] in done or q["gender"] == p["gender"] or not _eligible(w, q) or _close_kin(p, q):
+                continue
+            ab, ba = w.trust(p["id"], q["id"]), w.trust(q["id"], p["id"])
+            if ab >= 40 and ba >= 40 and ab + ba > best_score:
+                best, best_score = q["id"], ab + ba
+        if best:
+            groom, bride = (p["id"], best) if p["gender"] == "M" else (best, p["id"])
+            if w.account(w.person(groom)["household"])["money"] < lc["bride_price"]:
+                w.event("marriage_delay", f"{w.name(groom)}和{w.name(bride)}情投意合，但男家凑不齐彩礼，婚事拖了下来。",
+                        causes=[te], actors=[groom, bride], important=True)
+                continue
+            marry(w, groom, bride, [te])
+            done |= {groom, bride}
+        elif rng.random() < lc["marry_in_chance"] and w.account("g_village")["size"] > 20:
+            ev = marry_in(w, rng, p["id"], te)
+            if ev:
+                done.add(p["id"])
+
+
+def marry_in(w: World, rng, pid: str, te: int) -> int | None:
+    """Someone from the other villagers marries a named person and becomes named too."""
+    p = w.person(pid)
+    lc = life_cfg(w)
+    gender = "F" if p["gender"] == "M" else "M"
+    lo, hi = lc["marriage_age_f" if gender == "F" else "marriage_age_m"]
+    age = max(lo, min(hi, p["age"] + rng.randint(-4, 3) if gender == "F" else p["age"] + rng.randint(-2, 5)))
+    family = rng.choice(SURNAMES)
+    name = unique_name(w, rng, family, gender)
+    if gender == "M" and w.account("g_village")["money"] < lc["bride_price"]:
+        return None
+    if gender == "F" and w.account(p["household"])["money"] < lc["bride_price"]:
+        return None
+    traits = pick_traits(rng)
+    job = "种田" if gender == "M" else "操持家务"
+    newcomer = new_person(w, name=name, gender=gender, age=age, household=p["household"], home=p["home"],
+                          work_place=p["home"], job=job, income=60 if gender == "M" else 40, traits=traits,
+                          want=CHILD_WANT, fear=CHILD_FEAR, origin="married_in")
+    want, fear, secret = adult_profile(w, rng, newcomer)
+    w.con.execute("UPDATE people SET want = ?, fear = ?, secret = ? WHERE id = ?",
+                  (jdump(want), jdump(fear), secret, newcomer))
+    w.con.execute("UPDATE accounts SET size = size - 1 WHERE id = 'g_village'")
+    price = lc["bride_price"]
+    groom, bride = (pid, newcomer) if p["gender"] == "M" else (newcomer, pid)
+    if p["gender"] == "M":
+        w.transfer(p["household"], "g_village", money=price)
+        how = "从村里别家娶进门"
+    else:
+        w.transfer("g_village", p["household"], money=price)
+        how = "上门入赘"
+    w.con.execute("UPDATE people SET spouse = ? WHERE id = ?", (bride, groom))
+    w.con.execute("UPDATE people SET spouse = ? WHERE id = ?", (groom, bride))
+    relate(w, groom, bride, "夫妻", 50, 50)
+    for k in ("father", "mother"):
+        if p[k] and w.is_person(p[k]):
+            relate(w, p[k], newcomer, "翁婆与儿媳" if p["gender"] == "M" else "岳家与女婿", 20, 20)
+    ev = w.event("marriage", f"{w.name(groom)}和{w.name(bride)}成亲（{how}），彩礼{cal.cn_num(price)}文。",
+                 causes=[te], actors=[groom, bride], place=p["home"], important=True)
+    w.learn(newcomer, w.new_fact("deed", f"{w.name(groom)}和{w.name(bride)}成了亲", subject=pid, spread=0.4,
+                                 source_event=ev), None, ev)
+    return ev
+
+
+# ---- birth --------------------------------------------------------------------------------
+
+def births(w: World) -> None:
+    lc = life_cfg(w)
+    p_turn = per_turn(lc["fertility_per_year"])
+    lo, hi = lc["fertility_age"]
+    for mother in w.people():
+        if mother["gender"] != "F" or not (lo <= mother["age"] <= hi) or not mother["spouse"]:
+            continue
+        father = w.person(mother["spouse"])
+        if not father["alive"]:
+            continue
+        rng = w.rng("birth", w.turn, mother["id"])
+        if rng.random() >= p_turn:
+            continue
+        gender = "M" if rng.random() < 0.51 else "F"
+        family = surname(father) or surname(mother) or rng.choice(SURNAMES)
+        name = unique_name(w, rng, family, gender)
+        child = new_person(w, name=name, gender=gender, age=0, household=mother["household"], home=mother["home"],
+                           work_place=mother["home"], job="孩子", income=0, traits=pick_traits(rng, [father, mother]),
+                           want=CHILD_WANT, fear=CHILD_FEAR, father=father["id"], mother=mother["id"])
+        relate(w, father["id"], child, "父子" if gender == "M" else "父女", 80, 70)
+        relate(w, mother["id"], child, "母子" if gender == "M" else "母女", 85, 75)
+        ev = w.event("birth", f"{mother['name']}生下一个{'儿子' if gender == 'M' else '女儿'}，取名{name}。",
+                     causes=[w.turn_event()], actors=[mother["id"], father["id"], child], place=mother["home"],
+                     important=True)
+        if rng.random() < lc["childbirth_death"]:
+            die(w, mother["id"], "难产", [ev])
+
+
+# ---- illness and death --------------------------------------------------------------------
+
+def illness(w: World) -> None:
+    lc = life_cfg(w)
+    rng = w.rng("illness", w.turn)
+    te = w.turn_event()
+    doctor = w.con.execute("SELECT * FROM people WHERE alive = 1 AND job LIKE '%郎中%' ORDER BY id").fetchone()
+    # recovery first, for people already sick and not starving
+    for p in w.people():
+        if not p["sick"] or p["hunger"]:
+            continue
+        chance = lc["recover_chance"]
+        treated = False
+        if doctor and doctor["id"] != p["id"] and w.account(p["household"])["money"] >= lc["doctor_fee"]:
+            if doctor["household"] != p["household"]:
+                w.transfer(p["household"], doctor["household"], money=lc["doctor_fee"])
+            chance, treated = lc["recover_treated"], True
+        if rng.random() < chance:
+            w.con.execute("UPDATE people SET sick = 0 WHERE id = ?", (p["id"],))
+            how = f"请{doctor['name']}抓了药，" if treated else ""
+            w.event("recover", f"{p['name']}{how}病好了。", causes=[te], actors=[p["id"]], place=p["home"])
+    factor = lc["illness_winter_factor"] if cal.season(w.turn) == "winter" else 1.0
+    epidemic = rng.random() < lc["epidemic_per_turn"]
+    epi_ev = None
+    if epidemic:
+        epi_ev = w.event("epidemic", "村里闹起了时疫，一家传一家。", causes=[te, w.weather()["event"]], important=True)
+    for p in w.people():
+        if p["sick"]:
+            continue
+        chance = lc["illness_per_turn"] * factor + (lc["epidemic_share"] if epidemic else 0)
+        if rng.random() < chance:
+            w.con.execute("UPDATE people SET sick = 1 WHERE id = ?", (p["id"],))
+            w.event("sick", f"{p['name']}{'染上时疫' if epidemic else '病倒了'}。", causes=[epi_ev or te],
+                    actors=[p["id"]], place=p["home"], important=p["age"] >= 60 or p["age"] < 5 or epidemic)
+
+
+def annual_mortality(w: World, age: int) -> float:
+    for lo, hi, q in life_cfg(w)["mortality"]:
+        if lo <= age <= hi:
+            return q
+    return 0.2
+
+
+def deaths(w: World) -> None:
+    lc = life_cfg(w)
+    rng = w.rng("death", w.turn)
+    for p in w.people():
+        q = annual_mortality(w, p["age"])
+        if p["sick"]:
+            q *= lc["sick_factor"]
+        if p["hunger"] >= 2:
+            q *= lc["hunger_factor"]
+        elif p["hunger"] == 1:
+            q *= 1.5
+        if rng.random() >= per_turn(q):
+            continue
+        if p["age"] < 5:
+            cause = "夭折"
+        elif p["hunger"] >= 2:
+            cause = "饿死"
+        elif p["sick"]:
+            cause = "病故"
+        elif p["age"] >= 60:
+            cause = "老死"
+        else:
+            cause = "暴病而亡"
+        recent = w.con.execute(
+            "SELECT id FROM events WHERE kind IN ('sick', 'hunger', 'epidemic') AND turn >= ? AND actors LIKE ?"
+            " ORDER BY id DESC LIMIT 2", (w.turn - 6, f'%"{p["id"]}"%')).fetchall()
+        die(w, p["id"], cause, [w.turn_event()] + [r["id"] for r in recent])
+
+
+def die(w: World, pid: str, cause: str, causes) -> int:
+    p = w.person(pid)
+    w.con.execute("UPDATE people SET alive = 0, died_turn = ?, death_cause = ?, sick = 0 WHERE id = ?",
+                  (w.turn, cause, pid))
+    if p["spouse"]:
+        w.con.execute("UPDATE people SET spouse = NULL WHERE id = ?", (p["spouse"],))
+    ev = w.event("death", f"{p['name']}{cause}，享年{cal.cn_num(p['age'])}岁。", causes=list(causes),
+                 actors=[pid], place=p["home"], important=True, data={"cause": cause})
+    acc = p["household"]
+    cost = life_cfg(w)["funeral_cost"]
+    paid = min(cost, w.account(acc)["money"])
+    if paid:
+        w.transfer(acc, "g_village", money=paid)
+    help_ = 0
+    if paid < cost:
+        help_ = min(cost - paid, w.account("h_yicang")["money"])
+        if help_:
+            w.transfer("h_yicang", "g_village", money=help_)
+    note = f"，义仓贴了{cal.cn_num(help_)}文" if help_ else ""
+    fev = w.event("funeral", f"{p['name']}出殡，丧事花了{cal.cn_num(paid + help_)}文{note}。", causes=[ev],
+                  actors=[pid], place=p["home"])
+    fid = w.new_fact("deed", f"{p['name']}{cause}了", subject=pid, spread=0.5, source_event=ev)
+    relatives = [m["id"] for m in w.members(acc)]
+    for k in ("father", "mother", "spouse"):
+        if p[k]:
+            relatives.append(p[k])
+    relatives += [q["id"] for q in w.people() if pid in (q["father"], q["mother"])]
+    for q in sorted(set(relatives)):
+        if w.is_person(q):
+            w.learn(q, fid, None, fev)
+    if not w.members(acc):
+        inherit(w, acc, pid, fev)
+    return ev
+
+
+def inherit(w: World, acc_id: str, deceased: str, cause_ev: int) -> int:
+    acc = w.account(acc_id)
+    p = w.person(deceased)
+    alive = {r["id"] for r in w.people()}
+    children = sorted((q for q in alive if deceased in (w.person(q)["father"], w.person(q)["mother"])),
+                      key=lambda q: (-w.person(q)["age"], q))
+    parents = [x for x in (p["father"], p["mother"]) if x in alive]
+    siblings = sorted((q for q in alive if (p["father"] and w.person(q)["father"] == p["father"])
+                       or (p["mother"] and w.person(q)["mother"] == p["mother"])), key=lambda q: (-w.person(q)["age"], q))
+    seeded = [r["b"] for r in w.con.execute(
+        "SELECT b FROM relationships WHERE a = ? AND (kind LIKE '%父%' OR kind LIKE '%母%' OR kind LIKE '%师徒%')"
+        " ORDER BY trust DESC, b", (deceased,)) if r["b"] in alive]
+    heir = next(iter(children + parents + siblings + seeded), None)
+    dst = w.person(heir)["household"] if heir else "h_yicang"
+    money, food = acc["money"], acc["food"]
+    if heir is None:
+        # Debts the dead owed are paid from what they left; the rest are cancelled.
+        for d in w.con.execute("SELECT * FROM debts WHERE borrower = ? AND status IN ('open','overdue') ORDER BY id",
+                               (acc_id,)).fetchall():
+            pay = int(min(d["balance"], w.account(acc_id)["money"]))
+            if pay:
+                w.transfer(acc_id, d["lender"], money=pay)
+            w.con.execute("UPDATE debts SET balance = ?, status = ? WHERE id = ?",
+                          (round(d["balance"] - pay, 2), "paid" if pay >= d["balance"] - 0.5 else "void", d["id"]))
+        money = w.account(acc_id)["money"]
+    if money or food:
+        w.transfer(acc_id, dst, money=money, food=food)
+    w.con.execute("UPDATE accounts SET rice_mu = rice_mu + ?, wheat_mu = wheat_mu + ? WHERE id = ?",
+                  (acc["rice_mu"], acc["wheat_mu"], dst))
+    w.con.execute("UPDATE accounts SET rice_mu = 0, wheat_mu = 0, closed = 1 WHERE id = ?", (acc_id,))
+    w.con.execute("UPDATE debts SET lender = ? WHERE lender = ? AND status IN ('open','overdue')", (dst, acc_id))
+    w.con.execute("UPDATE debts SET borrower = ? WHERE borrower = ? AND status IN ('open','overdue')", (dst, acc_id))
+    land = acc["rice_mu"] + acc["wheat_mu"]
+    what = f"{cal.cn_num(money)}文钱、{cal.cn_num(food)}斗粮" + (f"、{cal.cn_num(land)}亩田" if land else "")
+    who = f"由{w.name(heir)}继承" if heir else "无人继承，归了祠堂义仓"
+    return w.event("inherit", f"{acc['name']}绝了户，留下{what}，连同债务{who}。", causes=[cause_ev],
+                   actors=[deceased] + ([heir] if heir else []), important=True)
+
+
+# ---- households, coming of age, the village group ---------------------------------------
+
+def split_households(w: World) -> None:
+    if cal.tiy(w.turn) != cal.TURNS_PER_YEAR:
+        return
+    te = w.turn_event()
+    for acc in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0 ORDER BY id").fetchall():
+        members = w.members(acc["id"])
+        husbands = sorted((m for m in members if m["gender"] == "M" and m["spouse"]
+                           and w.person(m["spouse"])["household"] == acc["id"]), key=lambda m: (-m["age"], m["id"]))
+        if len(husbands) < 2 or acc["seller"] or acc["id"] in ("h_guan", "h_yicang"):
+            continue
+        young = husbands[-1]
+        new_id = f"h_{young['id']}"
+        if w.con.execute("SELECT 1 FROM accounts WHERE id = ?", (new_id,)).fetchone():
+            continue
+        w.con.execute(
+            "INSERT INTO accounts (id, name, kind, food, money, rice_mu, wheat_mu, landlord, rent_share)"
+            " VALUES (?,?,?,?,?,?,?,?,?)",
+            (new_id, f"{young['name']}家", "household", 0, 0, round(acc["rice_mu"] / 3 * 2) / 2,
+             round(acc["wheat_mu"] / 3 * 2) / 2, acc["landlord"], acc["rent_share"]))
+        w.con.execute("UPDATE accounts SET rice_mu = rice_mu - ?, wheat_mu = wheat_mu - ? WHERE id = ?",
+                      (round(acc["rice_mu"] / 3 * 2) / 2, round(acc["wheat_mu"] / 3 * 2) / 2, acc["id"]))
+        w.transfer(acc["id"], new_id, money=acc["money"] // 3, food=round(acc["food"] / 3, 1))
+        movers = [young["id"], young["spouse"]] + [m["id"] for m in members
+                                                     if young["id"] in (m["father"], m["mother"])]
+        for m in movers:
+            w.con.execute("UPDATE people SET household = ? WHERE id = ?", (new_id, m))
+        w.event("split", f"{acc['name']}分家，{young['name']}一家自立门户，分走三分之一的钱粮和田。",
+                causes=[te], actors=movers, place=young["home"], important=True)
+
+
+def coming_of_age(w: World) -> None:
+    for p in w.people():
+        want = json.loads(p["want"])
+        if p["age"] >= w.cfg["min_decision_age"] and want.get("goal", {}).get("type") == "child":
+            rng = w.rng("ofage", p["id"])
+            new_want, fear, secret = adult_profile(w, rng, p["id"])
+            job = p["job"] if p["job"] != "孩子" else ("帮家里种田" if p["gender"] == "M" else "帮家里干活")
+            w.con.execute("UPDATE people SET want = ?, fear = ?, secret = ?, job = ?, income = ? WHERE id = ?",
+                          (jdump(new_want), jdump(fear), secret, job, max(p["income"], 40), p["id"]))
+            w.event("of_age", f"{p['name']}长大成人，心里想的是{new_want['text']}。", causes=[w.turn_event()],
+                    actors=[p["id"]], place=p["home"])
+
+
+def village_year(w: World) -> None:
+    if cal.tiy(w.turn) != cal.TURNS_PER_YEAR:
+        return
+    year = cal.year_of(w.turn)
+    lo, hi = cal.abs_turn(year, 1), cal.abs_turn(year, cal.TURNS_PER_YEAR)
+    rows = w.con.execute("SELECT SUM(unmet) AS u FROM village WHERE turn BETWEEN ? AND ?", (lo, hi)).fetchone()
+    unmet = rows["u"] or 0
+    size = w.account("g_village")["size"]
+    yearly_demand = sum(a * (b - a0 + 1) for a0, b, a in w.cfg["village_demand"]) * size / w.cfg["village_base_size"]
+    short = min(1.0, unmet / yearly_demand) if yearly_demand else 0
+    born = round(size * w.cfg["village_birth_rate"])
+    died = round(size * (w.cfg["village_death_rate"] + 0.08 * short))
+    w.con.execute("UPDATE accounts SET size = ? WHERE id = 'g_village'", (size + born - died,))
+    w.event("village_year", f"这一年其余村民添丁{cal.cn_num(born)}口、故去{cal.cn_num(died)}口，"
+                            f"现有{cal.cn_num(size + born - died)}口。",
+            causes=[w.turn_event()], data={"born": born, "died": died, "short": round(short, 3)},
+            important=died > born)
+
+
+# ---- rare events --------------------------------------------------------------------------
+
+def outsiders(w: World) -> None:
+    lc = life_cfg(w)
+    rng = w.rng("outsider", w.turn)
+    te = w.turn_event()
+    # people who came in and decided not to stay walk back out
+    for p in w.people():
+        if p["origin"] != "outsider" or "过客" not in json.loads(p["traits"]) or not w.weather()["pass_open"]:
+            continue
+        arrived = w.con.execute("SELECT turn FROM events WHERE kind = 'outsider' AND actors LIKE ?",
+                                (f'%"{p["id"]}"%',)).fetchone()
+        if arrived and w.turn - arrived["turn"] >= 3:
+            w.con.execute("UPDATE people SET alive = 0, died_turn = ?, death_cause = '出山离去' WHERE id = ?",
+                          (w.turn, p["id"]))
+            acc = w.account(p["household"])
+            if acc["money"] or acc["food"]:
+                w.transfer(p["household"], "g_outside", money=acc["money"], food=acc["food"])
+            w.con.execute("UPDATE accounts SET closed = 1 WHERE id = ?", (p["household"],))
+            w.event("leave", f"外来的{p['name']}从山口出山去了。", causes=[te], actors=[p["id"]],
+                    place="shankou", important=True)
+    if not w.weather()["pass_open"] or rng.random() >= lc["outsider_per_turn"]:
+        return
+    kind, gender, traits, (want_text, cat, goal) = rng.choice(OUTSIDERS)
+    stays = rng.random() < lc["outsider_stay_chance"]
+    name = unique_name(w, rng, rng.choice(SURNAMES), gender)
+    acc_id = f"h_out{w.turn}"
+    money, food = rng.randint(100, 800), rng.randint(2, 6)
+    w.con.execute("INSERT INTO accounts (id, name, kind, food, money) VALUES (?,?,?,0,0)",
+                  (acc_id, f"{name}（外来）", "household"))
+    w.transfer("g_outside", acc_id, money=money, food=food)
+    pid = new_person(w, name=name, gender=gender, age=rng.randint(22, 50), household=acc_id, home="cunkou",
+                     work_place="cunkou", job=kind, income=80, traits=traits + ([] if stays else ["过客"]),
+                     want={"text": want_text, "category": cat, "goal": goal}, fear={"text": "被村里人当成贼", "category": "safety"},
+                     origin="outsider", location="shankou")
+    _, _, secret = adult_profile(w, rng, pid)
+    w.con.execute("UPDATE people SET secret = ? WHERE id = ?", (secret, pid))
+    ev = w.event("outsider", f"山口来了一个{kind}，叫{name}，{'打算在村里住下' if stays else '说是歇几天就走'}。",
+                 causes=[te, w.weather()["event"]], actors=[pid], place="shankou", important=True)
+    news, truth = rng.choice(OUTSIDE_NEWS)
+    fid = w.new_fact("rumor", news, truth=truth, spread=0.5, source_event=ev)
+    w.learn(pid, fid, None, ev)
+
+
+def immortal_sighting(w: World) -> None:
+    rng = w.rng("immortal", w.turn)
+    if rng.random() >= life_cfg(w)["immortal_per_turn"]:
+        return
+    near = [p for p in w.people() if p["location"] in ("titian", "shanmiao", "shankou") and not w.is_child(p)]
+    pool = near or [p for p in w.people() if not w.is_child(p)]
+    if not pool:
+        return
+    witness = rng.choice(pool)
+    ev = w.event("immortal", f"{witness['name']}在后山看见一个白衣人踏云而过，转眼就不见了。",
+                 causes=[w.turn_event()], actors=[witness["id"]], place=witness["location"], important=True)
+    fid = w.new_fact("rumor", f"{witness['name']}在后山亲眼看见仙人踏云而过", subject=witness["id"], truth=1,
+                     spread=0.6, source_event=ev)
+    w.learn(witness["id"], fid, None, ev)

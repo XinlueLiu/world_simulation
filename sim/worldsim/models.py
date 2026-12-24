@@ -1,0 +1,348 @@
+"""Model adapters. Every adapter takes (system, user, meta) and returns the raw reply text.
+
+- FakeModel: a rule-based stand-in that reads the same input a real model would. No network.
+- ReplayModel: returns replies saved from an earlier run, and stops if the input has changed.
+- Recorder: wraps any model and appends each reply to replies.jsonl.
+- OpenAICompatModel / AnthropicModel: real models (untested here: no API key was available)."""
+
+from __future__ import annotations
+
+import json
+import os
+import random
+import urllib.request
+from pathlib import Path
+
+from .db import jdump
+
+
+class HistoryDiverged(RuntimeError):
+    """The saved reply was made for a different input, so a replay cannot be exact."""
+
+
+# ---- fake model -------------------------------------------------------------------------------
+
+class FakeModel:
+    """Deterministic rule-based decisions. About one reply in ten is deliberately wrong
+    (unaffordable, unknown fact, unreachable, or a hostile act with no real alternative)
+    so that the interceptors get exercised."""
+
+    name = "fake"
+
+    def __init__(self, seed: int, mistake_rate: float = 0.1):
+        self.seed = seed
+        self.mistake_rate = mistake_rate
+
+    def complete(self, system: str, user: str, meta: dict) -> str:
+        obs = json.loads(user)
+        rng = random.Random(f"{self.seed}:fake:{meta['turn']}:{meta['person']}")
+        if rng.random() < self.mistake_rate:
+            d = _mistake(obs, rng)
+            if d:
+                return jdump(d)
+        return jdump(_decide(obs, rng))
+
+
+def _d(action, args, reason, gain, risk="", risk_facts=(), alt=("work", {}, "眼下不划算"), evidence=(),
+       serves=True):
+    return {"action": action, "args": args, "evidence": list(evidence), "reason": reason,
+            "expected_gain": {"serves_want": serves, "text": gain},
+            "risk": {"text": risk or "没什么大风险", "facts": list(risk_facts)},
+            "rejected_alternative": {"action": alt[0], "args": alt[1], "why": alt[2]}}
+
+
+def _fact(obs, pred):
+    for f in obs["facts"]:
+        if pred(f):
+            return f
+    return None
+
+
+def _person(obs, pid):
+    for k in obs["people_you_know"]:
+        if k["id"] == pid:
+            return k
+    return None
+
+
+def _decide(obs, rng) -> dict:
+    you, hh = obs["you"], obs["household"]
+    price, food, money = obs["price"], hh["food"], hh["money"]
+    need = hh["need_per_turn"] or 1
+    want = you["want"]
+    traits = set(you["traits"])
+    errands = set(obs["errand_places"])
+    shop_ok = bool({"cundong", "qianjia"} & errands)
+    my_debts = [d for d in obs["debts"] if d["role"] == "欠债"]
+    owed = [d for d in obs["debts"] if d["role"] == "债主"]
+    options = []  # (weight, decision)
+
+    # 1. Food first.
+    if food < need * 2 and shop_ok:
+        qty = int(min(need * 4, money / max(price, 1) - 0.1) * 10) / 10
+        if qty >= 0.5:
+            options.append((10, _d("buy_food", {"qty": qty}, f"家里只剩{food}斗米，不够两旬吃", "家里能吃到下一旬",
+                                   "米价还在涨，花掉的钱就没了")))
+    if food < need and money < price * need:
+        friends = sorted([k for k in obs["people_you_know"] if k["trust"] >= 20 and k["household"] != hh["id"]],
+                         key=lambda k: -k["trust"])
+        reach = [k for k in friends if k["where"] in errands]
+        if reach:
+            k = reach[0]
+            options.append((9, _d("ask_help", {"target": k["id"], "need": "food", "qty": need * 2},
+                                  f"实在揭不开锅了，{k['name']}平日待我不薄", "借几斗米渡过难关", "怕欠下人情",
+                                  alt=("work", {}, "多做活计也来不及填肚子"))))
+        lenders = [k for k in obs["people_you_know"] if k["household"] == "h_qian" and k["where"] in errands]
+        if lenders and hh["id"] != "h_qian":
+            options.append((6, _d("borrow", {"lender": lenders[0]["id"], "amount": int(price * need * 3)},
+                                  "家里断粮，只能先向钱家借", "先买米活下去", "钱家利息高，秋后要连本带利还")))
+
+    # 2. Debts.
+    for d in my_debts:
+        if d["due_in_turns"] <= 2 or d["status"] == "overdue":
+            spare = money - int(price * need * 2)
+            if spare > 50:
+                options.append((8, _d("repay", {"debt": d["id"], "amount": min(spare, d["balance"])},
+                                      f"欠{d['other']}的债快到期了", "少欠一点，免得被逼债", "手头会紧")))
+            else:
+                options.append((5, _d("work", {}, f"欠{d['other']}的债快到期，得多挣些钱", "攒钱还债", "累病了更糟")))
+    for d in owed:
+        if d["status"] != "overdue":
+            continue
+        harsh = traits & {"精明", "强硬", "贪财", "泼辣"}
+        if harsh:
+            facts = [f["id"] for f in obs["facts"]][:1]
+            options.append((7, _d("press_debt", {"debt": d["id"]}, f"{d['other']}拖欠不还，再宽限就收不回来了",
+                                  "把本钱收回来", "会被人说刻薄", facts,
+                                  alt=("extend_debt", {"debt": d["id"], "turns": 3}, "宽限只会让他越拖越久"),
+                                  serves=want["category"] in ("money", "safety", "family"))))
+        options.append((4 if harsh else 7, _d("extend_debt", {"debt": d["id"], "turns": 3},
+                                               f"{d['other']}一时还不上，逼急了也没用", "落个好名声，钱迟早能回来",
+                                               "可能真收不回来")))
+
+    # 3. Grain sellers.
+    if hh["seller"] and you["id"] in ("qian_shouye", "cao_guizhi"):
+        if price >= 120 and food > 100 and traits & {"精明", "贪财", "吝啬"}:
+            r5 = _fact(obs, lambda f: f["id"] == "R5") or (obs["facts"][0] if obs["facts"] else None)
+            options.append((5, _d("hoard", {}, "粮价还会再涨，晚些卖更划算", "多赚些钱",
+                                  "村里人会骂为富不仁", [r5["id"]] if r5 else [],
+                                  alt=("relief", {"account": hh["id"], "qty": 5, "to": "village"},
+                                       "施粥只能得个名声，粮价高时少卖才赚钱"),
+                                  serves=want["category"] in ("money", "status"))))
+        if obs["village_mood"] < 35 and food > 50:
+            options.append((6, _d("relief", {"account": hh["id"], "qty": 10, "to": "village"},
+                                  "村里怨气太重，再不拿点粮出来要出事", "平息怨气，保住名声", "少赚一些")))
+
+    # 4. Granary and temple.
+    for acc in obs["also_controls"]:
+        if obs["village_mood"] < 40 and acc["food"] >= 10:
+            options.append((7, _d("relief", {"account": acc["id"], "qty": min(20, acc["food"]), "to": "village"},
+                                  "村里缺粮，义仓本来就是备荒的", "大家熬过荒年，族里不出乱子", "义仓空了明年怎么办")))
+    if hh["id"] == "h_guan" and food < need * 2:
+        friends = [k for k in obs["people_you_know"] if k["trust"] >= 40]
+        if friends:
+            k = friends[0]
+            options.append((6, _d("ask_help", {"target": k["id"], "need": "food", "qty": 3},
+                                  "庙里快断炊了", "让徒弟吃上饭", "怕给人添麻烦")))
+
+    # 5. Love and marriage.
+    if want["category"] == "love" and not you["spouse"]:
+        goal = want.get("goal", {})
+        target = _person(obs, goal.get("person")) if goal.get("person") else None
+        if target is None:
+            cands = [k for k in obs["people_you_know"] if k["gender"] != you["gender"] and not k["married"]
+                     and k["trust"] >= 40 and 16 <= k["age"] <= 45]
+            target = cands[0] if cands else None
+        if target and not target["married"] and target["where"] in errands:
+            if you["gender"] == "M" and money < 800:
+                options.append((6, _d("work", {}, f"想娶{target['name']}，得先攒够彩礼", "攒彩礼", "")))
+            else:
+                options.append((8, _d("propose", {"target": target["id"]}, f"和{target['name']}情投意合，该提亲了",
+                                      "成个家", "对方家里未必答应")))
+            if rng.random() < 0.3:
+                options.append((3, _d("give", {"target": target["id"], "money": 30}, f"给{target['name']}捎点心意",
+                                      "让对方知道我的心意", "")))
+
+    # 6. Doctor.
+    if "郎中" in you["job"]:
+        sick = [k for k in obs["people_you_know"] if k["sick"] and k["where"] in errands]
+        if sick:
+            options.append((8, _d("treat", {"target": sick[0]["id"]}, f"{sick[0]['name']}病了", "治好病人",
+                                  "药不一定管用")))
+
+    # 7. Talkers and the curious.
+    if traits & {"嘴快", "爱说笑"} or "讲古" in you["job"]:
+        spread_before = {r.get("fact") for r in obs.get("my_recent", [])}
+        rumor = _fact(obs, lambda f: f["kind"] == "rumor" and not f["harmful_to"] and f["id"] not in spread_before)
+        if rumor and you["where"] in ("cunkou", "citang", "qianjia", "cundong"):
+            options.append((4, _d("spread_rumor", {"fact": rumor["id"]}, "这事大家都该听听", "大家听得高兴，我也有面子",
+                                  evidence=[rumor["id"]])))
+    if traits & {"记仇", "泼辣"}:
+        enemies = [k for k in obs["people_you_know"] if k["trust"] <= -30]
+        for k in enemies:
+            sec = _fact(obs, lambda f: f["kind"] == "secret" and f["about"] == k["id"])
+            if sec and you["where"] in ("cunkou", "citang", "qianjia", "cundong"):
+                options.append((4, _d("expose_secret", {"fact": sec["id"]}, f"{k['name']}欺人太甚，该让大家知道他的底细",
+                                      "出一口气，也让他收敛些", f"{k['name']}会记恨", [sec["id"]],
+                                      alt=("tell", {"target": obs["people_you_know"][0]["id"], "fact": sec["id"]},
+                                           "私下说没用"),
+                                      evidence=[sec["id"]], serves=want["category"] in ("status", "safety", "money"))))
+                break
+    harmful = _fact(obs, lambda f: f["harmful_to"] and f["harmful_to"] != you["id"] and f["kind"] != "secret")
+    if harmful and traits & {"嘴快", "记仇"} and rng.random() < 0.4:
+        alt_target = next((k["id"] for k in obs["people_you_know"] if k["where"] in errands), None)
+        options.append((3, _d("spread_rumor", {"fact": harmful["id"]}, "这事不能只有我一个人知道", "让大家看清这人",
+                              "被当成嚼舌根的", [harmful["id"]],
+                              alt=("work", {}, "闷头干活咽不下这口气"), evidence=[harmful["id"]],
+                              serves=want["category"] in ("status", "money", "love", "knowledge"))))
+
+    # 8. Faith.
+    if "shanmiao" in errands and money > 300 and rng.random() < 0.3 and hh["id"] != "h_guan":
+        options.append((3, _d("pray", {}, "心里不踏实，去山神庙上炷香", "求个平安", "")))
+    if any("仙人" in f["text"] and f["kind"] == "rumor" for f in obs["facts"]) and "shanmiao" not in errands \
+            and "shanmiao" in obs["travel_places"] and rng.random() < 0.15 and not obs["debts"]:
+        options.append((3, _d("travel", {"place": "shanmiao"}, "听说后山有仙人，想上山看看", "也许能碰上仙缘",
+                              "山路难走", evidence=[next(f["id"] for f in obs["facts"] if "仙人" in f["text"])])))
+
+    # 9. Kindness.
+    if traits & {"心软", "重义"} and money > 1500:
+        poor = [k for k in obs["people_you_know"] if k["trust"] >= 30 and k["where"] in errands
+                and k["household"] != hh["id"]]
+        if poor and rng.random() < 0.4:
+            k = poor[0]
+            options.append((4, _d("give", {"target": k["id"], "food": 1} if food > need * 4 else
+                                  {"target": k["id"], "money": 100}, f"{k['name']}日子不好过，帮一把",
+                                  "人情冷暖，总得相互照应", "")))
+
+    options.append((2, _d("work", {}, "日子还得过，多干点活", "多挣些钱", "")))
+    total = sum(wt for wt, _ in options)
+    r = rng.random() * total
+    for wt, d in options:
+        r -= wt
+        if r <= 0:
+            return d
+    return options[-1][1]
+
+
+def _mistake(obs, rng) -> dict | None:
+    you, hh = obs["you"], obs["household"]
+    kind = rng.choice(["afford", "unknown_fact", "far", "no_alternative", "stranger"])
+    if kind == "afford":
+        qty = round(hh["money"] / max(obs["price"], 1) * 3 + 20, 1)
+        return _d("buy_food", {"qty": min(qty, 200)}, "多囤点粮总没错", "一年都不愁吃", "")
+    if kind == "unknown_fact":
+        known = {f["id"] for f in obs["facts"]}
+        for fid in ("S_qian_shouye", "S_sun_dehou", "S_tao", "R5", "S_hu"):
+            if fid not in known:
+                return _d("tell", {"target": obs["people_you_know"][0]["id"] if obs["people_you_know"] else "x",
+                                   "fact": fid}, "这件事得让人知道", "大家提防着点", evidence=[fid])
+        return None
+    if kind == "far":
+        if "shanmiao" not in obs["errand_places"]:
+            return _d("pray", {}, "去山神庙上炷香", "求个平安", "")
+        return None
+    if kind == "no_alternative":
+        owed = [d for d in obs["debts"] if d["role"] == "债主"]
+        if owed:
+            return _d("press_debt", {"debt": owed[0]["id"]}, "欠债还钱天经地义", "收回本钱", "",
+                      alt=("press_debt", {"debt": owed[0]["id"]}, "没别的办法"))
+        harmful = _fact(obs, lambda f: f["harmful_to"] and f["harmful_to"] != you["id"])
+        if harmful:
+            return _d("spread_rumor", {"fact": harmful["id"]}, "就是看不惯", "出口气", "", evidence=[harmful["id"]],
+                      alt=("spread_rumor", {"fact": harmful["id"]}, ""))
+        return None
+    return _d("give", {"target": "n999", "money": 10}, "送点心意", "结个善缘", "")
+
+
+# ---- replay and recording -----------------------------------------------------------------
+
+class ReplayModel:
+    name = "replay"
+
+    def __init__(self, path: str | Path):
+        self.replies = {}
+        for line in Path(path).read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                r = json.loads(line)
+                self.replies[(r["turn"], r["person"])] = r
+
+    def complete(self, system: str, user: str, meta: dict) -> str:
+        key = (meta["turn"], meta["person"])
+        if key not in self.replies:
+            raise HistoryDiverged(f"第{meta['turn']}回合没有保存{meta['person']}的回复")
+        r = self.replies[key]
+        if r["sha"] != meta["sha"]:
+            raise HistoryDiverged(f"第{meta['turn']}回合给{meta['person']}的输入和当初不一样，历史分叉")
+        return r["reply"]
+
+
+class Recorder:
+    def __init__(self, model, path: str | Path):
+        self.model = model
+        self.name = getattr(model, "name", "model")
+        self.path = Path(path)
+        self.path.write_text("", encoding="utf-8")
+
+    def complete(self, system: str, user: str, meta: dict) -> str:
+        reply = self.model.complete(system, user, meta)
+        with self.path.open("a", encoding="utf-8") as f:
+            f.write(jdump({"turn": meta["turn"], "person": meta["person"], "sha": meta["sha"],
+                           "model": self.name, "reply": reply}) + "\n")
+        return reply
+
+
+# ---- real models (need a key; untested in this build) ----------------------------------------
+
+def _post(url: str, headers: dict, body: dict, timeout: int = 120) -> dict:
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers, method="POST")
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode())
+
+
+class OpenAICompatModel:
+    """Any OpenAI-compatible chat endpoint: DeepSeek, Kimi (Moonshot), OpenAI, OpenRouter...
+    Set WORLDSIM_API_BASE (e.g. https://api.deepseek.com), WORLDSIM_API_KEY and WORLDSIM_MODEL."""
+
+    def __init__(self, base=None, key=None, model=None, temperature=0.7):
+        self.base = (base or os.environ["WORLDSIM_API_BASE"]).rstrip("/")
+        self.key = key or os.environ["WORLDSIM_API_KEY"]
+        self.model = model or os.environ["WORLDSIM_MODEL"]
+        self.temperature = temperature
+        self.name = f"openai-compat:{self.model}"
+
+    def complete(self, system: str, user: str, meta: dict) -> str:
+        body = {"model": self.model, "temperature": self.temperature,
+                "response_format": {"type": "json_object"},
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+        data = _post(f"{self.base}/chat/completions",
+                     {"Authorization": f"Bearer {self.key}", "Content-Type": "application/json"}, body)
+        return data["choices"][0]["message"]["content"]
+
+
+class AnthropicModel:
+    """Claude through the Messages API. Set ANTHROPIC_API_KEY and WORLDSIM_MODEL."""
+
+    def __init__(self, key=None, model=None):
+        self.key = key or os.environ["ANTHROPIC_API_KEY"]
+        self.model = model or os.environ["WORLDSIM_MODEL"]
+        self.name = f"anthropic:{self.model}"
+
+    def complete(self, system: str, user: str, meta: dict) -> str:
+        body = {"model": self.model, "max_tokens": 800, "system": system,
+                "messages": [{"role": "user", "content": user}]}
+        data = _post("https://api.anthropic.com/v1/messages",
+                     {"x-api-key": self.key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+                     body)
+        return "".join(b.get("text", "") for b in data["content"])
+
+
+def make_model(kind: str, seed: int, replies: str | None = None):
+    if kind == "fake":
+        return FakeModel(seed)
+    if kind == "replay":
+        return ReplayModel(replies)
+    if kind == "openai":
+        return OpenAICompatModel()
+    if kind == "anthropic":
+        return AnthropicModel()
+    raise ValueError(f"unknown model kind: {kind}")

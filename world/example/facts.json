@@ -1,0 +1,421 @@
+{
+ "facts": [
+  {
+   "id": "R1",
+   "kind": "rumor",
+   "text": "后山夜里有光，有人说是仙人现身",
+   "truth": null,
+   "spread": 0.6,
+   "known_by": [
+    "lin_qing",
+    "bai_qiuting",
+    "goushen"
+   ]
+  },
+  {
+   "id": "R2",
+   "kind": "rumor",
+   "text": "吃了仙人留下的灵芝能治百病",
+   "truth": false,
+   "spread": 0.5,
+   "known_by": [
+    "bai_qiuting",
+    "feng_si"
+   ]
+  },
+  {
+   "id": "R4",
+   "kind": "rumor",
+   "text": "今年秋天祠堂要多收义仓粮",
+   "truth": true,
+   "spread": 0.4,
+   "known_by": [
+    "hu_delu"
+   ]
+  },
+  {
+   "id": "R5",
+   "kind": "rumor",
+   "subject": "qian_shouye",
+   "harm_to": "qian_shouye",
+   "text": "钱家粮仓里还压着三百斗陈米没拿出来卖",
+   "truth": true,
+   "spread": 0.4,
+   "known_by": [
+    "qian_shouye",
+    "qian_yuniang",
+    "zhao_liu"
+   ]
+  },
+  {
+   "id": "R6",
+   "kind": "rumor",
+   "text": "山神庙快断炊了",
+   "truth": true,
+   "spread": 0.3,
+   "known_by": [
+    "tao_yiqing",
+    "yang_xiaohe",
+    "wu_popo"
+   ]
+  },
+  {
+   "id": "R7",
+   "kind": "rumor",
+   "subject": "sun_dehou",
+   "harm_to": "sun_dehou",
+   "text": "前年冬天村东有人冻饿而死，族长没有开义仓",
+   "truth": true,
+   "spread": 0.4,
+   "known_by": [
+    "huang_qi",
+    "song_huaijin",
+    "sun_dehou"
+   ]
+  },
+  {
+   "id": "R8",
+   "kind": "rumor",
+   "subject": "zhao_liu",
+   "harm_to": "zhao_liu",
+   "text": "钱家的赵六夜里常在村口赌钱",
+   "truth": true,
+   "spread": 0.4,
+   "known_by": [
+    "ma_laoshuan",
+    "li_shitou",
+    "zhao_liu"
+   ]
+  },
+  {
+   "id": "S_qian_shouye",
+   "kind": "secret",
+   "subject": "qian_shouye",
+   "harm_to": "qian_shouye",
+   "text": "钱守业去年用掺了沙的陈米冒充新米卖",
+   "truth": true,
+   "known_by": [
+    "qian_shouye",
+    "zhao_liu"
+   ]
+  },
+  {
+   "id": "S_qian_yuniang",
+   "kind": "secret",
+   "subject": "qian_yuniang",
+   "harm_to": "qian_yuniang",
+   "text": "钱玉娘偷偷把钱借给穷人，不记在粮行账上",
+   "truth": true,
+   "known_by": [
+    "qian_yuniang",
+    "wang_qiaoer"
+   ]
+  },
+  {
+   "id": "S_zhao_liu",
+   "kind": "secret",
+   "subject": "zhao_liu",
+   "harm_to": "zhao_liu",
+   "text": "赵六量米时用小一号的斗，克扣斤两",
+   "truth": true,
+   "known_by": [
+    "zhao_liu"
+   ]
+  },
+  {
+   "id": "S_cao",
+   "kind": "secret",
+   "subject": "cao_guizhi",
+   "harm_to": "cao_guizhi",
+   "text": "曹桂枝暗地里低价收了王大有该交给钱家的租粮",
+   "truth": true,
+   "known_by": [
+    "cao_guizhi",
+    "wang_dayou"
+   ]
+  },
+  {
+   "id": "S_sun_dehou",
+   "kind": "secret",
+   "subject": "sun_dehou",
+   "harm_to": "sun_dehou",
+   "text": "孙德厚前些年从义仓挪过粮，账上做了手脚",
+   "truth": true,
+   "known_by": [
+    "sun_dehou",
+    "hu_delu"
+   ]
+  },
+  {
+   "id": "S_sun_xiaoman",
+   "kind": "secret",
+   "subject": "sun_xiaoman",
+   "text": "孙小满根本不想考秀才，只想走出山口",
+   "truth": true,
+   "known_by": [
+    "sun_xiaoman",
+    "li_shitou"
+   ]
+  },
+  {
+   "id": "S_hu",
+   "kind": "secret",
+   "subject": "hu_delu",
+   "harm_to": "hu_delu",
+   "text": "胡德禄和钱掌柜私下分利，压低义仓收粮的账",
+   "truth": true,
+   "known_by": [
+    "hu_delu",
+    "qian_shouye"
+   ]
+  },
+  {
+   "id": "S_tao",
+   "kind": "secret",
+   "subject": "tao_yiqing",
+   "text": "静虚道长年轻时真的见过一次仙人，从没对人说过",
+   "truth": true,
+   "known_by": [
+    "tao_yiqing"
+   ]
+  },
+  {
+   "id": "S_yang",
+   "kind": "secret",
+   "subject": "yang_xiaohe",
+   "text": "道童明月偷吃观里的供果",
+   "truth": true,
+   "known_by": [
+    "yang_xiaohe",
+    "wu_popo"
+   ]
+  },
+  {
+   "id": "S_wu",
+   "kind": "secret",
+   "subject": "wu_popo",
+   "text": "吴婆婆在灶下埋了一罐私房钱",
+   "truth": true,
+   "known_by": [
+    "wu_popo"
+   ]
+  },
+  {
+   "id": "S_zhou_wenyuan",
+   "kind": "secret",
+   "subject": "zhou_wenyuan",
+   "harm_to": "zhou_wenyuan",
+   "text": "周文远从前是山外的江湖说书人，“周文远”是冒用的名字",
+   "truth": true,
+   "known_by": [
+    "zhou_wenyuan",
+    "bai_qiuting"
+   ]
+  },
+  {
+   "id": "S_bai",
+   "kind": "secret",
+   "subject": "bai_qiuting",
+   "harm_to": "bai_qiuting",
+   "text": "白秋亭讲的“亲眼所见”的仙人故事全是编的",
+   "truth": true,
+   "known_by": [
+    "bai_qiuting"
+   ]
+  },
+  {
+   "id": "S_zhou_xiaolian",
+   "kind": "secret",
+   "subject": "zhou_xiaolian",
+   "text": "周小莲和猎户李石头私下定了情",
+   "truth": true,
+   "known_by": [
+    "zhou_xiaolian",
+    "li_shitou"
+   ]
+  },
+  {
+   "id": "S_ma",
+   "kind": "secret",
+   "subject": "ma_laoshuan",
+   "harm_to": "ma_laoshuan",
+   "text": "马老篙欠了赵六一笔赌债",
+   "truth": true,
+   "known_by": [
+    "ma_laoshuan",
+    "zhao_liu"
+   ]
+  },
+  {
+   "id": "S_zheng",
+   "kind": "secret",
+   "subject": "zheng_guixiang",
+   "text": "郑桂香的丈夫没有死，是离家出走了",
+   "truth": true,
+   "known_by": [
+    "zheng_guixiang"
+   ]
+  },
+  {
+   "id": "S_niu",
+   "kind": "secret",
+   "subject": "niu_dali",
+   "harm_to": "niu_dali",
+   "text": "屠户牛大力其实晕血，杀猪都靠徒弟动刀",
+   "truth": true,
+   "known_by": [
+    "niu_dali"
+   ]
+  },
+  {
+   "id": "S_he_xiuying",
+   "kind": "secret",
+   "subject": "he_xiuying",
+   "text": "何秀英去年偷偷向白秋亭借过钱",
+   "truth": true,
+   "known_by": [
+    "he_xiuying",
+    "bai_qiuting"
+   ]
+  },
+  {
+   "id": "S_he_xiaoshi",
+   "kind": "secret",
+   "subject": "he_xiaoshi",
+   "text": "何小石常常躲在私塾窗外偷听讲课",
+   "truth": true,
+   "known_by": [
+    "he_xiaoshi",
+    "song_huaijin"
+   ]
+  },
+  {
+   "id": "S_feng",
+   "kind": "secret",
+   "subject": "feng_si",
+   "harm_to": "feng_si",
+   "text": "冯四卖的“仙丹”其实是糖丸",
+   "truth": true,
+   "known_by": [
+    "feng_si"
+   ]
+  },
+  {
+   "id": "S_chen",
+   "kind": "secret",
+   "subject": "chen_tiesheng",
+   "text": "陈铁生给一个不知来历的人打过一把剑",
+   "truth": true,
+   "known_by": [
+    "chen_tiesheng"
+   ]
+  },
+  {
+   "id": "S_yan",
+   "kind": "secret",
+   "subject": "yan_jimin",
+   "harm_to": "yan_jimin",
+   "text": "严济民医术半路出家，常拿自己试药",
+   "truth": true,
+   "known_by": [
+    "yan_jimin"
+   ]
+  },
+  {
+   "id": "S_song",
+   "kind": "secret",
+   "subject": "song_huaijin",
+   "harm_to": "song_huaijin",
+   "text": "宋怀瑾年轻时出山考过秀才没中，却一直说是不屑去考",
+   "truth": true,
+   "known_by": [
+    "song_huaijin"
+   ]
+  },
+  {
+   "id": "S_wang_dayou",
+   "kind": "secret",
+   "subject": "wang_dayou",
+   "text": "王大有藏了一斗种子粮，饿着也不让家人动",
+   "truth": true,
+   "known_by": [
+    "wang_dayou"
+   ]
+  },
+  {
+   "id": "S_liu",
+   "kind": "secret",
+   "subject": "liu_chunni",
+   "text": "刘春妮偷偷卖了陪嫁的银簪",
+   "truth": true,
+   "known_by": [
+    "liu_chunni"
+   ]
+  },
+  {
+   "id": "S_wang_qiaoer",
+   "kind": "secret",
+   "subject": "wang_qiaoer",
+   "text": "王巧儿在攒钱，想偷偷走出山口去县城绣坊",
+   "truth": true,
+   "known_by": [
+    "wang_qiaoer",
+    "qian_yuniang"
+   ]
+  },
+  {
+   "id": "S_zhang",
+   "kind": "secret",
+   "subject": "zhang_erniu",
+   "harm_to": "zhang_erniu",
+   "text": "张二牛去年偷挖了里正家的水渠引水",
+   "truth": true,
+   "known_by": [
+    "zhang_erniu"
+   ]
+  },
+  {
+   "id": "S_lin",
+   "kind": "secret",
+   "subject": "lin_qing",
+   "text": "林青在山里见过一处没人知道的药田",
+   "truth": true,
+   "known_by": [
+    "lin_qing"
+   ]
+  },
+  {
+   "id": "S_huang",
+   "kind": "secret",
+   "subject": "huang_qi",
+   "harm_to": "huang_qi",
+   "text": "黄七当年是从军中逃回来的逃兵",
+   "truth": true,
+   "known_by": [
+    "huang_qi"
+   ]
+  },
+  {
+   "id": "S_goushen",
+   "kind": "secret",
+   "subject": "goushen",
+   "text": "狗剩偷过茶棚钱匣里的铜钱",
+   "truth": true,
+   "known_by": [
+    "goushen"
+   ]
+  },
+  {
+   "id": "S_li_shitou",
+   "kind": "secret",
+   "subject": "li_shitou",
+   "harm_to": "li_shitou",
+   "text": "李石头有一回打到的鹿，是从钱家下的套子里拿的",
+   "truth": true,
+   "known_by": [
+    "li_shitou",
+    "goushen"
+   ]
+  }
+ ]
+}

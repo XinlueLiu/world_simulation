@@ -1,0 +1,166 @@
+{
+ "name": "云岫村（示例世界，placeholder）",
+ "first_year_index": 42,
+ "years": 5,
+ "turns_per_year": 36,
+ "days_per_turn": 10,
+ "errand_days": 4,
+ "max_key_people": 8,
+ "min_decision_age": 14,
+ "base_price": 100,
+ "food_adult": 0.7,
+ "food_child": 0.45,
+ "child_age": 14,
+ "wheat_harvest_turn": 15,
+ "rice_harvest_turn": 25,
+ "wheat_window": [
+  4,
+  14
+ ],
+ "rice_window": [
+  10,
+  24
+ ],
+ "wheat_yield_per_mu": 3,
+ "rice_yield_per_mu": 10,
+ "spring_loan_due": 27,
+ "granary_turn": 30,
+ "granary_per_mu": 0.3,
+ "granary_raised_per_mu": 0.6,
+ "village_base_size": 200,
+ "village_demand": [
+  [
+   1,
+   15,
+   10
+  ],
+  [
+   16,
+   24,
+   8
+  ],
+  [
+   25,
+   36,
+   3
+  ]
+ ],
+ "village_wheat_sale": 100,
+ "village_rice_sale": 480,
+ "village_income": 8000,
+ "village_birth_rate": 0.032,
+ "village_death_rate": 0.022,
+ "rain_probs": {
+  "spring": [
+   0.3,
+   0.35,
+   0.25,
+   0.08,
+   0.02
+  ],
+  "summer": [
+   0.08,
+   0.2,
+   0.35,
+   0.25,
+   0.12
+  ],
+  "autumn": [
+   0.15,
+   0.3,
+   0.35,
+   0.15,
+   0.05
+  ],
+  "winter": [
+   0.2,
+   0.4,
+   0.3,
+   0.1,
+   0.0
+  ]
+ },
+ "life": {
+  "marriage_turns": [
+   4,
+   28
+  ],
+  "marriage_age_f": [
+   16,
+   35
+  ],
+  "marriage_age_m": [
+   18,
+   45
+  ],
+  "marriage_chance": 0.35,
+  "marry_in_chance": 0.5,
+  "bride_price": 800,
+  "fertility_age": [
+   18,
+   42
+  ],
+  "fertility_per_year": 0.22,
+  "childbirth_death": 0.01,
+  "illness_per_turn": 0.004,
+  "illness_winter_factor": 2.0,
+  "recover_chance": 0.3,
+  "recover_treated": 0.6,
+  "doctor_fee": 80,
+  "epidemic_per_turn": 0.001,
+  "epidemic_share": 0.15,
+  "mortality": [
+   [
+    0,
+    0,
+    0.12
+   ],
+   [
+    1,
+    4,
+    0.03
+   ],
+   [
+    5,
+    14,
+    0.006
+   ],
+   [
+    15,
+    39,
+    0.008
+   ],
+   [
+    40,
+    49,
+    0.012
+   ],
+   [
+    50,
+    59,
+    0.025
+   ],
+   [
+    60,
+    69,
+    0.05
+   ],
+   [
+    70,
+    79,
+    0.1
+   ],
+   [
+    80,
+    200,
+    0.2
+   ]
+  ],
+  "sick_factor": 5,
+  "hunger_factor": 3,
+  "funeral_cost": 300,
+  "outsider_per_turn": 0.003,
+  "immortal_per_turn": 0.0005,
+  "outsider_stay_chance": 0.5
+ }
+}

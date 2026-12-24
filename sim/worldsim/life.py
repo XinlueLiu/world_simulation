@@ -457,7 +457,7 @@ def inherit(w: World, acc_id: str, deceased: str, cause_ev: int) -> int:
     w.con.execute("UPDATE debts SET lender = ? WHERE lender = ? AND status IN ('open','overdue')", (dst, acc_id))
     w.con.execute("UPDATE debts SET borrower = ? WHERE borrower = ? AND status IN ('open','overdue')", (dst, acc_id))
     land = acc["rice_mu"] + acc["wheat_mu"]
-    what = f"{cal.cn_num(money)}文钱、{cal.cn_num(food)}斗粮" + (f"、{cal.cn_num(land)}亩田" if land else "")
+    what = f"{cal.cn_num(money)}文钱、{cal.cn_dou(food)}粮" + (f"、{cal.cn_num(land)}亩田" if land else "")
     who = f"由{w.name(heir)}继承" if heir else "无人继承，归了祠堂义仓"
     return w.event("inherit", f"{acc['name']}绝了户，留下{what}，连同债务{who}。", causes=[cause_ev],
                    actors=[deceased] + ([heir] if heir else []), important=True,

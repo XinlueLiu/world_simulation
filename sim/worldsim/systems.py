@@ -102,14 +102,14 @@ def harvest(w: World) -> int | None:
         if acc["landlord"]:
             rent = floor1(amount * acc["rent_share"])
             w.transfer(acc["id"], acc["landlord"], food=rent)
-            parts.append(f"{acc['name']}交{w.name(acc['landlord'])}租子{cal.cn_num(rent)}斗")
-    parts.insert(0, f"有名有姓的各家共收{crop}{cal.cn_num(total)}斗")
+            parts.append(f"{acc['name']}交{w.name(acc['landlord'])}租子{cal.cn_dou(rent)}")
+    parts.insert(0, f"有名有姓的各家共收{crop}{cal.cn_dou(total)}")
     # The other villagers sell part of their own harvest to the grain sellers.
     village_sale = round(sale * cond, 1)
     produce(w, "g_village", village_sale)
     # New grain floods in at harvest, so it changes hands near the ordinary price, not the hungry-season price.
     sold = _sell_to_sellers(w, "g_village", village_sale, int(min(w.price(), w.cfg["base_price"]) * 0.7))
-    parts.append(f"其余村民把{cal.cn_num(sold)}斗新粮卖给粮仓和磨坊")
+    parts.append(f"其余村民把{cal.cn_dou(sold)}新粮卖给粮仓和磨坊")
     leftover = w.account("g_village")["food"]
     if leftover > 0:
         w.consume("g_village", leftover)  # kept for their own tables
@@ -185,7 +185,7 @@ def set_price(w: World) -> int:
         causes.append(h["id"])
     change = (price - old) / old if old else 0
     trend = "涨" if price > old else "落" if price < old else "平"
-    ev = w.event("price", f"米价每斗{cal.cn_num(price)}文（{trend}）；粮仓和磨坊可卖存粮{cal.cn_num(offered)}斗。",
+    ev = w.event("price", f"米价每斗{cal.cn_num(price)}文（{trend}）；粮仓和磨坊可卖存粮{cal.cn_dou(offered)}。",
                  causes=causes, data={"price": price, "offered": offered, "demand": demand},
                  important=abs(change) >= 0.15)
     w.con.execute("INSERT INTO prices VALUES (?,?,?,?,?)", (t, price, offered, demand, ev))
@@ -267,10 +267,10 @@ def market(w: World) -> int:
         mood += 4
     mood = max(0, min(100, mood))
     w.con.execute("INSERT INTO village VALUES (?,?,?,?)", (t, w.account("g_village")["size"], mood, unmet))
-    summary = f"其余村民买粮{cal.cn_num(got)}斗"
+    summary = f"其余村民买粮{cal.cn_dou(got)}"
     if unmet > 0:
-        summary += f"，还有{cal.cn_num(unmet)}斗买不到"
-    summary += f"；各家共买粮{cal.cn_num(sum(bought.values()))}斗。"
+        summary += f"，还有{cal.cn_dou(unmet)}买不到"
+    summary += f"；各家共买粮{cal.cn_dou(sum(bought.values()))}。"
     prev_unmet = w.con.execute("SELECT unmet FROM village WHERE turn = ?", (t - 1,)).fetchone()
     ev = w.event("market", summary, causes=[w.turn_event(), w.price_event()],
                  data={"village": got, "unmet": unmet, "households": bought},
@@ -312,7 +312,7 @@ def orphans(w: World) -> None:
         w.transfer("h_yicang", acc["id"], food=give)
         first = not w.con.execute("SELECT 1 FROM events WHERE kind = 'orphan_care' AND actors LIKE ?",
                                   (f'%"{members[0]["id"]}"%',)).fetchone()
-        w.event("orphan_care", f"祠堂按族规从义仓拨{cal.cn_num(give)}斗米给无依无靠的{'、'.join(m['name'] for m in members)}。",
+        w.event("orphan_care", f"祠堂按族规从义仓拨{cal.cn_dou(give)}米给无依无靠的{'、'.join(m['name'] for m in members)}。",
                 causes=[w.turn_event()], actors=[m["id"] for m in members], place="citang", important=first)
 
 
@@ -416,7 +416,7 @@ def granary(w: World) -> int | None:
     adjust_mood(w, -8 if raised else -2)
     sheng = cal.cn_num(round(rate * 10))
     summary = ("今年祠堂多收一倍，" if raised else "") + \
-        f"各家往义仓交粮，每亩{sheng}升，{cal.cn_num(len(parts))}户共交{cal.cn_num(sum(parts))}斗。"
+        f"各家往义仓交粮，每亩{sheng}升，{cal.cn_num(len(parts))}户共交{cal.cn_dou(sum(parts))}。"
     if short:
         summary += "交不齐的：" + "、".join(short) + "。"
     causes = [w.turn_event()]

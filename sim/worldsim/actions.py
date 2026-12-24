@@ -4,6 +4,7 @@ whether it is hostile, and how code resolves it. The model only picks among thes
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 from typing import Callable
 
@@ -36,16 +37,28 @@ class Spec:
 
 # ---- shared checks --------------------------------------------------------------------------
 
+def _as_number(v):
+    """Numbers may come back as strings, and debt ids written the way the prompt shows them ("债7")."""
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, str):
+        m = re.fullmatch(r"\s*(?:债务?编号|债)?\s*(-?\d+(?:\.\d+)?)\s*(?:文|斗)?\s*", v)
+        if not m:
+            return None
+        v = float(m.group(1))
+    return v if isinstance(v, (int, float)) else None
+
+
 def _int(args, key, lo=1, hi=10 ** 9):
-    v = args.get(key)
-    if isinstance(v, bool) or not isinstance(v, (int, float)) or v != int(v) or not lo <= int(v) <= hi:
+    v = _as_number(args.get(key))
+    if v is None or v != int(v) or not lo <= int(v) <= hi:
         return None
     return int(v)
 
 
 def _num(args, key, lo=0.1, hi=10 ** 6):
-    v = args.get(key)
-    if isinstance(v, bool) or not isinstance(v, (int, float)) or not lo <= float(v) <= hi:
+    v = _as_number(args.get(key))
+    if v is None or not lo <= float(v) <= hi:
         return None
     return round(float(v), 1)
 
@@ -158,8 +171,8 @@ def resolve_buy(w, pid, a, d, causes):
     qty = _num(a, "qty", 0.5, 200)
     p = w.person(pid)
     got = buy(w, p["household"], qty, w.price(), offered_stock(w, w.turn))
-    note = "" if got >= qty else f"（只买到{cal.cn_num(got)}斗）"
-    return w.event("buy", f"{p['name']}去买米{cal.cn_num(got)}斗，每斗{cal.cn_num(w.price())}文{note}。",
+    note = "" if got >= qty else f"（只买到{cal.cn_dou(got)}）"
+    return w.event("buy", f"{p['name']}去买米{cal.cn_dou(got)}，每斗{cal.cn_num(w.price())}文{note}。",
                    causes=causes + [w.price_event()], decision=d, actors=[pid], place="qianjia",
                    data={"qty": got})
 
@@ -181,7 +194,7 @@ def resolve_sell(w, pid, a, d, causes):
     qty = _num(a, "qty", 0.5, 500)
     p = w.person(pid)
     sold = _sell_to_sellers(w, p["household"], qty, int(w.price() * 0.8))
-    return w.event("sell", f"{p['name']}把{cal.cn_num(sold)}斗粮卖给粮仓。", causes=causes + [w.price_event()],
+    return w.event("sell", f"{p['name']}把{cal.cn_dou(sold)}粮卖给粮仓。", causes=causes + [w.price_event()],
                    decision=d, actors=[pid], place="qianjia", data={"qty": sold})
 
 
@@ -199,7 +212,7 @@ def check_borrow(w, pid, a):
 def resolve_borrow(w, pid, a, d, causes):
     t = w.turn
     lender = a["lender"]
-    amount = int(a["amount"])
+    amount = _int(a, "amount", 50, 20000)
     lacc = w.person(lender)["household"]
     bacc = w.person(pid)["household"]
     acc = w.account(lacc)
@@ -240,7 +253,7 @@ def check_lend(w, pid, a):
 
 def resolve_lend(w, pid, a, d, causes):
     t = w.turn
-    target, amount = a["target"], int(a["amount"])
+    target, amount = a["target"], _int(a, "amount", 50, 20000)
     tacc = w.person(target)["household"]
     if w.account(tacc)["money"] >= 2000:
         return w.event("refused", f"{w.name(pid)}要借钱给{w.name(target)}，对方说不缺钱。",
@@ -275,8 +288,8 @@ def check_repay(w, pid, a):
 
 
 def resolve_repay(w, pid, a, d, causes):
-    debt = w.con.execute("SELECT * FROM debts WHERE id = ?", (int(a["debt"]),)).fetchone()
-    amount = min(int(a["amount"]), int(round(debt["balance"])))
+    debt = w.con.execute("SELECT * FROM debts WHERE id = ?", (_int(a, "debt"),)).fetchone()
+    amount = min(_int(a, "amount", 1, 10 ** 7), int(round(debt["balance"])))
     w.transfer(debt["borrower"], debt["lender"], money=amount)
     rest = round(debt["balance"] - amount, 2)
     status = "paid" if rest < 1 else debt["status"]
@@ -304,12 +317,12 @@ def check_give(w, pid, a):
 
 def resolve_give(w, pid, a, d, causes):
     target = a["target"]
-    money = int(a.get("money", 0) or 0)
-    food = float(a.get("food", 0) or 0)
+    money = _int(a, "money", 0, 10 ** 7) if "money" in a else 0
+    food = _num(a, "food", 0, 1000) if "food" in a else 0
     w.transfer(w.person(pid)["household"], w.person(target)["household"], money=money, food=food)
     w.adjust_trust(target, pid, 10 + money // 200 + int(food * 3))
     what = "、".join(x for x in (f"{cal.cn_num(money)}文钱" if money else "",
-                                 f"{cal.cn_num(food)}斗米" if food else "") if x)
+                                 f"{cal.cn_dou(food)}米" if food else "") if x)
     return w.event("give", f"{w.name(pid)}送给{w.name(target)}{what}。", causes=causes, decision=d,
                    actors=[pid, target], important=money >= 200 or food >= 2)
 
@@ -341,7 +354,7 @@ def resolve_ask(w, pid, a, d, causes):
                        causes=causes, decision=d, actors=[pid, target])
     if need == "food":
         w.transfer(tacc["id"], w.person(pid)["household"], food=amount)
-        what = f"{cal.cn_num(amount)}斗米"
+        what = f"{cal.cn_dou(amount)}米"
     else:
         w.transfer(tacc["id"], w.person(pid)["household"], money=int(amount))
         what = f"{cal.cn_num(amount)}文钱"
@@ -469,7 +482,7 @@ def check_press(w, pid, a):
 
 
 def resolve_press(w, pid, a, d, causes):
-    debt = w.con.execute("SELECT * FROM debts WHERE id = ?", (int(a["debt"]),)).fetchone()
+    debt = w.con.execute("SELECT * FROM debts WHERE id = ?", (_int(a, "debt"),)).fetchone()
     bacc = w.account(debt["borrower"])
     pay = int(min(debt["balance"], bacc["money"] * 0.7))
     if pay > 0:
@@ -485,7 +498,7 @@ def resolve_press(w, pid, a, d, causes):
             rest = round(rest - seized * unit, 2)
     status = "paid" if rest < 1 else debt["status"]
     w.con.execute("UPDATE debts SET balance = ?, status = ? WHERE id = ?", (max(rest, 0), status, debt["id"]))
-    took = f"逼出{cal.cn_num(pay)}文" + (f"，又拉走{cal.cn_num(seized)}斗粮抵债" if seized else "")
+    took = f"逼出{cal.cn_num(pay)}文" + (f"，又拉走{cal.cn_dou(seized)}粮抵债" if seized else "")
     tail = "，债算是清了" if status == "paid" else f"，还欠{cal.cn_num(rest)}文"
     borrowers = [m["id"] for m in w.members(debt["borrower"])]
     first = not w.con.execute("SELECT 1 FROM events WHERE kind = 'press' AND data = ?",
@@ -510,8 +523,8 @@ def check_extend(w, pid, a):
 
 
 def resolve_extend(w, pid, a, d, causes):
-    debt = w.con.execute("SELECT * FROM debts WHERE id = ?", (int(a["debt"]),)).fetchone()
-    turns = int(a["turns"])
+    debt = w.con.execute("SELECT * FROM debts WHERE id = ?", (_int(a, "debt"),)).fetchone()
+    turns = _int(a, "turns", 1, 9)
     due = max(debt["due"], w.turn) + turns
     w.con.execute("UPDATE debts SET due = ?, status = 'open' WHERE id = ?", (due, debt["id"]))
     for m in w.members(debt["borrower"]):
@@ -573,12 +586,12 @@ def resolve_relief(w, pid, a, d, causes):
         w.transfer(aid, "g_village", food=qty)
         w.consume("g_village", qty)
         adjust_mood(w, int(qty // 5) + 2)
-        text = f"{w.name(pid)}从{w.name(aid)}拿出{cal.cn_num(qty)}斗米施粥，接济缺粮的村民。"
+        text = f"{w.name(pid)}从{w.name(aid)}拿出{cal.cn_dou(qty)}米施粥，接济缺粮的村民。"
         actors = [pid]
     else:
         w.transfer(aid, w.person(to)["household"], food=qty)
         w.adjust_trust(to, pid, 15)
-        text = f"{w.name(pid)}从{w.name(aid)}拨出{cal.cn_num(qty)}斗米接济{w.name(to)}。"
+        text = f"{w.name(pid)}从{w.name(aid)}拨出{cal.cn_dou(qty)}米接济{w.name(to)}。"
         actors = [pid, to]
     return w.event("relief", text, causes=causes, decision=d, actors=actors, important=True)
 

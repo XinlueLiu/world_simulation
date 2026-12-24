@@ -91,3 +91,14 @@ def cn_num(n: float) -> str:
             out += "零"
         out += DIGITS[rest]
     return out
+
+
+def cn_dou(x: float) -> str:
+    """Grain in 斗 and 升 (ten 升 to a 斗), so half a 斗 reads 五升 instead of rounding to 零."""
+    sheng = int(round(float(x) * 10))
+    dou, rest = divmod(sheng, 10)
+    if dou and rest:
+        return f"{cn_num(dou)}斗{cn_num(rest)}升"
+    if dou:
+        return f"{cn_num(dou)}斗"
+    return f"{cn_num(rest)}升" if rest else "零斗"

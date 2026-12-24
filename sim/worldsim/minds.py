@@ -183,7 +183,7 @@ def render_text(w: World, obs: dict) -> str:
         for d in obs["debts"]:
             who = f"你家欠{d['other']}" if d["role"] == "欠债" else f"{d['other']}欠你家"
             state = "已过期" if d["status"] == "overdue" else f"还有{d['due_in_turns']}旬到期"
-            lines.append(f"- 债{d['id']}：{who}{d['balance']}文，{d['due']}到期（{state}）")
+            lines.append(f"- 债务编号 {d['id']}：{who}{d['balance']}文，{d['due']}到期（{state}）")
     lines.append("【认识的人】编号 名字 年龄 职业 关系 你对他的信任 在哪")
     for k in obs["people_you_know"][:14]:
         extra = ("，有配偶" if k["married"] else "，单身") + ("，生病" if k["sick"] else "")

@@ -15,6 +15,16 @@ HIRE_PER_MU = 800                       # 文 to have one mu reclaimed by hired 
 DIKE_COST = 5000
 
 
+def configure(t: dict) -> None:
+    """Take the land numbers from the world's tunables.json; the defaults above stand where it says nothing."""
+    global OTHER_PADDY, WATER, SOUTH_SLOPE, FLATS, RAMP, HIRE_PER_MU, DIKE_COST
+    OTHER_PADDY = t.get("other_paddy", 450)
+    WATER = {int(k): v for k, v in t.get("water_by_rain", {"0": 450, "1": 520, "2": 600, "3": 600, "4": 600}).items()}
+    SOUTH_SLOPE, FLATS = t.get("south_slope", 150), t.get("flats", 60)
+    RAMP = list(t.get("young_field_ramp", [0.3, 0.5, 0.7, 0.85]))
+    HIRE_PER_MU, DIKE_COST = t.get("hire_per_mu", 800), t.get("dike_cost", 5000)
+
+
 def init(w: World) -> None:
     w.set_ws("south_slope_left", SOUTH_SLOPE)
     w.set_ws("flats_left", 0)            # the flats open once the dike is built

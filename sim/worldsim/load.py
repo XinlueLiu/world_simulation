@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import db, land, psyche, trend
+from . import db, land, psyche, scales, trend
 from .state import World
 
 
@@ -15,8 +15,18 @@ def read_json(path: Path) -> dict:
 
 def load_config(world_dir: str | Path) -> dict:
     cfg = read_json(Path(world_dir) / "config.json")
+    tun = Path(world_dir) / "tunables.json"
+    cfg["tunables"] = read_json(tun) if tun.exists() else {}
     apply_calendar(cfg)
+    apply_tunables(cfg)
     return cfg
+
+
+def apply_tunables(cfg: dict) -> None:
+    """Numbers that live in the world's tunables.json rather than in code (placeholders)."""
+    from . import land, refugee
+    land.configure(cfg.get("tunables", {}).get("land", {}))
+    refugee.configure(cfg.get("tunables", {}).get("refugees", {}))
 
 
 def apply_calendar(cfg: dict) -> None:
@@ -72,6 +82,8 @@ def build(world_dir: str | Path, db_path: str | Path, seed: int, overrides: dict
     psyche.init_people(World(con, cfg))
     land.init(World(con, cfg))
     trend.init(World(con, cfg), trend.load_trends(world_dir))
+    if cfg.get("architecture", 1) >= 2:
+        scales.init(World(con, cfg))
 
     for r in read_json(world_dir / "relationships.json")["relationships"]:
         con.execute("INSERT INTO relationships VALUES (?,?,?,?)", (r["a"], r["b"], r["kind"], r["ab"]))

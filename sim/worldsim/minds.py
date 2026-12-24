@@ -10,7 +10,7 @@ import json
 from . import cal
 from .actions import ACTIONS
 from .db import jdump
-from . import psyche
+from . import bio, psyche, scales
 from .nature import mind
 from .state import World
 
@@ -244,6 +244,7 @@ def render_text(w: World, obs: dict) -> str:
              f"心愿：{you['want']['text']}（类别 {you['want']['category']}）。恐惧：{you['fear']['text']}。"
              f"秘密：{you['secret'] or '无'}。",
              _background_line(w, you["id"]),
+             bio.text(w, you["id"]) if w.cfg.get("architecture", 1) >= 2 else "",
              f"【算账和性子】{obs['money_sense']}。【眼下打算】{obs['plan']}。【劲头】{obs['drive']}。",
              f"【家里】{hh['name']}（{hh['id']}）：存粮{_amount(obs, hh['food'], True)}，现钱{_amount(obs, hh['money'])}，"
              f"全家每旬吃{hh['need_per_turn']}斗，"
@@ -252,6 +253,8 @@ def render_text(w: World, obs: dict) -> str:
         lines.append(f"你还管着{c['name']}（{c['id']}）：存粮{c['food']}斗，现钱{c['money']}文。")
     lines.append(f"【村里】米价每斗{obs['price']}文；天气{obs['weather']}；山口{'开着' if obs['pass_open'] else '封着'}；"
                  f"去山神庙的山路{'通' if obs['mountain_open'] else '不通'}；其余村民心情{obs['village_mood']}/100。")
+    if w.cfg.get("architecture", 1) >= 2:
+        lines.append(scales.outside_text(w))
     if obs["debts"]:
         lines.append("【债务】")
         for d in obs["debts"]:
@@ -426,6 +429,10 @@ def decide_all(w: World, model) -> set[str]:
     mode = w.cfg.get("decision_mode", "forks")
     pending, forks = [], []
     system = system_prompt()
+    from . import importance
+    arch2 = w.cfg.get("architecture", 1) >= 2
+    fork_keys: dict[str, str] = {}
+    ruled = 0
     for pid, triggers in select_key_people(w):
         obs = observation(w, pid)
         p = w.person(pid)
@@ -433,6 +440,15 @@ def decide_all(w: World, model) -> set[str]:
         if why is None:
             pending.append([pid, triggers, "code", jdump(habits.routine(w, p, obs))])
             continue
+        if arch2 and mode == "forks":
+            imp, key, notes = importance.score(w, p, why, obs)
+            fork_keys[pid] = key
+            if imp < importance.tun(w)["threshold"]:
+                ruled += 1  # not worth asking: code answers from temperament and the last answer
+                d = importance.rule_answer(w, p, key, obs)
+                d["fork"] = {"reason": why, "importance": imp, "notes": notes}
+                pending.append([pid, triggers, "code", jdump(d)])
+                continue
         obs["fork"] = why
         _, user, sha = build_prompt(w, obs)
         item = {"turn": w.turn, "person": pid, "sha": sha, "obs": obs, "name": w.name(pid), "fork": why,
@@ -450,6 +466,7 @@ def decide_all(w: World, model) -> set[str]:
     if hasattr(model, "check_complete"):
         model.check_complete(w.turn)  # a file model stops here until its answers are written
     record_usage(w, calls=1 if forks else 0, ai_decisions=len(forks), code_decisions=len(pending) - len(forks),
+                 forks_ruled=ruled,
                  prompt_tokens=(estimate_tokens(system) + sum(estimate_tokens(it["user"]) for it in forks)) if forks else 0,
                  reply_tokens=sum(estimate_tokens(r[3]) for r in pending if r[2] != "code"))
     # All replies are collected against the same state, then checked and resolved in order.
@@ -477,6 +494,8 @@ def decide_all(w: World, model) -> set[str]:
             f = w.fact(fid)
             if f and f["source_event"]:
                 causes.append(f["source_event"])
+        if arch2 and sha != "code" and pid in fork_keys:
+            importance.remember(w, pid, fork_keys[pid], parsed)
         w.phase = ACTIONS[parsed["action"]].label
         ACTIONS[parsed["action"]].resolve(w, pid, parsed.get("args", {}), did, causes)
         w.phase = "其他"

@@ -12,6 +12,18 @@ from .state import World
 
 WAIT_TURNS = 2          # how long a band waits at the pass for an answer
 HUNGER_TEXT = {1: "面有菜色", 2: "饿得厉害", 3: "快饿死了"}
+T: dict = {}            # the numbers from the world's tunables.json
+
+
+def configure(t: dict) -> None:
+    global WAIT_TURNS
+    T.clear()
+    T.update({"families_light": [1, 1, 2, 2, 3], "families_heavy": [1, 2, 2, 3, 4], "people_per_family": [3, 5],
+              "raid_chance_by_hunger": {"1": 0.0, "2": 0.12, "3": 0.45}, "raid_success_base": 0.35,
+              "raid_success_per_ratio": 3, "raid_success_cap": 0.8, "village_able_share": 0.25,
+              "band_able_share": 0.3})
+    T.update({k: v for k, v in t.items() if not k.startswith("_")})
+    WAIT_TURNS = t.get("wait_turns", 2)
 
 
 def pending(w: World) -> dict | None:
@@ -47,8 +59,8 @@ def arrive(w: World, rng, *, rich: bool = False, causes=None) -> None:
     from .trend import stage
     s = stage(w)
     level = s["refugees"] if s else 1.0
-    families = 1 if rich else rng.choice([1, 1, 2, 2, 3] if level < 3 else [1, 2, 2, 3, 4])
-    people = families * rng.randint(3, 5)
+    families = 1 if rich else rng.choice(T["families_light"] if level < 3 else T["families_heavy"])
+    people = families * rng.randint(*T["people_per_family"])
     hunger = 1 if rich else min(3, 1 + int(level >= 3) + int(rng.random() < 0.35)
                                 + int(cal.season(w.turn) in ("winter", "spring") and rng.random() < 0.4))
     leader = unique_name(w, rng, rng.choice(SURNAMES), "M")
@@ -77,7 +89,7 @@ def _land_left(w: World):
 def able_men(w: World) -> int:
     named = sum(1 for p in w.people() if p["gender"] == "M" and 16 <= p["age"] <= 55 and not p["sick"]
                 and p["away_until"] <= w.turn)
-    return named + int(w.account("g_village")["size"] * 0.25)
+    return named + int(w.account("g_village")["size"] * T["village_able_share"])
 
 
 def answer(w: World, pid: str, accept: bool, d=None, causes=None) -> int:
@@ -113,11 +125,11 @@ def resolve(w: World) -> None:
                 place="shankou", important=True)
         return
     # The band's own choice, by code: hunger against the village's strength.
-    band = max(1, round(r["people"] * 0.3))
+    band = max(1, round(r["people"] * T["band_able_share"]))
     village = max(1, able_men(w))
     ratio = band / village
     winter = cal.season(w.turn) in ("winter", "spring")
-    raid_chance = {1: 0.0, 2: 0.12, 3: 0.45}[r["hunger"]] * min(1.6, 0.6 + 8 * ratio) * (1.3 if winter else 1.0)
+    raid_chance = T["raid_chance_by_hunger"][str(r["hunger"])] * min(1.6, 0.6 + 8 * ratio) * (1.3 if winter else 1.0)
     if rng.random() < raid_chance:
         _raid(w, r, rng, causes, why, band, village)
     else:
@@ -137,7 +149,7 @@ def _settle(w: World, r: dict, rng, causes) -> None:
 
 def _raid(w: World, r: dict, rng, causes, why, band, village) -> None:
     """Night raid on the biggest grain stores. Success depends on numbers; the village may drive them off."""
-    success = rng.random() < min(0.8, 0.35 + 3 * band / village)
+    success = rng.random() < min(T["raid_success_cap"], T["raid_success_base"] + T["raid_success_per_ratio"] * band / village)
     stores = sorted((a for a in w.con.execute(
         "SELECT * FROM accounts WHERE closed = 0 AND food > 5 AND kind IN ('household','group') "
         "AND id NOT IN ('g_village','g_outside')").fetchall()), key=lambda a: -a["food"])[:2]

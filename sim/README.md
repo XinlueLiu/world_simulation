@@ -23,6 +23,7 @@ python3 -m worldsim run --out runs/deepseek-1 --seed 42 --years 1 --model openai
 ```
 
 - `--model anthropic`：Claude，设 `ANTHROPIC_API_KEY` 和 `WORLDSIM_MODEL`。
+- `--arch 1|2`：引擎架构。2 是新的（岔路口按重要度筛、人物小传、分层时间，见 `docs/迁移计划.md`），`config.json` 默认 2；1 留着重放旧存档和做对比。
 - `--trend 甲|乙|丙`：山外的世界大势（王朝初立、鼎盛渐衰、乱世，各带仙缘渐起），见 `world/example/trends.json` 和 `docs/世界大势.md`。不加就是原来没有大势的村子。三种的假模型对比见 `docs/三种大势对比-假模型30年.md`。
 
 真模型接口写好了，但还没有用真 key 测过。每年 36 旬、每旬最多 8 次调用，一年约 288 次。

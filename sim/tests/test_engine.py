@@ -301,7 +301,7 @@ class ContinueTests(unittest.TestCase):
                 self.answer(a, res["turn"])
                 res = engine.advance(WORLD, a, seed=3, years=1)
                 steps += 1
-            self.assertGreater(steps, 20)
+            self.assertGreater(steps, 10)
             b = tmp / "b"
             shutil.copytree(a / "answers", b / "answers")
             fresh = engine.advance(WORLD, b, seed=3, years=1, fresh=True)
@@ -328,6 +328,68 @@ class TrendTests(unittest.TestCase):
                 self.assertGreater(q(tmp / f"a{name}" / "world.db", "SELECT COUNT(*) AS n FROM events WHERE kind = 'tax'")[0]["n"], 0)
         finally:
             shutil.rmtree(tmp)
+
+
+class ArchitectureTests(unittest.TestCase):
+    """Architecture 2 sends fewer forks to the model, puts a life sketch in the prompt, and still replays exactly;
+    architecture 1 keeps working for old runs."""
+
+    def test_arch2_rules_low_forks_and_replays(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            one = engine.run(WORLD, tmp / "one", seed=7, years=2, model_kind="fake", quiet=True, trend="丙", arch=1)
+            two = engine.run(WORLD, tmp / "two", seed=7, years=2, model_kind="fake", quiet=True, trend="丙", arch=2)
+            self.assertEqual(one["architecture"], 1)
+            self.assertEqual(two["architecture"], 2)
+            self.assertLess(two["ai_usage"]["ai_decisions"], one["ai_usage"]["ai_decisions"])
+            self.assertGreater(two["ai_usage"]["forks_ruled_by_code"], 0)
+            self.assertEqual(one["ai_usage"]["forks_ruled_by_code"], 0)
+            rep = engine.run(WORLD, tmp / "rep", seed=7, years=2, model_kind="replay", quiet=True, trend="丙", arch=2,
+                             replies_from=str(tmp / "two" / "replies.jsonl"))
+            self.assertEqual(two["digest"], rep["digest"])
+            w = engine.open_world(tmp / "two")
+            texts = [minds.render_text(w, minds.observation(w, p["id"])) for p in w.people()[:40]]
+            self.assertTrue(any("【小传】" in t for t in texts))
+            self.assertTrue(any("【山外】" in t for t in texts))
+            w.con.close()
+            self.assertGreater(q(tmp / "two" / "world.db", "SELECT COUNT(*) AS n FROM regions WHERE updated > 0")[0]["n"], 0)
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_tunables_come_from_the_world_file(self):
+        from worldsim import land, load
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            wdir = tmp / "w"
+            shutil.copytree(WORLD, wdir)
+            t = json.loads((wdir / "tunables.json").read_text(encoding="utf-8"))
+            t["land"]["hire_per_mu"] = 1234
+            (wdir / "tunables.json").write_text(json.dumps(t, ensure_ascii=False), encoding="utf-8")
+            load.load_config(wdir)
+            self.assertEqual(land.HIRE_PER_MU, 1234)
+            load.load_config(WORLD)
+            self.assertEqual(land.HIRE_PER_MU, 800)
+        finally:
+            shutil.rmtree(tmp)
+
+
+    def test_routing_sends_a_fork_kind_to_another_backend(self):
+        from worldsim.models import RoutedModel, FakeModel
+
+        class Echo:
+            name = "echo"
+
+            def __init__(self):
+                self.seen = []
+
+            def complete(self, system, user, meta):
+                self.seen.append(meta["fork"])
+                return "{}"
+        echo = Echo()
+        r = RoutedModel(FakeModel(1), {"by_fork": {"债到了": "x"}}, lambda k: echo)
+        out = r.complete_batch("s", [{"person": "a", "fork": "债到了要紧的时候", "user": "u", "turn": 1, "obs": {}}])
+        self.assertEqual(echo.seen, ["债到了要紧的时候"])
+        self.assertEqual(out["a"], "{}")
 
 
 if __name__ == "__main__":

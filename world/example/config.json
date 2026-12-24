@@ -1,5 +1,6 @@
 {
  "name": "云岫村（示例世界，placeholder）",
+ "architecture": 2,
  "first_year_index": 42,
  "years": 5,
  "turns_per_year": 36,
@@ -164,5 +165,9 @@
   "outsider_stay_chance": 0.5
  },
  "living_cost_adult": 35,
- "living_cost_child": 12
+ "living_cost_child": 12,
+ "model_routing": {
+  "_note": "按岔路口的原因选模型，比如 \"债到了要紧的时候\": \"openai\"。不写的都用 --model 选的那个。现在是空的。",
+  "by_fork": {}
+ }
 }

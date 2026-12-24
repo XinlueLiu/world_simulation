@@ -54,10 +54,13 @@ CREATE TABLE ventures (
 
 CREATE TABLE usage (
     turn INTEGER NOT NULL, kind TEXT NOT NULL, calls INTEGER NOT NULL, ai_decisions INTEGER NOT NULL,
-    code_decisions INTEGER NOT NULL, prompt_tokens INTEGER NOT NULL, reply_tokens INTEGER NOT NULL
+    code_decisions INTEGER NOT NULL, prompt_tokens INTEGER NOT NULL, reply_tokens INTEGER NOT NULL,
+    forks_ruled INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE world_state (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE regions (id TEXT PRIMARY KEY, name TEXT NOT NULL, kind TEXT NOT NULL, population INTEGER NOT NULL,
+    price INTEGER NOT NULL, mood INTEGER NOT NULL, detail TEXT NOT NULL, updated INTEGER NOT NULL);
 
 CREATE TABLE people (
     id TEXT PRIMARY KEY, name TEXT NOT NULL, age INTEGER NOT NULL, birth_month INTEGER NOT NULL,
@@ -165,7 +168,7 @@ def set_meta(con: sqlite3.Connection, key: str, value) -> None:
 HISTORY_TABLES = (
     "places", "edges", "factions", "accounts", "people", "relationships", "facts",
     "knowledge", "debts", "weather", "prices", "village", "events", "decisions", "snapshots",
-    "flows", "jobs", "ventures", "usage", "world_state",
+    "flows", "jobs", "ventures", "usage", "world_state", "regions",
 )
 
 

@@ -18,16 +18,17 @@ def estimate_tokens(text: str) -> int:
 
 
 def record_usage(w, *, calls: int, ai_decisions: int, code_decisions: int, prompt_tokens: int,
-                 reply_tokens: int, kind: str = "decisions") -> None:
-    w.con.execute("INSERT INTO usage (turn, kind, calls, ai_decisions, code_decisions, prompt_tokens, reply_tokens)"
-                  " VALUES (?,?,?,?,?,?,?)",
-                  (w.turn, kind, calls, ai_decisions, code_decisions, prompt_tokens, reply_tokens))
+                 reply_tokens: int, kind: str = "decisions", forks_ruled: int = 0) -> None:
+    w.con.execute("INSERT INTO usage (turn, kind, calls, ai_decisions, code_decisions, prompt_tokens, reply_tokens,"
+                  " forks_ruled) VALUES (?,?,?,?,?,?,?,?)",
+                  (w.turn, kind, calls, ai_decisions, code_decisions, prompt_tokens, reply_tokens, forks_ruled))
 
 
 def usage_summary(con, turns_per_year: int) -> dict:
-    rows = con.execute("SELECT turn, calls, ai_decisions, code_decisions, prompt_tokens, reply_tokens FROM usage"
-                       " ORDER BY turn").fetchall()
-    total = {"ai_calls": 0, "ai_decisions": 0, "code_decisions": 0, "est_prompt_tokens": 0, "est_reply_tokens": 0}
+    rows = con.execute("SELECT turn, calls, ai_decisions, code_decisions, prompt_tokens, reply_tokens, forks_ruled"
+                       " FROM usage ORDER BY turn").fetchall()
+    total = {"ai_calls": 0, "ai_decisions": 0, "code_decisions": 0, "forks_ruled_by_code": 0,
+             "est_prompt_tokens": 0, "est_reply_tokens": 0}
     years: dict[int, dict] = {}
     for r in rows:
         y = (r["turn"] - 1) // turns_per_year + 1
@@ -35,6 +36,7 @@ def usage_summary(con, turns_per_year: int) -> dict:
         for k, col in (("ai_calls", "calls"), ("ai_decisions", "ai_decisions"), ("code_decisions", "code_decisions")):
             total[k] += r[col]
             yr[k] += r[col]
+        total["forks_ruled_by_code"] += r["forks_ruled"]
         total["est_prompt_tokens"] += r["prompt_tokens"]
         total["est_reply_tokens"] += r["reply_tokens"]
         yr["est_tokens"] += r["prompt_tokens"] + r["reply_tokens"]

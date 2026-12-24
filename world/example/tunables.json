@@ -1,0 +1,58 @@
+{
+ "_note": "placeholder：可调的数字都放在这里，改设定不用碰代码。每一项的意思见 docs/layers.md 的“可调数字”。",
+ "land": {
+  "other_paddy": 450,
+  "water_by_rain": {"0": 450, "1": 520, "2": 600, "3": 600, "4": 600},
+  "south_slope": 150,
+  "flats": 60,
+  "young_field_ramp": [0.3, 0.5, 0.7, 0.85],
+  "hire_per_mu": 800,
+  "dike_cost": 5000
+ },
+ "refugees": {
+  "wait_turns": 2,
+  "families_light": [1, 1, 2, 2, 3],
+  "families_heavy": [1, 2, 2, 3, 4],
+  "people_per_family": [3, 5],
+  "raid_chance_by_hunger": {"1": 0.0, "2": 0.12, "3": 0.45},
+  "raid_success_base": 0.35,
+  "raid_success_per_ratio": 3,
+  "raid_success_cap": 0.8,
+  "village_able_share": 0.25,
+  "band_able_share": 0.3
+ },
+ "forks": {
+  "_note": "岔路口的重要度（0到100）。到了门槛才问 AI，没到的由代码按这个人的性子和上回的主意来答。",
+  "threshold": 50,
+  "repeat_window": 9,
+  "repeat_penalty": 45,
+  "base": {
+   "山口来了": 95,
+   "管着公家的粮": 80,
+   "饿到走投无路": 75,
+   "手里有对头的把柄": 70,
+   "债到了要紧的时候": 65,
+   "家底厚": 60,
+   "刚听说别人在背后说自己": 55,
+   "心里憋着一股劲": 55,
+   "到了说亲的年纪": 55,
+   "想走出山去": 55,
+   "家里田少人多，冬闲了": 55,
+   "家里田少人多，要不要出山": 55
+  }
+ },
+ "bio": {
+  "max_lines": 6,
+  "line_chars": 44,
+  "decisions_kept": 2
+ },
+ "scales": {
+  "_note": "分层时间：村里按旬算，邻村和集镇按季（九旬）算，天下大势按年算，更远的地方只算粗数。",
+  "season_turns": 9,
+  "regions": [
+   {"id": "linjiacun", "name": "林家坳（邻村）", "kind": "邻村", "population": 300, "detail": "coarse"},
+   {"id": "qingshizhen", "name": "青石镇（集镇）", "kind": "集镇", "population": 2000, "detail": "coarse"},
+   {"id": "xiancheng", "name": "县城", "kind": "县城", "population": 20000, "detail": "coarse"}
+  ]
+ }
+}

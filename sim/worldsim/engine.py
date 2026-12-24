@@ -7,7 +7,7 @@ import json
 import time
 from pathlib import Path
 
-from . import cal, economy, land, life, load, minds, psyche, refugee, systems, trend, worldwill
+from . import cal, economy, land, life, load, minds, psyche, refugee, scales, systems, trend, worldwill
 from .db import connect, get_meta, history_digest, jdump, set_meta
 from .nature.decide import usage_summary
 from .models import Recorder, ReplayModel, make_model
@@ -29,6 +29,8 @@ def step(w: World, model=None) -> None:
     life.coming_of_age(w)
     systems.weather(w)
     do("山外大势", trend.each_turn)
+    if w.cfg.get("architecture", 1) >= 2:
+        scales.tick(w)
     do("收成与交租", systems.harvest)
     systems.set_price(w)
     do("工钱与开销", systems.income)
@@ -67,11 +69,12 @@ def step(w: World, model=None) -> None:
 
 
 def run(world_dir, out_dir, *, seed: int, years: int | None = None, model_kind: str = "fake",
-        replies_from: str | None = None, quiet: bool = False, on_build=None, trend: str | None = None) -> dict:
+        replies_from: str | None = None, quiet: bool = False, on_build=None, trend: str | None = None,
+        arch: int | None = None) -> dict:
     """Build the world from its files and run it. model_kind: none, fake, replay, openai, anthropic."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    w = load.build(world_dir, out / "world.db", seed, {"trend": trend})
+    w = load.build(world_dir, out / "world.db", seed, {"trend": trend, "architecture": arch})
     if on_build:
         on_build(w)
     years = years or w.cfg["years"]
@@ -84,7 +87,8 @@ def run(world_dir, out_dir, *, seed: int, years: int | None = None, model_kind: 
             if Path(replies_from).resolve() != copy.resolve():
                 copy.write_text(Path(replies_from).read_text(encoding="utf-8"), encoding="utf-8")
         else:
-            model = Recorder(make_model(model_kind, seed, run_dir=out), out / "replies.jsonl")
+            model = Recorder(make_model(model_kind, seed, run_dir=out, routing=w.cfg.get("model_routing")),
+                             out / "replies.jsonl")
     set_meta(w.con, "model", model_kind)
     started = time.time()
     for _ in range(turns):
@@ -102,7 +106,8 @@ def run(world_dir, out_dir, *, seed: int, years: int | None = None, model_kind: 
 def _finish(w: World, out: Path, *, seed: int, years: int, model_kind: str, elapsed: float) -> dict:
     digest = history_digest(w.con)
     summary = run_summary(w)
-    info = {"seed": seed, "years": years, "trend": w.cfg.get("trend"), "turns": years * cal.TURNS_PER_YEAR,
+    info = {"seed": seed, "years": years, "trend": w.cfg.get("trend"), "architecture": w.cfg.get("architecture", 1),
+            "turns": years * cal.TURNS_PER_YEAR,
             "model": model_kind,
             "seconds": round(elapsed, 2), "digest": digest, **summary}
     (out / "run.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -122,7 +127,8 @@ def source_hash(world_dir) -> str:
     return h.hexdigest()
 
 
-def advance(world_dir, run_dir, *, seed: int, years: int, fresh: bool = False, trend: str | None = None) -> dict:
+def advance(world_dir, run_dir, *, seed: int, years: int, fresh: bool = False, trend: str | None = None,
+            arch: int | None = None) -> dict:
     """Run a file-model simulation as far as the saved answers go, stopping at the first turn that
     still needs answers. It continues from the saved database when the seed, the world files and the
     code are unchanged (every turn's randomness comes from the seed and the turn, and all state is in
@@ -131,7 +137,7 @@ def advance(world_dir, run_dir, *, seed: int, years: int, fresh: bool = False, t
     from .models import NeedAnswers
     out = Path(run_dir)
     db = out / "world.db"
-    stamp = f"{seed}:{years}:{trend}:{source_hash(world_dir)}"
+    stamp = f"{seed}:{years}:{trend}:{arch}:{source_hash(world_dir)}"
     if not fresh and db.exists():
         con = connect(db)
         ok = get_meta(con, "advance_stamp", "") == stamp
@@ -139,7 +145,7 @@ def advance(world_dir, run_dir, *, seed: int, years: int, fresh: bool = False, t
         if ok:
             return _continue(out, seed=seed, years=years)
     try:
-        info = run(world_dir, run_dir, seed=seed, years=years, model_kind="file", quiet=True, trend=trend,
+        info = run(world_dir, run_dir, seed=seed, years=years, model_kind="file", quiet=True, trend=trend, arch=arch,
                    on_build=lambda w: set_meta(w.con, "advance_stamp", stamp))
         return {"status": "done", **info}
     except NeedAnswers as e:
@@ -201,4 +207,5 @@ def open_world(out_dir) -> World:
     if cfg is None:
         raise RuntimeError("database has no stored config")
     load.apply_calendar(cfg)
+    load.apply_tunables(cfg)
     return World(con, cfg)

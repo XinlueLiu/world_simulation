@@ -418,15 +418,60 @@ class AnthropicModel:
         return "".join(b.get("text", "") for b in data["content"])
 
 
-def make_model(kind: str, seed: int, replies: str | None = None, run_dir=None):
-    if kind == "file":
-        return FileModel(run_dir)
-    if kind == "fake":
-        return FakeModel(seed)
-    if kind == "replay":
-        return ReplayModel(replies)
-    if kind == "openai":
-        return OpenAICompatModel()
-    if kind == "anthropic":
-        return AnthropicModel()
-    raise ValueError(f"unknown model kind: {kind}")
+BACKENDS = {
+    # name -> how to make it. A new backend (another API, a local model) is one more line here.
+    "file": lambda seed, run_dir, replies: FileModel(run_dir),
+    "fake": lambda seed, run_dir, replies: FakeModel(seed),
+    "replay": lambda seed, run_dir, replies: ReplayModel(replies),
+    "openai": lambda seed, run_dir, replies: OpenAICompatModel(),
+    "anthropic": lambda seed, run_dir, replies: AnthropicModel(),
+}
+
+
+class RoutedModel:
+    """Different decisions to different backends. `routing` comes from the world's config.json:
+    {"by_fork": {"债到了要紧的时候": "openai", ...}}; anything not listed goes to the default backend.
+    Each fork's reply is still recorded with its prompt's fingerprint, so a replay needs no model at all."""
+
+    def __init__(self, default, routing: dict, make):
+        self.default = default
+        self.routes = {k: make(v) for k, v in (routing.get("by_fork") or {}).items()}
+        self.name = getattr(default, "name", "model")
+
+    def _pick(self, item: dict):
+        fork = item.get("fork") or ""
+        for key, backend in sorted(self.routes.items(), key=lambda kv: -len(kv[0])):
+            if fork.startswith(key):
+                return backend
+        return self.default
+
+    def complete(self, system: str, user: str, meta: dict) -> str:
+        return self._pick(meta).complete(system, user, meta)
+
+    def complete_batch(self, system: str, items: list[dict]) -> dict:
+        groups: dict[int, tuple] = {}
+        for it in items:
+            b = self._pick(it)
+            groups.setdefault(id(b), (b, []))[1].append(it)
+        out = {}
+        for b, group in groups.values():
+            if hasattr(b, "complete_batch"):
+                out.update(b.complete_batch(system, group))
+            else:
+                out.update({it["person"]: b.complete(system, it["user"], it) for it in group})
+        return out
+
+    def check_complete(self, turn: int) -> None:
+        for b in [self.default, *self.routes.values()]:
+            if hasattr(b, "check_complete"):
+                b.check_complete(turn)
+
+
+def make_model(kind: str, seed: int, replies: str | None = None, run_dir=None, routing: dict | None = None):
+    if kind not in BACKENDS:
+        raise ValueError(f"unknown model kind: {kind}")
+    make = lambda k: BACKENDS[k](seed, run_dir, replies)  # noqa: E731
+    model = make(kind)
+    if routing and routing.get("by_fork") and kind != "replay":
+        return RoutedModel(model, routing, make)
+    return model

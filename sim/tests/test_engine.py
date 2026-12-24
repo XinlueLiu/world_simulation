@@ -392,5 +392,70 @@ class ArchitectureTests(unittest.TestCase):
         self.assertEqual(out["a"], "{}")
 
 
+class FixTests(unittest.TestCase):
+    """The four fixes after the second real run: re-asking when things turn worse, new fields in the prompt,
+    new wishes that fit the person, and buying rice in the market town."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp())
+        cls.summary = engine.run(WORLD, cls.tmp / "r", seed=42, years=3, model_kind="fake", quiet=True,
+                                 trend="丙", arch=2)
+        cls.w = engine.open_world(cls.tmp / "r")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.w.con.close()
+        shutil.rmtree(cls.tmp)
+
+    def test_a_turn_for_the_worse_makes_an_old_answer_stale(self):
+        from worldsim import importance
+        w = self.w
+        p = w.person("sun_dehou")
+        now = importance.snapshot(w, p)
+        calm = dict(now, price=max(1, int(now["price"] / 3)))
+        memo = {"turn": w.turn, "situation": calm, "decision": {"action": "work"}}
+        if now["price"] >= w.cfg["base_price"] * 1.5:
+            self.assertIn("米价", importance.turned(w, p, memo) or "")
+        self.assertIsNone(importance.turned(w, p, {"turn": w.turn, "situation": now}))
+        same_price_more_debt = dict(now, overdue=now["overdue"] - 1)
+        self.assertEqual(importance.turned(w, p, {"situation": same_price_more_debt}), "又有债到期没还")
+
+    def test_new_fields_show_in_the_prompt(self):
+        hh = {"land_mu": 1.0, "young_mu": 3.0, "young_share": 0.3, "young_since": "冬月中旬"}
+        self.assertEqual(minds.field_text(hh),
+                         "熟田1.0亩，另有新开荒地3.0亩（冬月中旬开的，还没熟，收成约平常的3成）")
+        self.assertEqual(minds.field_text({"land_mu": 2.0, "young_mu": 0}), "田2.0亩")
+
+    def test_new_wishes_follow_temperament_and_past_refusals(self):
+        from worldsim import psyche
+        w = self.w
+        people = {p["id"]: p for p in w.people()}
+        timid = next(p for p in people.values() if "怕事" in json.loads(p["traits"]) and p["age"] <= 45)
+        weight = psyche.want_weight(w, timid, "freedom")
+        self.assertLess(weight, psyche.want_tun(w)["base"])
+        for _ in range(2):
+            psyche.note_decision(w, timid["id"], "想走出山去", "work")
+        self.assertEqual(psyche.want_weight(w, timid, "freedom"), 0)
+        psyche.note_decision(w, timid["id"], "想走出山去", "venture")
+        self.assertEqual(psyche.want_weight(w, timid, "freedom"), 0)
+
+    def test_town_trips_happen_and_bring_rice_or_get_robbed(self):
+        trips = q(self.tmp / "r" / "world.db",
+                  "SELECT summary, data FROM events WHERE kind = 'venture' AND json_extract(data, '$.kind') = '出山买粮'")
+        self.assertGreater(len(trips), 0)
+        for t in trips:
+            d = json.loads(t["data"])
+            self.assertTrue(("背回" in t["summary"]) == d["ok"])
+
+    def test_town_trip_is_checked(self):
+        from worldsim.actions import ACTIONS
+        w = self.w
+        p = next(p for p in w.people() if 20 <= p["age"] <= 40 and not p["sick"] and p["away_until"] <= w.turn)
+        too_much = ACTIONS["buy_outside"].check(w, p["id"], {"qty": 9})
+        self.assertTrue(too_much)
+        self.assertIn("最多背", too_much[0]["text"])
+
+
 if __name__ == "__main__":
     unittest.main()

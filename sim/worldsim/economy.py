@@ -308,6 +308,9 @@ def resolve_ventures(w: World) -> None:
             ev = w.event("venture", text, causes=causes, actors=[p["id"]], place=p["home"], important=True,
                          data={"ok": ok})
             w.new_fact("deed", text.rstrip("。！"), subject=p["id"], spread=0.6, source_event=ev)
+        elif v["kind"] == "出山买粮":
+            _back_from_town(w, v, p, rng, causes)
+            continue
         elif v["kind"] == "请道士":
             real = rng.random() < 0.25
             members = w.members(p["household"])
@@ -322,6 +325,31 @@ def resolve_ventures(w: World) -> None:
                          data={"real": real})
             w.new_fact("rumor", text.rstrip("。"), subject=p["id"], spread=0.6, truth=1, source_event=ev)
         w.con.execute("UPDATE ventures SET status = 'done' WHERE id = ?", (v["id"],))
+
+
+def _back_from_town(w: World, v, p, rng, causes) -> None:
+    """Someone who went out to buy rice comes back with it, or, in bad times, robbed on the road."""
+    from .actions import outside_buy_tun
+    from .trend import stage
+    t = outside_buy_tun(w)
+    qty = json.loads(w.con.execute("SELECT data FROM events WHERE id = ?", (v["origin_event"],)).fetchone()[0])["qty"]
+    s = stage(w)
+    rob = t["rob_base"] + (s["bandits"] if s else 0) * t["rob_per_bandits"]
+    w.con.execute("UPDATE people SET away_until = 0, location = home WHERE id = ?", (p["id"],))
+    if rng.random() < rob:
+        hurt = rng.random() < t["hurt_chance"]
+        if hurt:
+            w.con.execute("UPDATE people SET sick = 1 WHERE id = ?", (p["id"],))
+        text = (f"{p['name']}出山买的{qty:g}斗米在半路上被人抢了，{cal.cn_num(v['cost'])}文打了水漂"
+                + ("，人也挨了打，病倒在家。" if hurt else "，好歹人回来了。"))
+        ev = w.event("venture", text, causes=causes, actors=[p["id"]], place=p["home"], important=True,
+                     data={"ok": False, "kind": "出山买粮", "hurt": hurt})
+        w.new_fact("deed", text.rstrip("。"), subject=p["id"], spread=0.6, source_event=ev)
+    else:
+        w.transfer("g_outside", p["household"], food=qty)
+        w.event("venture", f"{p['name']}从青石镇背回{qty:g}斗米。", causes=causes, actors=[p["id"]], place=p["home"],
+                important=True, data={"ok": True, "kind": "出山买粮", "qty": qty})
+    w.con.execute("UPDATE ventures SET status = 'done' WHERE id = ?", (v["id"],))
 
 
 def _add_trait(w: World, pid: str, trait: str) -> None:

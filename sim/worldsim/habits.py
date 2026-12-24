@@ -100,6 +100,9 @@ def _routine(w: World, p, obs: dict) -> dict:
     if sick and acc["money"] >= fee + int(price * need):
         return _decision("see_doctor", {"target": sick[0]["id"]}, f"{sick[0]['name']}病着，得请郎中", "把病看好")
     if hh["food"] < need * 2:
+        trip = _town_trip(w, p, obs, acc, need)
+        if trip:
+            return trip
         affordable = acc["money"] * 0.8 / price
         if affordable >= 0.5:
             qty = round(max(0.5, min(need * 4 - hh["food"], affordable)), 1)
@@ -125,6 +128,25 @@ def _routine(w: World, p, obs: dict) -> dict:
     if p["sick"]:
         return _decision("work", {}, "病着，在家歇着", "养好身子", serves=False)
     return _decision("work", {}, "照常干活挣钱", "日子一点点过好")
+
+
+def _town_trip(w: World, p, obs: dict, acc, need: float) -> dict | None:
+    """When rice in the market town, road costs included, is much cheaper than in the village and the
+    pass is open, an able person with the money goes out to buy it."""
+    from .actions import outside_buy_cost, outside_buy_tun, town_price
+    t = outside_buy_tun(w)
+    town = town_price(w)
+    if town is None or not obs["pass_open"] or p["sick"] or not t["min_age"] <= p["age"] <= t["max_age"]:
+        return None
+    if obs["price"] < (town + t["road_fee_per_dou"]) * 1.5:
+        return None
+    qty = min(t["max_qty"], round(max(need * 3, 0.5), 1))
+    while qty >= 0.5 and outside_buy_cost(w, qty) > acc["money"] * 0.8:
+        qty = round(qty - 0.5, 1)
+    if qty < 0.5:
+        return None
+    return _decision("buy_outside", {"qty": qty}, "村里米太贵，出山去镇上买，背回来划算", "家里有口粮",
+                     alt=("buy_food", {}, "村里的米贵一倍还多"))
 
 
 KIN = {"父子", "父女", "母子", "母女", "夫妻", "兄弟", "姐妹", "兄妹", "姐弟", "翁婆与儿媳", "岳家与女婿", "师徒"}

@@ -4,7 +4,8 @@ Each fork gets a score from 0 to 100: its base score from the world's tunables.j
 the person's situation. Forks at or above the threshold go to the model; the rest are answered by code,
 from the person's temperament and, when the same question comes back soon after, from the answer the
 model gave last time (so a person keeps to a choice they made). A repeat counts as new again once
-something important has happened to the person since.
+something important has happened to the person since, or once their situation has turned: the price, the
+household's food, their hunger or an overdue debt has moved past the thresholds in tunables.json.
 """
 from __future__ import annotations
 
@@ -16,9 +17,51 @@ KEEP = ("work", "extend_debt")   # decisions to hold off, which a quick repeat f
 
 
 def tun(w: World) -> dict:
-    t = {"threshold": 50, "repeat_window": 9, "repeat_penalty": 45, "base": {}}
+    t = {"threshold": 50, "repeat_window": 9, "repeat_penalty": 45, "base": {},
+         "turned": {"price_rise": 0.4, "famine_price": 1.5, "food_drop": 0.5,
+                                                  "food_turns_left": 3}, "granary_price_step": 0.25, "granary_step_points": 10}
     t.update(w.cfg.get("tunables", {}).get("forks", {}))
     return t
+
+
+def snapshot(w: World, p) -> dict:
+    """The numbers a choice rests on: when they move far, the same question is a new one."""
+    acc = w.account(p["household"])
+    overdue = w.con.execute("SELECT COUNT(*) FROM debts WHERE borrower = ? "
+                            "AND status IN ('open','overdue') AND due <= ?", (p["household"], w.turn)).fetchone()[0]
+    return {"price": w.price(), "food": round(acc["food"], 2), "hunger": p["hunger"], "overdue": overdue}
+
+
+def turned(w: World, p, memo: dict) -> str | None:
+    """Why the situation is no longer the one the last answer was given in, or None."""
+    then = memo.get("situation")
+    if not then:
+        return None
+    now, t = snapshot(w, p), tun(w)["turned"]
+    # Only a turn for the worse into hard times counts: a rise to famine prices, a store falling under a few
+    # turns' food. The ordinary swing of prices and a store eaten down in the usual way do not.
+    if now["price"] >= then["price"] * (1 + t["price_rise"]) and now["price"] >= w.cfg["base_price"] * t["famine_price"]:
+        return f"米价从{then['price']}涨到{now['price']}"
+    if then["food"] > 0 and now["food"] <= then["food"] * (1 - t["food_drop"]) \
+            and now["food"] < w.household_need(p["household"]) * t["food_turns_left"]:
+        return f"存粮从{then['food']:.1f}斗降到{now['food']:.1f}斗"
+    if now["hunger"] > 0 and then["hunger"] == 0:
+        return "开始挨饿"
+    if now["overdue"] > then["overdue"]:
+        return "又有债到期没还"
+    return None
+
+
+def fresh_memo(w: World, p, key: str) -> dict | None:
+    """The last answer to this kind of fork, while it still stands: soon after, with no important news to
+    the person and the situation not turned."""
+    memo = (w.ws("fork_memo", {}) or {}).get(p["id"], {}).get(key)
+    if not memo or w.turn - memo["turn"] > tun(w)["repeat_window"] or turned(w, p, memo):
+        return None
+    news = w.con.execute("SELECT 1 FROM events WHERE turn > ? AND important = 1 AND actors LIKE ? "
+                         "AND kind NOT IN ('hunger','hire','rejected','want_met') LIMIT 1",
+                         (memo["turn"], f'%"{p["id"]}"%')).fetchone()
+    return None if news else memo
 
 
 def prefix(reason: str, base: dict) -> str:
@@ -65,20 +108,23 @@ def score(w: World, p, reason: str, obs: dict) -> tuple[int, str, list[str]]:
         adults = sorted((m for m in w.members(p["household"]) if not w.is_child(m)), key=lambda m: (-m["age"], m["id"]))
         if adults and adults[0]["id"] != p["id"] and p["gender"] == "F":
             adj(-25, "家里的大主意不归自己拿")
+    elif key.startswith("管着公家的粮"):
+        steps = int((obs["price"] / w.cfg["base_price"] - 1.5) / t["granary_price_step"])
+        if steps > 0:
+            adj(steps * t["granary_step_points"], "米价越涨越高")
     memo = (w.ws("fork_memo", {}) or {}).get(p["id"], {}).get(key)
-    if memo and w.turn - memo["turn"] <= t["repeat_window"]:
-        news = w.con.execute("SELECT 1 FROM events WHERE turn > ? AND important = 1 AND actors LIKE ? "
-                             "AND kind NOT IN ('hunger','hire','rejected','want_met') LIMIT 1",
-                             (memo["turn"], f'%"{p["id"]}"%')).fetchone()
-        if not news:
-            adj(-t["repeat_penalty"], "同一件事刚拿过主意")
+    if memo and fresh_memo(w, p, key):
+        adj(-t["repeat_penalty"], "同一件事刚拿过主意")
+    elif memo and turned(w, p, memo):
+        notes.append(turned(w, p, memo))
     return max(0, min(100, s)), key, notes
 
 
 def remember(w: World, pid: str, key: str, decision: dict) -> None:
-    """Keep the model's answer to this kind of fork, so a quick repeat can follow it."""
+    """Keep the model's answer to this kind of fork, and the situation it was given in, so a quick repeat
+    in the same situation can follow it."""
     memo = w.ws("fork_memo", {}) or {}
-    memo.setdefault(pid, {})[key] = {"turn": w.turn, "decision": {k: decision.get(k) for k in
+    memo.setdefault(pid, {})[key] = {"turn": w.turn, "situation": snapshot(w, w.person(pid)), "decision": {k: decision.get(k) for k in
                                                                 ("action", "args", "reason", "expected_gain",
                                                                  "risk", "rejected_alternative")}}
     w.set_ws("fork_memo", memo)
@@ -88,9 +134,8 @@ def rule_answer(w: World, p, key: str, obs: dict) -> dict:
     """Code's answer to a fork that is not worth asking about: keep to the last answer, or act in character."""
     from . import habits
     from .actions import ACTIONS
-    memo = (w.ws("fork_memo", {}) or {}).get(p["id"], {}).get(key)
-    if memo and w.turn - memo["turn"] <= tun(w)["repeat_window"] and not key.startswith("饿") \
-            and memo["decision"].get("action") in KEEP:
+    memo = fresh_memo(w, p, key)
+    if memo and not key.startswith("饿") and memo["decision"].get("action") in KEEP:
         # Keep to a decision to hold off (not to marry yet, not to leave, to wait on a debtor); an act such
         # as a proposal or a request is not simply tried again: the habits below decide afresh.
         d = dict(memo["decision"])

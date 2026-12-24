@@ -816,6 +816,62 @@ def resolve_venture(w, pid, a, d, causes):
     return ev
 
 
+def outside_buy_tun(w) -> dict:
+    t = {"max_qty": 3.0, "turns": 2, "road_fee_per_dou": 20, "rob_base": 0.03, "rob_per_bandits": 30,
+         "hurt_chance": 0.3, "min_age": 16, "max_age": 55}
+    t.update(w.cfg.get("tunables", {}).get("outside_buy", {}))
+    return t
+
+
+def town_price(w) -> int | None:
+    """The market town's rice price as last heard in the village, or None before any news came."""
+    row = w.con.execute("SELECT price FROM regions WHERE kind = '集镇' AND updated > 0").fetchone()
+    return row["price"] if row else None
+
+
+def outside_buy_cost(w, qty: float) -> int:
+    return int(round(qty * (town_price(w) + outside_buy_tun(w)["road_fee_per_dou"])))
+
+
+def check_buy_outside(w, pid, a):
+    probs = Problems()
+    t = outside_buy_tun(w)
+    p = w.person(pid)
+    qty = _num(a, "qty", 0.5, t["max_qty"])
+    if qty is None:
+        probs.add("invalid", f"一个人一趟最多背{t['max_qty']:g}斗，至少半斗")
+        return probs
+    if town_price(w) is None:
+        probs.add("knowledge", "还不知道镇上的米价")
+        return probs
+    if not w.weather()["pass_open"]:
+        probs.add("reach", "山口封着，出不去")
+    if not (t["min_age"] <= p["age"] <= t["max_age"]) or p["sick"]:
+        probs.add("invalid", f"出山背粮要{t['min_age']}到{t['max_age']}岁、身子好的人")
+    cost = outside_buy_cost(w, qty)
+    if _money(w, pid) < cost:
+        probs.add("afford", f"{qty:g}斗米连路费要{cost}文，家里只有{_money(w, pid)}文")
+    if w.con.execute("SELECT 1 FROM ventures WHERE person = ? AND status IN ('waiting','away')", (pid,)).fetchone():
+        probs.add("invalid", "上一件山外的事还没有结果")
+    return probs
+
+
+def resolve_buy_outside(w, pid, a, d, causes):
+    t = outside_buy_tun(w)
+    p = w.person(pid)
+    qty = _num(a, "qty", 0.5, t["max_qty"])
+    cost = outside_buy_cost(w, qty)
+    w.transfer(p["household"], "g_outside", money=cost)
+    ev = w.event("venture_start", f"{p['name']}带着{cal.cn_num(cost)}文出山，去青石镇买{qty:g}斗米背回来。",
+                 causes=causes, decision=d, actors=[pid], place="shankou", important=True,
+                 data={"kind": "出山买粮", "qty": qty, "price": town_price(w)})
+    w.con.execute("INSERT INTO ventures (person, household, kind, cost, start, due, status, origin_event)"
+                  " VALUES (?,?,?,?,?,?,?,?)", (pid, p["household"], "出山买粮", cost, w.turn, w.turn + t["turns"],
+                                                "waiting", ev))
+    w.con.execute("UPDATE people SET away_until = ?, location = 'shankou' WHERE id = ?", (w.turn + t["turns"], pid))
+    return ev
+
+
 def check_rebut(w, pid, a):
     probs = Problems()
     fid = a.get("fact")
@@ -938,6 +994,8 @@ ACTIONS: dict[str, Spec] = {s.name: s for s in [
          check_see_doctor, resolve_see_doctor),
     Spec("venture", "托人或亲自去山外办事：捐官（五千文）、赶考（一千五百文）、请道士（八百文）、外出做工",
          {"kind": "捐官、赶考、请道士 或 外出做工"}, check_venture, resolve_venture),
+    Spec("buy_outside", "亲自出山去青石镇买米背回来（山口通时；来回两旬；一人最多背三斗；镇上米价加路费；乱世路上可能被抢）",
+         {"qty": "斗"}, check_buy_outside, resolve_buy_outside),
     Spec("rebut", "为别人说你的闲话当众辩白", {"fact": "消息编号"}, check_rebut, resolve_rebut),
     Spec("reclaim", "冬天农闲去南坡或河滩开荒（两个劳力一冬开一亩，人手不够每亩雇人八百文）",
          {"mu": "亩数"}, check_reclaim, resolve_reclaim),

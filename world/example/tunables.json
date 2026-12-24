@@ -2,19 +2,49 @@
  "_note": "placeholder：可调的数字都放在这里，改设定不用碰代码。每一项的意思见 docs/layers.md 的“可调数字”。",
  "land": {
   "other_paddy": 450,
-  "water_by_rain": {"0": 450, "1": 520, "2": 600, "3": 600, "4": 600},
+  "water_by_rain": {
+   "0": 450,
+   "1": 520,
+   "2": 600,
+   "3": 600,
+   "4": 600
+  },
   "south_slope": 150,
   "flats": 60,
-  "young_field_ramp": [0.3, 0.5, 0.7, 0.85],
+  "young_field_ramp": [
+   0.3,
+   0.5,
+   0.7,
+   0.85
+  ],
   "hire_per_mu": 800,
   "dike_cost": 5000
  },
  "refugees": {
   "wait_turns": 2,
-  "families_light": [1, 1, 2, 2, 3],
-  "families_heavy": [1, 2, 2, 3, 4],
-  "people_per_family": [3, 5],
-  "raid_chance_by_hunger": {"1": 0.0, "2": 0.12, "3": 0.45},
+  "families_light": [
+   1,
+   1,
+   2,
+   2,
+   3
+  ],
+  "families_heavy": [
+   1,
+   2,
+   2,
+   3,
+   4
+  ],
+  "people_per_family": [
+   3,
+   5
+  ],
+  "raid_chance_by_hunger": {
+   "1": 0.0,
+   "2": 0.12,
+   "3": 0.45
+  },
   "raid_success_base": 0.35,
   "raid_success_per_ratio": 3,
   "raid_success_cap": 0.8,
@@ -39,7 +69,16 @@
    "想走出山去": 55,
    "家里田少人多，冬闲了": 55,
    "家里田少人多，要不要出山": 55
-  }
+  },
+  "turned": {
+   "_note": "上回拿主意以后处境变坏才重新问 AI：米价涨了这么多成而且到了荒年价（平常价的famine_price倍），存粮少了这么多成而且只剩不到food_turns_left旬口粮，开始挨饿，或者多了一笔到期没还的债。",
+   "price_rise": 0.4,
+   "famine_price": 1.5,
+   "food_drop": 0.5,
+   "food_turns_left": 3
+  },
+  "granary_price_step": 0.25,
+  "granary_step_points": 10
  },
  "bio": {
   "max_lines": 6,
@@ -50,9 +89,113 @@
   "_note": "分层时间：村里按旬算，邻村和集镇按季（九旬）算，天下大势按年算，更远的地方只算粗数。",
   "season_turns": 9,
   "regions": [
-   {"id": "linjiacun", "name": "林家坳（邻村）", "kind": "邻村", "population": 300, "detail": "coarse"},
-   {"id": "qingshizhen", "name": "青石镇（集镇）", "kind": "集镇", "population": 2000, "detail": "coarse"},
-   {"id": "xiancheng", "name": "县城", "kind": "县城", "population": 20000, "detail": "coarse"}
+   {
+    "id": "linjiacun",
+    "name": "林家坳（邻村）",
+    "kind": "邻村",
+    "population": 300,
+    "detail": "coarse"
+   },
+   {
+    "id": "qingshizhen",
+    "name": "青石镇（集镇）",
+    "kind": "集镇",
+    "population": 2000,
+    "detail": "coarse"
+   },
+   {
+    "id": "xiancheng",
+    "name": "县城",
+    "kind": "县城",
+    "population": 20000,
+    "detail": "coarse"
+   }
   ]
+ },
+ "wants": {
+  "_note": "心愿了了以后挑新心愿的分量：基础分，加上性子的加减分；年纪大了某些心愿打折；外来户少想出山；以前拒过两次的事不再变成心愿。",
+  "base": 10,
+  "min": 1,
+  "traits": {
+   "freedom": {
+    "胆大": 12,
+    "心野": 15,
+    "爱幻想": 12,
+    "好奇": 12,
+    "独来独往": 6,
+    "怕事": -8,
+    "老实": -6,
+    "谨慎": -6,
+    "温和": -3
+   },
+   "money": {
+    "精明": 8,
+    "贪财": 12,
+    "节俭": 5,
+    "吝啬": 8
+   },
+   "status": {
+    "好面子": 12,
+    "好强": 10,
+    "清高": 6,
+    "强硬": 5
+   },
+   "knowledge": {
+    "识字": 8,
+    "好学": 12,
+    "心灵手巧": 8,
+    "机灵": 5
+   },
+   "family": {
+    "心软": 6,
+    "重义": 6,
+    "老实": 4,
+    "温和": 4
+   },
+   "food": {
+    "节俭": 5,
+    "怕事": 5,
+    "谨慎": 4,
+    "勤快": 4
+   },
+   "safety": {
+    "谨慎": 6,
+    "怕事": 6
+   }
+  },
+  "old_age": {
+   "freedom": {
+    "over": 45,
+    "factor": 0.3
+   }
+  },
+  "origin": {
+   "freedom": {
+    "settler": -8
+   }
+  },
+  "declined_limit": 2,
+  "declined": {
+   "freedom": {
+    "forks": [
+     "想走出山去",
+     "家里田少人多，要不要出山"
+    ],
+    "yes": [
+     "venture"
+    ]
+   }
+  }
+ },
+ "outside_buy": {
+  "_note": "出山买粮：一个人一趟最多背几斗，来回几旬，每斗路费；路上被抢的机会=基础+山外匪患×系数（丙乱世约两成），被抢时挨打病倒的机会。",
+  "max_qty": 3.0,
+  "turns": 2,
+  "road_fee_per_dou": 20,
+  "rob_base": 0.03,
+  "rob_per_bandits": 30,
+  "hurt_chance": 0.3,
+  "min_age": 16,
+  "max_age": 55
  }
 }

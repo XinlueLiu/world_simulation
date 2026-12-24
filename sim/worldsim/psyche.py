@@ -26,13 +26,54 @@ def _knows(w, p, goal):
     return w.knows(p["id"], goal.get("fact"))
 
 
+def want_tun(w: World) -> dict:
+    return w.cfg.get("tunables", {}).get("wants", {})
+
+
+def _declined(w: World, pid: str) -> dict:
+    return (w.ws("declined", {}) or {}).get(pid, {})
+
+
+def note_decision(w: World, pid: str, fork: str | None, action: str) -> None:
+    """Count the times a person answered a fork about a wish with a no (asked about leaving, stayed)."""
+    if not fork:
+        return
+    for cat, rule in want_tun(w).get("declined", {}).items():
+        if cat.startswith("_") or not any(fork.startswith(f) for f in rule["forks"]):
+            continue
+        if action not in rule["yes"]:
+            seen = w.ws("declined", {}) or {}
+            seen.setdefault(pid, {})[cat] = seen.get(pid, {}).get(cat, 0) + 1
+            w.set_ws("declined", seen)
+
+
+def want_weight(w: World, p, cat: str) -> float:
+    """How likely a person is to take up a wish of this kind, from temperament, age and standing."""
+    t = want_tun(w)
+    weight = t.get("base", 10)
+    for trait in json.loads(p["traits"]):
+        weight += t.get("traits", {}).get(cat, {}).get(trait, 0)
+    old_age = t.get("old_age", {}).get(cat)
+    if old_age and p["age"] > old_age["over"]:
+        weight *= old_age["factor"]
+    weight += t.get("origin", {}).get(cat, {}).get(p["origin"], 0)
+    if cat == "family" and not any(p[k] and w.person(p[k])["alive"] for k in ("father", "mother")):
+        return 0
+    if _declined(w, p["id"]).get(cat, 0) >= t.get("declined_limit", 2):
+        return 0
+    return max(t.get("min", 1), weight)
+
+
 def _new_want(w, p, old, rng):
     from .life import WANTS
     in_debt = w.con.execute("SELECT 1 FROM debts WHERE borrower = ? AND status IN ('open','overdue')",
                             (p["household"],)).fetchone()
     options = [x for x in WANTS if x[1] != old.get("category") and x[2]["type"] != "married"
                and (x[2]["type"] != "debt_free" or in_debt)]
-    text, cat, goal = rng.choice(options)
+    weights = [want_weight(w, p, x[1]) for x in options]
+    if not any(weights):
+        weights = [1] * len(options)
+    text, cat, goal = rng.choices(options, weights)[0]
     if goal["type"] == "money_at_least":
         goal = {"type": "money_at_least", "value": max(goal["value"], w.account(p["household"])["money"] * 2)}
     return {"text": text, "category": cat, "goal": goal}

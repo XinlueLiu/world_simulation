@@ -10,7 +10,7 @@ import json
 from . import cal
 from .actions import ACTIONS
 from .db import jdump
-from . import bio, psyche, scales
+from . import bio, land, psyche, scales
 from .nature import mind
 from .state import World
 
@@ -135,7 +135,9 @@ def observation(w: World, pid: str) -> dict:
         "household": {"id": acc["id"], "name": acc["name"], "food": round(acc["food"], 1), "money": acc["money"],
                       "need_per_turn": round(w.household_need(acc["id"]), 2), "seller": bool(acc["seller"]),
                       "members": [m["name"] for m in w.members(acc["id"])],
-                      "land_mu": acc["rice_mu"] + acc["wheat_mu"]},
+                      "land_mu": acc["rice_mu"] + acc["wheat_mu"], "young_mu": acc["young_mu"],
+                      "young_share": land.young_share(w, acc) if acc["young_mu"] > 0 else 0,
+                      "young_since": cal.label(acc["young_turn"]) if acc["young_mu"] > 0 else None},
         "also_controls": [{"id": c, "name": w.name(c), "food": round(w.account(c)["food"], 1),
                            "money": w.account(c)["money"]} for c in controls],
         "price": w.price(), "weather": weather["label"], "pass_open": bool(weather["pass_open"]),
@@ -230,6 +232,14 @@ def _feels(trust: int) -> str:
     return "待你亲厚" if trust >= 40 else "待你还好" if trust >= 10 else "待你一般" if trust > -10 else "待你冷淡"
 
 
+def field_text(hh: dict) -> str:
+    """The household's land as its people think of it: ripe fields, and new fields not yet ripe."""
+    if not hh.get("young_mu"):
+        return f"田{hh['land_mu']}亩"
+    return (f"熟田{hh['land_mu']}亩，另有新开荒地{hh['young_mu']}亩（{hh['young_since']}开的，"
+            f"还没熟，收成约平常的{round(hh['young_share'] * 10)}成）")
+
+
 def render_text(w: World, obs: dict) -> str:
     """The person's situation as plain Chinese text: this is exactly what a language model sees."""
     you, hh = obs["you"], obs["household"]
@@ -248,7 +258,7 @@ def render_text(w: World, obs: dict) -> str:
              f"【算账和性子】{obs['money_sense']}。【眼下打算】{obs['plan']}。【劲头】{obs['drive']}。",
              f"【家里】{hh['name']}（{hh['id']}）：存粮{_amount(obs, hh['food'], True)}，现钱{_amount(obs, hh['money'])}，"
              f"全家每旬吃{hh['need_per_turn']}斗，"
-             f"田{hh['land_mu']}亩。家人：{'、'.join(hh['members'])}。" + ("家里卖粮。" if hh["seller"] else "")]
+             f"{field_text(hh)}。家人：{'、'.join(hh['members'])}。" + ("家里卖粮。" if hh["seller"] else "")]
     for c in obs["also_controls"]:
         lines.append(f"你还管着{c['name']}（{c['id']}）：存粮{c['food']}斗，现钱{c['money']}文。")
     lines.append(f"【村里】米价每斗{obs['price']}文；天气{obs['weather']}；山口{'开着' if obs['pass_open'] else '封着'}；"
@@ -432,6 +442,7 @@ def decide_all(w: World, model) -> set[str]:
     from . import importance
     arch2 = w.cfg.get("architecture", 1) >= 2
     fork_keys: dict[str, str] = {}
+    fork_reasons: dict[str, str] = {}
     ruled = 0
     for pid, triggers in select_key_people(w):
         obs = observation(w, pid)
@@ -440,6 +451,7 @@ def decide_all(w: World, model) -> set[str]:
         if why is None:
             pending.append([pid, triggers, "code", jdump(habits.routine(w, p, obs))])
             continue
+        fork_reasons[pid] = why
         if arch2 and mode == "forks":
             imp, key, notes = importance.score(w, p, why, obs)
             fork_keys[pid] = key
@@ -496,6 +508,7 @@ def decide_all(w: World, model) -> set[str]:
                 causes.append(f["source_event"])
         if arch2 and sha != "code" and pid in fork_keys:
             importance.remember(w, pid, fork_keys[pid], parsed)
+        psyche.note_decision(w, pid, fork_reasons.get(pid), parsed["action"])
         w.phase = ACTIONS[parsed["action"]].label
         ACTIONS[parsed["action"]].resolve(w, pid, parsed.get("args", {}), did, causes)
         w.phase = "其他"

@@ -1,0 +1,50 @@
+{
+ "answers": {
+  "zhao_liu": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_shouye",
+    "need": "food",
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "再去求东家，仓里多少还有点，从工钱里扣",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "两口子活下去"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {},
+    "why": "粮铺空了"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "he_xiaoshi",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "小石是我的玩伴，他娘做豆腐，兴许还有点豆渣杂粮，求他偷偷匀一口",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "别饿死"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿得干不动"
+   }
+  }
+ }
+}

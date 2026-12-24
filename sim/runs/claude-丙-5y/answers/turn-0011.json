@@ -1,0 +1,26 @@
+{
+ "answers": {
+  "ma_laoshuan": {
+   "action": "repay",
+   "args": {
+    "debt": "6",
+    "amount": 731
+   },
+   "evidence": [],
+   "reason": "赵六那笔赌债下旬到期，拖下去他准要嚷出来；手里刚好够，砸锅卖铁也先还上，家里还有几斗粮能撑",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "赌债的事不传出去"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "找石头借就得把赌债的事告诉他，丢不起这个人"
+   }
+  }
+ }
+}

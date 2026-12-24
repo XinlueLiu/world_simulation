@@ -1,0 +1,63 @@
+{
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里米缸见底，爹刚给邵家做长工，我哪能这时候走；先绣花帮家里",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里先熬过春荒"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "一走家里少个挣钱的，外头又乱"
+   }
+  },
+  "n002": {
+   "action": "venture",
+   "args": {
+    "kind": "外出做工"
+   },
+   "evidence": [],
+   "reason": "山口开了，我早就想出去看看，也给家里挣些钱；秋亭在家能照应",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "出山做工挣钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "在山口干等着什么也做不成"
+   }
+  },
+  "n004": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "当家的刚走，孩子还没满月，哪有心思说亲；守着孩子把日子过下去",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把孩子养大"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "丧期里谈婚事，叫人戳脊梁骨"
+   }
+  }
+ }
+}

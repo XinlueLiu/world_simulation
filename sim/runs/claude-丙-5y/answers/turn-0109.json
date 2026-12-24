@@ -1,0 +1,42 @@
+{
+ "answers": {
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "去年秀兰已经和我开过一亩，我这把骨头刨不动了，讲古挣钱买米也够",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子照常过"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "雇人开荒不划算"
+   }
+  },
+  "feng_si": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "我是做买卖的，钱留着进货；地交给会种的人去开",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多进货多赚钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "雇人开荒八百文一亩，几年才见收成，不如进货周转快"
+   }
+  }
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "answer_refugees",
+   "args": {
+    "accept": true
+   },
+   "evidence": [],
+   "reason": "邵家是带着家财来避乱的，不吃义仓的粮，落了户还能给祠堂添一份钱粮；只怕来历不明招来山外的麻烦，先让他们住在村东，看着点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里多一户殷实人家，义仓多个出钱的"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "把有钱人家拒在门外，传出去说我们村不近人情"
+   }
+  },
+  "qian_shouye": {
+   "action": "extend_debt",
+   "args": {
+    "debt": "1",
+    "turns": 9
+   },
+   "evidence": [],
+   "reason": "这笔两百多文也一并宽到四月，王家眼下榨不出一文",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "开春后一并收回"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {},
+    "why": "白落骂名"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "钱掌柜宽限了，开春好好种地",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "开春还债"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {},
+    "why": "不能再借了"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "宽限到四月了，先熬过冬天",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人活下来"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {},
+    "why": "没粮可卖"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣几样活计，开春拿去换钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还玉娘姐和钱家"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "不能老求玉娘姐"
+   }
+  },
+  "qian_yuniang": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "爹已经答应宽限王家，我先把账理清楚",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "账上不出岔子"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "give",
+    "args": {},
+    "why": "家里的米送多了爹会察觉"
+   }
+  }
+ }
+}

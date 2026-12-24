@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 20,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "米价涨到三百多文，粮铺都快没粮了；再拿二十斗施粥，义仓还留六十多斗防着秋前青黄不接",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑到秋收不死人"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "眼看着人饿死，族长的脸往哪搁"
+   }
+  }
+ }
+}

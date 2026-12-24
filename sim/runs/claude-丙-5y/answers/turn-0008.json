@@ -1,0 +1,26 @@
+{
+ "answers": {
+  "feng_si": {
+   "action": "repay",
+   "args": {
+    "debt": "7",
+    "amount": 518
+   },
+   "evidence": [],
+   "reason": "曹记的货款下旬到期，手里有两千多文，早还早了，往后还要从她那儿拿货",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住和曹记的生意"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "拖着不还，往后拿货就难了"
+   }
+  }
+ }
+}

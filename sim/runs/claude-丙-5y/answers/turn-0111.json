@@ -1,0 +1,83 @@
+{
+ "answers": {
+  "liu_chunni": {
+   "action": "repay",
+   "args": {
+    "debt": "1",
+    "amount": 560
+   },
+   "evidence": [],
+   "reason": "今年手头宽了，有三千多文；钱掌柜宽限了好几回，这笔债今天就还清，不能让人说王家不讲信用",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "两清，往后好说话"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "再拖对不起钱掌柜几回宽限"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "春妮去还债，我照常干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {},
+    "why": "一个人去还就够了"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里的债娘去还了，我接着干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {},
+    "why": "娘已经去还了"
+   }
+  },
+  "n012": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里的大主意是当家的拿，我管好吃穿",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "lend",
+    "args": {},
+    "why": "外来户放债收不回来"
+   }
+  }
+ }
+}

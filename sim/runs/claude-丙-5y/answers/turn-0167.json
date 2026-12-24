@@ -1,0 +1,73 @@
+{
+ "answers": {
+  "feng_si": {
+   "action": "ask_help",
+   "args": {
+    "target": "n020",
+    "need": "food",
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "手里一万多文买不到一粒米；张家今年仓里满，杨家娘子待我向来客气，求她匀两斗，给双倍的钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "熬到秋收"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "饿病了走不动山路"
+   }
+  },
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "bai_qiuting",
+    "need": "food",
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "小莲姐家也没米了；白先生常叫我听古，去求他匀一点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "活过这几旬"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿病了干不动"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "ask_help",
+   "args": {
+    "target": "yan_jimin",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "有钱买不到米，去求严郎中匀一斗，我拿钱换",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "先活下来"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {},
+    "why": "粮铺空了"
+   }
+  }
+ }
+}

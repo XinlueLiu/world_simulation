@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "想出山，可听说山外乱得很，爹也不会答应；先在祠堂帮着干活，多听冯四讲讲外头的事再说",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不和爹闹僵"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "世道乱，出去怕被拉壮丁，爹那边也说不过去"
+   }
+  }
+ }
+}

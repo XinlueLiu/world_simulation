@@ -1,0 +1,102 @@
+{
+ "answers": {
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "拿不出钱，只能多干活，盼钱掌柜再宽限",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "熬到秋收"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {},
+    "why": "没粮可卖"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "在邵家做长工，挣口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {},
+    "why": "借不到"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "绣花换米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家有口饭吃"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "不好再求人"
+   }
+  },
+  "n004": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "还在守孝，带孩子过日子",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把孩子养大"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "丧期未满"
+   }
+  },
+  "qian_shouye": {
+   "action": "extend_debt",
+   "args": {
+    "debt": "8",
+    "turns": 9
+   },
+   "evidence": [],
+   "reason": "王家刚死了孩子，家里没粮，逼债要背骂名；再宽九旬，等麦收",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋后把账收齐"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {},
+    "why": "逼死人的事钱家不能沾"
+   }
+  }
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "answers": {
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里只剩一斗多米，债下旬到期也拿不出；只能多干活，求钱掌柜再宽到秋收",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "熬到秋收"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {},
+    "why": "没有粮可卖"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多绣几件活计换米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家有口饭吃"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "玉娘姐帮过两回了"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "在邵家做长工，好歹每旬有六十文",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣口粮"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {},
+    "why": "旧债未清借不到"
+   }
+  },
+  "n004": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "还在守孝，带孩子过日子",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把孩子养大"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "丧期未满"
+   }
+  },
+  "qian_shouye": {
+   "action": "extend_debt",
+   "args": {
+    "debt": "8",
+    "turns": 15
+   },
+   "evidence": [],
+   "reason": "王家刚死了孩子，家里一斗米都没了，这时候逼债全村都要戳脊梁骨；索性宽到秋收，收了新粮一并还",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋后把账收齐"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {},
+    "why": "逼死人的事钱家不能沾"
+   }
+  }
+ }
+}

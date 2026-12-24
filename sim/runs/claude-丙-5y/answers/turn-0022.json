@@ -1,0 +1,26 @@
+{
+ "answers": {
+  "wang_dayou": {
+   "action": "borrow",
+   "args": {
+    "lender": "qian_shouye",
+    "amount": 500
+   },
+   "evidence": [],
+   "reason": "吴婆婆都饿死了，二牛给的米吃完了，不能再去求他；只能硬着头皮再向钱家借五百文买米，先把命保住",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人活过青黄不接"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "二牛家也不宽裕，再求开不了口"
+   }
+  }
+ }
+}

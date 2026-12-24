@@ -1,0 +1,63 @@
+{
+ "answers": {
+  "n002": {
+   "action": "venture",
+   "args": {
+    "kind": "外出做工"
+   },
+   "evidence": [],
+   "reason": "家里一亩田两张嘴，存粮只够吃两旬；我一直想出山看看，正好出去做工挣钱捎回来",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里少一张嘴，还能捎钱，也算出山看了"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "在村里干活挣得太少，填不饱两张嘴"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "秀兰要出山做工，家里总得有人；我讲古还能挣口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "守着家"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "自己这把年纪出去也做不了重活"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里欠着钱家的债，手里才几十文，路费都不够；外头又乱，先接着绣花攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多攒些钱，将来出山"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "钱不够，一个姑娘家这会儿出去太险"
+   }
+  }
+ }
+}

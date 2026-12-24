@@ -1,0 +1,84 @@
+{
+ "answers": {
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "讲古挣钱买米也够，不刨荒",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子照常过"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "不划算"
+   }
+  },
+  "lin_qing": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1.0
+   },
+   "evidence": [],
+   "reason": "今年夏天有钱也买不到米，差点饿死；手里八千多文，雇人开一亩荒，地里长出来的才靠得住",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "荒年有口自家的粮"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光靠采药换钱，荒年钱买不来米"
+   }
+  },
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "我没钱也没家里人，开不了荒；帮茶棚跑腿换口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "冬天有口饭吃"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "一个人开不动，也雇不起人"
+   }
+  },
+  "n012": {
+   "action": "reclaim",
+   "args": {
+    "mu": 2.0
+   },
+   "evidence": [],
+   "reason": "夏天闹饥荒，有钱买不到米；我们落户两年还一分地没有，雇人开两亩，往后荒年也有口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有自家的田"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光有钱，荒年饿肚子"
+   }
+  }
+ }
+}

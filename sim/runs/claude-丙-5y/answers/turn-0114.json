@@ -1,0 +1,1 @@
+{"answers": {"zhao_liu": {"action": "work", "args": {}, "evidence": [], "reason": "在钱家有饭碗，山外又在打仗，不出去", "expected_gain": {"serves_want": true, "text": "一家人安稳"}, "risk": {"text": "没什么大风险", "facts": []}, "rejected_alternative": {"action": "venture", "args": {}, "why": "山外在打仗"}}}}

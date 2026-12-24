@@ -1,0 +1,82 @@
+{
+ "answers": {
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "一个人开不了荒，帮茶棚跑腿",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有口饭吃"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "开不动也雇不起"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "讲古挣钱买米也够，不刨荒",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子照常过"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "不划算"
+   }
+  },
+  "he_xiuying": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1.0
+   },
+   "evidence": [],
+   "reason": "两回荒年都是有钱买不着米；三亩田养两口人太紧，咬牙花八百文雇人开一亩，将来小石成家也多份家底",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "荒年有口粮，给小石攒家底"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "只靠豆腐坊，荒年豆子都没有"
+   }
+  },
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "娘要开荒，我多帮着磨豆腐挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮娘撑家"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "娘已经拿主意了"
+   }
+  }
+ }
+}

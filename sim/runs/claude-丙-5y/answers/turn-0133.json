@@ -1,0 +1,80 @@
+{
+ "answers": {
+  "wang_qiaoer": {
+   "action": "see_doctor",
+   "args": {},
+   "evidence": [],
+   "reason": "新粮下来了，家里有米了；我饿病了这些天，先请严郎中瞧瞧，好了才能接着干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把病养好"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不动"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "see_doctor",
+   "args": {},
+   "evidence": [],
+   "reason": "新粮收上来了，饿出来的病得治，请严郎中再开副药",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把身子养回来"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "身子虚，接生的活接不了"
+   }
+  },
+  "n005": {
+   "action": "see_doctor",
+   "args": {},
+   "evidence": [],
+   "reason": "稻子收了，家里有米了；身子饿坏了，再请严郎中看看",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把病养好"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了活"
+   }
+  },
+  "song_huaijin": {
+   "action": "see_doctor",
+   "args": {},
+   "evidence": [],
+   "reason": "饿病了好几旬，如今有米下锅，先把病治好，私塾还要开",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把病治好，私塾照开"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着讲不了课"
+   }
+  }
+ }
+}

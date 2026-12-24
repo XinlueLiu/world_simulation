@@ -1,0 +1,65 @@
+{
+ "answers": {
+  "li_shitou": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1.0
+   },
+   "evidence": [],
+   "reason": "添了秋实，三张嘴了；去年开的那亩还是生地，今冬再开一亩，过几年家里就宽裕了",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "将来多两亩田"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "冬天打猎打不着多少"
+   }
+  },
+  "n008": {
+   "action": "reclaim",
+   "args": {
+    "mu": 3.0
+   },
+   "evidence": [],
+   "reason": "在村里落脚，手里得有地；钱放着会贬，雇人开三亩荒，往后就是村里的人家了",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有田有房，扎下根"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "lend",
+    "args": {},
+    "why": "放债给村里人，外来户收不回来"
+   }
+  },
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "我是读书人，开荒不是我干的事；冬天学生多，好好教书",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "私塾不关门"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "斯文人下地刨荒，叫人笑话"
+   }
+  }
+ }
+}

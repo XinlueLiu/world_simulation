@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "n009": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "我们就是从山外逃进来避乱的，家里有钱买米，犯不着再出去冒险",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人安安稳稳"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "山外在打仗，出去就是送命"
+   }
+  }
+ }
+}

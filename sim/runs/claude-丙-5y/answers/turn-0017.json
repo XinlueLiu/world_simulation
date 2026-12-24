@@ -1,0 +1,45 @@
+{
+ "answers": {
+  "he_xiuying": {
+   "action": "repay",
+   "args": {
+    "debt": "5",
+    "amount": 325
+   },
+   "evidence": [],
+   "reason": "欠白秋亭的钱下旬到期，我最不愿欠人情，手里六百文，先还清，免得闲话",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "两清，不欠人情"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "拖着不还，叫人戳脊梁骨"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "何家娘子向来守信，到期自会还，不用去催，免得落个逼寡妇的名声",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "面子上好看"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {},
+    "why": "上门逼一个寡妇还三百文，传出去丢人"
+   }
+  }
+ }
+}

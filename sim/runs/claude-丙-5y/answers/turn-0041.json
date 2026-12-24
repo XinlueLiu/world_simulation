@@ -1,0 +1,42 @@
+{
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里还断着粮，走不开",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮家里熬过春荒"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "家里离不开我"
+   }
+  },
+  "n004": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "守孝带孩子，不想这事",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把孩子养大"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "丧期未满"
+   }
+  }
+ }
+}

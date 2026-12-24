@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "n005": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "山外在打仗，到处有人往山里逃；先生又离不开人，出去看看的念头先放一放",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "守着家"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "这时候出山太险"
+   }
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "answers": {
+  "liu_chunni": {
+   "action": "repay",
+   "args": {
+    "debt": "1",
+    "amount": 1700
+   },
+   "evidence": [],
+   "reason": "卖粮的钱加上玉娘借的，凑了一千七百文，先还钱家这笔大头，剩下二百多文再想办法，别让钱掌柜上门",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "让钱家没话说"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {},
+    "why": "再卖粮冬天就不够吃了"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "春妮去还债，我照常下地干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣点"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {},
+    "why": "一家只出一个人去还就够了"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "玉娘姐借的钱已经交给娘了，我接着绣花，攒钱先还玉娘姐",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "早点还上玉娘姐的情"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "不好再开口"
+   }
+  },
+  "zhang_erniu": {
+   "action": "repay",
+   "args": {
+    "debt": "2",
+    "amount": 1036
+   },
+   "evidence": [],
+   "reason": "卖粮的钱够了，今天就把钱家的债还清，不欠他钱守业一文",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "两清"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "拖一天多一天利"
+   }
+  }
+ }
+}

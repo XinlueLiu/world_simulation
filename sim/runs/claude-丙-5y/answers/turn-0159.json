@@ -1,0 +1,50 @@
+{
+ "answers": {
+  "song_huaijin": {
+   "action": "ask_help",
+   "args": {
+    "target": "n020",
+    "need": "food",
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "读书人求人借粮丢脸，可惜春还不满周岁；张家今年存粮多，舍下脸去求张家娘子匀两斗，按市价给钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子不饿死"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {},
+    "why": "粮铺没粮可买"
+   }
+  },
+  "n005": {
+   "action": "ask_help",
+   "args": {
+    "target": "yan_jimin",
+    "need": "food",
+    "qty": 1.0
+   },
+   "evidence": [],
+   "reason": "孩子饿得直哭，再去求严郎中，哪怕半斗也好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "孩子有口吃的"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {},
+    "why": "粮铺空了"
+   }
+  }
+ }
+}

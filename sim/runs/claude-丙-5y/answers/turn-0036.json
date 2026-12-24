@@ -1,0 +1,87 @@
+{
+ "answers": {
+  "wang_qiaoer": {
+   "action": "ask_help",
+   "args": {
+    "target": "qian_yuniang",
+    "need": "food",
+    "qty": 3.0
+   },
+   "evidence": [],
+   "reason": "家里又断粮了，爹饿得下不了地；玉娘姐上回送了三斗米，只好再厚着脸皮求她一回，开春绣活好了一定还",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人熬过腊月"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "绣活挣的钱买不来几升米"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "巧儿去求玉娘，我多接些活计，挣一文是一文",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣几十文"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "一家人都去求人，脸上挂不住"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "饿着也得下地干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "挣口粮钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {},
+    "why": "旧债还没清，借不到了"
+   }
+  },
+  "qian_shouye": {
+   "action": "extend_debt",
+   "args": {
+    "debt": "8",
+    "turns": 9
+   },
+   "evidence": [],
+   "reason": "王家连口粮都没了，上门也拉不出东西，还落个逼死佃户的名声；宽限到秋后，利照算",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋后连本带利收回"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {},
+    "why": "王家家里空了，逼也逼不出来"
+   }
+  }
+ }
+}

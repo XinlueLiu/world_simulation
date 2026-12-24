@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "n020": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚嫁进张家，山外又在打仗，出去的念头先放下，帮二牛把家里的田种好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "在张家站稳脚"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "新媳妇刚过门就往外跑，叫人说闲话"
+   }
+  }
+ }
+}

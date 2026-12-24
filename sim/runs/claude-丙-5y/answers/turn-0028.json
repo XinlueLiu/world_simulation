@@ -1,0 +1,105 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "extend_debt",
+   "args": {
+    "debt": "1",
+    "turns": 9
+   },
+   "evidence": [],
+   "reason": "王家已经还了一千七百文，剩两百多文，这时候上门拉粮，全村又要骂钱家为富不仁；宽限到年底，利照算",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "账收得回来，名声也保住"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {},
+    "why": "为两百文去拉一家四口的口粮，不值当"
+   }
+  },
+  "qian_yuniang": {
+   "action": "extend_debt",
+   "args": {
+    "debt": "8",
+    "turns": 9
+   },
+   "evidence": [],
+   "reason": "巧儿家刚还了一大笔，这五百多文我在账上先替她家缓一缓，等开春再说",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮巧儿家过冬"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "看着好姐妹家被逼债，我做不到"
+   }
+  },
+  "liu_chunni": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "还剩七百多文，家里只有一百多文，粮再卖就过不了冬；先多干活，求钱家宽限几旬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住口粮"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {},
+    "why": "冬天还长，粮不能再卖"
+   }
+  },
+  "wang_dayou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "多干活挣钱还债",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {},
+    "why": "不能再借"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "接着绣花挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "帮家里还债"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "玉娘姐已经帮过了"
+   }
+  }
+ }
+}

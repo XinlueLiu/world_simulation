@@ -1,0 +1,65 @@
+{
+ "answers": {
+  "li_shitou": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1.0
+   },
+   "evidence": [],
+   "reason": "成了家，三亩田两张嘴，冬闲没事，跟小莲一起去南坡开一亩荒，过几年就是熟田",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "几年后多一亩田，日子宽些"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "打猎冬天也打不着多少"
+   }
+  },
+  "n004": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "孩子刚落地，离不开人，开荒的事让当家的拿主意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把孩子带好"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "刚生完孩子下不了地"
+   }
+  },
+  "hu_delu": {
+   "action": "reclaim",
+   "args": {
+    "mu": 2.0
+   },
+   "evidence": [],
+   "reason": "添了儿子，五亩田不经吃；手里有六千多文，雇人开两亩荒，地是最实在的家底",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多两亩田，家底更厚"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "lend",
+    "args": {},
+    "why": "放债不如置地稳当"
+   }
+  }
+ }
+}

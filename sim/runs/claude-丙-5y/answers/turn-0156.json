@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 15,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "米价又涨到二百六十多文，去年饿死过人；义仓只剩四十来斗，先拿十五斗施粥，留些到麦收",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "稳住人心，不再饿死人"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "去年开了仓，今年不开说不过去"
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "wang_dayou": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhang_erniu",
+    "need": "food",
+    "qty": 2.0
+   },
+   "evidence": [],
+   "reason": "家里一粒米一文钱都没了，人也饿病了；张二牛是邻田多年的老交情，厚着脸皮去求两斗口粮，秋收了还他",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人先熬过这几旬"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {},
+    "why": "再向钱家借，秋后连本带利更还不起，田怕也保不住"
+   }
+  }
+ }
+}

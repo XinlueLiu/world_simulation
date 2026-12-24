@@ -1,0 +1,63 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "answer_refugees",
+   "args": {
+    "accept": true
+   },
+   "evidence": [],
+   "reason": "去年收下的邵家规规矩矩，还雇了王大有做长工；陈家也是带着家财来的，不吃义仓，收下",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里多一户殷实人家"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "拒之门外不近人情，也白丢了一户出钱的"
+   }
+  },
+  "n006": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "去年冬天刚开过一亩荒，六哥又病着，今年先照顾他",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把六哥的病养好"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "当家的病着，一个人开不动"
+   }
+  },
+  "zhao_liu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病着下不了地，去年开的那亩还要养几年",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "先把病养好"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "身子扛不住"
+   }
+  }
+ }
+}

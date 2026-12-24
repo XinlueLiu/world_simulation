@@ -1,0 +1,82 @@
+{
+ "answers": {
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "爹嫌石头穷没答应，硬顶只会更僵；先在茶棚好好干，慢慢磨爹的心",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "让爹回心转意"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "这事没法求外人"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "周掌柜嫌我家底薄，回了亲事；先多进山打几回猎，把彩礼攒厚了，秋后再托人去",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒够彩礼再提亲"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "刚被回绝，马上再去只会让周掌柜更看不上"
+   }
+  },
+  "qian_shouye": {
+   "action": "rebut",
+   "args": {
+    "fact": "R5"
+   },
+   "evidence": [],
+   "reason": "有人说钱家压着三百斗陈米不卖，这是坏钱家名声；正月里仓里的粮照常在卖，当众说清楚",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不让人骂为富不仁"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "眼下囤粮正坐实了闲话"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "上旬已经在祠堂当众说过了，再说就像心虚；照常管好祠堂的事",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "让闲话自己淡下去"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "rebut",
+    "args": {},
+    "why": "说多了反倒惹人起疑"
+   }
+  }
+ }
+}

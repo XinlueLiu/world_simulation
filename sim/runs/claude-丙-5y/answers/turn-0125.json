@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 30,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "米价涨到二百多文，再不开仓又要饿死人；前年没开仓的闲话到今天还在传，这回开三十斗施粥，义仓还剩八十多斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "稳住人心，也洗掉不开仓的骂名"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "守着义仓不放，真饿死人就是我的罪过"
+   }
+  }
+ }
+}

@@ -1,0 +1,1 @@
+{"answers": {"qian_shouye": {"action": "work", "args": {}, "evidence": [], "reason": "世道乱又闹旱，仓里粮不多了，钱攥在手里最稳，不折腾", "expected_gain": {"serves_want": true, "text": "守住家业"}, "risk": {"text": "没什么大风险", "facts": []}, "rejected_alternative": {"action": "venture", "args": {}, "why": "捐官买虚衔，乱世里没用"}}}}

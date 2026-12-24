@@ -1,0 +1,106 @@
+{
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_xiaolian",
+    "need": "food",
+    "qty": 1.4
+   },
+   "evidence": [],
+   "reason": "听说石头哥家收了新稻，小莲姐心肠最软，再去求她一回",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "活下来"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿病了干不动"
+   }
+  },
+  "tao_yiqing": {
+   "action": "see_doctor",
+   "args": {},
+   "evidence": [],
+   "reason": "庙里的地收了些稻子，有米下锅了；老骨头饿出了病，请严郎中瞧瞧，小禾还得靠我",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑住庙里"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着做不了法事"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "give",
+   "args": {
+    "target": "zhou_wenyuan",
+    "food": 1.0
+   },
+   "evidence": [],
+   "reason": "新稻收上来了，爹那边断粮好些天了，先给他送一斗过去",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "爹有口饭吃"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "爹饿着我心里过不去"
+   }
+  },
+  "n012": {
+   "action": "see_doctor",
+   "args": {},
+   "evidence": [],
+   "reason": "新粮下来了，饿出来的病得治",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把病养好"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不动"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "病刚好，新稻收了，赶紧下地把晚稻伺候好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里吃饱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "see_doctor",
+    "args": {},
+    "why": "病已经好了"
+   }
+  }
+ }
+}

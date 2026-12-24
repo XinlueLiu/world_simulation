@@ -1,0 +1,46 @@
+{
+ "answers": {
+  "zhao_liu": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1.0
+   },
+   "evidence": [],
+   "reason": "成了家却一分田也没有，全靠钱家的饭碗；冬闲和小翠去南坡开一亩荒，将来被辞了也有个指望",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有块自己的地"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "只靠给钱家干活，丢了饭碗就什么都没了"
+   }
+  },
+  "n002": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1.0
+   },
+   "evidence": [],
+   "reason": "山口封了出不去，家里就一亩田；和秋亭一冬开一亩荒，往后不用全靠我出山",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多一亩田"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "在山口干等没用"
+   }
+  }
+ }
+}

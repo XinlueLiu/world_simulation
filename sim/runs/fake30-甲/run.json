@@ -4,208 +4,208 @@
  "trend": "甲",
  "turns": 1080,
  "model": "fake",
- "seconds": 175.72,
- "digest": "52d8ba9257d441beb3dd738caa8390ef34a3d701f896a598231a3533ca638da0",
- "events": 30752,
- "important_events": 5817,
+ "seconds": 109.57,
+ "digest": "a15f89580ebdfbf8d604c8df0454555c4b3fff272606e9d966aed0bbc19a6c47",
+ "events": 27213,
+ "important_events": 4751,
  "decisions": 8640,
- "accepted": 7921,
- "rejected": 719,
- "births": 79,
- "deaths": 104,
- "marriages": 53,
- "outsiders": 8,
+ "accepted": 7967,
+ "rejected": 673,
+ "births": 65,
+ "deaths": 77,
+ "marriages": 41,
+ "outsiders": 2,
  "immortal_sightings": 0,
- "living_named": 112,
- "ever_named": 218,
- "village_size": 152,
+ "living_named": 97,
+ "ever_named": 176,
+ "village_size": 178,
  "ai_usage": {
-  "ai_calls": 664,
-  "ai_decisions": 2054,
-  "code_decisions": 6586,
-  "est_prompt_tokens": 2333749,
-  "est_reply_tokens": 148658,
-  "est_tokens": 2482407,
+  "ai_calls": 586,
+  "ai_decisions": 1529,
+  "code_decisions": 7111,
+  "est_prompt_tokens": 1837628,
+  "est_reply_tokens": 109787,
+  "est_tokens": 1947415,
   "by_year": {
    "1": {
     "ai_calls": 19,
     "ai_decisions": 47,
     "code_decisions": 241,
-    "est_tokens": 63405
+    "est_tokens": 63905
    },
    "2": {
-    "ai_calls": 28,
-    "ai_decisions": 104,
-    "code_decisions": 184,
-    "est_tokens": 124050
+    "ai_calls": 29,
+    "ai_decisions": 108,
+    "code_decisions": 180,
+    "est_tokens": 126528
    },
    "3": {
-    "ai_calls": 12,
-    "ai_decisions": 44,
-    "code_decisions": 244,
-    "est_tokens": 53439
+    "ai_calls": 19,
+    "ai_decisions": 54,
+    "code_decisions": 234,
+    "est_tokens": 69273
    },
    "4": {
-    "ai_calls": 7,
-    "ai_decisions": 14,
-    "code_decisions": 274,
-    "est_tokens": 19582
+    "ai_calls": 10,
+    "ai_decisions": 27,
+    "code_decisions": 261,
+    "est_tokens": 34450
    },
    "5": {
-    "ai_calls": 13,
-    "ai_decisions": 20,
-    "code_decisions": 268,
-    "est_tokens": 30492
+    "ai_calls": 10,
+    "ai_decisions": 17,
+    "code_decisions": 271,
+    "est_tokens": 25474
    },
    "6": {
-    "ai_calls": 10,
-    "ai_decisions": 15,
-    "code_decisions": 273,
-    "est_tokens": 23220
+    "ai_calls": 7,
+    "ai_decisions": 13,
+    "code_decisions": 275,
+    "est_tokens": 18540
    },
    "7": {
-    "ai_calls": 12,
-    "ai_decisions": 25,
-    "code_decisions": 263,
-    "est_tokens": 34217
+    "ai_calls": 11,
+    "ai_decisions": 33,
+    "code_decisions": 255,
+    "est_tokens": 41538
    },
    "8": {
     "ai_calls": 21,
-    "ai_decisions": 52,
-    "code_decisions": 236,
-    "est_tokens": 67923
-   },
-   "9": {
-    "ai_calls": 12,
-    "ai_decisions": 44,
-    "code_decisions": 244,
-    "est_tokens": 51125
-   },
-   "10": {
-    "ai_calls": 22,
-    "ai_decisions": 70,
-    "code_decisions": 218,
-    "est_tokens": 84649
-   },
-   "11": {
-    "ai_calls": 25,
-    "ai_decisions": 83,
-    "code_decisions": 205,
-    "est_tokens": 96633
-   },
-   "12": {
-    "ai_calls": 22,
-    "ai_decisions": 71,
-    "code_decisions": 217,
-    "est_tokens": 81545
-   },
-   "13": {
-    "ai_calls": 28,
-    "ai_decisions": 71,
-    "code_decisions": 217,
-    "est_tokens": 86395
-   },
-   "14": {
-    "ai_calls": 18,
-    "ai_decisions": 52,
-    "code_decisions": 236,
-    "est_tokens": 65272
-   },
-   "15": {
-    "ai_calls": 27,
     "ai_decisions": 78,
     "code_decisions": 210,
-    "est_tokens": 96539
+    "est_tokens": 94171
+   },
+   "9": {
+    "ai_calls": 13,
+    "ai_decisions": 46,
+    "code_decisions": 242,
+    "est_tokens": 56021
+   },
+   "10": {
+    "ai_calls": 17,
+    "ai_decisions": 23,
+    "code_decisions": 265,
+    "est_tokens": 37665
+   },
+   "11": {
+    "ai_calls": 18,
+    "ai_decisions": 50,
+    "code_decisions": 238,
+    "est_tokens": 62245
+   },
+   "12": {
+    "ai_calls": 30,
+    "ai_decisions": 88,
+    "code_decisions": 200,
+    "est_tokens": 104216
+   },
+   "13": {
+    "ai_calls": 24,
+    "ai_decisions": 67,
+    "code_decisions": 221,
+    "est_tokens": 82689
+   },
+   "14": {
+    "ai_calls": 15,
+    "ai_decisions": 51,
+    "code_decisions": 237,
+    "est_tokens": 60920
+   },
+   "15": {
+    "ai_calls": 11,
+    "ai_decisions": 42,
+    "code_decisions": 246,
+    "est_tokens": 48593
    },
    "16": {
-    "ai_calls": 26,
-    "ai_decisions": 69,
-    "code_decisions": 219,
-    "est_tokens": 87363
+    "ai_calls": 21,
+    "ai_decisions": 56,
+    "code_decisions": 232,
+    "est_tokens": 70484
    },
    "17": {
-    "ai_calls": 33,
-    "ai_decisions": 114,
-    "code_decisions": 174,
-    "est_tokens": 131577
+    "ai_calls": 13,
+    "ai_decisions": 36,
+    "code_decisions": 252,
+    "est_tokens": 45653
    },
    "18": {
-    "ai_calls": 30,
-    "ai_decisions": 122,
-    "code_decisions": 166,
-    "est_tokens": 133003
+    "ai_calls": 8,
+    "ai_decisions": 36,
+    "code_decisions": 252,
+    "est_tokens": 39715
    },
    "19": {
-    "ai_calls": 22,
-    "ai_decisions": 77,
-    "code_decisions": 211,
-    "est_tokens": 88420
+    "ai_calls": 13,
+    "ai_decisions": 41,
+    "code_decisions": 247,
+    "est_tokens": 47456
    },
    "20": {
-    "ai_calls": 26,
-    "ai_decisions": 115,
-    "code_decisions": 173,
-    "est_tokens": 124902
+    "ai_calls": 22,
+    "ai_decisions": 82,
+    "code_decisions": 206,
+    "est_tokens": 95640
    },
    "21": {
-    "ai_calls": 25,
-    "ai_decisions": 96,
-    "code_decisions": 192,
-    "est_tokens": 110675
+    "ai_calls": 28,
+    "ai_decisions": 106,
+    "code_decisions": 182,
+    "est_tokens": 122214
    },
    "22": {
-    "ai_calls": 24,
-    "ai_decisions": 60,
-    "code_decisions": 228,
-    "est_tokens": 78158
+    "ai_calls": 28,
+    "ai_decisions": 39,
+    "code_decisions": 249,
+    "est_tokens": 60450
    },
    "23": {
-    "ai_calls": 30,
-    "ai_decisions": 71,
-    "code_decisions": 217,
-    "est_tokens": 92154
+    "ai_calls": 19,
+    "ai_decisions": 34,
+    "code_decisions": 254,
+    "est_tokens": 49396
    },
    "24": {
-    "ai_calls": 32,
-    "ai_decisions": 93,
-    "code_decisions": 195,
-    "est_tokens": 116407
+    "ai_calls": 28,
+    "ai_decisions": 43,
+    "code_decisions": 245,
+    "est_tokens": 65289
    },
    "25": {
-    "ai_calls": 24,
-    "ai_decisions": 86,
-    "code_decisions": 202,
-    "est_tokens": 103674
+    "ai_calls": 29,
+    "ai_decisions": 53,
+    "code_decisions": 235,
+    "est_tokens": 76262
    },
    "26": {
-    "ai_calls": 25,
-    "ai_decisions": 64,
-    "code_decisions": 224,
-    "est_tokens": 80685
+    "ai_calls": 29,
+    "ai_decisions": 51,
+    "code_decisions": 237,
+    "est_tokens": 73126
    },
    "27": {
-    "ai_calls": 24,
-    "ai_decisions": 85,
-    "code_decisions": 203,
-    "est_tokens": 98682
+    "ai_calls": 32,
+    "ai_decisions": 62,
+    "code_decisions": 226,
+    "est_tokens": 84298
    },
    "28": {
     "ai_calls": 29,
-    "ai_decisions": 97,
-    "code_decisions": 191,
-    "est_tokens": 115150
+    "ai_decisions": 81,
+    "code_decisions": 207,
+    "est_tokens": 101340
    },
    "29": {
-    "ai_calls": 17,
-    "ai_decisions": 55,
-    "code_decisions": 233,
-    "est_tokens": 66158
+    "ai_calls": 24,
+    "ai_decisions": 38,
+    "code_decisions": 250,
+    "est_tokens": 56652
    },
    "30": {
-    "ai_calls": 21,
-    "ai_decisions": 60,
-    "code_decisions": 228,
-    "est_tokens": 76913
+    "ai_calls": 9,
+    "ai_decisions": 27,
+    "code_decisions": 261,
+    "est_tokens": 33212
    }
   },
   "note": "token 数是代码按字数估算的，不是模型账单"

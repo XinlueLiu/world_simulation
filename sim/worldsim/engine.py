@@ -7,7 +7,7 @@ import json
 import time
 from pathlib import Path
 
-from . import cal, economy, land, life, load, minds, psyche, systems, trend, worldwill
+from . import cal, economy, land, life, load, minds, psyche, refugee, systems, trend, worldwill
 from .db import connect, get_meta, history_digest, jdump, set_meta
 from .nature.decide import usage_summary
 from .models import Recorder, ReplayModel, make_model
@@ -54,6 +54,7 @@ def step(w: World, model=None) -> None:
     do("筑堤", land.dike)
     land.storm_damage(w)
     do("山外", economy.outside)
+    do("流民", refugee.resolve)
     do("外来人", life.outsiders)
     life.immortal_sighting(w)
     systems.return_home(w, acted)

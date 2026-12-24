@@ -146,10 +146,11 @@ def apply(w: World, name: str, reason: str = "") -> None:
     extra = ""
     actors: list[str] = []
     if name in ("refugee_family", "rich_refugees"):
-        from .life import outsider_family
-        pid = outsider_family(w, rng, rich=name == "rich_refugees")
-        actors = [pid]
-        extra = f"：{w.name(pid)}一家住了下来"
+        from . import refugee
+        if refugee.pending(w):
+            return  # a band is already waiting at the pass
+        refugee.arrive(w, rng, rich=name == "rich_refugees", causes=[te])
+        return
     elif name == "road_labor":
         paid = _pay_poor(w, 300, 6)
         extra = f"，{paid}户人家去做了民夫，各得三百文"

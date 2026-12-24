@@ -38,6 +38,11 @@ class FakeModel:
         rng = random.Random(f"{self.seed}:fake:{meta['turn']}:{meta['person']}")
         fork = obs.get("fork") or ""
         # The fake model's answers to the land forks: reclaim what the household can, or go out to work.
+        if "求在村里落户" in fork:
+            accept = ("快饿死" not in fork and rng.random() < 0.6) or rng.random() < 0.2
+            return jdump(_d("answer_refugees", {"accept": accept},
+                            "能帮一把是一把，村里还有地" if accept else "村里粮也紧，多几张嘴养不起",
+                            "落个好名声，多几个劳力" if accept else "保住村里的口粮"))
         if "开荒" in fork and rng.random() < 0.6:
             return jdump(_d("reclaim", {"mu": 1.0}, "田少人多，趁冬闲开一亩荒", "几年后多一亩田"))
         if "出山" in fork and rng.random() < 0.35:

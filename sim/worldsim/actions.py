@@ -878,6 +878,26 @@ def resolve_reclaim(w, pid, a, d, causes):
                    data={"mu": mu, "cost": cost})
 
 
+# ---- refugees at the pass -------------------------------------------------------------------
+
+def check_refugees(w, pid, a):
+    from . import refugee
+    probs = Problems()
+    r = refugee.pending(w)
+    if not r or r["answer"] is not None:
+        probs.add("invalid", "山口眼下没有等着落户的人")
+    elif refugee.headman(w) != pid:
+        probs.add("role", "收不收外来人，要管祠堂义仓的人替村里拿主意")
+    if not isinstance(a.get("accept"), bool):
+        probs.add("invalid", "accept 要写 true（收）或 false（不收）")
+    return probs
+
+
+def resolve_refugees(w, pid, a, d, causes):
+    from . import refugee
+    return refugee.answer(w, pid, a["accept"], d, causes)
+
+
 def _always(w, pid, a):
     return True
 
@@ -921,4 +941,6 @@ ACTIONS: dict[str, Spec] = {s.name: s for s in [
     Spec("rebut", "为别人说你的闲话当众辩白", {"fact": "消息编号"}, check_rebut, resolve_rebut),
     Spec("reclaim", "冬天农闲去南坡或河滩开荒（两个劳力一冬开一亩，人手不够每亩雇人八百文）",
          {"mu": "亩数"}, check_reclaim, resolve_reclaim),
+    Spec("answer_refugees", "替村里决定收不收山口来求落户的人", {"accept": "true 收 / false 不收"},
+         check_refugees, resolve_refugees),
 ]}

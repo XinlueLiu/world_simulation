@@ -634,9 +634,8 @@ def outsiders(w: World) -> None:
     if not w.weather()["pass_open"] or rng.random() >= lc["outsider_per_turn"] * refugees:
         return
     if s and refugees >= 1 and rng.random() < min(0.8, 0.3 * refugees):
-        pid = outsider_family(w, rng)  # in hard or open times, whole families come to stay
-        w.event("outsider", f"山口来了一家逃荒的人，当家的叫{w.name(pid)}，求在村里落户。", causes=[te, w.weather()["event"]],
-                actors=[pid], place="shankou", important=True)
+        from . import refugee
+        refugee.arrive(w, rng, causes=[te, w.weather()["event"]])  # the village decides whether to take them in
         return
     kind, gender, traits, (want_text, cat, goal) = rng.choice(OUTSIDERS)
     stays = rng.random() < lc["outsider_stay_chance"]
@@ -739,13 +738,13 @@ def start_epidemic(w: World) -> None:
     w.set_ws("epidemic_turn", w.turn + 1)
 
 
-def outsider_family(w: World, rng, rich: bool = False) -> str:
+def outsider_family(w: World, rng, rich: bool = False, name: str | None = None) -> str:
     """A household from outside settles: refugees from famine or war, or a well-off family fleeing trouble."""
     acc_id = f"h_in{w.turn}"
     while w.con.execute("SELECT 1 FROM accounts WHERE id = ?", (acc_id,)).fetchone():
         acc_id += "x"
     gender = "M"
-    name = unique_name(w, rng, rng.choice(SURNAMES), gender)
+    name = name or unique_name(w, rng, rng.choice(SURNAMES), gender)
     money, food = (rng.randint(15000, 40000), rng.randint(20, 60)) if rich else (rng.randint(50, 400), rng.randint(1, 4))
     w.con.execute("INSERT INTO accounts (id, name, kind, food, money) VALUES (?,?,?,0,0)",
                   (acc_id, f"{name}家（外来）", "household"))

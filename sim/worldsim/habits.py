@@ -13,8 +13,11 @@ from .state import World
 def fork_reason(w: World, p, obs: dict) -> str | None:
     """Why this turn is a real choice for this person, or None for an ordinary turn."""
     acc = w.account(p["household"])
-    from . import cal
+    from . import cal, refugee
     t = cal.tiy(w.turn)
+    r = refugee.pending(w)
+    if r and r["answer"] is None and refugee.headman(w) == p["id"]:
+        return refugee.fork_text(w)
     for d in obs["debts"]:
         # The weeks a debt falls due, and every so often while it stays unpaid: lend more, press, put off.
         if (d["status"] == "open" and 0 <= d["due_in_turns"] <= 1) or (d["status"] == "overdue" and t % 6 == 0):

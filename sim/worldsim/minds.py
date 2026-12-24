@@ -39,6 +39,10 @@ def select_key_people(w: World) -> list[tuple[str, list[int]]]:
     scored = []
     last_important = w.con.execute("SELECT id, actors FROM events WHERE turn = ? AND important = 1",
                                    (t - 1,)).fetchall()
+    from . import refugee
+    refugee_wait = refugee.pending(w)
+    refugee_wait = refugee_wait if refugee_wait and refugee_wait["answer"] is None else None
+    refugee_headman = refugee.headman(w) if refugee_wait else None
     for p in w.people():
         if p["age"] < w.cfg["min_decision_age"]:
             continue
@@ -70,6 +74,9 @@ def select_key_people(w: World) -> list[tuple[str, list[int]]]:
             score += 2
         if w.con.execute("SELECT 1 FROM factions WHERE head = ?", (p["id"],)).fetchone():
             score += 1
+        if p["id"] == refugee_headman and refugee_wait:
+            score += 100  # people are waiting at the pass for the village's answer
+            triggers.append(refugee_wait["event"])
         score += rng.random() * 2.5
         scored.append((-score, p["id"], sorted({x for x in triggers if x})))
     scored.sort()

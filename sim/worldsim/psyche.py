@@ -19,7 +19,7 @@ def _debt_free(w, p, goal):
                      (p["household"],)).fetchone():
         return False
     had = w.con.execute("SELECT 1 FROM debts WHERE borrower = ?", (p["household"],)).fetchone()
-    return had is not None or w.turn > cal.TURNS_PER_YEAR
+    return had is not None
 
 
 def _knows(w, p, goal):
@@ -28,7 +28,10 @@ def _knows(w, p, goal):
 
 def _new_want(w, p, old, rng):
     from .life import WANTS
-    options = [x for x in WANTS if x[1] != old.get("category") and x[2]["type"] != "married"]
+    in_debt = w.con.execute("SELECT 1 FROM debts WHERE borrower = ? AND status IN ('open','overdue')",
+                            (p["household"],)).fetchone()
+    options = [x for x in WANTS if x[1] != old.get("category") and x[2]["type"] != "married"
+               and (x[2]["type"] != "debt_free" or in_debt)]
     text, cat, goal = rng.choice(options)
     if goal["type"] == "money_at_least":
         goal = {"type": "money_at_least", "value": max(goal["value"], w.account(p["household"])["money"] * 2)}

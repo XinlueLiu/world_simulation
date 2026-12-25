@@ -7,7 +7,7 @@ import json
 import time
 from pathlib import Path
 
-from . import cal, economy, land, law, life, load, match, minds, psyche, refugee, scales, systems, tenancy, trend, unrest, worldwill
+from . import cal, economy, land, law, life, load, match, minds, psyche, refugee, scales, systems, tenancy, trend, troops, unrest, worldwill
 from .db import connect, get_meta, history_digest, jdump, set_meta
 from .nature.decide import usage_summary
 from .models import Recorder, ReplayModel, make_model
@@ -59,6 +59,8 @@ def step(w: World, model=None) -> None:
     do("山外", economy.outside)
     do("流民", refugee.resolve)
     do("再提亲", match.lapse)
+    do("过兵", troops.resolve)
+    troops.retaliate(w)
     do("吃大户", unrest.tick)
     do("小偷小摸", law.petty)
     do("议罪", law.lapse_cases)

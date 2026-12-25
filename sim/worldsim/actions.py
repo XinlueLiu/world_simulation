@@ -1220,8 +1220,13 @@ def resolve_rally(w, pid, a, d, causes):
                and (q["id"] == pid or w.trust(q["id"], pid) >= 0) and q["household"] != aid][:12]
     if not any(q["id"] == pid for q in joiners):
         joiners = [w.person(pid)] + joiners[:11]
-    unmet = w.con.execute("SELECT unmet FROM village ORDER BY turn DESC LIMIT 1").fetchone()
-    crowd = len(joiners) + (int(w.account("g_village")["size"] * 0.03) if unmet and unmet[0] > 0 else 0)
+    from . import villagers
+    if villagers.enabled(w):
+        # Men of the hungry groups of other villagers join the crowd: a quarter of them able, a third willing.
+        crowd = len(joiners) + int(sum(g["size"] for g in villagers.hungry_poor(w)) * 0.25 * 0.33)
+    else:
+        unmet = w.con.execute("SELECT unmet FROM village ORDER BY turn DESC LIMIT 1").fetchone()
+        crowd = len(joiners) + (int(w.account("g_village")["size"] * 0.03) if unmet and unmet[0] > 0 else 0)
     defend = unrest.able_men(w, aid) * t["defender_weight"] + unrest.guards(w, aid) * t["guard_weight"]
     chance = crowd / (crowd + defend) if crowd + defend else 1.0
     owner = w.account(aid)["name"]
@@ -1307,6 +1312,70 @@ def check_judge(w, pid, a):
 def resolve_judge(w, pid, a, d, causes):
     from . import law
     return law.decide_case(w, pid, a["level"], causes[0] if causes else w.turn_event())
+
+
+# ---- soldiers -------------------------------------------------------------------------------
+
+def check_troops(w, pid, a):
+    from . import refugee, troops
+    probs = Problems()
+    p = troops.pending(w)
+    if not p or p["answer"] is not None:
+        probs.add("invalid", "眼下没有兵要来")
+    elif refugee.headman(w) != pid:
+        probs.add("role", "这事由族长替村里拿主意")
+    if a.get("choice") not in ("pay", "hide", "resist"):
+        probs.add("invalid", "choice 只能是 pay（打发）、hide（躲）或 resist（硬顶）")
+    elif a["choice"] == "hide" and p and not p["warned"]:
+        probs.add("invalid", "没有风声，兵已经到了，来不及藏")
+    return probs
+
+
+def resolve_troops(w, pid, a, d, causes):
+    from . import troops
+    return troops.answer(w, pid, a["choice"], d, causes)
+
+
+def check_ransom(w, pid, a):
+    from . import troops
+    probs = Problems()
+    if not troops.ransom_fork(w, w.person(pid)):
+        probs.add("invalid", "家里没有人被拉壮丁")
+        return probs
+    t = troops.tun(w)
+    cost = t["ransom"] if a.get("way") == "赎" else t["substitute"] if a.get("way") == "顶替" else None
+    if cost is None:
+        probs.add("invalid", "way 只能是 赎 或 顶替")
+    elif _money(w, pid) < cost:
+        probs.add("afford", f"要{cost}文，家里只有{_money(w, pid)}文")
+    return probs
+
+
+def resolve_ransom(w, pid, a, d, causes):
+    from . import troops, villagers
+    t = troops.tun(w)
+    p = w.person(pid)
+    conscripts = w.ws("conscripts", {}) or {}
+    cid = next(c for c in sorted(conscripts) if w.person(c)["household"] == p["household"]
+               and w.person(c)["away_until"] > w.turn)
+    way = a["way"]
+    cost = t["ransom"] if way == "赎" else t["substitute"]
+    w.transfer(p["household"], "g_outside", money=cost)
+    w.con.execute("UPDATE people SET away_until = 0, location = home WHERE id = ?", (cid,))
+    w.con.execute("UPDATE ventures SET status = 'back' WHERE person = ? AND kind = '当兵' AND status = 'away'", (cid,))
+    conscripts.pop(cid)
+    w.set_ws("conscripts", conscripts)
+    text = f"{w.name(pid)}花{cal.cn_num(cost)}文"
+    if way == "顶替" and villagers.enabled(w):
+        g = max(villagers.groups(w), key=lambda x: (x["size"], x["id"]))
+        rng = w.rng("substitute", w.turn, cid)
+        sub = villagers.promote(w, g["id"], rng, gender="M", age=(18, 35), job="种田", why="收了钱，替人去当兵")
+        w.con.execute("UPDATE people SET away_until = ?, location = 'shankou' WHERE id = ?",
+                      (w.turn + 2 * cal.TURNS_PER_YEAR, sub))
+        text += f"雇{w.name(sub)}顶替，把{w.name(cid)}换了回来"
+    else:
+        text += f"把{w.name(cid)}从官兵手里赎了回来"
+    return w.event("ransom", text + "。", causes=causes, decision=d, actors=[pid, cid], important=True)
 
 
 # ---- a second proposal ------------------------------------------------------------------------
@@ -1417,6 +1486,9 @@ ACTIONS: dict[str, Spec] = {s.name: s for s in [
     Spec("sell_land", "把家里的熟田卖给村里拿得出钱的人家（荒年田贱）", {"mu": "亩数"},
          check_sell_land, resolve_sell_land),
     Spec("judge_case", "替族里断一桩犯村规的事", {"level": "从轻、罚钱、责打 或 逐出"}, check_judge, resolve_judge),
+    Spec("answer_troops", "替村里决定怎么对付要进村的兵", {"choice": "pay（凑钱粮打发）、hide（藏粮藏人进山）或 resist（硬顶）"},
+         check_troops, resolve_troops),
+    Spec("ransom", "家里人被拉了壮丁：花钱赎回来，或者雇穷人去顶替", {"way": "赎 或 顶替"}, check_ransom, resolve_ransom),
     Spec("answer_proposal", "回复又来提亲的人家：答应还是回绝", {"accept": "true 答应 / false 回绝"},
          check_answer_proposal, resolve_answer_proposal),
     Spec("answer_refugees", "替村里决定收不收山口来求落户的人", {"accept": "true 收 / false 不收"},

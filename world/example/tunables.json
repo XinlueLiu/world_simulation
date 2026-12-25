@@ -72,7 +72,9 @@
    "家里田少人多，要不要出山": 55,
    "饿急了": 75,
    "村里饿的人多": 70,
-   "族里要你来断一桩事": 80
+   "族里要你来断一桩事": 80,
+   "山外有": 95,
+   "家里的": 80
   },
   "turned": {
    "_note": "上回拿主意以后处境变坏才重新问 AI：米价涨了这么多成而且到了荒年价（平常价的famine_price倍），存粮少了这么多成而且只剩不到food_turns_left旬口粮，开始挨饿，或者多了一笔到期没还的债。",
@@ -246,7 +248,8 @@
    "倔强",
    "心野",
    "记仇"
-  ]
+  ],
+  "leader_chance": 0.3
  },
  "labour": {
   "_note": "一个成年男人最多种mu_per_man亩，女人算woman_share个劳力，十二到十五岁算youth_share个；长工和做工抵债的人各算一个。种不过来的田佃出去，收成rent_share成交租。",
@@ -263,5 +266,106 @@
   "work_off_max_turns": 36,
   "elder_cut": 0.5,
   "elder_turns": 18
+ },
+ "village_groups": {
+  "_note": "其余村民分几群人家：share 占人口几成，land_share 占其余村民田亩几成，money_per_head 和 food_turns 是开局每人的钱和几旬存粮，wage_weight 是做短工挣钱的分量，rent_share 是佃户交租几成（交给 landlord 那群），death_rate、flee_rate 是断粮三旬以后每旬按缺粮多少饿死、逃荒的比例。food_per_head 每人每旬吃几斗，keep_turns 收成后留几旬口粮、多的卖给粮仓。 wage_per_head 是每人每旬按 wage_weight 加权的短工工钱，从村里的钱袋子里出，钱袋子不够就少发。 land_total 是其余村民一共种的田亩（平年收的粮比吃的多一点，余下的卖给粮仓）。 每人每旬日常开销living_cost_per_head文；人均存钱超过savings_per_head文的部分，每旬再花掉spend_share_per_turn。 每群的keep_turns是收成后自家留几旬口粮（穷的留得少，卖得多）。 哪群这一年挨过饿或者人均钱不到broke_per_head文，就有fall_share这么多人家道中落，掉进下一群。",
+  "food_per_head": 0.5,
+  "belt_tightening": 0.3,
+  "stock_turns": 1,
+  "keep_turns": 20,
+  "wheat_per_rice": 0.25,
+  "wage_share_of_pool": 0.5,
+  "hungry_share": 0.25,
+  "groups": [
+   {
+    "id": "gv_rich",
+    "name": "殷实自耕的人家",
+    "share": 0.15,
+    "land_share": 0.35,
+    "money_per_head": 150,
+    "food_turns": 26,
+    "wage_weight": 0.3,
+    "landlord": true,
+    "death_rate": 0.002,
+    "flee_rate": 0.002,
+    "keep_turns": 36
+   },
+   {
+    "id": "gv_small",
+    "name": "勉强够吃的小户",
+    "share": 0.35,
+    "land_share": 0.35,
+    "money_per_head": 40,
+    "food_turns": 20,
+    "wage_weight": 1.0,
+    "death_rate": 0.006,
+    "flee_rate": 0.008,
+    "keep_turns": 30
+   },
+   {
+    "id": "gv_tenant",
+    "name": "佃户人家",
+    "share": 0.3,
+    "land_share": 0.3,
+    "money_per_head": 15,
+    "food_turns": 12,
+    "wage_weight": 1.2,
+    "rent_share": 0.5,
+    "death_rate": 0.01,
+    "flee_rate": 0.012,
+    "keep_turns": 20
+   },
+   {
+    "id": "gv_poor",
+    "name": "没田的穷户",
+    "share": 0.2,
+    "land_share": 0.0,
+    "money_per_head": 5,
+    "food_turns": 4,
+    "wage_weight": 1.5,
+    "death_rate": 0.015,
+    "flee_rate": 0.015,
+    "keep_turns": 10
+   }
+  ],
+  "wage_per_head": 30,
+  "land_total": 300,
+  "living_cost_per_head": 12,
+  "savings_per_head": 400,
+  "spend_share_per_turn": 0.01,
+  "fall_share": 0.05,
+  "broke_per_head": 20
+ },
+ "troops": {
+  "_note": "过兵：官兵人少有刀枪，来拉壮丁征粮（每十人拉men_per_ten个丁，打发要每人fee_per_man文的三倍）；溃兵人多又饿，来抢粮（打发要每人grain_per_man斗）。有warning_chance的机会事先有风声。硬顶时村里青壮一人算village_fight个兵，有风声守山口再乘pass_bonus。打发成功的机会见pay_success；藏进山能保住hide_keep成粮，兵扑空有burn_chance放火。赎回被拉的丁要ransom文，雇人顶替要substitute文。抗过官兵，每年有retaliate_chance的机会官府派双倍的兵来追究。",
+  "官兵": {
+   "size": [
+    15,
+    30
+   ],
+   "armed": 1.0,
+   "fee_per_man": 120,
+   "men_per_ten": 1
+  },
+  "溃兵": {
+   "size": [
+    20,
+    50
+   ],
+   "armed": 0.6,
+   "grain_per_man": 1.0
+  },
+  "warning_chance": 0.5,
+  "village_fight": 0.3,
+  "pass_bonus": 2.0,
+  "pay_success": {
+   "官兵": 0.85,
+   "溃兵": 0.7
+  },
+  "hide_keep": 0.7,
+  "burn_chance": 0.3,
+  "ransom": 3000,
+  "substitute": 1500,
+  "retaliate_chance": 0.5
  }
 }

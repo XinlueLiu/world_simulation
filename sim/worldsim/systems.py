@@ -129,15 +129,20 @@ def harvest(w: World) -> int | None:
             w.transfer(acc["id"], acc["landlord"], food=rent)
             parts.append(f"{acc['name']}交{w.name(acc['landlord'])}租子{cal.cn_dou(rent)}")
     parts.insert(0, f"有名有姓的各家共收{crop}{cal.cn_dou(total)}")
-    # The other villagers sell part of their own harvest to the grain sellers.
-    village_sale = round(sale * cond, 1)
-    produce(w, "g_village", village_sale)
-    # New grain floods in at harvest, so it changes hands near the ordinary price, not the hungry-season price.
-    sold = _sell_to_sellers(w, "g_village", village_sale, int(min(w.price(), w.cfg["base_price"]) * 0.7))
-    parts.append(f"其余村民把{cal.cn_dou(sold)}新粮卖给粮仓和磨坊")
-    leftover = w.account("g_village")["food"]
-    if leftover > 0:
-        w.consume("g_village", leftover)  # kept for their own tables
+    from . import villagers
+    if villagers.enabled(w):
+        got, sold = villagers.harvest(w, col, per_mu * cond * water, _sell_to_sellers)
+        parts.append(f"其余村民各家收{crop}{cal.cn_dou(got)}，把{cal.cn_dou(sold)}新粮卖给粮仓和磨坊")
+    else:
+        # The other villagers sell part of their own harvest to the grain sellers.
+        village_sale = round(sale * cond, 1)
+        produce(w, "g_village", village_sale)
+        # New grain floods in at harvest, so it changes hands near the ordinary price, not the hungry-season price.
+        sold = _sell_to_sellers(w, "g_village", village_sale, int(min(w.price(), w.cfg["base_price"]) * 0.7))
+        parts.append(f"其余村民把{cal.cn_dou(sold)}新粮卖给粮仓和磨坊")
+        leftover = w.account("g_village")["food"]
+        if leftover > 0:
+            w.consume("g_village", leftover)  # kept for their own tables
     ev = w.event("harvest", f"{crop}熟，{quality}（年景{int(cond * 100)}分）。" + "；".join(parts) + "。",
                  causes=[w.turn_event()] + rain_events,
                  data={"crop": crop, "condition": cond, "households": per_household, "village_sold": sold},
@@ -194,7 +199,9 @@ def set_price(w: World) -> int:
     wheat, rice = w.cfg["wheat_harvest_turn"], w.cfg["rice_harvest_turn"]
     left = (wheat - k) if k < wheat else (rice - k) if k < rice else (cal.TURNS_PER_YEAR - k + wheat)
     left = max(left, 1)
-    demand = sum(village_demand(w, x) for x in range(t, t + left)) + named_need * left * 0.25
+    from . import villagers
+    village = villagers.demand(w, left) if villagers.enabled(w) else sum(village_demand(w, x) for x in range(t, t + left))
+    demand = village + named_need * left * 0.25
     ratio = demand / offered if offered > 0 else 5.0
     target = w.cfg["base_price"] * (w.ws("price_mult", 1.0) or 1.0) * max(0.6, min(5.0, ratio ** 0.8))
     old = w.price(t - 1)
@@ -232,6 +239,8 @@ def income(w: World) -> int:
             total += amount
     for acc in w.con.execute("SELECT * FROM accounts WHERE temple_income > 0 ORDER BY id").fetchall():
         w.transfer("g_village", acc["id"], money=acc["temple_income"])
+    from . import villagers
+    villagers.wages(w)
     # Salt, cloth, oil, tools: everyday costs paid to the other villagers, as far as each household can.
     spent = 0
     for acc in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0 ORDER BY id").fetchall():
@@ -264,11 +273,16 @@ def market(w: World) -> int:
     t = w.turn
     price = w.price()
     offered = offered_stock(w, t)
-    # The other villagers tighten their belts (wild greens, roots) when rice is dear.
-    want = round(village_demand(w, t) * min(1.0, w.cfg["base_price"] / price) ** 0.8, 1)
-    got = buy(w, "g_village", want, price, offered)
-    w.consume("g_village", w.account("g_village")["food"])
-    unmet = round(want - got, 1)
+    from . import villagers
+    grouped = villagers.enabled(w)
+    if grouped:
+        got = villagers.buy_pass(w, price, offered, 0.5, buy)   # half now, the rest after the named households
+    else:
+        # The other villagers tighten their belts (wild greens, roots) when rice is dear.
+        want = round(village_demand(w, t) * min(1.0, w.cfg["base_price"] / price) ** 0.8, 1)
+        got = buy(w, "g_village", want, price, offered)
+        w.consume("g_village", w.account("g_village")["food"])
+        unmet = round(want - got, 1)
     bought = {}
     for acc in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND seller = 0 AND closed = 0"
                              " ORDER BY id").fetchall():
@@ -295,6 +309,9 @@ def market(w: World) -> int:
         n = buy(w, acc["id"], qty, price, offered)
         if n:
             bought[acc["id"]] = n
+    if grouped:
+        got = round(got + villagers.buy_pass(w, price, offered, 1.0, buy), 1)
+        unmet = villagers.eat(w, price)
     mood = _mood(w)
     mood += int(round((60 - mood) * 0.1))  # moods drift back toward ordinary
     if unmet > 0:

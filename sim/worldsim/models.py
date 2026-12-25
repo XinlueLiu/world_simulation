@@ -43,6 +43,14 @@ class FakeModel:
             return jdump(_d("answer_refugees", {"accept": accept},
                             "能帮一把是一把，村里还有地" if accept else "村里粮也紧，多几张嘴养不起",
                             "落个好名声，多几个劳力" if accept else "保住村里的口粮"))
+        if fork.startswith("山外有"):
+            r = rng.random()
+            choice = "pay" if r < 0.5 else "hide" if r < 0.8 and "来不及" not in fork else "resist"
+            return jdump(_d("answer_troops", {"choice": choice}, "保村子平安要紧", "少死人、少丢粮"))
+        if fork.startswith("家里的") and "拉了壮丁" in fork:
+            r = rng.random()
+            if r < 0.5:
+                return jdump(_d("ransom", {"way": "赎" if r < 0.25 else "顶替"}, "不能看着家里人去送死", "人回来"))
         if fork.startswith("族里要你来断一桩事"):
             level = rng.choice(["从轻", "罚钱", "罚钱", "责打"])
             return jdump(_d("judge_case", {"level": level}, "族长家里人犯了规，不能偏袒，也不能逼人太甚",
@@ -164,6 +172,17 @@ def _decide(obs, rng) -> dict:
         if d["status"] != "overdue":
             continue
         harsh = traits & {"精明", "强硬", "贪财", "泼辣"}
+        if -d["due_in_turns"] >= 18:
+            # Long overdue: take land, have someone work it off, or ask the elder to rule.
+            facts = [f["id"] for f in obs["facts"]][:1]
+            if harsh:
+                options.append((8, _d("take_land_for_debt", {"debt": d["id"]}, f"{d['other']}拖了一年多，拿田抵债",
+                                      "把账了结", "会被人说刻薄", facts,
+                                      alt=("ask_elder", {"debt": d["id"]}, "族长多半偏着穷人"),
+                                      serves=want["category"] in ("money", "safety", "family", "status"))))
+            options.append((6, _d("take_labor_for_debt", {"debt": d["id"]}, f"{d['other']}家拿不出钱，叫人来做工抵",
+                                  "债慢慢抵掉，家里也多个帮手")))
+            options.append((5, _d("ask_elder", {"debt": d["id"]}, "拖了这么久，请族长评个理", "有个说法")))
         if harsh:
             facts = [f["id"] for f in obs["facts"]][:1]
             options.append((7, _d("press_debt", {"debt": d["id"]}, f"{d['other']}拖欠不还，再宽限就收不回来了",

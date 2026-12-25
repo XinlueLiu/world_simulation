@@ -323,7 +323,11 @@ def marry_in(w: World, rng, pid: str, te: int) -> int | None:
     want = psyche.fitting_want(w, w.person(newcomer), rng, exclude=("love",))
     w.con.execute("UPDATE people SET want = ?, fear = ?, secret = ? WHERE id = ?",
                   (jdump(want), jdump(fear), secret, newcomer))
-    w.con.execute("UPDATE accounts SET size = size - 1 WHERE id = 'g_village'")
+    from . import villagers
+    if villagers.enabled(w):
+        villagers.take_one(w, prefer=("gv_small", "gv_tenant"))
+    else:
+        w.con.execute("UPDATE accounts SET size = size - 1 WHERE id = 'g_village'")
     side = "嫁进" if gender == "F" else "入赘到"
     past, kin_line = marry_in_past(w, rng, gender, family)
     w.con.execute("UPDATE people SET background = ? WHERE id = ?", (jdump(grown_background(
@@ -627,6 +631,14 @@ def village_year(w: World) -> None:
     lo, hi = cal.abs_turn(year, 1), cal.abs_turn(year, cal.TURNS_PER_YEAR)
     rows = w.con.execute("SELECT SUM(unmet) AS u FROM village WHERE turn BETWEEN ? AND ?", (lo, hi)).fetchone()
     unmet = rows["u"] or 0
+    from . import villagers
+    if villagers.enabled(w):
+        born, died = villagers.year(w)
+        size = w.account("g_village")["size"]
+        w.event("village_year", f"这一年其余村民添丁{cal.cn_num(born)}口、故去{cal.cn_num(died)}口（饿死和逃荒的另计），"
+                                f"现有{cal.cn_num(size)}口。", causes=[w.turn_event()], data={"born": born, "died": died},
+                important=died > born)
+        return
     size = w.account("g_village")["size"]
     yearly_demand = sum(a * (b - a0 + 1) for a0, b, a in w.cfg["village_demand"]) * size / w.cfg["village_base_size"]
     short = min(1.0, unmet / yearly_demand) if yearly_demand else 0

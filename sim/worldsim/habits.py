@@ -15,10 +15,17 @@ def fork_reason(w: World, p, obs: dict) -> str | None:
     acc = w.account(p["household"])
     from . import cal, refugee
     t = cal.tiy(w.turn)
+    from . import troops
+    tp = troops.pending(w)
+    if tp and tp["answer"] is None and refugee.headman(w) == p["id"]:
+        return troops.fork_text(w)   # soldiers first: the most urgent thing the village can face
     r = refugee.pending(w)
     if r and r["answer"] is None and refugee.headman(w) == p["id"]:
         return refugee.fork_text(w)
     from . import law, match
+    ransom = troops.ransom_fork(w, p)
+    if ransom and w.controls(p["id"], p["household"]):
+        return ransom
     case = law.case_fork(w, p["id"])
     if case:
         return case

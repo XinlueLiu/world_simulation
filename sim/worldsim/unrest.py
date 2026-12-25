@@ -85,6 +85,7 @@ def tick(w: World) -> None:
         return
     talk = w.ws("hoard_talk", {}) or {}
     hungry = set(hungry_households(w))
+    _crowd_leader(w)
     for acc in hoarders(w)[:2]:
         if hoard_fact(w, acc["id"]):
             continue
@@ -99,6 +100,29 @@ def tick(w: World) -> None:
         w.learn(head, fid, None, ev)
         talk[acc["id"]] = {"year": cal.year_of(w.turn), "fact": fid, "turn": w.turn}
     w.set_ws("hoard_talk", talk)
+
+
+def _crowd_leader(w: World) -> None:
+    """When a group of the other villagers has gone hungry for long and a full store is talked about, one of
+    them may step forward: promoted to a named person, hungry and knowing of the store, who then has to choose."""
+    from . import villagers
+    t = tun(w)
+    starving = [g for g in villagers.hungry_poor(w) if (w.ws("group_hunger", {}) or {}).get(g["id"], 0) >= 3]
+    talk = w.ws("hoard_talk", {}) or {}
+    year = cal.year_of(w.turn)
+    if not starving or not any(v["year"] == year for v in talk.values()) or w.ws("leader_year") == year:
+        return
+    rng = w.rng("crowd_leader", w.turn)
+    if rng.random() >= t.get("leader_chance", 0.3):
+        return
+    g = max(starving, key=lambda x: (x["size"], x["id"]))
+    pid = villagers.promote(w, g["id"], rng, gender="M", age=(20, 45), job="打短工",
+                            why="饿得没了活路，在人前说要去讨个说法", traits_extra=(rng.choice(t["spirited"]),))
+    w.con.execute("UPDATE people SET hunger = 3 WHERE id = ?", (pid,))
+    for v in talk.values():
+        if v["year"] == year:
+            w.learn(pid, v["fact"], None, None)
+    w.set_ws("leader_year", year)
 
 
 def acc_head(w: World, aid: str) -> str:

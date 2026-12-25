@@ -175,6 +175,11 @@ def apply(w: World, name: str, reason: str = "") -> None:
         w.set_ws("harvest_mult", 0.6)
     elif name == "corvee":
         extra = _corvee(w)
+    elif name in ("conscription", "deserters") and w.cfg.get("architecture", 1) >= 2:
+        from . import troops
+        if not troops.pending(w):
+            troops.coming(w, "官兵" if name == "conscription" else "溃兵", rng, [te])
+        return  # the village gets a say: see troops.py
     elif name == "conscription":
         taken = _conscript(w, rng)
         actors = taken

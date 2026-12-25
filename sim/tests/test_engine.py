@@ -544,5 +544,81 @@ class SecondRoundTests(unittest.TestCase):
         self.assertTrue(any(x["tag"] == "afford" for x in probs))
 
 
+class ThirdRoundTests(unittest.TestCase):
+    """Capped debts and ways to settle them, labour and tenancy, the village law, the groups of other
+    villagers, and soldiers."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp())
+        engine.run(WORLD, cls.tmp / "r", seed=42, years=6, model_kind="fake", quiet=True, trend="丙", arch=2)
+        cls.db = cls.tmp / "r" / "world.db"
+        cls.w = engine.open_world(cls.tmp / "r")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.w.con.close()
+        shutil.rmtree(cls.tmp)
+
+    def test_no_debt_grows_past_twice_its_principal(self):
+        for d in q(self.db, "SELECT principal, balance FROM debts"):
+            self.assertLessEqual(d["balance"], d["principal"] * 2 + 1)
+
+    def test_harvest_follows_hands(self):
+        from worldsim import tenancy
+        w = self.w
+        for acc in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0").fetchall():
+            if not w.members(acc["id"]):
+                continue
+            mu, _ = tenancy.farmed(w, acc, "rice_mu", 0)
+            self.assertLessEqual(mu, tenancy.capacity(w, acc["id"]) + 1e-6)
+
+    def test_groups_keep_the_village_count_and_feel_hunger(self):
+        from worldsim import villagers
+        w = self.w
+        self.assertTrue(villagers.enabled(w))
+        self.assertEqual(sum(g["size"] for g in villagers.groups(w)), w.account("g_village")["size"])
+        self.assertGreater(len(villagers.groups(w)), 2)
+
+    def test_promoted_villager_becomes_a_named_person(self):
+        from worldsim import villagers
+        w = self.w
+        g = villagers.groups(w)[0]
+        before = g["size"]
+        pid = villagers.promote(w, g["id"], random.Random(1), gender="M", age=(20, 30), job="种田", why="站了出来")
+        self.assertEqual(w.account(g["id"])["size"], before - 1)
+        self.assertEqual(w.person(pid)["origin"], "promoted")
+        self.assertIn(g["name"], json.loads(w.person(pid)["background"])["past"])
+        w.con.rollback()
+
+    def test_village_law_punishes_a_caught_thief(self):
+        from worldsim import law, refugee
+        w = self.w
+        head = refugee.headman(w)
+        thief = next(p for p in w.people() if not w.is_child(p) and p["household"] != w.person(head)["household"])
+        victim = next(p for p in w.people() if p["household"] not in (thief["household"],))
+        before = w.account("h_yicang")["money"]
+        ev = law.judge(w, "theft", thief["id"], victim["household"], w.turn_event())
+        self.assertIsNotNone(ev)
+        self.assertEqual(law.offences(w, thief["id"], "theft"), 1)
+        self.assertGreaterEqual(w.account("h_yicang")["money"], before)
+        w.con.rollback()
+
+    def test_soldiers_get_an_answer_and_are_resolved(self):
+        from worldsim import troops
+        w = self.w
+        troops.coming(w, "溃兵", random.Random(3), [w.turn_event()])
+        p = troops.pending(w)
+        self.assertIn("山外有", troops.fork_text(w))
+        troops.answer(w, "sun_dehou" if w.person("sun_dehou")["alive"] else w.people()[0]["id"], "pay")
+        p = troops.pending(w)
+        w.set_ws("troops", dict(p, arrive=w.turn))
+        troops.resolve(w)
+        self.assertIsNone(troops.pending(w))
+        self.assertIsNotNone(w.con.execute("SELECT 1 FROM events WHERE kind = 'troops' AND turn = ?",
+                                           (w.turn,)).fetchone())
+        w.con.rollback()
+
+
 if __name__ == "__main__":
     unittest.main()

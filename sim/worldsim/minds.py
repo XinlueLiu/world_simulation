@@ -46,6 +46,9 @@ def select_key_people(w: World) -> list[tuple[str, list[int]]]:
     from . import match, unrest
     proposals = match.pending(w)
     cases = w.ws("cases", {}) or {}
+    from . import troops
+    troop_wait = troops.pending(w)
+    troop_wait = troop_wait if troop_wait and troop_wait["answer"] is None else None
     for p in w.people():
         if p["age"] < w.cfg["min_decision_age"]:
             continue
@@ -82,6 +85,9 @@ def select_key_people(w: World) -> list[tuple[str, list[int]]]:
             triggers.append(refugee_wait["event"])
         if unrest.fork_hoarder(w, p):
             score += 50  # the village is talking about this household's full store
+        if troop_wait and p["id"] == refugee.headman(w):
+            score += 100  # soldiers are on their way
+            triggers.append(troop_wait["event"])
         if p["id"] in cases:
             score += 100  # a case waits for this elder's judgement
             triggers.append(cases[p["id"]]["event"])

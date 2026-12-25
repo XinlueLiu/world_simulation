@@ -263,7 +263,7 @@
     "reserve": 3000
   },
   "unrest": {
-    "_note": "吃大户：米价到平常的famine_price倍、挨饿的人家有hungry_households户以上，就算荒年；存粮够hoard_turns旬（至少hoard_min斗）的人家会被村里议论。偷粮一次最多steal_max斗；每个乡勇、每个自家男人或长工让偷粮被抓的机会各加catch_per_guard、catch_per_man；围仓时人多就容易成，自家男人按defender_weight、乡勇按guard_weight算人头，成了分走rally_take这么多成。乡勇每人每旬guard_money文、guard_food斗，一雇guard_season旬。",
+    "_note": "吃大户：米价到平常的famine_price倍、挨饿的人家有hungry_households户以上，就算荒年；存粮够hoard_turns旬（至少hoard_min斗）的人家会被村里议论。偷粮一次最多steal_max斗；每个乡勇、每个自家男人或长工让偷粮被抓的机会各加catch_per_guard、catch_per_man；围仓时人多就容易成，自家男人按defender_weight、乡勇按guard_weight算人头，成了分走rally_take这么多成。乡勇每人每旬guard_money文、guard_food斗，一雇guard_season旬。 hunger_famine：荒年看断粮不看米价，至少hungry_households户连着hunger_turns旬断粮就算荒年（米价再低，没钱的人家照样饿）。",
     "hungry_households": 3,
     "famine_price": 1.5,
     "hoard_turns": 30,
@@ -289,7 +289,9 @@
       "心野",
       "记仇"
     ],
-    "leader_chance": 0.3
+    "leader_chance": 0.3,
+    "hunger_famine": true,
+    "hunger_turns": 3
   },
   "labour": {
     "_note": "一个成年男人最多种mu_per_man亩，女人算woman_share个劳力，十二到十五岁算youth_share个；长工和做工抵债的人各算一个。种不过来的田佃出去，收成rent_share成交租。",
@@ -616,5 +618,30 @@
     "_note": "代码替人拿的日常主意。one_buyer：一家一旬只派一个人去粮铺买米，其余的人照常干活（家里的钱只有一份）；skip_away：在山外做工、出山买粮还没回来的人，这一旬不替他在村里拿主意。",
     "one_buyer": true,
     "skip_away": true
+  },
+  "shop_owner": {
+    "_note": "粮铺主人的性子决定粮铺怎么卖、救不救人。当家的（家里最年长的大人）有kind_traits里的性子、没有greedy_traits里的，算厚道；反过来算黑心；两样都有或都没有算平常。floor：米价最低压到平常价的几成（按各家可卖存粮加权），黑心的守着六成，厚道的肯降到三成。邻里没米下锅、手里也没钱买时：家里有能干活的，平常和厚道的粮铺都肯让人帮工换粮（每个劳力work_dou斗）；只剩老小的，厚道的熬粥送去；都不成，厚道的让赊credit_turns旬的米，秋后还。每旬拿出来的不超过可卖存粮的share_per_turn。救过人的粮铺goodwill_turns旬里不会被议论囤粮。每年正月，可卖存粮超过spoil_min斗的粮铺，陈米霉掉spoil_rate。",
+    "kind_traits": [
+      "心软",
+      "重义",
+      "好客",
+      "温和"
+    ],
+    "greedy_traits": [
+      "贪财",
+      "吝啬",
+      "精明"
+    ],
+    "floor": {
+      "kind": 0.3,
+      "plain": 0.45,
+      "greedy": 0.6
+    },
+    "work_dou": 0.6,
+    "credit_turns": 3,
+    "share_per_turn": 0.05,
+    "goodwill_turns": 12,
+    "spoil_min": 100,
+    "spoil_rate": 0.1
   }
 }

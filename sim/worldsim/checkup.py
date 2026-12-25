@@ -182,6 +182,17 @@ def away_decided(c) -> list[str]:
     return found
 
 
+def flat_price(c, turns: int = 36) -> list[str]:
+    """The rice price not moving at all for a year or more: something in the price rules is stuck."""
+    found, streak, last = [], 0, None
+    for turn, price in c.execute("SELECT turn, price FROM prices ORDER BY turn"):
+        streak = streak + 1 if price == last else 1
+        last = price
+        if streak == turns:
+            found.append(f"米价到第{turn}旬已经一年纹丝不动（{price}文）")
+    return found
+
+
 CHECKS = [
     ("同一件事连着几旬问", repeated_forks),
     ("义仓同一旬问两个人", granary_twice),
@@ -194,6 +205,7 @@ CHECKS = [
     ("粮铺长期没有现钱", broke_dealers),
     ("一家几口同一旬都去买米", household_buy_race),
     ("在山外的人还在村里拿主意", away_decided),
+    ("米价一年纹丝不动", flat_price),
 ]
 
 

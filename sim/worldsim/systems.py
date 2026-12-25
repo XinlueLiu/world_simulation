@@ -223,7 +223,9 @@ def set_price(w: World) -> int:
         if dry >= gt.get("dry_turns", 2):
             demand *= gt.get("dry_factor", 1.3)  # a dry season: they expect a poor harvest and hold back
     ratio = demand / offered if offered > 0 else 5.0
-    target = w.cfg["base_price"] * (w.ws("price_mult", 1.0) or 1.0) * max(0.6, min(5.0, ratio ** 0.8))
+    from . import shop
+    floor = shop.price_floor(w, offered_stock(w, t)) if shop.enabled(w) else 0.6  # who runs the shops decides
+    target = w.cfg["base_price"] * (w.ws("price_mult", 1.0) or 1.0) * max(floor, min(5.0, ratio ** 0.8))
     old = w.price(t - 1)
     price = int(round(0.5 * old + 0.5 * target))
     causes = [w.turn_event(), w.weather()["event"]]

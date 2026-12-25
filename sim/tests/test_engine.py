@@ -1002,7 +1002,7 @@ class SixthRoundTests(unittest.TestCase):
         results = checkup.run(self.tmp / "r")
         for title in ("同一件事连着几旬问", "义仓同一旬问两个人", "女子被问说亲", "一家的事问到女人头上",
                       "社仓借给孤儿孤老", "当娘的出嫁丢下孩子", "心愿和身份不合", "闲话添的话对不上",
-                      "一家几口同一旬都去买米", "在山外的人还在村里拿主意"):
+                      "一家几口同一旬都去买米", "在山外的人还在村里拿主意", "米价一年纹丝不动"):
             self.assertEqual(results[title], [], title)
 
     def test_a_mother_of_young_children_does_not_marry_out(self):
@@ -1175,6 +1175,80 @@ class SixthRoundTests(unittest.TestCase):
             w.con.execute("UPDATE accounts SET food = 0 WHERE id = ?", (p["household"],))
             memo["situation"]["food"] = 50
             self.assertIsNone(importance.turned(w, p, memo, "到了说亲的年纪"))
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def _shop_world(self, traits):
+        from worldsim import shop
+        w = self._world()
+        aid = shop.sellers(w)[0]["id"]
+        w.con.execute("UPDATE people SET traits = ? WHERE id = ?", (json.dumps(traits, ensure_ascii=False), shop.head(w, aid)))
+        w.con.execute("UPDATE accounts SET food = 3000 WHERE id = ?", (aid,))
+        return w, aid
+
+    def test_the_price_floor_follows_who_runs_the_shop(self):
+        from worldsim import shop
+        w, aid = self._shop_world(["心软", "重义"])
+        try:
+            self.assertEqual(shop.nature(w, aid), "kind")
+            self.assertLess(shop.price_floor(w, {aid: 1000}), 0.6)
+            w.con.execute("UPDATE people SET traits = '[\"吝啬\"]' WHERE id = ?", (shop.head(w, aid),))
+            self.assertEqual(shop.price_floor(w, {aid: 1000}), 0.6)
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def _needy(self, w, with_worker):
+        hh = next(h for h in sorted({p["household"] for p in w.people()})
+                  if not w.account(h)["seller"] and any(not w.is_child(m) for m in w.members(h)))
+        w.con.execute("UPDATE accounts SET food = 0, money = 0 WHERE id = ?", (hh,))
+        if not with_worker:
+            w.con.execute("UPDATE people SET age = 70 WHERE household = ? AND age >= 16", (hh,))
+        return hh
+
+    def test_a_kind_shop_helps_and_a_greedy_one_does_not(self):
+        from worldsim import shop
+        w, _ = self._shop_world(["心软"])
+        try:
+            for other in shop.sellers(w)[1:]:
+                w.con.execute("UPDATE people SET traits = '[\"吝啬\"]' WHERE id = ?", (shop.head(w, other["id"]),))
+            hh = self._needy(w, with_worker=False)
+            shop.relief(w)
+            self.assertGreater(w.account(hh)["food"], 0)
+            w.con.rollback()
+            w.con.execute("UPDATE people SET traits = '[\"吝啬\"]' WHERE id IN (SELECT id FROM people WHERE household"
+                          " IN (SELECT id FROM accounts WHERE seller = 1))")
+            hh = self._needy(w, with_worker=False)
+            shop.relief(w)
+            self.assertEqual(w.account(hh)["food"], 0)
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_stale_rice_is_lost_at_the_new_year(self):
+        from worldsim import cal, shop
+        w, aid = self._shop_world(["吝啬"])
+        try:
+            from worldsim.db import set_meta
+            set_meta(w.con, "turn", str(cal.TURNS_PER_YEAR * 2 + 1))
+            before = w.account(aid)["food"]
+            shop.spoil(w)
+            self.assertLess(w.account(aid)["food"], before)
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_famine_is_judged_by_hunger_not_price(self):
+        w = self._world()
+        try:
+            from worldsim import unrest
+            homes = sorted({p["household"] for p in w.people() if not w.account(p["household"])["seller"]})[:4]
+            w.con.execute(f"UPDATE people SET hunger = 2 WHERE household IN ({','.join('?' * len(homes))})", homes)
+            w.set_ws("hunger_streak", 5)
+            self.assertTrue(unrest.famine(w))
+            w.set_ws("hunger_streak", 0)
+            self.assertFalse(unrest.famine(w))
             w.con.rollback()
         finally:
             w.con.close()

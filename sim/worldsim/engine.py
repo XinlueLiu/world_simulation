@@ -7,7 +7,7 @@ import json
 import time
 from pathlib import Path
 
-from . import caravan, cal, economy, gov, granary, land, law, life, load, match, minds, psyche, refugee, scales, systems, tenancy, trend, troops, unrest, worldwill
+from . import caravan, cal, economy, gov, granary, land, law, life, load, match, minds, psyche, refugee, scales, shop, systems, tenancy, trend, troops, unrest, worldwill
 from .db import connect, get_meta, history_digest, jdump, set_meta
 from .nature.decide import usage_summary
 from .models import Recorder, ReplayModel, make_model
@@ -34,6 +34,7 @@ def step(w: World, model=None) -> None:
         scales.tick(w)
     do("佃田", tenancy.year_start)
     do("义田", granary.lease)
+    do("陈米", shop.spoil)
     do("收成与交租", systems.harvest)
     systems.set_price(w)
     do("工钱与开销", systems.income)
@@ -48,6 +49,7 @@ def step(w: World, model=None) -> None:
     do("义仓接济", systems.orphans)
     do("义仓开仓", economy.granary_relief)
     do("社仓", granary.lend)
+    do("粮铺赈济", shop.relief)
     do("吃粮", systems.eat, market_ev)
     do("到期的债", systems.debts)
     do("义仓秋征", systems.granary)

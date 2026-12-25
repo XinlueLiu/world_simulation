@@ -32,14 +32,22 @@ def hungry_households(w: World) -> list[str]:
 
 def famine(w: World) -> bool:
     t = tun(w)
+    if t.get("hunger_famine"):
+        # A famine is households going without food for turns on end, whatever rice costs: cheap rice is no
+        # use to a family with no money.
+        return (w.ws("hunger_streak", 0) or 0) >= t.get("hunger_turns", 3) \
+            and len(hungry_households(w)) >= t["hungry_households"]
     return w.price() >= w.cfg["base_price"] * t["famine_price"] and len(hungry_households(w)) >= t["hungry_households"]
 
 
 def hoarders(w: World) -> list:
     t = tun(w)
     out = []
+    from . import shop
     for acc in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0 AND id != 'h_yicang'"
                              " ORDER BY food DESC, id").fetchall():
+        if acc["seller"] and shop.enabled(w) and shop.helped_lately(w, acc["id"]):
+            continue  # a shop that has been feeding the hungry is not the one the village turns on
         need = w.household_need(acc["id"])
         if acc["food"] >= max(t["hoard_min"], need * t["hoard_turns"]) and w.members(acc["id"]):
             out.append(acc)
@@ -81,6 +89,9 @@ def tick(w: World) -> None:
             continue
         w.transfer(aid, "g_village", money=money, food=food)
     w.set_ws("guards", g)
+    if t.get("hunger_famine"):
+        many = len(hungry_households(w)) >= t["hungry_households"]
+        w.set_ws("hunger_streak", (w.ws("hunger_streak", 0) or 0) + 1 if many else 0)
     if not famine(w) or w.turn % t["talk_every"]:
         return
     talk = w.ws("hoard_talk", {}) or {}

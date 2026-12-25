@@ -774,5 +774,130 @@ class GranaryTests(unittest.TestCase):
             w.con.close()
 
 
+class FifthRoundTests(unittest.TestCase):
+    """Fixes from the third real five-year run: caravans, the old alone, gossip by motive, and the rest."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp())
+        engine.run(WORLD, cls.tmp / "r", seed=42, years=3, model_kind="fake", quiet=True, trend="丙", arch=2)
+        cls.db = cls.tmp / "r" / "world.db"
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp)
+
+    def _world(self):
+        return engine.open_world(self.tmp / "r")
+
+    def test_old_alone_are_fed_but_not_before_others_in_a_famine(self):
+        w = self._world()
+        try:
+            from worldsim import systems, unrest
+            old = next(p for p in w.people() if not w.is_child(p) and p["household"] != "h_yicang")
+            hh = old["household"]
+            for m in w.members(hh):
+                w.con.execute("UPDATE people SET age = 70 WHERE id = ?", (m["id"],))
+            w.con.execute("UPDATE accounts SET food = 0, money = 0 WHERE id = ?", (hh,))
+            w.con.execute("UPDATE accounts SET food = 200 WHERE id = 'h_yicang'")
+            unrest.famine = lambda _w: False
+            systems.orphans(w)
+            self.assertGreater(w.account(hh)["food"], 0)
+            w.con.execute("UPDATE accounts SET food = 0 WHERE id = ?", (hh,))
+            w.con.execute("UPDATE accounts SET food = 20 WHERE id = 'h_yicang'")
+            unrest.famine = lambda _w: True
+            systems.orphans(w)
+            self.assertEqual(w.account(hh)["food"], 0)  # the last grain is kept for families with children
+            w.con.rollback()
+        finally:
+            import importlib
+
+            from worldsim import unrest as u
+            importlib.reload(u)
+            w.con.close()
+
+    def test_good_news_is_not_turned_bad_without_a_motive_and_never_about_ones_own(self):
+        w = self._world()
+        try:
+            import random
+
+            from worldsim import psyche
+            from worldsim.nature import rumor
+            gt = w.cfg["tunables"]["gossip"]
+            people = [p for p in w.people() if not w.is_child(p)]
+            a = people[0]
+            b = next(p for p in people if p["household"] != a["household"])
+            w.con.execute("UPDATE people SET traits = ? WHERE id = ?", ('["嘴快", "爱说笑"]', a["id"]))
+            w.con.execute("UPDATE relationships SET trust = 20 WHERE a = ? AND b = ?", (a["id"], b["id"]))
+            w.con.execute("UPDATE accounts SET money = 100 WHERE id IN (?, ?)", (a["household"], b["household"]))
+            a, b = w.person(a["id"]), w.person(b["id"])
+            fid = w.new_fact("deed", f"{b['name']}办了喜事", subject=b["id"], spread=0.3)
+            f = w.fact(fid)
+            for i in range(300):
+                out = rumor.retell(w, f, a, b, random.Random(i), gt, psyche.MOUTHY, 0)
+                if out != fid:
+                    self.assertIsNone(w.fact(out)["harm_to"])  # only made bigger, never turned bad
+            mate = next((m for m in w.members(a["household"]) if m["id"] != a["id"]), a)
+            fid2 = w.new_fact("deed", f"{mate['name']}办了喜事", subject=mate["id"], spread=0.3)
+            for i in range(100):
+                self.assertEqual(rumor.retell(w, w.fact(fid2), a, mate, random.Random(i), gt, psyche.MOUTHY, 0), fid2)
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_children_alone_get_no_shecang_loan(self):
+        w = self._world()
+        try:
+            from worldsim import cal, granary
+            from worldsim.db import set_meta
+            set_meta(w.con, "turn", str(cal.abs_turn(2, 10)))
+            kid = next(p for p in w.people() if not w.is_child(p) and len(w.members(p["household"])) == 1)
+            w.con.execute("UPDATE people SET age = 9 WHERE id = ?", (kid["id"],))
+            w.con.execute("UPDATE accounts SET food = 500 WHERE id = 'h_yicang'")
+            w.con.execute("UPDATE accounts SET food = 0, money = 0 WHERE id = ?", (kid["household"],))
+            granary.lend(w)
+            self.assertFalse(w.con.execute("SELECT 1 FROM debts WHERE borrower = ? AND note = '社仓借粮'"
+                                           " AND status = 'open'", (kid["household"],)).fetchone())
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_second_reclaim_keeps_the_older_plot_age(self):
+        w = self._world()
+        try:
+            from worldsim import land
+            acc = next(a for a in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0"))
+            w.con.execute("UPDATE accounts SET young_mu = 2, young_turn = ? WHERE id = ?", (w.turn - 36, acc["id"]))
+            land_before = w.ws("flats_left", 0)
+            w.set_ws("flats_left", 10)
+            land.reclaim(w, acc["id"], 1)
+            row = w.account(acc["id"])
+            self.assertEqual(row["young_mu"], 3)
+            self.assertEqual(row["young_turn"], w.turn - 24)
+            w.set_ws("flats_left", land_before)
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_a_rice_trip_does_not_meet_a_wish_to_go_out(self):
+        w = self._world()
+        try:
+            from worldsim import psyche
+            p = next(p for p in w.people() if not w.is_child(p))
+            w.con.execute("DELETE FROM ventures WHERE person = ?", (p["id"],))
+            w.con.execute("INSERT INTO ventures (person, household, kind, cost, start, due, status, origin_event)"
+                          " VALUES (?,?,?,?,?,?,?,?)", (p["id"], p["household"], "出山买粮", 0, w.turn, w.turn, "back", 1))
+            self.assertFalse(psyche._went_out(w, w.person(p["id"]), {}))
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_no_clashing_tempers(self):
+        from worldsim.life import CLASHES
+        for r in q(self.db, "SELECT traits FROM people"):
+            ts = set(json.loads(r["traits"]))
+            self.assertFalse(any(c <= ts for c in CLASHES), ts)
+
+
 if __name__ == "__main__":
     unittest.main()

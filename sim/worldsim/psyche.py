@@ -77,8 +77,10 @@ def _loans_collected(w, p, goal):
 
 
 def _went_out(w, p, goal):
-    return w.con.execute("SELECT 1 FROM ventures WHERE person = ? AND kind IN ('外出做工','出山买粮','赶考') "
-                         "AND status IN ('back','done')", (p["id"],)).fetchone() is not None
+    # Going out to work or to sit the exams counts; a trip to the town to carry rice back does not.
+    kinds = ("外出做工", "赶考") if w.cfg.get("architecture", 1) >= 2 else ("外出做工", "出山买粮", "赶考")
+    return w.con.execute(f"SELECT 1 FROM ventures WHERE person = ? AND kind IN ({','.join('?' * len(kinds))}) "
+                         "AND status IN ('back','done')", (p["id"], *kinds)).fetchone() is not None
 
 
 def _respected(w, p, goal):
@@ -144,11 +146,20 @@ def want_weight(w: World, p, cat: str) -> float:
     if old_age and p["age"] > old_age["over"]:
         weight *= old_age["factor"]
     weight += t.get("origin", {}).get(cat, {}).get(p["origin"], 0)
+    # Where someone came from: those who fled into the valley, or married into it, seldom long to leave it.
+    weight *= t.get("origin_factor", {}).get(cat, {}).get(p["origin"], 1.0)
+    damp = t.get("popular_damp", 0)
+    if damp:
+        # A wish many in the village already hold is a little less likely to be taken up again.
+        same = sum(1 for q in w.people() if q["id"] != p["id"] and not w.is_child(q)
+                   and json.loads(q["want"]).get("category") == cat)
+        weight /= 1 + damp * same
     if cat == "family" and not any(p[k] and w.person(p[k])["alive"] for k in ("father", "mother")):
         return 0
     if _declined(w, p["id"]).get(cat, 0) >= t.get("declined_limit", 2):
         return 0
-    return max(t.get("min", 1), weight)
+    floor = 0 if old_age and p["age"] > old_age["over"] and old_age["factor"] == 0 else t.get("min", 1)
+    return max(floor, weight)
 
 
 def fitting_want(w, p, rng, exclude=()) -> dict:

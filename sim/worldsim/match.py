@@ -45,7 +45,10 @@ def ask_again(w: World, asker: str, target: str, how: str, causes) -> int | None
     waiting = pending(w)
     if r is None or r["by"] in waiting or not w.person(r["by"])["alive"]:
         return None
-    ev = w.event("repropose", f"{w.name(asker)}家又托人向{w.name(target)}家提亲（{how}），等对方回话。",
+    man, woman = (asker, target)
+    if w.cfg.get("architecture", 1) >= 2 and w.person(asker)["gender"] != "M":
+        man, woman = target, asker  # it is the man's family that sends the matchmaker
+    ev = w.event("repropose", f"{w.name(man)}家又托人向{w.name(woman)}家提亲（{how}），等对方回话。",
                  causes=causes, actors=[asker, target], important=True)
     waiting[r["by"]] = {"asker": asker, "target": target, "turn": w.turn, "how": how, "event": ev}
     w.set_ws("reproposals", waiting)

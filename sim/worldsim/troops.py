@@ -163,12 +163,14 @@ def resolve(w: World) -> None:
             text += "抢走" + "、".join(_plunder(w, 0.15))
         data["paid"] = [m, f]
     elif choice == "hide":
-        text = f"村里把粮和青壮藏进了山里，{p['kind']}进村扑了个空"
+        text = f"村里把粮和青壮藏进了山里，{p['kind']}进村"
         if p["kind"] == "官兵":
             taken = _take_men(w, rng, max(1, p["size"] // 10), True)
         lost = _plunder(w, 1 - t["hide_keep"] - 0.15)
-        if lost:
-            text += "，只搜走" + "、".join(lost)
+        if w.cfg.get("architecture", 1) >= 2:
+            text += "，没藏严实的粮还是被搜走了：" + "、".join(lost) if lost else "扑了个空"
+        else:
+            text += "扑了个空" + ("，只搜走" + "、".join(lost) if lost else "")
         if rng.random() < t["burn_chance"]:
             acc = w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0 ORDER BY rice_mu DESC, id"
                                 " LIMIT 1").fetchone()

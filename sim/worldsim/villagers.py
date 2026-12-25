@@ -267,7 +267,14 @@ def promote(w: World, gid: str, rng, *, gender: str, age: tuple, job: str, why: 
                       (aid, f"{name}家", "household"))
         size = max(1, g["size"] + 1)
         w.transfer(gid, aid, money=int(g["money"] / size), food=floor1(g["food"] / size))
-    traits = list(dict.fromkeys(list(traits_extra) + pick_traits(rng)))[:3]
+    traits = list(dict.fromkeys(list(traits_extra) + pick_traits(rng, avoid_clash=w.cfg.get("architecture", 1) >= 2)))[:3]
+    if w.cfg.get("architecture", 1) >= 2:
+        from .life import clashes
+        kept = []
+        for t in traits:
+            if not clashes(t, kept):
+                kept.append(t)
+        traits = kept
     home = w.con.execute("SELECT home FROM people WHERE household = ? ORDER BY alive DESC, died_turn DESC LIMIT 1",
                          (aid,)).fetchone() if into else None
     pid = new_person(w, name=name, gender=gender, age=rng.randint(*age), household=aid,
@@ -281,9 +288,10 @@ def promote(w: World, gid: str, rng, *, gender: str, age: tuple, job: str, why: 
     w.con.execute("UPDATE people SET want = ?, fear = ?, secret = ? WHERE id = ?", (json.dumps(want, ensure_ascii=False),
                   json.dumps(fear, ensure_ascii=False), secret, pid))
     w.con.execute("UPDATE people SET background = ? WHERE id = ?", (json.dumps(grown_background(
-        w, pid, f"村里{g['name']}出身，{cal.year_name(cal.year_of(w.turn))}{why}", "家里人都在村里其余人家里"),
+        w, pid, f"村里{g['name']}出身，" + (why.replace("{year}", cal.year_name(cal.year_of(w.turn))) if "{year}" in why
+                                           else f"{cal.year_name(cal.year_of(w.turn))}{why}"), "家里人都在村里其余人家里"),
         ensure_ascii=False), pid))
     sync(w)
-    w.event("promoted", f"{g['name']}里的{name}{why}。", causes=[w.turn_event()], actors=[pid], important=True,
+    w.event("promoted", f"{g['name']}里的{name}{why.replace('{year}', cal.year_name(cal.year_of(w.turn)))}。", causes=[w.turn_event()], actors=[pid], important=True,
             data={"group": gid})
     return pid

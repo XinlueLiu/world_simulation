@@ -375,21 +375,36 @@ def adjust_mood(w: World, delta: int) -> None:
 
 
 def orphans(w: World) -> None:
-    """Households of children only are fed from the clan granary while it has grain."""
-    for acc in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0 ORDER BY id").fetchall():
+    """Households of children only are fed from the clan granary while it has grain. With the clan granary
+    tunables, so are households of the old alone (孤老) who have neither grain nor money; in a famine the
+    children come first and the old only while the granary keeps some grain back for the working families."""
+    from . import unrest
+    cg = w.cfg.get("tunables", {}).get("clan_granary") or {}
+    old_age = cg.get("elder_age", 0) if w.cfg.get("architecture", 1) >= 2 else 0
+    price = w.price()
+    rows = w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0 ORDER BY id").fetchall()
+    kids = [a for a in rows if w.members(a["id"]) and all(w.is_child(m) for m in w.members(a["id"]))]
+    elders = [a for a in rows if old_age and w.members(a["id"]) and a["id"] != "h_yicang"
+              and all(m["age"] >= old_age for m in w.members(a["id"]))
+              and a["money"] < price * w.household_need(a["id"]) * 2]
+    famine = bool(elders) and unrest.famine(w)
+    for acc in kids + elders:
         members = w.members(acc["id"])
-        if not members or any(not w.is_child(m) for m in members):
-            continue
+        is_old = acc in elders
         need = w.household_need(acc["id"])
         if acc["food"] >= need:
             continue
-        give = floor1(min(need * 2, w.account("h_yicang")["food"]))
+        stock = w.account("h_yicang")["food"]
+        if is_old and famine and stock <= cg.get("elder_famine_keep", 30):
+            continue  # in a famine the granary keeps what is left for the families with children and workers
+        give = floor1(min(need * 2, stock - (cg.get("elder_famine_keep", 30) if is_old and famine else 0)))
         if give <= 0:
             continue
         w.transfer("h_yicang", acc["id"], food=give)
         first = not w.con.execute("SELECT 1 FROM events WHERE kind = 'orphan_care' AND actors LIKE ?",
                                   (f'%"{members[0]["id"]}"%',)).fetchone()
-        w.event("orphan_care", f"祠堂按族规从义仓拨{cal.cn_dou(give)}米给无依无靠的{'、'.join(m['name'] for m in members)}。",
+        who = "孤老" if is_old else "无依无靠的"
+        w.event("orphan_care", f"祠堂按族规从义仓拨{cal.cn_dou(give)}米给{who}{'、'.join(m['name'] for m in members)}。",
                 causes=[w.turn_event()], actors=[m["id"] for m in members], place="citang", important=first)
 
 
@@ -626,9 +641,12 @@ def gossip(w: World) -> None:
             fid = f["id"]
             if f["kind"] in ("rumor", "secret", "deed") and f["subject"] and w.is_person(f["subject"]):
                 sp = w.person(speaker)
-                if rng.random() < rumor.distortion_chance(w, sp, w.person(f["subject"]), psyche.MOUTHY, gt.get("distortion")) and \
+                if gt.get("retell"):
+                    fid = rumor.retell(w, f, sp, w.person(f["subject"]), rng, gt, psyche.MOUTHY, ev)
+                elif rng.random() < rumor.distortion_chance(w, sp, w.person(f["subject"]), psyche.MOUTHY, gt.get("distortion")) and \
                         not any(e in f["text"] for e in psyche.EMBELLISHMENTS):
                     fid = rumor.distort(w, f, speaker, rng, psyche.EMBELLISHMENTS, ev)
+                if fid != f["id"]:
                     w.event("distort", f"{sp['name']}跟{w.name(listener)}说起“{f['text']}”时添了油加了醋："
                                        f"“{w.fact(fid)['text']}”。", causes=[ev], actors=[speaker, listener],
                             place=place["id"], data={"fact": fid, "from": f["id"]})

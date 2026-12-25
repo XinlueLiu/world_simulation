@@ -195,7 +195,9 @@ def granary_relief(w: World) -> None:
         return
     budget = floor1(yc["food"] * 0.2)
     given = []
-    for acc in sorted(hungry, key=lambda a: (a["food"], a["id"])):
+    def old_only(a):  # in a famine the families with children and workers are fed before the old alone
+        return w.cfg.get("architecture", 1) >= 2 and all(m["age"] >= 60 for m in w.members(a["id"]))
+    for acc in sorted(hungry, key=lambda a: (old_only(a), a["food"], a["id"])):
         qty = floor1(min(w.household_need(acc["id"]) * 2, budget))
         if qty < 0.5:
             break

@@ -89,14 +89,23 @@ def unique_name(w: World, rng, family: str, gender: str) -> str:
     return f"{family}{pool[0]}{n}"
 
 
-def pick_traits(rng, parents=()) -> list[str]:
+# Tempers that cannot sit in one person (used under architecture 2).
+CLASHES = [{"沉默", "爱说笑"}, {"沉默", "嘴快"}, {"怕事", "胆大"}, {"温和", "泼辣"}, {"温和", "强硬"},
+           {"节俭", "好客"}, {"吝啬", "好客"}, {"老实", "精明"}, {"心软", "强硬"}, {"直爽", "心细"}]
+
+
+def clashes(t: str, have) -> bool:
+    return any({t, x} in CLASHES for x in have)
+
+
+def pick_traits(rng, parents=(), avoid_clash: bool = False) -> list[str]:
     out = []
     inherited = [t for p in parents if p is not None for t in json.loads(p["traits"]) if t in TRAITS]
     if inherited and rng.random() < 0.5:
         out.append(rng.choice(sorted(inherited)))
     while len(out) < 2:
         t = rng.choices(TRAITS, weights=TRAIT_WEIGHTS)[0]
-        if t not in out:
+        if t not in out and not (avoid_clash and clashes(t, out)):
             out.append(t)
     return out
 
@@ -246,6 +255,12 @@ def settle_love_want(w: World, pid: str) -> None:
         new = {"text": "把这个家撑起来，一家人吃饱过冬", "category": "family", "goal": {"type": "food_secure"},
                "was": want["text"]}
         w.con.execute("UPDATE people SET want = ? WHERE id = ?", (jdump(new), pid))
+    if w.cfg.get("architecture", 1) >= 2:
+        fear = json.loads(w.person(pid)["fear"] or "{}")
+        if any(k in fear.get("text", "") for k in ("亲事", "嫁", "娶", "孤零零")):
+            # The match is made; what a married person fears now is the household going hungry.
+            w.con.execute("UPDATE people SET fear = ? WHERE id = ?",
+                          (jdump({"text": "家里断了粮", "category": "food", "was": fear["text"]}), pid))
 
 
 def _merge_household(w: World, src: str, dst: str, ev: int) -> None:
@@ -312,7 +327,10 @@ def marry_in(w: World, rng, pid: str, te: int) -> int | None:
         return None
     if gender == "F" and w.account(p["household"])["money"] < lc["bride_price"]:
         return None
-    traits = pick_traits(rng)
+    takes_in = gender == "M" and w.cfg.get("architecture", 1) >= 2  # 招赘: the bride's family gives the gift
+    if takes_in and w.account(p["household"])["money"] < lc["bride_price"]:
+        return None
+    traits = pick_traits(rng, avoid_clash=w.cfg.get("architecture", 1) >= 2)
     job = "种田" if gender == "M" else "操持家务"
     newcomer = new_person(w, name=name, gender=gender, age=age, household=p["household"], home=p["home"],
                           work_place=p["home"], job=job, income=90 if gender == "M" else 70, traits=traits,
@@ -341,6 +359,9 @@ def marry_in(w: World, rng, pid: str, te: int) -> int | None:
     if p["gender"] == "M":
         w.transfer(p["household"], "g_village", money=price)
         how = "从村里别家娶进门"
+    elif takes_in:
+        w.transfer(p["household"], "g_village", money=price)
+        how = "上门入赘"
     else:
         w.transfer("g_village", p["household"], money=price)
         how = "上门入赘"
@@ -352,7 +373,8 @@ def marry_in(w: World, rng, pid: str, te: int) -> int | None:
     for k in ("father", "mother"):
         if p[k] and w.is_person(p[k]):
             relate(w, p[k], newcomer, "翁婆与儿媳" if p["gender"] == "M" else "岳家与女婿", 20, 20)
-    ev = w.event("marriage", f"{w.name(groom)}和{w.name(bride)}成亲（{how}），彩礼{cal.cn_num(price)}文。",
+    gift = f"女家出礼金{cal.cn_num(price)}文" if takes_in else f"彩礼{cal.cn_num(price)}文"
+    ev = w.event("marriage", f"{w.name(groom)}和{w.name(bride)}成亲（{how}），{gift}。",
                  causes=[te], actors=[groom, bride], place=p["home"], important=True)
     w.learn(newcomer, w.new_fact("deed", f"{w.name(groom)}和{w.name(bride)}成了亲", subject=pid, spread=0.4,
                                  source_event=ev), None, ev)
@@ -403,7 +425,7 @@ def births(w: World) -> None:
         family = surname(father) or surname(mother) or rng.choice(SURNAMES)
         name = unique_name(w, rng, family, gender)
         child = new_person(w, name=name, gender=gender, age=0, household=mother["household"], home=mother["home"],
-                           work_place=mother["home"], job="孩子", income=0, traits=pick_traits(rng, [father, mother]),
+                           work_place=mother["home"], job="孩子", income=0, traits=pick_traits(rng, [father, mother], w.cfg.get("architecture", 1) >= 2),
                            want=CHILD_WANT, fear=CHILD_FEAR, father=father["id"], mother=mother["id"])
         w.con.execute("UPDATE people SET last_birth = ? WHERE id = ?", (w.turn, mother["id"]))
         relate(w, father["id"], child, "父子" if gender == "M" else "父女", 80, 70)
@@ -589,8 +611,11 @@ def _adopt_from_clan(w: World, acc_id: str, p, family: str, cause_ev: int) -> in
         return None
     lo = w.cfg["child_age"]
     boy = villagers.promote(w, gid["id"], rng, gender="M", age=(lo, lo + 8), job="种田",
-                            why=f"是{family}家的远房，过继给{acc['name']}承嗣", family=family, into=acc_id)
+                            why=f"是{family}家的远房，{{year}}过继给{acc['name']}承嗣", family=family, into=acc_id)
     relate(w, boy, p["id"], "嗣子", 30, 30)
+    if w.cfg.get("architecture", 1) >= 2 and p["name"] in acc["name"]:
+        # The household is called after whoever heads it now.
+        w.con.execute("UPDATE accounts SET name = ? WHERE id = ?", (acc["name"].replace(p["name"], w.name(boy)), acc_id))
     return w.event("adopt", f"{acc['name']}眼看要绝户，族里从远房里挑了{w.name(boy)}过继过来承嗣，家业由他接着。",
                    causes=[cause_ev], actors=[boy, p["id"]], important=True, data={"from": gid["id"], "to": acc_id})
 
@@ -869,7 +894,7 @@ def outsider_family(w: World, rng, rich: bool = False, name: str | None = None) 
     w.con.execute("INSERT INTO accounts (id, name, kind, food, money) VALUES (?,?,?,0,0)",
                   (acc_id, f"{name}家（外来）", "household"))
     w.transfer("g_outside", acc_id, money=money, food=food)
-    traits = pick_traits(rng)
+    traits = pick_traits(rng, avoid_clash=w.cfg.get("architecture", 1) >= 2)
     kind = "进山避乱的大户" if rich else "逃荒进山的流民"
     pid = new_person(w, name=name, gender=gender, age=rng.randint(25, 45), household=acc_id, home="cundong",
                      work_place="cundong", job=kind, income=90, traits=traits,
@@ -885,16 +910,18 @@ def outsider_family(w: World, rng, rich: bool = False, name: str | None = None) 
     # "一家" means a family: a wife and, often, a child or two come with him
     wife = new_person(w, name=unique_name(w, rng, rng.choice(SURNAMES), "F"), gender="F",
                       age=max(18, w.person(pid)["age"] - rng.randint(0, 6)), household=acc_id, home="cundong",
-                      work_place="cundong", job="帮着家里干活", income=70, traits=pick_traits(rng),
+                      work_place="cundong", job="帮着家里干活", income=70, traits=pick_traits(rng, avoid_clash=w.cfg.get("architecture", 1) >= 2),
                       want={"text": "一家人吃饱过冬", "category": "safety", "goal": {"type": "food_secure"}},
                       fear={"text": "孩子饿着", "category": "family"}, origin="settler", location="cundong")
     w.con.execute("UPDATE people SET spouse = ? WHERE id = ?", (wife, pid))
     w.con.execute("UPDATE people SET spouse = ? WHERE id = ?", (pid, wife))
+    if w.cfg.get("architecture", 1) >= 2:
+        relate(w, pid, wife, "夫妻", 50, 50)  # a couple who crossed the pass together trust each other
     family = w.person(pid)["name"][0]
     for _ in range(rng.choice((0, 1, 1, 2))):
         g = rng.choice("MF")
         new_person(w, name=unique_name(w, rng, family, g), gender=g, age=rng.randint(1, 12), household=acc_id,
-                   home="cundong", work_place="cundong", job="孩子", income=0, traits=pick_traits(rng),
+                   home="cundong", work_place="cundong", job="孩子", income=0, traits=pick_traits(rng, avoid_clash=w.cfg.get("architecture", 1) >= 2),
                    want={"text": "吃饱饭", "category": "safety", "goal": {"type": "food_secure"}},
                    fear={"text": "爹娘不要自己", "category": "family"}, father=pid, mother=wife,
                    origin="settler", location="cundong")

@@ -517,6 +517,13 @@ def decide_all(w: World, model) -> set[str]:
     # All replies are collected against the same state, then checked and resolved in order.
     for pid, triggers, sha, reply in pending:
         parsed, err = parse_reply(reply)
+        if arch2 and not err and sha == "code" and parsed.get("action") == "see_doctor":
+            target = (parsed.get("args") or {}).get("target") or pid
+            if w.is_person(target) and not w.person(target)["sick"]:
+                # Someone else in the house already fetched the doctor this turn and the sick one is better:
+                # the routine falls back to the day's work instead of a call the rules would turn away.
+                parsed = {**parsed, "action": "work", "args": {}, "reason": f"{w.name(target)}的病见好了，照常干活",
+                          "expected_gain": {"serves_want": False, "text": "混过这一旬"}}
         if err:
             probs, checks = [{"tag": "invalid", "text": err}], {}
         else:

@@ -96,6 +96,7 @@ def lend(w: World) -> None:
     if not enabled(w):
         return
     t = tun(w)
+    forgive_children(w)
     lo, hi = t.get("lend_tiy", [9, 15])
     if not lo <= cal.tiy(w.turn) <= hi:
         return
@@ -106,6 +107,7 @@ def lend(w: World) -> None:
         return
     due = cal.abs_turn(cal.year_of(w.turn), t.get("due_tiy", 26))
     lent = []
+    kids_only = t.get("no_children_loans")
     for h in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0 AND id != ?"
                            " ORDER BY food, id", (GRANARY,)).fetchall():
         if budget < 1:
@@ -113,6 +115,8 @@ def lend(w: World) -> None:
         need = w.household_need(h["id"])
         if not w.members(h["id"]) or h["food"] >= need * 2 or h["money"] >= price * need * 2:
             continue
+        if kids_only and all(w.is_child(m) for m in w.members(h["id"])):
+            continue  # children alone are fed by the clan, not lent to
         if w.con.execute("SELECT 1 FROM debts WHERE borrower = ? AND lender = ? AND note = '社仓借粮'"
                          " AND status IN ('open', 'overdue')", (h["id"], GRANARY)).fetchone():
             continue
@@ -141,9 +145,9 @@ def lend(w: World) -> None:
         if budget < 1 or g["id"] in groups or g["size"] <= 0:
             continue
         need = villagers.need(w, g, price)
-        if g["food"] >= need * 2 or g["money"] >= price * need * 2:
+        if g["food"] >= need * t.get("group_below_turns", 2) or g["money"] >= price * need * 2:
             continue
-        qty = floor1(min(need * t.get("lend_turns", 6), budget))
+        qty = floor1(min(need * t.get("group_lend_turns", t.get("lend_turns", 6)), budget))
         if qty < 1:
             continue
         w.transfer(GRANARY, g["id"], food=qty)
@@ -152,6 +156,24 @@ def lend(w: World) -> None:
         w.event("shecang_lend", f"{g['name']}青黄不接，从社仓借了{cal.cn_dou(qty)}粮。", causes=[w.turn_event()],
                 place="citang", data={"group": g["id"], "qty": qty})
     w.set_ws("shecang_groups", groups)
+
+
+def forgive_children(w: World) -> None:
+    """Households of children alone owe the 社仓 nothing: the clan lets the loan go."""
+    if not enabled(w) or not tun(w).get("no_children_loans"):
+        return
+    owed = w.ws("shecang_grain", {}) or {}
+    for d in w.con.execute("SELECT * FROM debts WHERE lender = ? AND note = '社仓借粮' AND status IN ('open','overdue')"
+                           " ORDER BY id", (GRANARY,)).fetchall():
+        members = w.members(d["borrower"])
+        if not members or not all(w.is_child(m) for m in members):
+            continue
+        w.con.execute("UPDATE debts SET balance = 0, status = 'forgiven' WHERE id = ?", (d["id"],))
+        owed.pop(str(d["id"]), None)
+        w.event("debt_forgiven", f"{w.account(d['borrower'])['name']}家只剩孩子，祠堂把社仓的借粮一笔勾销。",
+                causes=[w.turn_event(), d["origin_event"]], actors=[m["id"] for m in members][:2], place="citang",
+                data={"debt": d["id"]})
+    w.set_ws("shecang_grain", owed)
 
 
 def repay_in_grain(w: World, d) -> bool:

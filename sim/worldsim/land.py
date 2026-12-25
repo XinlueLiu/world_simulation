@@ -102,8 +102,12 @@ def reclaim(w: World, aid: str, mu: float) -> str:
         w.set_ws("flats_left", round(flats - rest, 1))
         where = "南坡和河滩" if take else "河滩"
     acc = w.account(aid)
-    # Several plots opened in different years are kept as one: the age is the newer one's.
-    w.con.execute("UPDATE accounts SET young_mu = young_mu + ?, young_turn = ? WHERE id = ?", (mu, w.turn, aid))
+    # Several plots opened in different years are kept as one. Under architecture 2 its age is the plots'
+    # average weighted by mu, so the older plot is not set back by a newer one; before, the newer one's.
+    turn = w.turn
+    if w.cfg.get("architecture", 1) >= 2 and acc["young_mu"] > 0:
+        turn = round((acc["young_mu"] * acc["young_turn"] + mu * w.turn) / (acc["young_mu"] + mu))
+    w.con.execute("UPDATE accounts SET young_mu = young_mu + ?, young_turn = ? WHERE id = ?", (mu, turn, aid))
     return where
 
 

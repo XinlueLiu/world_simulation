@@ -73,12 +73,15 @@ def update(w: World, price: int, unmet: float) -> int:
     # Neighbours going hungry weigh on everyone.
     hungry_homes = sum(1 for aid in accs if any(x["hunger"] for x in w.members(aid)))
     worry = round(t.get("neighbours", 15) * hungry_homes / max(1, len(accs)))
+    # The worry is a level, not a blow each turn: last turn's worry is given back before this turn's is taken.
+    before = w.ws("mood_worry", 0) or 0
+    w.set_ws("mood_worry", worry)
     for aid in accs:
         members = w.members(aid)
         if not members:
             m.pop(aid, None)
             continue
-        v = m.get(aid, ORDINARY)
+        v = m[aid] + before if aid in m else ORDINARY
         v += round((ORDINARY - v) * t.get("drift", 0.1))
         worst = max(x["hunger"] for x in members)
         if worst >= 2:
@@ -110,7 +113,7 @@ def update(w: World, price: int, unmet: float) -> int:
         d = json.loads(r["data"])
         deaths[d["group"]] = d.get("died", 0) + d.get("fled", 0)
     for g in villagers.groups(w):
-        v = m.get(g["id"], ORDINARY)
+        v = m[g["id"]] + before if g["id"] in m else ORDINARY
         v += round((ORDINARY - v) * t.get("drift", 0.1))
         if hunger.get(g["id"], 0):
             v -= t.get("starving", 15) if hunger[g["id"]] >= 2 else t.get("hungry", 8)

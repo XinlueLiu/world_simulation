@@ -1001,7 +1001,8 @@ class SixthRoundTests(unittest.TestCase):
         from worldsim import checkup
         results = checkup.run(self.tmp / "r")
         for title in ("同一件事连着几旬问", "义仓同一旬问两个人", "女子被问说亲", "一家的事问到女人头上",
-                      "社仓借给孤儿孤老", "当娘的出嫁丢下孩子", "心愿和身份不合", "闲话添的话对不上"):
+                      "社仓借给孤儿孤老", "当娘的出嫁丢下孩子", "心愿和身份不合", "闲话添的话对不上",
+                      "一家几口同一旬都去买米", "在山外的人还在村里拿主意"):
             self.assertEqual(results[title], [], title)
 
     def test_a_mother_of_young_children_does_not_marry_out(self):
@@ -1125,6 +1126,55 @@ class SixthRoundTests(unittest.TestCase):
                 out = rumor.retell(w, w.fact(fid), w.person(a["id"]), w.person(b["id"]), random.Random(i), gt,
                                    psyche.MOUTHY, 0)
                 self.assertFalse(any(x in w.fact(out)["text"] for x in ("摆了好几桌酒", "全村都去看了", "办得很风光")))
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_a_household_sends_one_buyer_a_turn(self):
+        w = self._world()
+        try:
+            from worldsim import minds
+            from worldsim.models import make_model
+            hh = next(h for h in (p["household"] for p in w.people())
+                      if sum(1 for m in w.members(h) if not w.is_child(m)) >= 2)
+            w.con.execute("UPDATE accounts SET food = 0, money = 300 WHERE id = ?", (hh,))
+            w.con.execute("UPDATE people SET hunger = 1 WHERE household = ?", (hh,))
+            minds.decide_all(w, make_model("fake", 42))
+            buys = w.con.execute("SELECT COUNT(*) FROM decisions d JOIN people p ON p.id = d.person WHERE d.turn = ? "
+                                 "AND p.household = ? AND json_extract(d.parsed, '$.action') = 'buy_food' "
+                                 "AND d.prompt_sha = 'code'", (w.turn, hh)).fetchone()[0]
+            self.assertLessEqual(buys, 1)
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_someone_away_is_not_a_key_person(self):
+        w = self._world()
+        try:
+            from worldsim import minds
+            p = next(q for q in w.people() if not w.is_child(q))
+            w.con.execute("UPDATE people SET away_until = ?, hunger = 2 WHERE id = ?", (w.turn + 10, p["id"]))
+            self.assertNotIn(p["id"], [pid for pid, _ in minds.select_key_people(w)])
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_a_pressing_debt_is_asked_again_only_when_worse(self):
+        w = self._world()
+        try:
+            from worldsim import importance
+            p = next(q for q in w.people() if not w.is_child(q))
+            memo = {"situation": importance.snapshot(w, p)}
+            key = "债到了要紧的时候"
+            self.assertIsNone(importance.turned(w, p, memo, key))
+            w.con.execute("INSERT INTO debts (lender, borrower, principal, balance, rate, due, status, note, created_turn,"
+                          " origin_event) VALUES ('g_village', ?, 5000, 5000, 0, ?, 'open', '', ?, 1)",
+                          (p["household"], w.turn + 20, w.turn))
+            self.assertIsNotNone(importance.turned(w, p, memo, key))
+            # A match is not reopened by the household's store falling.
+            w.con.execute("UPDATE accounts SET food = 0 WHERE id = ?", (p["household"],))
+            memo["situation"]["food"] = 50
+            self.assertIsNone(importance.turned(w, p, memo, "到了说亲的年纪"))
             w.con.rollback()
         finally:
             w.con.close()

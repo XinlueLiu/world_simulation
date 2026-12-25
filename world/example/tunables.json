@@ -52,7 +52,7 @@
     "band_able_share": 0.3
   },
   "forks": {
-    "_note": "岔路口的重要度（0到100）。到了门槛才问 AI，没到的由代码按这个人的性子和上回的主意来答。 别人欠的钱不到自家家底的small_loan_share，重要度减small_loan_points；同一户同一件事一旬只问一个人（household_once）。 men_propose：“到了说亲的年纪”只问男子（女家的婚事在有人来提亲时答应或回绝）；head_asks：开荒、出山谋生先问家里的成年男人，嫁了人的女人不问出山；granary_one_manager：义仓一旬只问一个管事的（族长在家就问族长）；granary_turned：义仓拿过主意以后，米价涨过 price_rise 或村里心情跌了 mood_drop 才再问。",
+    "_note": "岔路口的重要度（0到100）。到了门槛才问 AI，没到的由代码按这个人的性子和上回的主意来答。 别人欠的钱不到自家家底的small_loan_share，重要度减small_loan_points；同一户同一件事一旬只问一个人（household_once）。 men_propose：“到了说亲的年纪”只问男子（女家的婚事在有人来提亲时答应或回绝）；head_asks：开荒、出山谋生先问家里的成年男人，嫁了人的女人不问出山；granary_one_manager：义仓一旬只问一个管事的（族长在家就问族长）；granary_turned：义仓拿过主意以后，米价涨过 price_rise 或村里心情跌了 mood_drop 才再问；debt_turned：“债到了要紧的时候”问过以后，又有债到期没还、或欠的钱涨过 owed_rise 才再问，债主催债、宽限不算新消息；match_turned：“到了说亲的年纪”问过以后，米价、存粮的起落不算新情况，只有跟这个人有关的大事或过了 repeat_window 才再问。",
     "threshold": 50,
     "repeat_window": 9,
     "repeat_penalty": 45,
@@ -96,7 +96,11 @@
     "granary_turned": {
       "price_rise": 0.5,
       "mood_drop": 15
-    }
+    },
+    "debt_turned": {
+      "owed_rise": 0.5
+    },
+    "match_turned": true
   },
   "bio": {
     "max_lines": 6,
@@ -607,5 +611,10 @@
     "dry_turns": 2,
     "dry_factor": 1.3,
     "buy_cash_share": 0.6
+  },
+  "routine": {
+    "_note": "代码替人拿的日常主意。one_buyer：一家一旬只派一个人去粮铺买米，其余的人照常干活（家里的钱只有一份）；skip_away：在山外做工、出山买粮还没回来的人，这一旬不替他在村里拿主意。",
+    "one_buyer": true,
+    "skip_away": true
   }
 }

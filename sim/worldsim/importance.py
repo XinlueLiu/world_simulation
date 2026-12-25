@@ -32,9 +32,12 @@ def snapshot(w: World, p) -> dict:
     acc = w.account(p["household"])
     overdue = w.con.execute("SELECT COUNT(*) FROM debts WHERE borrower = ? "
                             "AND status IN ('open','overdue') AND due <= ?", (p["household"], w.turn)).fetchone()[0]
-    mood = w.con.execute("SELECT mood FROM village WHERE turn = ?", (w.turn,)).fetchone()
+    # The latest mood on record (this turn's row is written after people decide).
+    mood = w.con.execute("SELECT mood FROM village WHERE turn <= ? ORDER BY turn DESC LIMIT 1", (w.turn,)).fetchone()
+    owed = w.con.execute("SELECT COALESCE(SUM(balance), 0) FROM debts WHERE borrower = ? "
+                         "AND status IN ('open','overdue')", (p["household"],)).fetchone()[0]
     return {"price": w.price(), "food": round(acc["food"], 2), "hunger": p["hunger"], "overdue": overdue,
-            "mood": mood[0] if mood else None}
+            "mood": mood[0] if mood else None, "owed": round(owed)}
 
 
 def turned(w: World, p, memo: dict, key: str = "") -> str | None:
@@ -51,6 +54,19 @@ def turned(w: World, p, memo: dict, key: str = "") -> str | None:
         if then.get("mood") is not None and now.get("mood") is not None \
                 and now["mood"] <= then["mood"] - g.get("mood_drop", 15):
             return f"村里心情从{then['mood']}跌到{now['mood']}"
+        return None
+    if tun(w).get("match_turned") and key.startswith("到了说亲"):
+        # Whether to seek a match does not turn on this month's rice or store: only news to the person (a refusal,
+        # someone new in the village) or the end of the repeat window makes it a new question.
+        return None
+    d = tun(w).get("debt_turned")
+    if d and key.startswith("债到了要紧"):
+        # A pressing debt is asked again only when it has got worse: another debt fallen due unpaid, or much more
+        # owed than when the last answer was given. A lender's reminder or a grace period is not a new question.
+        if now["overdue"] > then["overdue"]:
+            return "又有债到期没还"
+        if then.get("owed") is not None and now["owed"] >= max(1, then["owed"]) * (1 + d.get("owed_rise", 0.5)):
+            return f"欠的钱从{then['owed']}文涨到{now['owed']}文"
         return None
     # Only a turn for the worse into hard times counts: a rise to famine prices, a store falling under a few
     # turns' food. The ordinary swing of prices and a store eaten down in the usual way do not.
@@ -72,9 +88,12 @@ def fresh_memo(w: World, p, key: str) -> dict | None:
     memo = (w.ws("fork_memo", {}) or {}).get(p["id"], {}).get(key)
     if not memo or w.turn - memo["turn"] > tun(w)["repeat_window"] or turned(w, p, memo, key):
         return None
-    news = w.con.execute("SELECT 1 FROM events WHERE turn > ? AND important = 1 AND actors LIKE ? "
-                         "AND kind NOT IN ('hunger','hire','rejected','want_met') LIMIT 1",
-                         (memo["turn"], f'%"{p["id"]}"%')).fetchone()
+    quiet = ["hunger", "hire", "rejected", "want_met"]
+    if tun(w).get("debt_turned") and key.startswith("债到了要紧"):
+        quiet += ["default", "extend", "repay", "borrow", "debt_paid"]  # the debt's own news is judged by turned()
+    news = w.con.execute(f"SELECT 1 FROM events WHERE turn > ? AND important = 1 AND actors LIKE ? "
+                         f"AND kind NOT IN ({','.join('?' * len(quiet))}) LIMIT 1",
+                         (memo["turn"], f'%"{p["id"]}"%', *quiet)).fetchone()
     return None if news else memo
 
 

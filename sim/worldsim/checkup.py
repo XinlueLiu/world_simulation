@@ -71,8 +71,8 @@ def wives_asked_household(c) -> list[str]:
 
 def _husband_home(c, pid, name, spouse, t) -> bool:
     sp = c.execute("SELECT name, household, died_turn FROM people WHERE id = ?", (spouse,)).fetchone()
-    if not sp or (sp[2] is not None and sp[2] <= t):
-        return False
+    if not sp or (sp[2] is not None and sp[2] <= t) or not 16 <= _age_at(c, spouse, t) <= 60:
+        return False  # the household's land question goes to a man of working age
     wed = c.execute("SELECT MIN(turn) FROM events WHERE kind = 'marriage' AND summary LIKE ? AND summary LIKE ?",
                     (f"%{name}%", f"%{sp[0]}%")).fetchone()[0]
     if wed is not None and wed >= t:
@@ -159,6 +159,29 @@ def broke_dealers(c, turns: int = 6) -> list[str]:
     return found
 
 
+def household_buy_race(c) -> list[str]:
+    """Two people of one household sent to buy grain in the same turn, the second turned away for want of money."""
+    found = []
+    rows = c.execute("SELECT d.turn, d.person, p.household FROM decisions d JOIN people p ON p.id = d.person "
+                     "WHERE d.status = 'rejected' AND d.reasons LIKE '%半斗米%' ORDER BY d.id").fetchall()
+    for turn, pid, hh in rows:
+        other = c.execute("SELECT d.person FROM decisions d JOIN people p ON p.id = d.person WHERE d.turn = ? "
+                          "AND p.household = ? AND d.person != ? AND d.status = 'accepted' "
+                          "AND json_extract(d.parsed, '$.action') = 'buy_food'", (turn, hh, pid)).fetchone()
+        if other:
+            found.append(f"第{turn}旬{_name(c, other[0])}买了米，{_name(c, pid)}再去被拦下")
+    return found
+
+
+def away_decided(c) -> list[str]:
+    """Someone working outside the mountains given a decision in the village."""
+    found = []
+    for turn, pid in c.execute("SELECT d.turn, d.person FROM decisions d JOIN ventures v ON v.person = d.person "
+                               "WHERE v.kind = '外出做工' AND v.start < d.turn AND d.turn < v.due ORDER BY d.id"):
+        found.append(f"第{turn}旬{_name(c, pid)}在山外做工，还在村里拿主意")
+    return found
+
+
 CHECKS = [
     ("同一件事连着几旬问", repeated_forks),
     ("义仓同一旬问两个人", granary_twice),
@@ -169,6 +192,8 @@ CHECKS = [
     ("心愿和身份不合", odd_wishes),
     ("闲话添的话对不上", gossip_mismatch),
     ("粮铺长期没有现钱", broke_dealers),
+    ("一家几口同一旬都去买米", household_buy_race),
+    ("在山外的人还在村里拿主意", away_decided),
 ]
 
 

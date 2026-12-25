@@ -103,6 +103,10 @@ def _decision(action, args, reason, gain, alt=("work", {}, "眼下用不着"), s
             "rejected_alternative": {"action": alt[0], "args": alt[1], "why": alt[2]}, "by": "code"}
 
 
+def work_instead(reason: str) -> dict:
+    return _decision("work", {}, reason, "日子照常过", serves=False)
+
+
 def routine(w: World, p, obs: dict) -> dict:
     """An ordinary turn's choice, made by code from temperament and situation. A habit never tries what
     the rules would refuse: if the first idea cannot be done, the person just works."""

@@ -31,6 +31,10 @@ SYSTEM_PROMPT = """你在为一个与世隔绝的小山村里的一个人做本�
 
 # ---- who decides this turn --------------------------------------------------------------------
 
+def routine_tun(w: World) -> dict:
+    return w.cfg.get("tunables", {}).get("routine") or {}
+
+
 def select_key_people(w: World) -> list[tuple[str, list[int]]]:
     """Up to max_key_people adults, most pressed first. Returns (person, trigger events)."""
     t = w.turn
@@ -52,9 +56,12 @@ def select_key_people(w: World) -> list[tuple[str, list[int]]]:
     from . import troops
     troop_wait = troops.pending(w)
     troop_wait = troop_wait if troop_wait and troop_wait["answer"] is None else None
+    skip_away = w.cfg.get("architecture", 1) >= 2 and routine_tun(w).get("skip_away")
     for p in w.people():
         if p["age"] < w.cfg["min_decision_age"]:
             continue
+        if skip_away and p["away_until"] > t:
+            continue  # working outside the mountains or on the road: nothing to decide in the village this turn
         acc = w.account(p["household"])
         need = w.household_need(p["household"])
         score, triggers = 0.0, []
@@ -475,6 +482,7 @@ def decide_all(w: World, model) -> set[str]:
     fork_keys: dict[str, str] = {}
     fork_reasons: dict[str, str] = {}
     household_forks: set[tuple[str, str]] = set()
+    buyers: dict[str, str] = {}
     ruled = 0
     for pid, triggers in select_key_people(w):
         obs = observation(w, pid)
@@ -521,8 +529,19 @@ def decide_all(w: World, model) -> set[str]:
                  prompt_tokens=(estimate_tokens(system) + sum(estimate_tokens(it["user"]) for it in forks)) if forks else 0,
                  reply_tokens=sum(estimate_tokens(r[3]) for r in pending if r[2] != "code"))
     # All replies are collected against the same state, then checked and resolved in order.
+    one_buyer = arch2 and routine_tun(w).get("one_buyer")
+    if one_buyer:
+        # The model's own trips to the grain shop come first; code-made ones in the same house give way.
+        for pid, _, sha, reply in pending:
+            got, bad = parse_reply(reply)
+            if sha != "code" and not bad and got.get("action") == "buy_food":
+                buyers.setdefault(w.person(pid)["household"], pid)
     for pid, triggers, sha, reply in pending:
         parsed, err = parse_reply(reply)
+        if one_buyer and not err and sha == "code" and parsed.get("action") == "buy_food":
+            hh = w.person(pid)["household"]
+            if buyers.setdefault(hh, pid) != pid:
+                parsed = {**parsed, **habits.work_instead(f"{w.name(buyers[hh])}已经去买米了，自己照常干活")}
         if arch2 and not err and sha == "code" and parsed.get("action") == "see_doctor":
             target = (parsed.get("args") or {}).get("target") or pid
             if w.is_person(target) and not w.person(target)["sick"]:

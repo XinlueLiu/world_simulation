@@ -67,7 +67,15 @@ def retell(w, fact, speaker, subject, rng, gt: dict, mouthy: set[str], source_ev
     if speaker["id"] == subject["id"] or speaker["household"] == subject["household"]:
         return fact["id"]
     lists = gt["retell"]
-    grown = sum(1 for k in ("bad", "good", "grudge", "envy") for e in lists[k] if e in fact["text"])
+    topics = lists.get("topics") or {}
+    # What kind of story it is decides which words can be added: a feast's for a wedding, hoarding's for a
+    # story about someone's grain, and plain ones for the rest.
+    topic = next((name for name, spec in topics.items()
+                  if any(word in fact["text"] for word in spec.get("words", []))), "other")
+    pools = {k: (topics.get(topic, {}).get(k) or lists[k]) for k in ("bad", "good", "grudge", "envy")}
+    every = {e for k in ("bad", "good", "grudge", "envy") for e in lists[k]} | {
+        e for spec in topics.values() for k in ("good", "grudge", "envy", "bad") for e in spec.get(k, [])}
+    grown = sum(1 for e in every if e in fact["text"])
     if grown >= lists.get("max_grow", 2):
         return fact["id"]
     k = {"base": 0.01, "mouthy": 0.04, "grudge": 0.08, "envy": 0.04, **(gt.get("distortion") or {})}
@@ -79,11 +87,11 @@ def retell(w, fact, speaker, subject, rng, gt: dict, mouthy: set[str], source_ev
         return fact["id"]
     bad = fact["harm_to"] is not None
     if bad:
-        pool, harm = lists["bad"], fact["harm_to"]
+        pool, harm = pools["bad"], fact["harm_to"]
     elif motive:
-        pool, harm = lists[motive], subject["id"]
+        pool, harm = pools[motive], subject["id"]
     elif loose:
-        pool, harm = lists["good"], None
+        pool, harm = pools["good"], None
     else:
         return fact["id"]
     text = fact["text"].rstrip("。") + rng.choice(pool)

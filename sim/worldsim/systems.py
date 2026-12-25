@@ -156,13 +156,19 @@ def harvest(w: World) -> int | None:
 
 def _sell_to_sellers(w: World, src: str, qty: float, unit_price: int) -> float:
     remaining = qty
+    gt = w.cfg.get("tunables", {}).get("grain_trade") or {} if w.cfg.get("architecture", 1) >= 2 else {}
+    keep = {}
+    if gt.get("buy_cash_share"):
+        # A dealer keeps some cash back when buying the harvest, so it is not left without a coin for months.
+        keep = {s["id"]: int(s["money"] * (1 - gt["buy_cash_share"]))
+                for s in w.con.execute("SELECT id, money FROM accounts WHERE seller = 1 AND closed = 0")}
     for share in (True, False):  # first each seller takes its share, then whoever has money takes the rest
         sellers = w.con.execute("SELECT * FROM accounts WHERE seller = 1 AND closed = 0 AND id != ?"
                                 " ORDER BY money DESC, id", (src,)).fetchall()
         for s in sellers:
             if remaining <= 0:
                 break
-            can_afford = s["money"] // max(unit_price, 1)
+            can_afford = max(0, s["money"] - keep.get(s["id"], 0)) // max(unit_price, 1)
             cap = qty * (0.7 if s["id"] == "h_qian" else 0.3) + 0.5 if share else remaining
             take = floor1(min(remaining, can_afford, cap))
             if take <= 0:
@@ -204,8 +210,18 @@ def set_price(w: World) -> int:
     left = (wheat - k) if k < wheat else (rice - k) if k < rice else (cal.TURNS_PER_YEAR - k + wheat)
     left = max(left, 1)
     from . import villagers
+    gt = w.cfg.get("tunables", {}).get("grain_trade") or {} if w.cfg.get("architecture", 1) >= 2 else {}
+    if gt and k < wheat:
+        # The grain dealers know the wheat harvest only carries part of the way to the rice: they reckon on
+        # part of the summer too, so a spring stock is not sold off as if the wheat would fill every bowl.
+        left += int((rice - wheat) * gt.get("summer_share", 0.5))
     village = villagers.demand(w, left) if villagers.enabled(w) else sum(village_demand(w, x) for x in range(t, t + left))
     demand = village + named_need * left * 0.25
+    if gt:
+        dry = sum(1 for r in w.con.execute("SELECT rain FROM weather WHERE turn > ? AND turn <= ?",
+                                           (t - gt.get("dry_lookback", 6), t)) if r[0] <= gt.get("dry_rain", 0))
+        if dry >= gt.get("dry_turns", 2):
+            demand *= gt.get("dry_factor", 1.3)  # a dry season: they expect a poor harvest and hold back
     ratio = demand / offered if offered > 0 else 5.0
     target = w.cfg["base_price"] * (w.ws("price_mult", 1.0) or 1.0) * max(0.6, min(5.0, ratio ** 0.8))
     old = w.price(t - 1)

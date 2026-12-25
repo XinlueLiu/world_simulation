@@ -45,7 +45,10 @@ def fork_reason(w: World, p, obs: dict) -> str | None:
     want = json.loads(p["want"])
     lc = w.cfg["life"]
     lo, hi = lc["marriage_age_f" if p["gender"] == "F" else "marriage_age_m"]
-    if want.get("category") == "love" and not p["spouse"] and lo <= p["age"] <= hi:
+    ft = w.cfg.get("tunables", {}).get("forks", {}) if w.cfg.get("architecture", 1) >= 2 else {}
+    # The man's family sends the matchmaker; a woman's match is answered by her family when it comes.
+    if want.get("category") == "love" and not p["spouse"] and lo <= p["age"] <= hi \
+            and not (ft.get("men_propose") and p["gender"] == "F"):
         return "到了说亲的年纪"
     for f in obs["facts"]:
         if f["harmful_to"] and f["harmful_to"] != p["id"] and w.is_person(f["harmful_to"]) \
@@ -64,11 +67,15 @@ def fork_reason(w: World, p, obs: dict) -> str | None:
         return "饿到走投无路"
     from . import land
     members = [m for m in w.members(p["household"]) if m["away_until"] <= w.turn]
+    # A household's land and leaving to work are put to its grown man when it has one, not to the wife.
+    man_at_home = ft.get("head_asks") and p["gender"] == "F" and any(
+        m["gender"] == "M" and 16 <= m["age"] <= 60 and not m["sick"] for m in members if m["id"] != p["id"])
+    wife = ft.get("head_asks") and p["gender"] == "F" and p["spouse"]
     per_head = (acc["rice_mu"] + acc["wheat_mu"] * 0.4 + acc["young_mu"]) / max(1, len(members))
-    if per_head < 1.5 and not w.is_child(p) and p["age"] <= 55 and land.reclaim_season(w) \
+    if per_head < 1.5 and not w.is_child(p) and p["age"] <= 55 and not man_at_home and land.reclaim_season(w) \
             and land.land_left(w) >= 0.5 and t in (32, 1):
         return "家里田少人多，冬闲了，要不要去开荒"
-    if per_head < 1.0 and 16 <= p["age"] <= 40 and obs["pass_open"] and t in (5, 6) \
+    if per_head < 1.0 and 16 <= p["age"] <= 40 and obs["pass_open"] and t in (5, 6) and not man_at_home and not wife \
             and not w.con.execute("SELECT 1 FROM ventures WHERE person = ? AND status IN ('waiting','away')",
                                   (p["id"],)).fetchone():
         return "家里田少人多，要不要出山谋生"
@@ -76,8 +83,16 @@ def fork_reason(w: World, p, obs: dict) -> str | None:
         return "家底厚，有大主意要拿"
     if want.get("category") == "freedom" and obs["pass_open"] and 16 <= p["age"] <= 45 and t in (4, 5):
         return "想走出山去"
-    if w.con.execute("SELECT 1 FROM accounts WHERE controllers LIKE ? AND closed = 0", (f'%"{p["id"]}"%',)).fetchone() \
-            and obs["price"] >= w.cfg["base_price"] * 1.5:
+    for acc_row in w.con.execute("SELECT * FROM accounts WHERE controllers LIKE ? AND closed = 0",
+                                 (f'%"{p["id"]}"%',)).fetchall():
+        if obs["price"] < w.cfg["base_price"] * 1.5:
+            break
+        if ft.get("granary_one_manager"):
+            # One question a turn for the public grain: to the first of its keepers who is well and at home.
+            keepers = [k for k in json.loads(acc_row["controllers"]) if w.is_person(k) and w.person(k)["alive"]
+                       and not w.person(k)["sick"] and w.person(k)["away_until"] <= w.turn]
+            if keepers and keepers[0] != p["id"]:
+                continue
         return "管着公家的粮，荒年要拿主意"
     return None
 

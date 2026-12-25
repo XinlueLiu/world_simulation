@@ -115,8 +115,8 @@ def lend(w: World) -> None:
         need = w.household_need(h["id"])
         if not w.members(h["id"]) or h["food"] >= need * 2 or h["money"] >= price * need * 2:
             continue
-        if kids_only and all(w.is_child(m) for m in w.members(h["id"])):
-            continue  # children alone are fed by the clan, not lent to
+        if kids_only and cared_for(w, w.members(h["id"])):
+            continue  # children alone, and the old alone, are fed by the clan, not lent to
         if w.con.execute("SELECT 1 FROM debts WHERE borrower = ? AND lender = ? AND note = '社仓借粮'"
                          " AND status IN ('open', 'overdue')", (h["id"], GRANARY)).fetchone():
             continue
@@ -158,6 +158,20 @@ def lend(w: World) -> None:
     w.set_ws("shecang_groups", groups)
 
 
+def cared_for(w: World, members) -> bool:
+    """Households the clan feeds rather than lends to: children alone (under no_loan_age), or the old alone."""
+    t = tun(w)
+    if not members:
+        return False
+    young = t.get("no_loan_age")
+    if young and all(m["age"] < young for m in members):
+        return True
+    if all(w.is_child(m) for m in members):
+        return True
+    old = t.get("elder_age") if t.get("no_loans_to_old") else None
+    return bool(old) and all(m["age"] >= old for m in members)
+
+
 def forgive_children(w: World) -> None:
     """Households of children alone owe the 社仓 nothing: the clan lets the loan go."""
     if not enabled(w) or not tun(w).get("no_children_loans"):
@@ -166,11 +180,12 @@ def forgive_children(w: World) -> None:
     for d in w.con.execute("SELECT * FROM debts WHERE lender = ? AND note = '社仓借粮' AND status IN ('open','overdue')"
                            " ORDER BY id", (GRANARY,)).fetchall():
         members = w.members(d["borrower"])
-        if not members or not all(w.is_child(m) for m in members):
+        if not cared_for(w, members):
             continue
         w.con.execute("UPDATE debts SET balance = 0, status = 'forgiven' WHERE id = ?", (d["id"],))
         owed.pop(str(d["id"]), None)
-        w.event("debt_forgiven", f"{w.account(d['borrower'])['name']}家只剩孩子，祠堂把社仓的借粮一笔勾销。",
+        who = "只剩孩子" if all(m["age"] < 20 for m in members) else "只剩老人"
+        w.event("debt_forgiven", f"{w.account(d['borrower'])['name']}{who}，祠堂把社仓的借粮一笔勾销。",
                 causes=[w.turn_event(), d["origin_event"]], actors=[m["id"] for m in members][:2], place="citang",
                 data={"debt": d["id"]})
     w.set_ws("shecang_grain", owed)

@@ -40,6 +40,9 @@ def main(argv=None) -> int:
     o = sub.add_parser("report", help="生成编年史、HTML 和值得关注的人物")
     o.add_argument("--run", required=True)
 
+    k = sub.add_parser("checkup", help="体检：扫一遍跑完的存档，找以前真跑里出过的老毛病")
+    k.add_argument("--run", required=True)
+
     a = ap.parse_args(argv)
     if a.cmd == "run":
         info = engine.run(a.world, a.out, seed=a.seed, years=a.years, model_kind=a.model, trend=a.trend, arch=a.arch)
@@ -63,6 +66,11 @@ def main(argv=None) -> int:
         report.write_all(a.run)
         site.write_site(a.run)
         print(f"已生成：{a.run}/chronicle.md、{a.run}/people_worth_following.md、{a.run}/site/index.html")
+    elif a.cmd == "checkup":
+        from . import checkup
+        results = checkup.run(a.run)
+        print(checkup.report(results))
+        return 1 if any(results.values()) else 0
     return 0
 
 

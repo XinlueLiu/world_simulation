@@ -72,7 +72,13 @@ def fork_for(w: World, pid: str) -> str | None:
         if now["want"][x] != then["want"][x]:
             changes.append(f"{name}的心愿从“{then['want'][x]}”变成了“{now['want'][x]}”")
     years = cal.year_of(w.turn) - cal.year_of(r["turn"])
-    return (f"又有人来提亲：{w.name(asker)}家托人向{who}提亲。{cal.label(r['turn'])}你回绝过这门亲，"
+    if w.cfg.get("architecture", 1) >= 2:
+        # It is the man's family that sends the matchmaker, whoever asked first.
+        man, woman = (asker, target) if w.person(asker)["gender"] == "M" else (target, asker)
+        head = f"又有人来提亲：{w.name(man)}家托人向{'你' if woman == pid else w.name(woman)}家提亲。"
+    else:
+        head = f"又有人来提亲：{w.name(asker)}家托人向{who}提亲。"
+    return (f"{head}{cal.label(r['turn'])}你回绝过这门亲，"
             f"当时的理由：{r['reason']}。这{max(years, 0) or '不到一'}年里："
             + ("；".join(changes) if changes else "两家的境况没有什么变化")
             + f"。{w.name(other)}如今{now['ages'][other]}岁。答应还是回绝，由你拿主意")

@@ -264,8 +264,21 @@ def _drop_widowhood(w: World, pid: str) -> None:
             break
 
 
+def settle_secret(w: World, pid: str) -> None:
+    """A secret crush on the person one has just married is no secret any more: it becomes a fond one."""
+    p = w.person(pid)
+    if not p["secret"] or not p["spouse"] or w.cfg.get("architecture", 1) < 2:
+        return
+    f = w.fact(p["secret"])
+    spouse = w.person(p["spouse"])
+    if f and "喜欢" in f["text"] and spouse["name"] in f["text"]:
+        w.con.execute("UPDATE facts SET text = ? WHERE id = ?",
+                      (f"{p['name']}成亲前就偷偷喜欢{spouse['name']}，一直没说出口", f["id"]))
+
+
 def settle_love_want(w: World, pid: str) -> None:
     """Once married, a wish to marry is fulfilled; the person now wants to keep the family going."""
+    settle_secret(w, pid)
     want = json.loads(w.person(pid)["want"])
     if want.get("goal", {}).get("type") in ("married_to", "married") or any(
             k in want.get("text", "") for k in ("娶", "嫁", "亲事", "成亲", "彩礼")):
@@ -343,7 +356,11 @@ def marriage_season(w: World) -> None:
             # No match among the named: a daughter marries out into another village family, unless her
             # family has no son and the means to take in a son-in-law to carry the household on.
             if rng.random() < mt.get("no_match_chance_f", 0.8) and w.account("g_village")["size"] > 20:
-                ev = marry_in(w, rng, p["id"], te) if takes_son_in_law(w, p) else marry_out(w, rng, p["id"], te)
+                if young_children(w, p):
+                    # A mother does not leave her children: she stays, or her family takes a husband in.
+                    ev = marry_in(w, rng, p["id"], te) if takes_son_in_law(w, p, mother=True) else None
+                else:
+                    ev = marry_in(w, rng, p["id"], te) if takes_son_in_law(w, p) else marry_out(w, rng, p["id"], te)
                 if ev:
                     done.add(p["id"])
         elif rng.random() < lc["marry_in_chance"] and w.account("g_village")["size"] > 20:
@@ -363,12 +380,22 @@ def has_son(w: World, p) -> bool:
                    ",".join("?" * len(parents))), (*parents, *parents)).fetchall())
 
 
-def takes_son_in_law(w: World, p) -> bool:
-    """招赘 is for a sonless family with land or savings: a poor man marries in to carry the household on."""
+def young_children(w: World, p) -> list:
+    """A woman's own children under the age the marriage customs name (15) who live with her."""
+    age = marriage_tun(w).get("mother_child_age", 15)
+    return [q for q in w.members(p["household"]) if p["id"] in (q["father"], q["mother"]) and q["age"] < age]
+
+
+def takes_son_in_law(w: World, p, mother: bool = False) -> bool:
+    """招赘 is for a sonless family with land or savings: a poor man marries in to carry the household on.
+    A widowed mother's family may take one in to help raise her children: then her son does not bar it."""
     mt = marriage_tun(w)
     acc = w.account(p["household"])
     well_off = acc["money"] >= mt.get("zhaozhui_min_money", 3000) or acc["rice_mu"] + acc["wheat_mu"] >= mt.get(
         "zhaozhui_min_mu", 8)
+    grown_man = any(m["gender"] == "M" and not w.is_child(m) and m["id"] != p["id"] for m in w.members(p["household"]))
+    if mother:
+        return well_off and not grown_man
     return well_off and not has_son(w, p)
 
 
@@ -529,6 +556,7 @@ def marry_in(w: World, rng, pid: str, te: int) -> int | None:
     w.con.execute("UPDATE people SET spouse = ? WHERE id = ?", (groom, bride))
     relate(w, groom, bride, "夫妻", 50, 50)
     settle_love_want(w, pid)
+    settle_secret(w, newcomer)
     _drop_widowhood(w, pid)
     for k in ("father", "mother"):
         if p[k] and w.is_person(p[k]):
@@ -590,6 +618,9 @@ def births(w: World) -> None:
             continue
         gender = "M" if rng.random() < 0.51 else "F"
         family = surname(father) or surname(mother) or rng.choice(SURNAMES)
+        if marriage_tun(w) and father is not None and mother is not None and father["origin"] == "married_in" \
+                and father["gender"] == "M":
+            family = surname(mother)  # a son-in-law married in: the children carry on the wife's family
         name = unique_name(w, rng, family, gender)
         child = new_person(w, name=name, gender=gender, age=0, household=mother["household"], home=mother["home"],
                            work_place=mother["home"], job="孩子", income=0, traits=pick_traits(rng, [father, mother], w.cfg.get("architecture", 1) >= 2),
@@ -693,7 +724,10 @@ def die(w: World, pid: str, cause: str, causes) -> int:
                   (w.turn, cause, pid))
     if p["spouse"]:
         w.con.execute("UPDATE people SET spouse = NULL WHERE id = ?", (p["spouse"],))
-    ev = w.event("death", f"{p['name']}{cause}，享年{cal.cn_num(p['age'])}岁。", causes=list(causes),
+    text = f"{p['name']}{cause}，享年{cal.cn_num(p['age'])}岁。"
+    if p["age"] == 0 and w.cfg.get("architecture", 1) >= 2:
+        text = f"{p['name']}生下不久就{cause}了。"
+    ev = w.event("death", text, causes=list(causes),
                  actors=[pid], place=p["home"], important=True, data={"cause": cause})
     acc = p["household"]
     cost = life_cfg(w)["funeral_cost"] + max(0, w.account(acc)["money"] - 8000) // 30  # the rich bury grandly

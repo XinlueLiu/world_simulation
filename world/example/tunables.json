@@ -52,7 +52,7 @@
     "band_able_share": 0.3
   },
   "forks": {
-    "_note": "岔路口的重要度（0到100）。到了门槛才问 AI，没到的由代码按这个人的性子和上回的主意来答。 别人欠的钱不到自家家底的small_loan_share，重要度减small_loan_points；同一户同一件事一旬只问一个人（household_once）。",
+    "_note": "岔路口的重要度（0到100）。到了门槛才问 AI，没到的由代码按这个人的性子和上回的主意来答。 别人欠的钱不到自家家底的small_loan_share，重要度减small_loan_points；同一户同一件事一旬只问一个人（household_once）。 men_propose：“到了说亲的年纪”只问男子（女家的婚事在有人来提亲时答应或回绝）；head_asks：开荒、出山谋生先问家里的成年男人，嫁了人的女人不问出山；granary_one_manager：义仓一旬只问一个管事的（族长在家就问族长）；granary_turned：义仓拿过主意以后，米价涨过 price_rise 或村里心情跌了 mood_drop 才再问。",
     "threshold": 50,
     "repeat_window": 9,
     "repeat_penalty": 45,
@@ -89,7 +89,14 @@
     "granary_step_points": 10,
     "small_loan_share": 0.1,
     "small_loan_points": 25,
-    "household_once": true
+    "household_once": true,
+    "men_propose": true,
+    "head_asks": true,
+    "granary_one_manager": true,
+    "granary_turned": {
+      "price_rise": 0.5,
+      "mood_drop": 15
+    }
   },
   "bio": {
     "max_lines": 6,
@@ -124,7 +131,7 @@
     ]
   },
   "wants": {
-    "_note": "心愿了了以后挑新心愿的分量：基础分，加上性子的加减分；年纪大了某些心愿打折；外来户少想出山；以前拒过两次的事不再变成心愿。 没法判断成没成的心愿（比如学手艺），盼了give_up_years年以后每年年底有三成机会放下，换一个新心愿。 origin_factor：逃难进山的人和嫁进门的媳妇想出山的分量再乘这个数；old_age 里六十岁以上少想攒钱盖房，五十五岁以上少想娶亲；popular_damp：村里已经有 n 个大人怀着同一类心愿，分量除以 1 加 popular_damp 乘 n。",
+    "_note": "心愿了了以后挑新心愿的分量：基础分，加上性子的加减分；年纪大了某些心愿打折；外来户少想出山；以前拒过两次的事不再变成心愿。 没法判断成没成的心愿（比如学手艺），盼了give_up_years年以后每年年底有三成机会放下，换一个新心愿。 origin_factor：逃难进山的人和嫁进门的媳妇想出山的分量再乘这个数；old_age 里六十岁以上少想攒钱盖房，五十五岁以上少想娶亲；popular_damp：村里已经有 n 个大人怀着同一类心愿，分量除以 1 加 popular_damp 乘 n。 wives_as_married_in：嫁了人的女人（不论嫁进来还是嫁在本村）都按嫁进门算；never：出家人不挑娶亲，六十五岁以上不挑娶亲，家里有 money_rich 文以上的人家不挑攒钱盖房；新心愿不挑跟刚了的那一条文字一样的。",
     "base": 10,
     "min": 1,
     "traits": {
@@ -212,7 +219,19 @@
         "married_in": 0.3
       }
     },
-    "popular_damp": 0.15
+    "popular_damp": 0.15,
+    "wives_as_married_in": true,
+    "never": {
+      "love_jobs": [
+        "道士",
+        "道姑",
+        "道长"
+      ],
+      "love": {
+        "over": 65
+      },
+      "money_rich": 8000
+    }
   },
   "outside_buy": {
     "_note": "出山买粮：一个人一趟最多背几斗，来回几旬，每斗路费；路上被抢的机会=基础+山外匪患×系数（丙乱世约两成），被抢时挨打病倒的机会。",
@@ -404,7 +423,7 @@
       "envy": 0.04
     },
     "retell": {
-      "_note": "传话怎么走样：坏事每传一手都可能被说得更坏（bad）；好事只有跟当事人有仇（grudge）或眼红（envy）的人才会说反，用跟理由对得上的话；嘴快又没理由的人只把好事往大里说（good），不说反；一个故事一路最多添 max_grow 回；谁都不说自己和自家人的坏话。 已经添过话的故事再添话的机会乘 regrow_factor（添过一回乘一次）。眼红指对方家底比自己多五倍以上、又不算亲近。",
+      "_note": "传话怎么走样：坏事每传一手都可能被说得更坏（bad）；好事只有跟当事人有仇（grudge）或眼红（envy）的人才会说反，用跟理由对得上的话；嘴快又没理由的人只把好事往大里说（good），不说反；一个故事一路最多添 max_grow 回；谁都不说自己和自家人的坏话。 已经添过话的故事再添话的机会乘 regrow_factor（添过一回乘一次）。眼红指对方家底比自己多五倍以上、又不算亲近。 topics：消息分几类（喜事、谁家存粮、其他），按消息里的字认，添的话按类挑；坏事添的话各类通用（bad）。",
       "bad": [
         "，听说还不止一回",
         "，据说是故意的",
@@ -430,7 +449,67 @@
         "，其实家底早就空了"
       ],
       "max_grow": 2,
-      "regrow_factor": 0.5
+      "regrow_factor": 0.5,
+      "topics": {
+        "happy": {
+          "words": [
+            "成亲",
+            "成了亲",
+            "娶",
+            "嫁",
+            "生下",
+            "过继",
+            "落户"
+          ],
+          "good": [
+            "，听说办得很风光",
+            "，摆了好几桌酒",
+            "，全村都去看了",
+            "，听说花了不少钱"
+          ],
+          "grudge": [
+            "，听说里头有见不得人的事",
+            "，其实是被逼的",
+            "，背后的事没人敢说"
+          ],
+          "envy": [
+            "，钱是借来撑场面的",
+            "，听说钱来路不正",
+            "，其实家底早就空了"
+          ]
+        },
+        "stock": {
+          "words": [
+            "仓里",
+            "存粮",
+            "囤",
+            "陈米"
+          ],
+          "good": [
+            "，听说还不止这些"
+          ],
+          "grudge": [
+            "，怕是囤着等涨价"
+          ],
+          "envy": [
+            "，怕是囤着等涨价",
+            "，听说是压着不卖"
+          ]
+        },
+        "other": {
+          "words": [],
+          "good": [
+            "，听说还不止这些",
+            "，大伙儿都在说"
+          ],
+          "grudge": [
+            "，背后的事没人敢说"
+          ],
+          "envy": [
+            "，听说是走了门路"
+          ]
+        }
+      }
     }
   },
   "mood": {
@@ -472,7 +551,7 @@
     "adopt": true
   },
   "clan_granary": {
-    "_note": "义仓自己的来路。义田：祠堂开局有 yitian_mu 亩田（绝户没人继承的田也归进来），每年正月佃出去，先佃给有余力的有名有姓人家，剩下的佃给其余村民里的佃户，秋收交 rent_share 成租进义仓。社仓：每年第 lend_tiy 旬之间青黄不接，缺粮又买不起的人家可以从义仓借够 lend_turns 旬吃的粮，第 due_tiy 旬（稻子收完）还本加 interest 成利，按粮还；义仓总要留着 reserve 斗或存粮的 reserve_share 成备荒年开仓，不往外借。 孤老：家里全是 elder_age 岁以上、没粮也没钱的人家，像孤儿一样由义仓按旬拨粮；荒年先顾孩子，义仓剩不到 elder_famine_keep 斗时不再拨给孤老，留给有青壮和孩子的人家。 社仓不借给全是孩子的人家，已经借了的一笔勾销；其余村民成群借粮，要手头的粮不到 group_below_turns 旬口粮（真断了粮）才借，一次借 group_lend_turns 旬口粮。",
+    "_note": "义仓自己的来路。义田：祠堂开局有 yitian_mu 亩田（绝户没人继承的田也归进来），每年正月佃出去，先佃给有余力的有名有姓人家，剩下的佃给其余村民里的佃户，秋收交 rent_share 成租进义仓。社仓：每年第 lend_tiy 旬之间青黄不接，缺粮又买不起的人家可以从义仓借够 lend_turns 旬吃的粮，第 due_tiy 旬（稻子收完）还本加 interest 成利，按粮还；义仓总要留着 reserve 斗或存粮的 reserve_share 成备荒年开仓，不往外借。 孤老：家里全是 elder_age 岁以上、没粮也没钱的人家，像孤儿一样由义仓按旬拨粮；荒年先顾孩子，义仓剩不到 elder_famine_keep 斗时不再拨给孤老，留给有青壮和孩子的人家。 社仓不借给全是孩子的人家，已经借了的一笔勾销；其余村民成群借粮，要手头的粮不到 group_below_turns 旬口粮（真断了粮）才借，一次借 group_lend_turns 旬口粮。 只剩 no_loan_age 岁以下孩子的人家、只剩 elder_age 岁以上老人的人家（no_loans_to_old）社仓不借，已借的勾销；提示里社仓的债写成要还几斗粮。",
     "yitian_mu": 20,
     "rent_share": 0.5,
     "lend_tiy": [
@@ -488,7 +567,9 @@
     "elder_famine_keep": 30,
     "no_children_loans": true,
     "group_below_turns": 1,
-    "group_lend_turns": 3
+    "group_lend_turns": 3,
+    "no_loan_age": 16,
+    "no_loans_to_old": true
   },
   "caravan": {
     "_note": "成批运粮：村里米价到镇上米价的 ratio 倍、山口开着时，卖粮的人家（钱家、磨坊）雇其余村民里的穷户当脚夫去青石镇运米：一趟最多 max_dou 斗、最多花手头 money_share 成的钱，少于 min_dou 斗不值得跑；每斗付脚夫 porter_fee_per_dou 文（进穷户那群），一个脚夫背 dou_per_porter 斗；turns 旬后运到。路上被劫的机会是出山买米的机会乘 rob_factor，被劫丢掉 lost_share 成。",
@@ -503,7 +584,7 @@
     "lost_share": 0.5
   },
   "marriage": {
-    "_note": "成亲的风俗（只在新架构里）：女儿嫁出去是常态，男家出彩礼、女家陪嫁（彩礼的 dowry_share 成，最多家底的 dowry_cap 成），人搬去夫家；有名有姓的里配不上，女子有 no_match_chance_f 的机会嫁到其余村民家（按娘家贫富嫁到相当的人家：富户彩礼一倍半，小户一倍，佃户穷户一半），离开有名有姓的人。只有没儿子、又有 zhaozhui_min_money 文或 zhaozhui_min_mu 亩田的人家才招赘，上门的多是穷户的儿子，女家只出 zhaozhui_gift 文。荒年养不活女儿的人家，每旬有 child_bride_chance 的机会把 child_bride_age 岁的女儿送去做童养媳：先送到有余粮（够 host_food_turns 旬）、有年纪相当没成亲儿子的有名有姓人家，大了圆房，不出彩礼；没有就送到其余村民里的富户、小户。",
+    "_note": "成亲的风俗（只在新架构里）：女儿嫁出去是常态，男家出彩礼、女家陪嫁（彩礼的 dowry_share 成，最多家底的 dowry_cap 成），人搬去夫家；有名有姓的里配不上，女子有 no_match_chance_f 的机会嫁到其余村民家（按娘家贫富嫁到相当的人家：富户彩礼一倍半，小户一倍，佃户穷户一半），离开有名有姓的人。只有没儿子、又有 zhaozhui_min_money 文或 zhaozhui_min_mu 亩田的人家才招赘，上门的多是穷户的儿子，女家只出 zhaozhui_gift 文。荒年养不活女儿的人家，每旬有 child_bride_chance 的机会把 child_bride_age 岁的女儿送去做童养媳：先送到有余粮（够 host_food_turns 旬）、有年纪相当没成亲儿子的有名有姓人家，大了圆房，不出彩礼；没有就送到其余村民里的富户、小户。 家里有 mother_child_age 岁以下亲生孩子的女人不嫁给其余村民（不丢下孩子）：家里有家底又没有成年男人的可以招赘，不然就守着孩子。",
     "dowry_share": 0.5,
     "dowry_cap": 0.3,
     "no_match_chance_f": 0.8,
@@ -515,6 +596,16 @@
       6,
       13
     ],
-    "host_food_turns": 6
+    "host_food_turns": 6,
+    "mother_child_age": 15
+  },
+  "grain_trade": {
+    "_note": "粮铺怎么算账（只在新架构里）：开春算存粮够不够时，不只算到麦收，还把麦收到稻收之间的 summer_share 成算进去（麦子只顶一部分）；最近 dry_lookback 旬里有 dry_turns 旬以上大旱（雨水档 dry_rain 及以下），按需求乘 dry_factor 算（料到收成不好，惜售提价）；秋后收粮最多花掉手头现钱的 buy_cash_share 成。",
+    "summer_share": 0.5,
+    "dry_lookback": 6,
+    "dry_rain": 0,
+    "dry_turns": 2,
+    "dry_factor": 1.3,
+    "buy_cash_share": 0.6
   }
 }

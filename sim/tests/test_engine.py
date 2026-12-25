@@ -982,5 +982,171 @@ class MarriageCustomTests(unittest.TestCase):
             w.con.close()
 
 
+class SixthRoundTests(unittest.TestCase):
+    """One test for each fault the fourth real run showed, so none of them comes back unseen."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp())
+        engine.run(WORLD, cls.tmp / "r", seed=42, years=3, model_kind="fake", quiet=True, trend="丙", arch=2)
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp)
+
+    def _world(self):
+        return engine.open_world(self.tmp / "r")
+
+    def test_checkup_finds_none_of_the_fixed_faults(self):
+        from worldsim import checkup
+        results = checkup.run(self.tmp / "r")
+        for title in ("同一件事连着几旬问", "义仓同一旬问两个人", "女子被问说亲", "一家的事问到女人头上",
+                      "社仓借给孤儿孤老", "当娘的出嫁丢下孩子", "心愿和身份不合", "闲话添的话对不上"):
+            self.assertEqual(results[title], [], title)
+
+    def test_a_mother_of_young_children_does_not_marry_out(self):
+        w = self._world()
+        try:
+            from worldsim import life
+            mom = next(p for p in w.people() if p["gender"] == "F" and not w.is_child(p))
+            kid = next(p for p in w.people() if w.is_child(p))
+            w.con.execute("UPDATE people SET mother = ?, household = ?, age = 9 WHERE id = ?",
+                          (mom["id"], mom["household"], kid["id"]))
+            self.assertTrue(life.young_children(w, w.person(mom["id"])))
+            w.con.execute("UPDATE accounts SET money = 100, rice_mu = 0, wheat_mu = 0 WHERE id = ?", (mom["household"],))
+            self.assertFalse(life.takes_son_in_law(w, w.person(mom["id"]), mother=True))
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_women_are_not_asked_to_propose_and_wives_not_about_the_household(self):
+        w = self._world()
+        try:
+            from worldsim import habits, minds
+            woman = next(p for p in w.people() if p["gender"] == "F" and not w.is_child(p) and not p["spouse"]
+                         and 16 <= p["age"] <= 24)
+            w.con.execute("UPDATE people SET want = ? WHERE id = ?", (json.dumps(
+                {"text": "嫁个好人家", "category": "love", "goal": {"type": "married"}}, ensure_ascii=False), woman["id"]))
+            p = w.person(woman["id"])
+            self.assertNotEqual(habits.fork_reason(w, p, minds.observation(w, p["id"])), "到了说亲的年纪")
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_the_granary_question_goes_to_one_keeper(self):
+        w = self._world()
+        try:
+            from worldsim import habits, minds
+            acc = w.account("h_yicang")
+            keepers = json.loads(acc["controllers"])
+            if len(keepers) < 2:
+                self.skipTest("one keeper only")
+            w.con.execute("UPDATE prices SET price = ? WHERE turn = ?", (w.cfg["base_price"] * 3, w.turn))
+            asked = [k for k in keepers
+                     if habits.fork_reason(w, w.person(k), minds.observation(w, k)) == "管着公家的粮，荒年要拿主意"]
+            self.assertLessEqual(len(asked), 1)
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_wishes_fit_calling_age_and_wealth(self):
+        w = self._world()
+        try:
+            from worldsim import psyche
+            priest = next(p for p in w.people() if "道士" in p["job"])
+            self.assertEqual(psyche.want_weight(w, priest, "love"), 0)
+            old = dict(next(p for p in w.people() if "道" not in p["job"] and not w.is_child(p)), age=70)
+            self.assertEqual(psyche.want_weight(w, old, "love"), 0)
+            rich = next(p for p in w.people() if w.account(p["household"])["money"] >= 8000)
+            self.assertEqual(psyche.want_weight(w, rich, "money"), 0)
+        finally:
+            w.con.close()
+
+    def test_shecang_spares_young_orphans_and_the_old_alone(self):
+        w = self._world()
+        try:
+            from worldsim import granary
+            people = [p for p in w.people() if not w.is_child(p)]
+            fifteen = dict(people[0])
+            fifteen["age"] = 15
+            seventy = dict(people[1])
+            seventy["age"] = 70
+            self.assertTrue(granary.cared_for(w, [fifteen]))
+            self.assertTrue(granary.cared_for(w, [seventy]))
+            self.assertFalse(granary.cared_for(w, [fifteen, dict(people[2], age=30)]))
+        finally:
+            w.con.close()
+
+    def test_a_shecang_debt_is_shown_as_grain(self):
+        w = self._world()
+        try:
+            from worldsim import minds
+            d = w.con.execute("SELECT * FROM debts WHERE note = '社仓借粮' AND status IN ('open','overdue')").fetchone()
+            if d is None:
+                w.con.execute("INSERT INTO debts (lender, borrower, principal, balance, rate, due, status, note,"
+                              " created_turn, origin_event) VALUES ('h_yicang', ?, 400, 480, 0, ?, 'open', '社仓借粮', ?, 1)",
+                              (next(p for p in w.people() if not w.is_child(p))["household"], w.turn + 5, w.turn))
+                d = w.con.execute("SELECT * FROM debts ORDER BY id DESC LIMIT 1").fetchone()
+                w.set_ws("shecang_grain", {str(d["id"]): 5.0})
+            pid = next(p["id"] for p in w.people() if p["household"] == d["borrower"])
+            text = minds.render_text(w, minds.observation(w, pid))
+            self.assertIn("社仓的借粮", text)
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_dealers_keep_cash_when_buying_the_harvest(self):
+        w = self._world()
+        try:
+            from worldsim import systems
+            seller = w.con.execute("SELECT * FROM accounts WHERE seller = 1 ORDER BY money DESC").fetchone()
+            w.con.execute("UPDATE accounts SET food = food + 1000 WHERE id = 'g_village'")
+            before = w.account(seller["id"])["money"]
+            systems._sell_to_sellers(w, "g_village", 1000, 50)
+            self.assertGreaterEqual(w.account(seller["id"])["money"], int(before * 0.4) - 50)
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_no_feast_words_on_a_story_about_grain(self):
+        w = self._world()
+        try:
+            import random
+
+            from worldsim import psyche
+            from worldsim.nature import rumor
+            gt = w.cfg["tunables"]["gossip"]
+            people = [p for p in w.people() if not w.is_child(p)]
+            a = people[0]
+            b = next(p for p in people if p["household"] != a["household"])
+            w.con.execute("UPDATE people SET traits = ? WHERE id = ?", ('["嘴快"]', a["id"]))
+            fid = w.new_fact("rumor", f"{b['name']}家仓里还堆着不少粮", subject=b["id"], spread=0.3)
+            for i in range(300):
+                out = rumor.retell(w, w.fact(fid), w.person(a["id"]), w.person(b["id"]), random.Random(i), gt,
+                                   psyche.MOUTHY, 0)
+                self.assertFalse(any(x in w.fact(out)["text"] for x in ("摆了好几桌酒", "全村都去看了", "办得很风光")))
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_small_texts(self):
+        w = self._world()
+        try:
+            from worldsim import life, match
+            man = next(p for p in w.people() if p["gender"] == "M" and not w.is_child(p) and not p["spouse"])
+            woman = next(p for p in w.people() if p["gender"] == "F" and not w.is_child(p) and not p["spouse"])
+            match.remember_refusal(w, woman["id"], man["id"], man["id"], "不合适")
+            match.ask_again(w, woman["id"], man["id"], "媒人说合", [w.turn_event()])
+            text = match.fork_for(w, man["id"]) or ""
+            self.assertIn(f"{man['name']}家托人向", text.replace("你家", f"{man['name']}家"))
+            baby = next((p for p in w.people() if p["age"] == 0), None) or next(p for p in w.people() if w.is_child(p))
+            w.con.execute("UPDATE people SET age = 0 WHERE id = ?", (baby["id"],))
+            ev = life.die(w, baby["id"], "夭折", [w.turn_event()])
+            self.assertIn("生下不久", w.con.execute("SELECT summary FROM events WHERE id = ?", (ev,)).fetchone()[0])
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+
 if __name__ == "__main__":
     unittest.main()

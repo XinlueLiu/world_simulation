@@ -1,0 +1,215 @@
+"""体检: scan a finished run for the kinds of fault that real runs have shown before.
+
+Each check looks for one pattern in the run's database and returns the cases it finds. A fault fixed once
+should never come back; if it does, it shows up here before anyone spends a real run on it. Run it after a
+fake-model run: python3 -m worldsim checkup --run runs/X"""
+
+from __future__ import annotations
+
+import json
+import re
+import sqlite3
+from itertools import pairwise
+from pathlib import Path
+
+CLERGY = ("道士", "道姑", "道长", "和尚", "尼姑")
+
+
+def _ai_forks(c) -> list[tuple[int, str, str]]:
+    """(turn, person, fork reason) of every fork put to the model (recorded since the checkup was added)."""
+    out = []
+    for turn, pid, checks in c.execute("SELECT turn, person, checks FROM decisions WHERE prompt_sha != 'code'"
+                                       " ORDER BY id"):
+        fork = json.loads(checks or "{}").get("fork")
+        if fork:
+            out.append((turn, pid, fork))
+    return out
+
+
+def repeated_forks(c, run_len: int = 3) -> list[str]:
+    """The same person asked the same kind of fork in run_len turns or more in a row."""
+    by = {}
+    for turn, pid, fork in _ai_forks(c):
+        by.setdefault((pid, fork[:8]), []).append(turn)
+    found = []
+    for (pid, key), turns in sorted(by.items()):
+        streak = 1
+        for a, b in pairwise(turns):
+            streak = streak + 1 if b == a + 1 else 1
+            if streak == run_len:
+                found.append(f"{_name(c, pid)} 第{b - run_len + 1}到{b}旬连着被问“{key}”")
+    return found
+
+
+def granary_twice(c) -> list[str]:
+    """Two keepers of the public grain asked about it in the same turn."""
+    turns = {}
+    for turn, pid, fork in _ai_forks(c):
+        if fork.startswith("管着公家的粮"):
+            turns.setdefault(turn, set()).add(pid)
+    return [f"第{t}旬义仓同时问了{'、'.join(_name(c, p) for p in sorted(ps))}" for t, ps in sorted(turns.items())
+            if len(ps) > 1]
+
+
+def women_asked_to_propose(c) -> list[str]:
+    return [f"第{t}旬问女子{_name(c, p)}“到了说亲的年纪”" for t, p, f in _ai_forks(c)
+            if f.startswith("到了说亲") and _gender(c, p) == "F"]
+
+
+def wives_asked_household(c) -> list[str]:
+    """A woman asked about the household's land or about leaving to work while her husband was at home and well
+    (he decides those). Counts only turns when they were already married, he was alive, not away and not sick."""
+    found = []
+    for t, p, f in _ai_forks(c):
+        if not (f.startswith("家里田少人多") and _gender(c, p) == "F"):
+            continue
+        row = c.execute("SELECT name, spouse FROM people WHERE id = ?", (p,)).fetchone()
+        if row and row[1] and _husband_home(c, p, row[0], row[1], t):
+            found.append(f"第{t}旬问女子{row[0]}“{f[:12]}”，丈夫{_name(c, row[1])}在家")
+    return found
+
+
+def _husband_home(c, pid, name, spouse, t) -> bool:
+    sp = c.execute("SELECT name, household, died_turn FROM people WHERE id = ?", (spouse,)).fetchone()
+    if not sp or (sp[2] is not None and sp[2] <= t):
+        return False
+    wed = c.execute("SELECT MIN(turn) FROM events WHERE kind = 'marriage' AND summary LIKE ? AND summary LIKE ?",
+                    (f"%{name}%", f"%{sp[0]}%")).fetchone()[0]
+    if wed is not None and wed >= t:
+        return False
+    if c.execute("SELECT 1 FROM ventures WHERE person = ? AND start <= ? AND due >= ?", (spouse, t, t)).fetchone():
+        return False
+    if c.execute("SELECT 1 FROM events WHERE kind = 'remit' AND summary LIKE ? AND turn BETWEEN ? AND ?",
+                 (f"%{sp[0]}%", t - 3, t + 3)).fetchone():
+        return False  # working outside the mountains around then
+    sick = c.execute("SELECT MAX(turn) FROM events WHERE kind = 'sick' AND summary LIKE ? AND turn <= ?",
+                     (f"%{sp[0]}%", t)).fetchone()[0]
+    well = c.execute("SELECT MAX(turn) FROM events WHERE kind = 'recover' AND summary LIKE ? AND turn <= ?",
+                     (f"%{sp[0]}%", t)).fetchone()[0]
+    # Illness and recovery in the fork's own turn both count as sick when the question was put (recovery comes after).
+    return not (sick is not None and (well is None or well < sick or t in (sick, well)))
+
+
+def shecang_to_cared(c) -> list[str]:
+    """社仓 loans to households of children (under 16) or of old people (60 and up) alone."""
+    found = []
+    for turn, borrower in c.execute("SELECT created_turn, borrower FROM debts WHERE note = '社仓借粮' ORDER BY id"):
+        ages = [_age_at(c, r[0], turn) for r in c.execute(
+            "SELECT id FROM people WHERE household = ? AND (alive = 1 OR died_turn > ?)", (borrower, turn))]
+        if ages and (all(a < 16 for a in ages) or all(a >= 60 for a in ages)):
+            found.append(f"第{turn}旬社仓借给了{_acc(c, borrower)}（只有{'孩子' if ages[0] < 16 else '老人'}）")
+    return found
+
+
+def mothers_married_out(c) -> list[str]:
+    """A woman who married out of the named people while she had children under 15 at home."""
+    found = []
+    for pid, name, turn in c.execute("SELECT id, name, died_turn FROM people WHERE death_cause = '出嫁'"):
+        kids = c.execute("SELECT name, age, id FROM people WHERE (mother = ? OR father = ?) AND alive = 1",
+                         (pid, pid)).fetchall()
+        young = [k for k in kids if _age_at(c, k[2], turn) < 15]
+        if young:
+            found.append(f"第{turn}旬{name}出嫁，丢下{'、'.join(k[0] for k in young)}")
+    return found
+
+
+def odd_wishes(c) -> list[str]:
+    """New wishes that do not fit the person: clergy or the old wanting a match, the rich saving for a house,
+    the same wish taken up again."""
+    found = []
+    for turn, summary, actors in c.execute("SELECT turn, summary, actors FROM events WHERE kind = 'want_met'"):
+        m = re.search(r"了了一桩心愿（(.+?)），如今想的是(.+?)。", summary)
+        pid = json.loads(actors)[0] if actors else None
+        if not m or not pid:
+            continue
+        old, new = m.group(1), m.group(2)
+        row = c.execute("SELECT name, job FROM people WHERE id = ?", (pid,)).fetchone()
+        if not row:
+            continue
+        name, job = row
+        age = _age_at(c, pid, turn)
+        if old == new:
+            found.append(f"第{turn}旬{name}了了“{old}”，新心愿还是它")
+        if "娶" in new and (any(k in job for k in CLERGY) or age > 65):
+            found.append(f"第{turn}旬{name}（{job}）想“{new}”")
+    return found
+
+
+def gossip_mismatch(c) -> list[str]:
+    """Feast words added to a story that is not about a wedding or a birth."""
+    feast = ("摆了好几桌酒", "全村都去看了", "办得很风光")
+    happy = ("成亲", "成了亲", "娶", "嫁", "生下", "过继", "落户")
+    found = []
+    for turn, text in c.execute("SELECT turn, text FROM facts f JOIN events e ON e.id = f.source_event "
+                                "WHERE f.kind = 'rumor'"):
+        if any(x in text for x in feast) and not any(h in text for h in happy):
+            found.append(f"第{turn}旬闲话“{text[:40]}”")
+    return found
+
+
+def broke_dealers(c, turns: int = 6) -> list[str]:
+    """A grain dealer with no cash for many turns in a row."""
+    found = []
+    for (acc,) in c.execute("SELECT id FROM accounts WHERE seller = 1"):
+        streak = 0
+        for turn, money in c.execute("SELECT turn, money FROM snapshots WHERE account = ? ORDER BY turn", (acc,)):
+            streak = streak + 1 if money < 100 else 0
+            if streak == turns:
+                found.append(f"{_acc(c, acc)}到第{turn}旬已经连着{turns}旬没有现钱")
+    return found
+
+
+CHECKS = [
+    ("同一件事连着几旬问", repeated_forks),
+    ("义仓同一旬问两个人", granary_twice),
+    ("女子被问说亲", women_asked_to_propose),
+    ("一家的事问到女人头上", wives_asked_household),
+    ("社仓借给孤儿孤老", shecang_to_cared),
+    ("当娘的出嫁丢下孩子", mothers_married_out),
+    ("心愿和身份不合", odd_wishes),
+    ("闲话添的话对不上", gossip_mismatch),
+    ("粮铺长期没有现钱", broke_dealers),
+]
+
+
+def run(run_dir) -> dict[str, list[str]]:
+    c = sqlite3.connect(Path(run_dir) / "world.db")
+    try:
+        return {title: fn(c) for title, fn in CHECKS}
+    finally:
+        c.close()
+
+
+def report(results: dict[str, list[str]], limit: int = 5) -> str:
+    lines = []
+    for title, found in results.items():
+        mark = "通过" if not found else f"{len(found)} 处"
+        lines.append(f"- {title}：{mark}")
+        lines += [f"    {x}" for x in found[:limit]]
+        if len(found) > limit:
+            lines.append(f"    ……还有 {len(found) - limit} 处")
+    return "\n".join(lines)
+
+
+# ---- small helpers ----------------------------------------------------------------------------------
+
+def _name(c, pid):
+    r = c.execute("SELECT name FROM people WHERE id = ?", (pid,)).fetchone()
+    return r[0] if r else pid
+
+
+def _gender(c, pid):
+    r = c.execute("SELECT gender FROM people WHERE id = ?", (pid,)).fetchone()
+    return r[0] if r else None
+
+
+def _acc(c, aid):
+    r = c.execute("SELECT name FROM accounts WHERE id = ?", (aid,)).fetchone()
+    return r[0] if r else aid
+
+
+def _age_at(c, pid, turn):
+    """Age at a past turn: the stored age is today's for the living and the age at death for the dead."""
+    age, died = c.execute("SELECT age, died_turn FROM people WHERE id = ?", (pid,)).fetchone()
+    ref = died if died is not None else (c.execute("SELECT MAX(turn) FROM events").fetchone()[0] or turn)
+    return age - (ref - turn) // 36

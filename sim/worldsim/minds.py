@@ -119,10 +119,11 @@ def observation(w: World, pid: str) -> dict:
     for d in w.con.execute("SELECT * FROM debts WHERE (borrower = ? OR lender = ?) AND status IN ('open','overdue')"
                            " ORDER BY id", (p["household"], p["household"])):
         mine = d["borrower"] == p["household"]
+        grain = (w.ws("shecang_grain", {}) or {}).get(str(d["id"])) if d["note"] == "社仓借粮" else None
         debts.append({"id": d["id"], "role": "欠债" if mine else "债主",
                       "other": w.name(d["lender"] if mine else d["borrower"]),
                       "balance": round(d["balance"]), "due": cal.label(d["due"]), "status": d["status"],
-                      "due_in_turns": d["due"] - t})
+                      "due_in_turns": d["due"] - t, "grain": grain})
     known = []
     for q in w.people():
         if q["id"] == pid or not w.knows_person(pid, q["id"]):
@@ -295,7 +296,12 @@ def render_text(w: World, obs: dict) -> str:
         for d in obs["debts"]:
             who = f"你家欠{d['other']}" if d["role"] == "欠债" else f"{d['other']}欠你家"
             state = "已过期" if d["status"] == "overdue" else f"还有{d['due_in_turns']}旬到期"
-            lines.append(f"- 债务编号 {d['id']}：{who}{d['balance']}文，{d['due']}到期（{state}）")
+            if d.get("grain") is not None and w.cfg.get("architecture", 1) >= 2:
+                # A 社仓 loan is grain lent and grain paid back after the harvest, not money.
+                lines.append(f"- 债务编号 {d['id']}：{who}社仓的借粮，秋后要还{cal.cn_dou(d['grain'])}粮，"
+                             f"{d['due']}到期（{state}）")
+            else:
+                lines.append(f"- 债务编号 {d['id']}：{who}{d['balance']}文，{d['due']}到期（{state}）")
     ledger = _ledger_text(obs)
     if ledger:
         lines.append(ledger)
@@ -528,6 +534,8 @@ def decide_all(w: World, model) -> set[str]:
             probs, checks = [{"tag": "invalid", "text": err}], {}
         else:
             probs, checks = validate(w, pid, parsed)
+        if arch2 and sha != "code" and fork_reasons.get(pid):
+            checks = {**checks, "fork": fork_reasons[pid]}  # which fork the model was asked, for the checkup
         status = "rejected" if probs else "accepted"
         cur = w.con.execute(
             "INSERT INTO decisions (turn, person, prompt_sha, reply, parsed, status, reasons, checks, trigger_events)"

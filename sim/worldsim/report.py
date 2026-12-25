@@ -293,15 +293,16 @@ def rejected_appendix(w: World, short: bool = False) -> list[str]:
         parsed = json.loads(r["parsed"]) if r["parsed"] else {}
         out.append(f"- D{r['id']}（{cal.label(r['turn'])}）{w.name(r['person'])}想做 {parsed.get('action', '?')}："
                    + "；".join(p["text"] for p in reasons))
-    hostile = w.con.execute(
-        "SELECT * FROM decisions WHERE checks != '{}' ORDER BY id").fetchall()
+    # A hostile act carries the four checks; checks also record which fork the model was asked.
+    hostile = [h for h in w.con.execute("SELECT * FROM decisions WHERE checks != '{}' ORDER BY id").fetchall()
+               if set(json.loads(h["checks"])) & {"gain", "risk", "alternative", "consistency"}]
     out += ["", "## 附录三：降智测试", "",
             f"敌对行动共提出 {len(hostile)} 次，通过 {sum(1 for h in hostile if h['status'] == 'accepted')} 次。"]
     names = {"gain": "收益", "risk": "风险", "alternative": "替代方案", "consistency": "一致性"}
     for h in hostile[:(5 if short else 12)]:
         parsed = json.loads(h["parsed"])
         checks = json.loads(h["checks"])
-        res = "；".join(f"{names[k]}{'✓' if v['ok'] else '✗'}（{v['note']}）" for k, v in checks.items())
+        res = "；".join(f"{names[k]}{'✓' if v['ok'] else '✗'}（{v['note']}）" for k, v in checks.items() if k in names)
         out.append(f"- D{h['id']} {w.name(h['person'])} {parsed['action']}，{'通过' if h['status'] == 'accepted' else '驳回'}："
                    f"理由“{parsed.get('reason', '')}”。{res}")
     out.append("")

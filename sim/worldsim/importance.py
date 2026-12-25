@@ -32,15 +32,26 @@ def snapshot(w: World, p) -> dict:
     acc = w.account(p["household"])
     overdue = w.con.execute("SELECT COUNT(*) FROM debts WHERE borrower = ? "
                             "AND status IN ('open','overdue') AND due <= ?", (p["household"], w.turn)).fetchone()[0]
-    return {"price": w.price(), "food": round(acc["food"], 2), "hunger": p["hunger"], "overdue": overdue}
+    mood = w.con.execute("SELECT mood FROM village WHERE turn = ?", (w.turn,)).fetchone()
+    return {"price": w.price(), "food": round(acc["food"], 2), "hunger": p["hunger"], "overdue": overdue,
+            "mood": mood[0] if mood else None}
 
 
-def turned(w: World, p, memo: dict) -> str | None:
+def turned(w: World, p, memo: dict, key: str = "") -> str | None:
     """Why the situation is no longer the one the last answer was given in, or None."""
     then = memo.get("situation")
     if not then:
         return None
     now, t = snapshot(w, p), tun(w)["turned"]
+    g = tun(w).get("granary_turned")
+    if g and key.startswith("管着公家的粮"):
+        # The public grain is asked again only when things have got much worse since the last answer.
+        if now["price"] >= then["price"] * (1 + g.get("price_rise", 0.5)):
+            return f"米价从{then['price']}涨到{now['price']}"
+        if then.get("mood") is not None and now.get("mood") is not None \
+                and now["mood"] <= then["mood"] - g.get("mood_drop", 15):
+            return f"村里心情从{then['mood']}跌到{now['mood']}"
+        return None
     # Only a turn for the worse into hard times counts: a rise to famine prices, a store falling under a few
     # turns' food. The ordinary swing of prices and a store eaten down in the usual way do not.
     if now["price"] >= then["price"] * (1 + t["price_rise"]) and now["price"] >= w.cfg["base_price"] * t["famine_price"]:
@@ -59,7 +70,7 @@ def fresh_memo(w: World, p, key: str) -> dict | None:
     """The last answer to this kind of fork, while it still stands: soon after, with no important news to
     the person and the situation not turned."""
     memo = (w.ws("fork_memo", {}) or {}).get(p["id"], {}).get(key)
-    if not memo or w.turn - memo["turn"] > tun(w)["repeat_window"] or turned(w, p, memo):
+    if not memo or w.turn - memo["turn"] > tun(w)["repeat_window"] or turned(w, p, memo, key):
         return None
     news = w.con.execute("SELECT 1 FROM events WHERE turn > ? AND important = 1 AND actors LIKE ? "
                          "AND kind NOT IN ('hunger','hire','rejected','want_met') LIMIT 1",
@@ -113,15 +124,17 @@ def score(w: World, p, reason: str, obs: dict) -> tuple[int, str, list[str]]:
         adults = sorted((m for m in w.members(p["household"]) if not w.is_child(m)), key=lambda m: (-m["age"], m["id"]))
         if adults and adults[0]["id"] != p["id"] and p["gender"] == "F":
             adj(-25, "家里的大主意不归自己拿")
-    elif key.startswith("管着公家的粮"):
+    steps = 0
+    if key.startswith("管着公家的粮"):
         steps = int((obs["price"] / w.cfg["base_price"] - 1.5) / t["granary_price_step"])
         if steps > 0:
             adj(steps * t["granary_step_points"], "米价越涨越高")
     memo = (w.ws("fork_memo", {}) or {}).get(p["id"], {}).get(key)
     if memo and fresh_memo(w, p, key):
-        adj(-t["repeat_penalty"], "同一件事刚拿过主意")
-    elif memo and turned(w, p, memo):
-        notes.append(turned(w, p, memo))
+        adj(-t["repeat_penalty"] - (steps * t["granary_step_points"] if key.startswith("管着公家的粮")
+                                    and t.get("granary_turned") and steps > 0 else 0), "同一件事刚拿过主意")
+    elif memo and turned(w, p, memo, key):
+        notes.append(turned(w, p, memo, key))
     return max(0, min(100, s)), key, notes
 
 

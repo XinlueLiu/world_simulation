@@ -147,7 +147,17 @@ def want_weight(w: World, p, cat: str) -> float:
         weight *= old_age["factor"]
     weight += t.get("origin", {}).get(cat, {}).get(p["origin"], 0)
     # Where someone came from: those who fled into the valley, or married into it, seldom long to leave it.
-    weight *= t.get("origin_factor", {}).get(cat, {}).get(p["origin"], 1.0)
+    origin = p["origin"]
+    if t.get("wives_as_married_in") and p["gender"] == "F" and p["spouse"]:
+        origin = "married_in"  # any wife, married in from outside or within the village
+    weight *= t.get("origin_factor", {}).get(cat, {}).get(origin, 1.0)
+    never = t.get("never", {})
+    if cat == "love" and any(k in p["job"] for k in never.get("love_jobs", [])):
+        return 0  # those who have left the world do not seek a match
+    if never.get(cat, {}).get("over") is not None and p["age"] > never[cat]["over"]:
+        return 0
+    if cat == "money" and never.get("money_rich") and w.account(p["household"])["money"] >= never["money_rich"]:
+        return 0  # a household already this rich does not dream of saving for a house
     damp = t.get("popular_damp", 0)
     if damp:
         # A wish many in the village already hold is a little less likely to be taken up again.
@@ -177,7 +187,8 @@ def _new_want(w, p, old, rng):
     from .life import WANTS
     in_debt = w.con.execute("SELECT 1 FROM debts WHERE borrower = ? AND status IN ('open','overdue')",
                             (p["household"],)).fetchone()
-    options = [x for x in WANTS if x[1] != old.get("category") and (x[2]["type"] != "married" or not p["spouse"])
+    options = [x for x in WANTS if x[1] != old.get("category") and x[0] != old.get("text")
+               and (x[2]["type"] != "married" or not p["spouse"])
                and (x[2]["type"] != "debt_free" or in_debt)]
     weights = [want_weight(w, p, x[1]) for x in options]
     if not any(weights):

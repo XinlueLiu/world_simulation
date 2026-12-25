@@ -682,10 +682,41 @@ def snapshot(w: World) -> None:
         w.con.execute("INSERT INTO snapshots VALUES (?,?,?,?)", (w.turn, acc["id"], acc["food"], acc["money"]))
 
 
-def check_invariants(w: World) -> None:
+def totals(w: World) -> tuple[int, float]:
+    m, f = w.con.execute("SELECT COALESCE(SUM(money), 0), COALESCE(SUM(food), 0) FROM accounts").fetchone()
+    return int(m), float(f)
+
+
+GIFT_PHASES = ("粮铺赈济", "向某人求助", "送钱或送米给某人", "拿粮施粥或接济某人")
+
+
+def check_invariants(w: World, start: tuple[int, float] | None = None) -> None:
     bad = w.con.execute("SELECT id, food, money FROM accounts WHERE food < -1e-6 OR money < 0").fetchall()
     if bad:
         raise InvariantError("negative account: " + jdump([dict(r) for r in bad]))
+    strict = w.cfg.get("architecture", 1) >= 2 and (w.cfg.get("tunables", {}).get("checks") or {}).get("strict")
+    if strict and start is not None:
+        # Money only moves between accounts (the outside world is an account too); grain only enters by the
+        # harvest and leaves by being eaten or spoiling. Both are recorded in flows, so the totals must match them.
+        money, food = totals(w)
+        moved = w.con.execute("SELECT COALESCE(SUM(money), 0), COALESCE(SUM(food), 0) FROM flows WHERE turn = ?",
+                              (w.turn,)).fetchone()
+        if money != start[0] or moved[0] != 0:
+            raise InvariantError(f"money not conserved in turn {w.turn}: {start[0]} -> {money}, flows {moved[0]}")
+        if abs((food - start[1]) - moved[1]) > 0.05:
+            raise InvariantError(f"grain changed outside harvest and eating in turn {w.turn}: "
+                                 f"{start[1]:.2f} -> {food:.2f}, recorded {moved[1]:.2f}")
+        # A household that gave grain away this turn does not go hungry the same turn.
+        for aid, in w.con.execute(f"SELECT DISTINCT account FROM flows WHERE turn = ? AND food < 0 AND phase IN"
+                                  f" ({','.join('?' * len(GIFT_PHASES))})", (w.turn, *GIFT_PHASES)):
+            if w.con.execute("SELECT 1 FROM events WHERE turn = ? AND kind = 'hunger' AND"
+                             " json_extract(data, '$.household') = ?", (w.turn, aid)).fetchone():
+                raise InvariantError(f"{aid} gave grain away and went hungry in turn {w.turn}")
+        # Nobody working outside the mountains makes a decision in the village.
+        away = w.con.execute("SELECT d.person FROM decisions d JOIN ventures v ON v.person = d.person WHERE d.turn = ?"
+                             " AND v.kind = '外出做工' AND v.start < ? AND ? < v.due", (w.turn, w.turn, w.turn)).fetchone()
+        if away:
+            raise InvariantError(f"{away[0]} decided in the village while working outside in turn {w.turn}")
     for e in w.con.execute("SELECT id, kind, causes, decision FROM events WHERE turn = ?", (w.turn,)):
         if e["kind"] not in ("turn", "seed") and not json.loads(e["causes"]) and e["decision"] is None:
             raise InvariantError(f"event {e['id']} has no cause")

@@ -104,9 +104,10 @@ def shecang_to_cared(c) -> list[str]:
 def mothers_married_out(c) -> list[str]:
     """A woman who married out of the named people while she had children under 15 at home."""
     found = []
-    for pid, name, turn in c.execute("SELECT id, name, died_turn FROM people WHERE death_cause = '出嫁'"):
-        kids = c.execute("SELECT name, age, id FROM people WHERE (mother = ? OR father = ?) AND alive = 1",
-                         (pid, pid)).fetchall()
+    for pid, name, turn, hh in c.execute("SELECT id, name, died_turn, household FROM people WHERE death_cause = '出嫁'"):
+        # Children still living in her house (a daughter already sent off as a 童养媳 lives elsewhere).
+        kids = c.execute("SELECT name, age, id FROM people WHERE (mother = ? OR father = ?) AND alive = 1"
+                         " AND household = ?", (pid, pid, hh)).fetchall()
         young = [k for k in kids if _age_at(c, k[2], turn) < 15]
         if young:
             found.append(f"第{turn}旬{name}出嫁，丢下{'、'.join(k[0] for k in young)}")
@@ -160,10 +161,12 @@ def broke_dealers(c, turns: int = 6) -> list[str]:
 
 
 def household_buy_race(c) -> list[str]:
-    """Two people of one household sent to buy grain in the same turn, the second turned away for want of money."""
+    """Two people of one household sent to buy grain in the same turn, the second (sent by the routine, not by the
+    model, which cannot see what the others in the house decided) turned away for want of money."""
     found = []
     rows = c.execute("SELECT d.turn, d.person, p.household FROM decisions d JOIN people p ON p.id = d.person "
-                     "WHERE d.status = 'rejected' AND d.reasons LIKE '%半斗米%' ORDER BY d.id").fetchall()
+                     "WHERE d.status = 'rejected' AND d.reasons LIKE '%半斗米%' AND d.prompt_sha = 'code'"
+                     " ORDER BY d.id").fetchall()
     for turn, pid, hh in rows:
         other = c.execute("SELECT d.person FROM decisions d JOIN people p ON p.id = d.person WHERE d.turn = ? "
                           "AND p.household = ? AND d.person != ? AND d.status = 'accepted' "
@@ -241,6 +244,17 @@ def junior_asked_big(c) -> list[str]:
     return found
 
 
+def shop_gave_itself_hungry(c) -> list[str]:
+    """A grain shop's own family going hungry in a turn when it handed out grain."""
+    found = []
+    for turn, shop in c.execute("SELECT DISTINCT turn, json_extract(data, '$.shop') FROM events WHERE kind IN"
+                                " ('work_for_grain','porridge','credit_grain') ORDER BY turn"):
+        if c.execute("SELECT 1 FROM events WHERE kind = 'hunger' AND turn = ? AND json_extract(data, '$.household') = ?",
+                     (turn, shop)).fetchone():
+            found.append(f"第{turn}旬{_acc(c, shop)}往外送粮，自家却断了粮")
+    return found
+
+
 CHECKS = [
     ("同一件事连着几旬问", repeated_forks),
     ("义仓同一旬问两个人", granary_twice),
@@ -257,13 +271,81 @@ CHECKS = [
     ("连着求同一个帮不上的人", asked_the_empty),
     ("一家几口同一旬办同一件事", household_double),
     ("家底大主意问到晚辈头上", junior_asked_big),
+    ("粮铺送粮送到自家断粮", shop_gave_itself_hungry),
 ]
+
+
+KIND = {"心软", "重义", "好客", "温和"}
+GREEDY = {"贪财", "吝啬"}
+NATURES = ("厚道", "平常", "黑心")
+SITUATIONS = ("孤儿", "孤老", "寡妇带娃", "有娃", "富户", "穷户", "平常人家")
+YEARS = ("平年", "荒年")
+
+
+def coverage(c) -> dict[tuple[str, str, str], int]:
+    """How many decisions were made in each combination of temper, household and year: the cells never reached are
+    the parts of the rules no run has tried yet."""
+    base = (c.execute("SELECT price FROM prices ORDER BY turn LIMIT 1").fetchone() or [100])[0]
+    hungry_turns = {t for (t,) in c.execute("SELECT turn FROM events WHERE kind = 'hunger' GROUP BY turn"
+                                           " HAVING COUNT(*) >= 3")}
+    price = dict(c.execute("SELECT turn, price FROM prices"))
+    cells = {(n, s, y): 0 for n in NATURES for s in SITUATIONS for y in YEARS}
+    rows = c.execute("SELECT d.turn, d.person, p.traits, p.household, p.gender FROM decisions d"
+                     " JOIN people p ON p.id = d.person").fetchall()
+    for turn, pid, traits, hh, gender in rows:
+        tr = set(json.loads(traits or "[]"))
+        nature = "厚道" if tr & KIND and not tr & GREEDY else "黑心" if tr & GREEDY and not tr & KIND else "平常"
+        year = "荒年" if turn in hungry_turns or price.get(turn, base) >= base * 2 else "平年"
+        cells[(nature, _situation(c, pid, hh, gender, turn), year)] += 1
+    return cells
+
+
+def _situation(c, pid, hh, gender, turn) -> str:
+    members = [q for (q,) in c.execute("SELECT id FROM people WHERE household = ? AND born_turn <= ? AND"
+                                       " (died_turn IS NULL OR died_turn > ?)", (hh, turn, turn))] or [pid]
+    ages = [_age_at(c, q, turn) for q in members]
+    if all(a < 16 for a in ages):
+        return "孤儿"
+    if all(a >= 60 for a in ages):
+        return "孤老"
+    kids = any(a < 15 for a in ages)
+    # A woman on her own with her own young children (the stored spouse is today's, close enough for a tally).
+    alone_mother = gender == "F" and c.execute("SELECT spouse IS NULL FROM people WHERE id = ?", (pid,)).fetchone()[0] \
+        and any(_age_at(c, q, turn) < 15 for (q,) in c.execute("SELECT id FROM people WHERE mother = ? AND"
+                                                               " born_turn <= ?", (pid, turn)))
+    if alone_mother:
+        return "寡妇带娃"
+    snap = c.execute("SELECT money, food FROM snapshots WHERE account = ? AND turn <= ? ORDER BY turn DESC LIMIT 1",
+                     (hh, turn)).fetchone()
+    if snap and snap[0] >= 8000:
+        return "富户"
+    if snap and snap[0] < 200 and snap[1] < 2:
+        return "穷户"
+    return "有娃" if kids else "平常人家"
+
+
+def coverage_report(cells: dict) -> str:
+    lines = ["| 性子＼处境 | " + " | ".join(SITUATIONS) + " |", "|" + "---|" * (len(SITUATIONS) + 1)]
+    for y in YEARS:
+        for n in NATURES:
+            lines.append(f"| {n}·{y} | " + " | ".join(str(cells[(n, s, y)]) for s in SITUATIONS) + " |")
+    empty = [f"{n}·{s}·{y}" for (n, s, y), v in cells.items() if v == 0]
+    lines.append(f"没碰到过的格子（{len(empty)} 个）：" + ("、".join(empty) if empty else "无"))
+    return "\n".join(lines)
 
 
 def run(run_dir) -> dict[str, list[str]]:
     c = sqlite3.connect(Path(run_dir) / "world.db")
     try:
         return {title: fn(c) for title, fn in CHECKS}
+    finally:
+        c.close()
+
+
+def run_coverage(run_dir) -> dict:
+    c = sqlite3.connect(Path(run_dir) / "world.db")
+    try:
+        return coverage(c)
     finally:
         c.close()
 

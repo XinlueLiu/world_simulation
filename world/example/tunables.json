@@ -587,7 +587,7 @@
     "no_loans_to_old": true
   },
   "caravan": {
-    "_note": "成批运粮：村里米价到镇上米价的 ratio 倍、山口开着时，卖粮的人家（钱家、磨坊）雇其余村民里的穷户当脚夫去青石镇运米：一趟最多 max_dou 斗、最多花手头 money_share 成的钱，少于 min_dou 斗不值得跑；每斗付脚夫 porter_fee_per_dou 文（进穷户那群），一个脚夫背 dou_per_porter 斗；turns 旬后运到。路上被劫的机会是出山买米的机会乘 rob_factor，被劫丢掉 lost_share 成。",
+    "_note": "成批运粮：村里米价到镇上米价的 ratio 倍、山口开着时，卖粮的人家（钱家、磨坊）雇其余村民里的穷户当脚夫去青石镇运米：一趟最多 max_dou 斗、最多花手头 money_share 成的钱，少于 min_dou 斗不值得跑；每斗付脚夫 porter_fee_per_dou 文（进穷户那群），一个脚夫背 dou_per_porter 斗；turns 旬后运到。路上被劫的机会是出山买米的机会乘 rob_factor，被劫丢掉 lost_share 成。 keep_trade_money：粮铺现钱不到自家一年开销加本钱（见shop_owner），不雇脚夫去镇上运粮。",
     "ratio": 1.8,
     "max_dou": 100,
     "money_share": 0.4,
@@ -596,7 +596,8 @@
     "dou_per_porter": 3,
     "turns": 2,
     "rob_factor": 0.7,
-    "lost_share": 0.5
+    "lost_share": 0.5,
+    "keep_trade_money": true
   },
   "marriage": {
     "_note": "成亲的风俗（只在新架构里）：女儿嫁出去是常态，男家出彩礼、女家陪嫁（彩礼的 dowry_share 成，最多家底的 dowry_cap 成），人搬去夫家；有名有姓的里配不上，女子有 no_match_chance_f 的机会嫁到其余村民家（按娘家贫富嫁到相当的人家：富户彩礼一倍半，小户一倍，佃户穷户一半），离开有名有姓的人。只有没儿子、又有 zhaozhui_min_money 文或 zhaozhui_min_mu 亩田的人家才招赘，上门的多是穷户的儿子，女家只出 zhaozhui_gift 文。荒年养不活女儿的人家，每旬有 child_bride_chance 的机会把 child_bride_age 岁的女儿送去做童养媳：先送到有余粮（够 host_food_turns 旬）、有年纪相当没成亲儿子的有名有姓人家，大了圆房，不出彩礼；没有就送到其余村民里的富户、小户。 家里有 mother_child_age 岁以下亲生孩子的女人不嫁给其余村民（不丢下孩子）：家里有家底又没有成年男人的可以招赘，不然就守着孩子。",
@@ -637,7 +638,7 @@
     "smart_help": true
   },
   "shop_owner": {
-    "_note": "粮铺主人的性子决定粮铺怎么卖、救不救人。当家的（家里最年长的大人）有kind_traits里的性子、没有greedy_traits里的，算厚道；反过来算黑心；两样都有或都没有算平常。精明只是会算账，单独不算黑心（精明加贪财、吝啬才算黑心，精明加心软、重义算厚道）。floor：米价最低压到平常价的几成（按各家可卖存粮加权），黑心的守着六成，厚道的肯降到三成。邻里没米下锅、手里也没钱买时：家里有能干活的（work_min_age岁到六十岁），平常和厚道的粮铺都肯让人帮工换粮（每个劳力work_dou斗）；只剩老小的，厚道的熬粥送去；都不成，厚道的让赊credit_turns旬的米，秋后还。每旬拿出来的不超过可卖存粮的share_per_turn。救过人的粮铺goodwill_turns旬里不会被议论囤粮。每年正月，可卖存粮超过spoil_min斗的粮铺，陈米霉掉spoil_rate。",
+    "_note": "粮铺主人的性子决定粮铺怎么卖、救不救人。当家的（家里最年长的大人）有kind_traits里的性子、没有greedy_traits里的，算厚道；反过来算黑心；两样都有或都没有算平常。精明只是会算账，单独不算黑心（精明加贪财、吝啬才算黑心，精明加心软、重义算厚道）。floor：米价最低压到平常价的几成（按各家可卖存粮加权），黑心的守着六成，厚道的肯降到三成。邻里没米下锅、手里也没钱买时：家里有能干活的（work_min_age岁到六十岁），平常和厚道的粮铺都肯让人帮工换粮（每个劳力work_dou斗）；只剩老小的，厚道的熬粥送去；都不成，厚道的让赊credit_turns旬的米，秋后还。每旬拿出来的不超过可卖存粮的share_per_turn。救过人的粮铺goodwill_turns旬里不会被议论囤粮。每年正月，可卖存粮超过spoil_min斗的粮铺，陈米霉掉spoil_rate。 救人只拿余粮余钱：粮铺家里现钱不到自家keep_years年的日常开销加trade_money文（收新粮、雇脚夫的本钱），或者存粮扣掉自家一年的口粮没剩的，就不往外拿。帮工换粮是干活：每个帮工的人给粮铺挣回work_wage文（多碾的米、多背的货卖给村里，从村里的钱袋子出）。",
     "kind_traits": [
       "心软",
       "重义",
@@ -659,11 +660,18 @@
     "goodwill_turns": 12,
     "spoil_min": 100,
     "spoil_rate": 0.1,
-    "work_min_age": 14
+    "work_min_age": 14,
+    "keep_years": 1,
+    "trade_money": 3000,
+    "work_wage": 60
   },
   "prompt": {
     "_note": "给 AI 的处境文字。split_fields：家里有麦地时分开写水田和麦地，新开荒地注明还不能卖；麦地也能卖（先卖水田，水田卖光再卖麦地）。mark_people：“认识的人”里标出不在议亲年纪的人和这一旬见不着的人。",
     "split_fields": true,
     "mark_people": true
+  },
+  "checks": {
+    "_note": "每旬结束时的检查（违反就停下报错）：全村的钱只在账户之间挪（山外也算一个账户）；粮只从收成进来、吃掉或霉掉出去，和流水记录对得上；这一旬往外送粮的人家，这一旬不该断粮；在山外做工的人不在村里拿主意。",
+    "strict": true
   }
 }

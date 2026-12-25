@@ -53,6 +53,31 @@ def price_floor(w: World, offered: dict[str, float]) -> float:
     return sum(floors.get(nature(w, aid), 0.6) * q for aid, q in offered.items() if q > 0) / total
 
 
+def keep(w: World, aid: str) -> tuple[int, float]:
+    """What a shop's family keeps back before it gives anything away: a year of its own living and food, and the
+    money the trade needs to go on (buying the harvest, the porters)."""
+    t = tun(w)
+    members = w.members(aid)
+    if not t.get("keep_years"):
+        return 0, 0.0
+    years = t["keep_years"]
+    turns = cal.TURNS_PER_YEAR * years
+    living = sum(w.cfg["living_cost_child"] if w.is_child(m) else w.cfg["living_cost_adult"] for m in members)
+    money = int(living * turns + t.get("trade_money", 0))
+    food = w.household_need(aid) * turns
+    return money, food
+
+
+def can_spare(w: World, aid: str) -> float:
+    """Grain the shop can give this turn without eating into what its family keeps back (0 if it cannot)."""
+    shop = w.account(aid)
+    money, food = keep(w, aid)
+    if shop["money"] < money:
+        return 0.0
+    free = max(0.0, shop["food"] - shop["reserve"] - food)
+    return free * tun(w).get("share_per_turn", 0.05)
+
+
 def relief(w: World) -> None:
     """Neighbours with neither grain for this turn nor money to buy it: what the shops do about it."""
     if not enabled(w):
@@ -71,6 +96,7 @@ def relief(w: World) -> None:
         if need > 0 and acc["food"] < need and acc["money"] < price * 0.5:
             needy.append(acc)
     given = {aid: 0.0 for aid in helpers}
+    spare = {aid: can_spare(w, aid) for aid in helpers}
     helped = w.ws("shop_helped", {}) or {}
     for acc in needy:
         short = round(w.household_need(acc["id"]) - acc["food"], 2)
@@ -78,7 +104,7 @@ def relief(w: World) -> None:
                 and t.get("work_min_age", 16) <= m["age"] <= 60]
         for aid in helpers:
             shop = w.account(aid)
-            room = max(0.0, shop["food"] - shop["reserve"]) * t.get("share_per_turn", 0.05) - given[aid]
+            room = spare[aid] - given[aid]
             if room < short:
                 continue
             owner = head(w, aid)
@@ -87,6 +113,7 @@ def relief(w: World) -> None:
                 qty = floor1(max(short, t.get("work_dou", 0.6) * len(able)))
                 qty = min(qty, room)
                 w.transfer(aid, acc["id"], food=qty)
+                _labour(w, aid, len(able))
                 text = f"{acc['name']}没米下锅，{'、'.join(m['name'] for m in able[:2])}去{shop['name']}帮工，换了{cal.cn_dou(qty)}米。"
                 kind_of = "work_for_grain"
             elif shops[aid] == "kind":
@@ -104,8 +131,7 @@ def relief(w: World) -> None:
         else:
             # A kind shop that can spare it lets the household take rice on credit until the next harvest.
             for aid in helpers:
-                shop = w.account(aid)
-                room = max(0.0, shop["food"] - shop["reserve"]) * t.get("share_per_turn", 0.05) - given[aid]
+                room = spare[aid] - given[aid]
                 if shops[aid] != "kind" or room < short:
                     continue
                 qty = floor1(max(short, w.household_need(acc["id"]) * t.get("credit_turns", 3)))
@@ -124,6 +150,15 @@ def relief(w: World) -> None:
                 helped[aid] = w.turn
                 break
     w.set_ws("shop_helped", helped)
+
+
+def _labour(w: World, aid: str, hands: int) -> None:
+    """Work for grain is work: what the hands carry and mill is sold in the village like any other day's work, so
+    the shop takes in a day's wage for each of them (as far as the village purse goes)."""
+    wage = tun(w).get("work_wage", 0) * hands
+    pay = min(wage, w.account("g_village")["money"])
+    if pay > 0:
+        w.transfer("g_village", aid, money=pay)
 
 
 def spoil(w: World) -> None:

@@ -35,6 +35,9 @@ def send(w: World) -> None:
                              " ORDER BY id").fetchall():
         if acc["id"] in going or not w.members(acc["id"]):
             continue
+        from . import shop
+        if shop.enabled(w) and tun(w).get("keep_trade_money") and acc["money"] < shop.keep(w, acc["id"])[0]:
+            continue  # the family's own money for the year and the trade is not spent on porters
         qty = floor1(min(t.get("max_dou", 100), acc["money"] * t.get("money_share", 0.4) / cost))
         if qty < t.get("min_dou", 10):
             continue

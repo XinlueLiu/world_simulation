@@ -25,6 +25,7 @@ def step(w: World, model=None) -> None:
         return out
 
     systems.start_turn(w, t)
+    totals = systems.totals(w)  # money and grain in the whole world when the turn starts
     systems.aging(w)
     life.coming_of_age(w)
     systems.weather(w)
@@ -82,7 +83,7 @@ def step(w: World, model=None) -> None:
     systems.fade_rumors(w)
     psyche.end_of_turn(w)
     systems.snapshot(w)
-    systems.check_invariants(w)
+    systems.check_invariants(w, totals)
     w.con.commit()
 
 

@@ -70,6 +70,8 @@ def main(argv=None) -> int:
         from . import checkup
         results = checkup.run(a.run)
         print(checkup.report(results))
+        print("\n覆盖表（每格是这样的人在这样的处境下拿主意的次数；0 的格子是规则还没被试过的地方）：")
+        print(checkup.coverage_report(checkup.run_coverage(a.run)))
         return 1 if any(results.values()) else 0
     return 0
 

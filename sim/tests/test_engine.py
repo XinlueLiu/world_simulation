@@ -1003,7 +1003,7 @@ class SixthRoundTests(unittest.TestCase):
         for title in ("同一件事连着几旬问", "义仓同一旬问两个人", "女子被问说亲", "一家的事问到女人头上",
                       "社仓借给孤儿孤老", "当娘的出嫁丢下孩子", "心愿和身份不合", "闲话添的话对不上",
                       "一家几口同一旬都去买米", "在山外的人还在村里拿主意", "米价一年纹丝不动",
-                      "一家几口同一旬办同一件事", "家底大主意问到晚辈头上"):
+                      "一家几口同一旬办同一件事", "家底大主意问到晚辈头上", "粮铺送粮送到自家断粮"):
             self.assertEqual(results[title], [], title)
 
     def test_a_mother_of_young_children_does_not_marry_out(self):
@@ -1371,6 +1371,65 @@ class SixthRoundTests(unittest.TestCase):
             w.con.rollback()
         finally:
             w.con.close()
+
+    def test_a_shop_gives_only_from_what_it_can_spare(self):
+        from worldsim import shop
+        w, aid = self._shop_world(["心软"])
+        try:
+            money, food = shop.keep(w, aid)
+            self.assertGreater(money, 0)
+            w.con.execute("UPDATE accounts SET money = ? WHERE id = ?", (money - 1, aid))
+            self.assertEqual(shop.can_spare(w, aid), 0)
+            w.con.execute("UPDATE accounts SET money = ?, food = ? WHERE id = ?", (money + 1, food, aid))
+            self.assertEqual(shop.can_spare(w, aid), 0)
+            w.con.execute("UPDATE accounts SET food = ? WHERE id = ?", (food + 1000, aid))
+            self.assertGreater(shop.can_spare(w, aid), 0)
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_work_for_grain_earns_the_shop_a_wage(self):
+        from worldsim import shop
+        w, aid = self._shop_world(["温和"])
+        try:
+            before = w.account(aid)["money"]
+            shop._labour(w, aid, 2)
+            self.assertEqual(w.account(aid)["money"] - before, 2 * shop.tun(w)["work_wage"])
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_no_porters_on_the_family_money(self):
+        from worldsim import caravan, shop
+        w, aid = self._shop_world(["心软"])
+        try:
+            w.con.execute("UPDATE accounts SET money = ? WHERE seller = 1", (shop.keep(w, aid)[0] - 1,))
+            w.con.execute("UPDATE prices SET price = 2000 WHERE turn = ?", (w.turn,))
+            caravan.send(w)
+            self.assertFalse(w.ws("caravans", {}))
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_money_made_from_nothing_stops_the_run(self):
+        w = self._world()
+        try:
+            from worldsim import systems
+            from worldsim.state import InvariantError
+            start = systems.totals(w)
+            acc = next(p for p in w.people())["household"]
+            w.con.execute("UPDATE accounts SET money = money + 100 WHERE id = ?", (acc,))
+            with self.assertRaises(InvariantError):
+                systems.check_invariants(w, start)
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_the_coverage_table_counts_every_cell(self):
+        from worldsim import checkup
+        cells = checkup.run_coverage(self.tmp / "r")
+        self.assertEqual(len(cells), len(checkup.NATURES) * len(checkup.SITUATIONS) * len(checkup.YEARS))
+        self.assertGreater(sum(cells.values()), 0)
 
     def test_small_texts(self):
         w = self._world()

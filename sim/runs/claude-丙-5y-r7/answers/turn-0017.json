@@ -1,0 +1,45 @@
+{
+ "answers": {
+  "he_xiuying": {
+   "action": "repay",
+   "args": {
+    "debt": "5",
+    "amount": 325
+   },
+   "evidence": [],
+   "reason": "白秋亭的钱下旬就到期，欠着人情不好，手里八百多文，先还上，剩下的买米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不欠私账，名声干净"
+   },
+   "risk": {
+    "text": "米价两百四，还了钱口粮更紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "extend_debt",
+    "args": {},
+    "why": "求他宽限要说软话，还得起就不拖"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "何秀英下旬到期，她一向守信，不用上门催，照常讲古",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "钱到手好买米"
+   },
+   "risk": {
+    "text": "她要是拖着不还家里就断粮了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {},
+    "why": "没到期就去逼，坏了邻里情分"
+   }
+  }
+ }
+}

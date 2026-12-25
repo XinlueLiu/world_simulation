@@ -1,0 +1,58 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "price_stance",
+   "args": {
+    "level": 1.0,
+    "floor": 1.0,
+    "kin_off": 0.1,
+    "friend_off": 0,
+    "credit": "none",
+    "credit_cap": 0,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "麦收后仓里只剩一百二十多斗，镇上一百四十文，村里二百二十多文，再往上抬要被戳脊梁骨，就照行情卖，最低不下一百文；只剩这点粮，不赊了，没钱的来干活换口吃的",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "粮卖个好价钱，也不落为富不仁的骂名"
+   },
+   "risk": {
+    "text": "山口开着，脚夫从镇上运米进来价就塌了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "趁荒再涨三成，怕村里人上门闹"
+   }
+  },
+  "cao_guizhi": {
+   "action": "price_stance",
+   "args": {
+    "level": 1.0,
+    "floor": 0.9,
+    "kin_off": 0,
+    "friend_off": 0.1,
+    "credit": "none",
+    "credit_cap": 0,
+    "work": false
+   },
+   "evidence": [],
+   "reason": "磨坊就剩四十来斗，自己还病着，跟着行情卖完拉倒，熟客让一点；粮这么少，赊不起，也养不起帮工",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "手里留些现钱看病、秋后收新粮"
+   },
+   "risk": {
+    "text": "存粮卖空了磨坊没米可卖",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "跟钱家打价格仗，四十斗粮打不起"
+   }
+  }
+ }
+}

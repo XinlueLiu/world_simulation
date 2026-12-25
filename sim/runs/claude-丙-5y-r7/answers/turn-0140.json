@@ -1,0 +1,65 @@
+{
+ "answers": {
+  "zhou_xiaolian": {
+   "action": "see_doctor",
+   "args": {
+    "target": "li_shitou"
+   },
+   "evidence": [],
+   "reason": "石头病着，先请郎中给他看，去年刚开了一亩荒，今冬不再开了",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "当家的早点好起来"
+   },
+   "risk": {
+    "text": "八十文诊金",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "人病着，开荒的事放一放"
+   }
+  },
+  "n007": {
+   "action": "see_doctor",
+   "args": {},
+   "evidence": [],
+   "reason": "病倒了，先请郎中，荒地去年开了一亩还没熟，今冬不开了",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "病好了再说"
+   },
+   "risk": {
+    "text": "诊金不多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "病中开不了荒"
+   }
+  },
+  "bai_qiuting": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "去年开的一亩还没熟，家里三张嘴，手里一万五千多文，再雇人开一亩，过两年就有三亩田",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "往后一家人吃饱"
+   },
+   "risk": {
+    "text": "又是两年收得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "讲古挣的钱放着也是放着"
+   }
+  }
+ }
+}

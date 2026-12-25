@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "n011": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "钱守着买田才是正事，开的荒地还没熟，眼下不乱花",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家底不散"
+   },
+   "risk": {
+    "text": "钱放着不生利",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "lend",
+    "args": {},
+    "why": "放债收不回还得罪人"
+   }
+  }
+ }
+}

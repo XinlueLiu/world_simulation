@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "bai_qiuting": {
+   "action": "see_doctor",
+   "args": {},
+   "evidence": [],
+   "reason": "病倒了还谈什么出山，先请郎中把病看好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "早点好起来接着讲古挣钱"
+   },
+   "risk": {
+    "text": "八十文诊金又少一截口粮钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "病着出不了山"
+   }
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "粮仓九百多斗，现钱五万，眼看又要秋收，守着收新粮，不添枝节",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "稳当"
+   },
+   "risk": {
+    "text": "钱多惹眼",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hire_guards",
+    "args": {},
+    "why": "雇乡勇太扎眼"
+   }
+  },
+  "n011": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚开了一亩荒还没熟，钱留着慢慢买熟田，不急着折腾",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "安稳度日"
+   },
+   "risk": {
+    "text": "钱放着不生钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "lend",
+    "args": {},
+    "why": "放债怕收不回，还招人恨"
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 15,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "米价涨到两百多文，村里人心浮动，义仓还有六十多斗，先拿十五斗在祠堂施粥，留着大半等更难的时候",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "稳住人心，不出乱子"
+   },
+   "risk": {
+    "text": "义仓掏得太快秋后接不上",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "一下全放出去，青黄不接时就没了"
+   }
+  }
+ }
+}

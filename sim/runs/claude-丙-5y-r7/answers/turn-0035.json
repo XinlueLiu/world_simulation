@@ -1,0 +1,31 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "price_stance",
+   "args": {
+    "level": 1.05,
+    "floor": 0.85,
+    "kin_off": 0.1,
+    "friend_off": 0,
+    "credit": "kin",
+    "credit_cap": 2,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "山口封了，镇上的米进不来，镇上每斗一百一十四，村里才九十四，略抬半成，底价守在八成五；仓里七百多斗够卖到开春，陈米慢慢掺着卖",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "封山正好卖个好价，陈米也出手"
+   },
+   "risk": {
+    "text": "抬价太多被骂",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "大涨价，开春山口一开就卖不动了"
+   }
+  }
+ }
+}

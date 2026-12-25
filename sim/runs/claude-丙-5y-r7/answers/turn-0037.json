@@ -1,0 +1,46 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "answer_refugees",
+   "args": {
+    "accept": true
+   },
+   "evidence": [],
+   "reason": "带着家财进山避乱的大户，一家三口，不是来讨饭的，义仓还有一百八十多斗，荒地也多，收下添几口人添几分底气",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里多一户殷实人家，开荒也有人"
+   },
+   "risk": {
+    "text": "外人进来怕惹事",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "answer_refugees",
+    "args": {},
+    "why": "不收传出去说云岫村不容人"
+   }
+  },
+  "niu_dali": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "肉铺冬天生意淡，手里有三千多文，开一亩荒，人手不够雇人，明年多一口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱过冬更有底"
+   },
+   "risk": {
+    "text": "雇人花钱，新地头两年收得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干等一冬，钱也是坐吃山空"
+   }
+  }
+ }
+}

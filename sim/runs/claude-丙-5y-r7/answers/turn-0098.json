@@ -1,0 +1,77 @@
+{
+ "answers": {
+  "cao_guizhi": {
+   "action": "price_stance",
+   "args": {
+    "level": 1.0,
+    "floor": 0.6,
+    "kin_off": 0,
+    "friend_off": 0.1,
+    "credit": "none",
+    "credit_cap": 0,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "新粮一百五十多斗，现钱不到两百，照行情卖，底价六成，熟客让一成，推磨换米照收，先把钱周转起来",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊不断本钱"
+   },
+   "risk": {
+    "text": "镇上米贵，村里贱卖吃亏",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "赊账周转不过来"
+   }
+  },
+  "qian_shouye": {
+   "action": "price_stance",
+   "args": {
+    "level": 1.0,
+    "floor": 0.6,
+    "kin_off": 0.1,
+    "friend_off": 0,
+    "credit": "kin",
+    "credit_cap": 2,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "仓里一千五百多斗够卖一年半，开春要霉一百五十斗，镇上一百三十七文村里才七十八文，村里实在卖不动，底价放到六成，让人帮工换米也算出货",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "陈米少烂，粮换成钱和人手"
+   },
+   "risk": {
+    "text": "价太低钱回得慢",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "死守八成，粮压在仓里一年霉一成"
+   }
+  },
+  "feng_si": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "上回两家都没答应，这两季也没新来的合适人家，先把铺子做好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "铺子兴旺"
+   },
+   "risk": {
+    "text": "拖着年纪大了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "没有合适的人可提"
+   }
+  }
+ }
+}

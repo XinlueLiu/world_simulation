@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "feng_si": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "村里还是那几个人，没有新来的姑娘寡妇，提了也白提，过年铺子生意好，先忙买卖",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒下钱，等有合适的再托媒"
+   },
+   "risk": {
+    "text": "一年年拖下去",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "没有合适的人"
+   }
+  }
+ }
+}

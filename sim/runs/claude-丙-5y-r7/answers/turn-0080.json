@@ -1,0 +1,31 @@
+{
+ "answers": {
+  "cao_guizhi": {
+   "action": "price_stance",
+   "args": {
+    "level": 0.95,
+    "floor": 0.6,
+    "kin_off": 0,
+    "friend_off": 0.1,
+    "credit": "none",
+    "credit_cap": 0,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "手里只剩一百多文，粮卖不动，比行情再低半成、底价降到六成，熟客再让一成，总得把客人从钱家拉过来；推磨换米还能从村里挣工钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊有进项，撑过春荒"
+   },
+   "risk": {
+    "text": "价太低，钱家要是也跟着降就白折腾",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "照原价守着，粮卖不出去人先饿着"
+   }
+  }
+ }
+}

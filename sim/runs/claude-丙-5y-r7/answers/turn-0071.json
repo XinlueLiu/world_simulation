@@ -1,0 +1,31 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "price_stance",
+   "args": {
+    "level": 1.0,
+    "floor": 0.65,
+    "kin_off": 0.1,
+    "friend_off": 0,
+    "credit": "kin",
+    "credit_cap": 2,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "一千二百多斗只卖掉七十斗，七十五文的底价村里人也吃不消，开春要霉一百多斗，底价再松到六成五，先把陈米卖掉",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "陈米换成钱，少烂一点"
+   },
+   "risk": {
+    "text": "价太贱曹家跟着压，两家都赚得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "守着七成五，粮在仓里烂掉更亏"
+   }
+  }
+ }
+}

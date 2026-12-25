@@ -1,0 +1,44 @@
+{
+ "answers": {
+  "song_huaijin": {
+   "action": "see_doctor",
+   "args": {},
+   "evidence": [],
+   "reason": "病着开什么荒，读书人本也不是种地的料，先请郎中把病看好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "病好了接着教书"
+   },
+   "risk": {
+    "text": "诊金八十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "病中下不了地"
+   }
+  },
+  "li_shitou": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "家里就一亩水田一亩麦地，小莲能搭把手，冬天打猎少，开一亩荒，明年多收些",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱过冬"
+   },
+   "risk": {
+    "text": "开荒累，新地收得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "冬天闲着也是闲着"
+   }
+  }
+ }
+}

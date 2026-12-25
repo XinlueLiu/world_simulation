@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚把秀兰娶进门，丢下她一个人出山说不过去，村口讲古还能挣几个钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家两口守在一起"
+   },
+   "risk": {
+    "text": "大旱米贵，挣的钱怕不够吃",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "新婚就走，叫人笑话"
+   }
+  }
+ }
+}

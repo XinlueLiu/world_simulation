@@ -1,0 +1,58 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "price_stance",
+   "args": {
+    "level": 1.0,
+    "floor": 0.75,
+    "kin_off": 0.1,
+    "friend_off": 0,
+    "credit": "kin",
+    "credit_cap": 2,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "又收了一仓，一千二百九十多斗，够卖一年，开春要霉一百二十多斗；大旱年景外头也贵，照行情卖，底价放到七成五，让陈粮先走",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "陈米少霉，粮转成钱"
+   },
+   "risk": {
+    "text": "大旱明年要是歉收，卖早了可惜",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "捂着等涨，去年的陈米已经烂了不少"
+   }
+  },
+  "cao_guizhi": {
+   "action": "price_stance",
+   "args": {
+    "level": 1.0,
+    "floor": 0.7,
+    "kin_off": 0,
+    "friend_off": 0.1,
+    "credit": "none",
+    "credit_cap": 0,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "现钱只剩三百来文，一百八十多斗得赶紧换成钱，照行情、底价七成，熟客让一成，没钱的推磨换米，不赊",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "周转得开，磨坊不倒"
+   },
+   "risk": {
+    "text": "价压太低贴本",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "赊出去收不回，自己先断了本钱"
+   }
+  }
+ }
+}

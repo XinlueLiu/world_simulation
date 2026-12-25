@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "我一个人，开荒得两个劳力，雇人一亩八百文，不如冬天进山采药，开春还能卖给行商",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "采药挣的比种地多"
+   },
+   "risk": {
+    "text": "冬天山里冷，路滑",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "一个人开不动"
+   }
+  }
+ }
+}

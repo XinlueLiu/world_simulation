@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "feng_si": {
+   "action": "propose",
+   "args": {
+    "target": "lin_qing"
+   },
+   "evidence": [],
+   "reason": "杂货铺开起来了，手里六千多文，林青也是外乡来的，一个人进山采药不容易，两个外乡人搭个伴过日子",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "成个家，有个知冷知热的人"
+   },
+   "risk": {
+    "text": "她独来独往惯了，未必肯",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "再拖几年更难说亲"
+   }
+  }
+ }
+}

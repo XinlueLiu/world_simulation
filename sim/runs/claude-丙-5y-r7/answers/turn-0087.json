@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "feng_si": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "林青、何秀英都没答应，村里没几个合适的了，先把杂货铺做好，等有合适的再说",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "铺子兴旺了自然有人愿意跟"
+   },
+   "risk": {
+    "text": "年纪越拖越大",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "再去求被回绝过的，脸上挂不住"
+   }
+  }
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "answers": {
+  "bai_qiuting": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "家里添了闺女，一亩田不够吃，手里攒下一万多文，雇人开一亩荒，往后一家三口吃饭有底",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "闺女不挨饿"
+   },
+   "risk": {
+    "text": "新地两年收得薄",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光靠讲古，荒年就断粮"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开荒要雇人花钱，我得攒钱送小石进私塾，豆腐坊冬天生意也不坏，不折腾",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "束脩攒够，儿子念书"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "雇人开荒的钱够小石念半年书"
+   }
+  },
+  "n011": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "进山落户一年多了，一亩田都没有，手里两万多文，雇人开一亩荒，算是在村里扎下根",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "安稳度日，不叫人当外人"
+   },
+   "risk": {
+    "text": "新地收成薄",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光吃老本心里不踏实"
+   }
+  }
+ }
+}

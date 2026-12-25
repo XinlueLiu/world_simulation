@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚雇了长工，粮仓也满着，开春先看看年景，钱留在手里收秋粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋后低价收粮把仓填满"
+   },
+   "risk": {
+    "text": "乱世里现钱放着也不安稳",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "lend",
+    "args": {},
+    "why": "放出去怕收不回"
+   }
+  }
+ }
+}

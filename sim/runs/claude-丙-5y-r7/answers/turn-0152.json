@@ -1,0 +1,31 @@
+{
+ "answers": {
+  "cao_guizhi": {
+   "action": "price_stance",
+   "args": {
+    "level": 0.9,
+    "floor": 0.55,
+    "kin_off": 0,
+    "friend_off": 0.1,
+    "credit": "none",
+    "credit_cap": 0,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "还是那一百多斗，钱也就几百文，照旧比行情低一成，熟客再让一成，推磨换米照收",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊撑着"
+   },
+   "risk": {
+    "text": "贱卖赚头薄",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "涨价没人来"
+   }
+  }
+ }
+}

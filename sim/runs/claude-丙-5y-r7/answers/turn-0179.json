@@ -1,0 +1,31 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "price_stance",
+   "args": {
+    "level": 1.0,
+    "floor": 0.55,
+    "kin_off": 0.1,
+    "friend_off": 0,
+    "credit": "kin",
+    "credit_cap": 2,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "封山了，仓里两千两百斗卖不动，现钱只剩一千多文，底价照旧五成五，开春山口开了再想法子往外运",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑到开春"
+   },
+   "risk": {
+    "text": "现钱见底，年关难过",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "压得更低也卖不出去"
+   }
+  }
+ }
+}

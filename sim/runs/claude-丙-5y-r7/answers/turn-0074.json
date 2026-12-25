@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "answer_refugees",
+   "args": {
+    "accept": true
+   },
+   "evidence": [],
+   "reason": "又是带着家财来避乱的一户，上回收的邵家安分守己，还出钱开荒，这户也收下，荒地还多",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里多一份家底和人手"
+   },
+   "risk": {
+    "text": "溃兵要来，又多三张嘴",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "answer_refugees",
+    "args": {},
+    "why": "有家财的不收，倒像村里怕事"
+   }
+  }
+ }
+}

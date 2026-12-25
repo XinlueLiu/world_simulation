@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "feng_si": {
+   "action": "propose",
+   "args": {
+    "target": "he_xiuying"
+   },
+   "evidence": [],
+   "reason": "林青不肯，何秀英守寡多年，人勤快又会算账，我手里七千多文，供她儿子读书也供得起",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "成个家，她儿子也有人照应"
+   },
+   "risk": {
+    "text": "她未必肯再嫁，村里人要说闲话",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干等着年纪越来越大"
+   }
+  }
+ }
+}

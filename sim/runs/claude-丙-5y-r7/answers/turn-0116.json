@@ -1,0 +1,58 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "price_stance",
+   "args": {
+    "level": 1.05,
+    "floor": 0.65,
+    "kin_off": 0.1,
+    "friend_off": 0,
+    "credit": "kin",
+    "credit_cap": 2,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "开春青黄不接，仓里还有一千一百多斗，镇上一百三十多文，略抬半成不过分，底价六成五，陈米照旧掺着卖",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "青黄不接多赚一点，粮也走得动"
+   },
+   "risk": {
+    "text": "抬价被骂",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "照冬天的价卖，白白少赚"
+   }
+  },
+  "cao_guizhi": {
+   "action": "price_stance",
+   "args": {
+    "level": 1.0,
+    "floor": 0.6,
+    "kin_off": 0,
+    "friend_off": 0.1,
+    "credit": "none",
+    "credit_cap": 0,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "一百二十来斗，钱还是只有两百多文，照旧跟着行情走，熟客让一成，推磨换米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑到麦收"
+   },
+   "risk": {
+    "text": "生意被钱家压着",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "涨价更卖不动"
+   }
+  }
+ }
+}

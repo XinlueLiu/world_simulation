@@ -1,0 +1,47 @@
+{
+ "answers": {
+  "zheng_guixiang": {
+   "action": "sell_food",
+   "args": {
+    "qty": 15
+   },
+   "evidence": [],
+   "reason": "今天就到期，还差一千多文，卖十五斗新粮凑钱还上，口粮还剩六斗多，不够再接生挣",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "这笔债了结，心愿就成了"
+   },
+   "risk": {
+    "text": "卖粮八折吃亏，冬天口粮紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "extend_debt",
+    "args": {},
+    "why": "求钱守业宽限要看他脸色"
+   }
+  },
+  "qian_shouye": {
+   "action": "extend_debt",
+   "args": {
+    "debt": "3",
+    "turns": 3
+   },
+   "evidence": [],
+   "reason": "郑桂香上旬刚还了一千四，剩下一千出头，宽她三旬，显得钱家讲情面",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "钱终归收得回来，名声也好"
+   },
+   "risk": {
+    "text": "她要是再拖就得上门",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {},
+    "why": "她已经还了大半，再逼叫人说刻薄"
+   }
+  }
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "answers": {
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "前两年开的两亩荒地还没熟，再开就顾不过来了，冬天讲古",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "守着田等它熟"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "地开多了种不过来"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里存粮二十多斗，钱也攒了四千多，开荒雇人不划算，过个安稳冬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人吃饱过冬"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "雇人开荒花钱"
+   }
+  },
+  "n007": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "那一亩荒地快熟了，手里还有一万六千文，再雇人开一亩，邵家在村里也算有田的人家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "叫村里人高看一眼"
+   },
+   "risk": {
+    "text": "新地头几年收得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光吃老本不像样"
+   }
+  }
+ }
+}

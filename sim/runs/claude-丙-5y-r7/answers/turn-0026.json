@@ -1,0 +1,101 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "price_stance",
+   "args": {
+    "level": 1.0,
+    "floor": 0.8,
+    "kin_off": 0.1,
+    "friend_off": 0,
+    "credit": "kin",
+    "credit_cap": 2,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "秋收后仓里九百多斗，够卖一年多，开春要霉八十多斗；米价回到一百出头，跟着行情卖，底价放到八成，让粮动起来；亲戚少收一成，赊也只赊亲戚",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "陈米少烂一点，钱慢慢回笼"
+   },
+   "risk": {
+    "text": "价放低了少赚",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "死守高价，粮烂在仓里更心疼"
+   }
+  },
+  "cao_guizhi": {
+   "action": "price_stance",
+   "args": {
+    "level": 1.0,
+    "floor": 0.7,
+    "kin_off": 0,
+    "friend_off": 0.1,
+    "credit": "known",
+    "credit_cap": 1,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "新粮收了一百八十多斗，手头只有一千多文，得赶紧出货回钱；照行情卖，比钱家底价低一截把客人拉过来，熟客让一成还能赊一斗，没钱的来磨坊推磨换米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "生意做起来，让村里人看得起曹记"
+   },
+   "risk": {
+    "text": "底价太低赚头薄",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "涨价跟钱家一个样，拉不来客"
+   }
+  },
+  "zhang_erniu": {
+   "action": "sell_food",
+   "args": {
+    "qty": 13
+   },
+   "evidence": [],
+   "reason": "欠钱家一千多文下旬到期，手里只有五十文，仓里有八十多斗新粮，卖十三斗给粮铺凑上",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "按期还清，不叫钱家上门拉粮"
+   },
+   "risk": {
+    "text": "卖粮八折吃亏",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "extend_debt",
+    "args": {},
+    "why": "求钱家宽限，那老东西只会加利"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "repay",
+   "args": {
+    "debt": "3",
+    "amount": 1400
+   },
+   "evidence": [],
+   "reason": "欠钱家两千五百多文，手里一千四百文先还上大半，剩下的接生说媒再攒",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "心愿就是还清这笔债，先还一大半"
+   },
+   "risk": {
+    "text": "手里空了，冬天怕有急用",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "拖到期叫他上门逼更难看"
+   }
+  }
+ }
+}

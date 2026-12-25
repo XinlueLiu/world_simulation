@@ -1,0 +1,58 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "price_stance",
+   "args": {
+    "level": 1.1,
+    "floor": 0.95,
+    "kin_off": 0.1,
+    "friend_off": 0,
+    "credit": "kin",
+    "credit_cap": 2,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "开春青黄不接，仓里只剩四百二十斗，够卖十旬，镇上一百二十九，村里比行情高一成也不离谱，底价守在九成五，熬到麦收",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "青黄不接卖个好价，把去年秋天贱卖的补回来"
+   },
+   "risk": {
+    "text": "山口开着，有人出山背米，价抬多了卖不动",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "照秋天那个底价卖，到麦收前就卖空了"
+   }
+  },
+  "cao_guizhi": {
+   "action": "price_stance",
+   "args": {
+    "level": 1.0,
+    "floor": 0.75,
+    "kin_off": 0,
+    "friend_off": 0.1,
+    "credit": "none",
+    "credit_cap": 0,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "手里只剩八百多文，一百五十斗得卖出去换钱，照行情卖，熟客让一成；钱紧不赊了，没钱的来推磨换米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "回钱周转，磨坊撑下去"
+   },
+   "risk": {
+    "text": "卖便宜了被钱家说抢生意",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "赊给熟客，自己先没钱了"
+   }
+  }
+ }
+}

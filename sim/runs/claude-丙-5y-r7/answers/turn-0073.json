@@ -1,0 +1,46 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "answer_troops",
+   "args": {
+    "choice": "pay"
+   },
+   "evidence": [],
+   "reason": "二十来个溃兵，青壮是比他们多，可硬顶免不了死人，族长担不起；义仓有近三百斗，凑些钱粮打发走最稳当",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里不死人，平平安安"
+   },
+   "risk": {
+    "text": "打发一回，怕他们回头再来要",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "answer_troops",
+    "args": {},
+    "why": "硬顶要见血，躲又藏不下这么多粮"
+   }
+  },
+  "n007": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "进山落了脚却一亩田没有，手里有一万八千文，冬天开一亩荒，人手不够就雇村里人，叫大家看看邵家不是来白吃的",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有自家的田，在村里站得住"
+   },
+   "risk": {
+    "text": "新地头两年收成薄",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光靠带来的钱坐吃山空"
+   }
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "仓里七百来斗，现钱五万多，眼下年景平平，不添田不放大账，守着等秋收再收粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "稳稳当当，不惹眼"
+   },
+   "risk": {
+    "text": "乱世里钱多了招人惦记",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hire_guards",
+    "args": {},
+    "why": "雇乡勇太扎眼，像是防着全村"
+   }
+  }
+ }
+}

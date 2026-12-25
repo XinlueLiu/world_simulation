@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 10,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "村里人心快散了，义仓只剩二十五斗，再施十斗粥压一压，余下的按族规留给断粮的人家，熬到稻熟",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "别闹出吃大户的乱子"
+   },
+   "risk": {
+    "text": "义仓见底，秋后再有难处就没粮了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "一粒不放，眼看要出乱子"
+   }
+  }
+ }
+}

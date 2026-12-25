@@ -1,0 +1,31 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "price_stance",
+   "args": {
+    "level": 1.0,
+    "floor": 0.55,
+    "kin_off": 0.1,
+    "friend_off": 0,
+    "credit": "kin",
+    "credit_cap": 2,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "降到五十一文也就多卖了几十斗，村里人吃的就那么多，再降也是白降；底价回到五成五，封山时镇上一百三十八文，等开春山口开了雇脚夫往外运才是正路",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少亏一点，等出路"
+   },
+   "risk": {
+    "text": "陈米照旧要霉",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "再往下压，亏钱也卖不动"
+   }
+  }
+ }
+}

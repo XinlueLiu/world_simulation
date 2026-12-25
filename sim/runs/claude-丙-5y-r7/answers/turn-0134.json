@@ -1,0 +1,58 @@
+{
+ "answers": {
+  "cao_guizhi": {
+   "action": "price_stance",
+   "args": {
+    "level": 0.9,
+    "floor": 0.55,
+    "kin_off": 0,
+    "friend_off": 0.1,
+    "credit": "none",
+    "credit_cap": 0,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "新粮又进了一百六十斗，现钱一百五十来文，比行情再低一成，熟客再让一成，非把买米的拉到磨坊来不可",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊有进账"
+   },
+   "risk": {
+    "text": "贴着本钱卖",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "跟着钱家的价，一斗也卖不出去"
+   }
+  },
+  "qian_shouye": {
+   "action": "price_stance",
+   "args": {
+    "level": 0.95,
+    "floor": 0.5,
+    "kin_off": 0.1,
+    "friend_off": 0,
+    "credit": "kin",
+    "credit_cap": 2,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "仓里快两千斗，够卖一年半还多，开春要霉近两百斗，村里人吃不下这么多，底价放到五成，比行情再低一点，宁可贱卖也别烂掉",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "粮食出手，少烂一成"
+   },
+   "risk": {
+    "text": "赚头薄，钱回得慢",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "守着六成五，眼看着粮烂"
+   }
+  }
+ }
+}

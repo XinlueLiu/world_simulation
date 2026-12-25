@@ -1,0 +1,58 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "price_stance",
+   "args": {
+    "level": 1.0,
+    "floor": 0.55,
+    "kin_off": 0.1,
+    "friend_off": 0,
+    "credit": "kin",
+    "credit_cap": 2,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "仓里两千三百斗，够卖两年多，现钱却只剩三千来文，收新粮把钱都压进去了；八十文的底价卖不动，回到五成五，能卖多少是多少",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "粮换回现钱"
+   },
+   "risk": {
+    "text": "陈米照样要霉两百多斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "守着八成，钱只出不进"
+   }
+  },
+  "cao_guizhi": {
+   "action": "price_stance",
+   "args": {
+    "level": 0.9,
+    "floor": 0.55,
+    "kin_off": 0,
+    "friend_off": 0.1,
+    "credit": "none",
+    "credit_cap": 0,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "新粮一百七十斗，现钱两百多文，还是比行情低一成，熟客让一成",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多卖几斗"
+   },
+   "risk": {
+    "text": "贱卖赚得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "跟着涨价卖不动"
+   }
+  }
+ }
+}

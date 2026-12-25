@@ -1,0 +1,44 @@
+{
+ "answers": {
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "还是一个人，开荒开不动，冬天照旧进山找药",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "找到那株灵药"
+   },
+   "risk": {
+    "text": "山里冷",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "一个人开一亩要雇人，划不来"
+   }
+  },
+  "n002": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "一个人种一亩田太少，手里攒了四千多文，冬天开一亩荒，不够的雇人，往后多一份口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "荒年也不怕断粮"
+   },
+   "risk": {
+    "text": "雇人花钱，新地头两年收得少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "守着一亩田，碰上荒年还得挨饿"
+   }
+  }
+ }
+}

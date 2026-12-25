@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "背后嚼舌根的多了，掌柜的犯不着跟他们计较，生意照做",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不耽误买卖"
+   },
+   "risk": {
+    "text": "闲话传开名声受损",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "rebut",
+    "args": {},
+    "why": "当众辩白反倒坐实"
+   }
+  }
+ }
+}

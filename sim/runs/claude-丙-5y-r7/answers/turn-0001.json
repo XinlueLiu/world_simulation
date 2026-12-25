@@ -1,0 +1,117 @@
+{
+ "answers": {
+  "cao_guizhi": {
+   "action": "price_stance",
+   "args": {
+    "level": 1.0,
+    "floor": 0.6,
+    "kin_off": 0,
+    "friend_off": 0.1,
+    "credit": "known",
+    "credit_cap": 1,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "仓里才七十斗，够卖三旬，跟着行情走，不压价也不抬价，熟客让一点拉住生意，别让钱家抢了去",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊生意稳住，落个公道名声"
+   },
+   "risk": {
+    "text": "存粮少，赊多了收不回",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "压价跟钱家拼，七十斗粮拼不起"
+   }
+  },
+  "qian_shouye": {
+   "action": "price_stance",
+   "args": {
+    "level": 1.1,
+    "floor": 0.85,
+    "kin_off": 0.1,
+    "friend_off": 0.05,
+    "credit": "kin",
+    "credit_cap": 2,
+    "work": true
+   },
+   "evidence": [],
+   "reason": "仓里四百五十斗够卖大半年，开春有四十斗要成陈米；比行情高一成照样有人买，底价守住八成半，熟人亲戚让一点免得落个为富不仁的骂名；没钱的来帮工换粮，白得人手",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多赚些，陈米也慢慢出手，名声不坏"
+   },
+   "risk": {
+    "text": "价高了村里人背后骂",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "price_stance",
+    "args": {},
+    "why": "大降价甩陈米，亏本又让曹家看笑话"
+   }
+  },
+  "li_shitou": {
+   "action": "propose",
+   "args": {
+    "target": "zhou_xiaolian"
+   },
+   "evidence": [],
+   "reason": "和小莲早就私定终身，手里攒了一千五百多文，彩礼够了，开春正好托人提亲",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "娶到小莲"
+   },
+   "risk": {
+    "text": "她家要是嫌我穷不答应",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "再等一年怕夜长梦多"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "一个人一亩田，开荒要两个劳力，雇人得八百文，划不来，冬天照常讲古挣几个钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里不亏钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "一个人开不动，雇人太贵"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "背后说两句闲话由他去，族长当众辩白反倒丢脸",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住体面"
+   },
+   "risk": {
+    "text": "闲话越传越多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "rebut",
+    "args": {},
+    "why": "当众辩白显得心虚"
+   }
+  }
+ }
+}

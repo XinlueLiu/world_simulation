@@ -1,0 +1,63 @@
+{
+ "answers": {
+  "zhou_wenyuan": {
+   "action": "answer_proposal",
+   "args": {
+    "accept": true
+   },
+   "evidence": [],
+   "reason": "上回嫌他穷，这一年他手头攒了快两千文，人也勤快讲义气，小莲死心塌地跟定他了，再拦着要闹出事来",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "女儿有个靠得住的人家，茶棚少操一份心"
+   },
+   "risk": {
+    "text": "李石头打猎终归有险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "answer_proposal",
+    "args": {},
+    "why": "再回绝怕小莲跟他跑了"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "媒人已经去周家说了，等回话，这旬照常进山打猎多攒点钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "彩礼之外还能办得体面些"
+   },
+   "risk": {
+    "text": "进山怕遇野兽",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "已经提过了，再提显得急"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里只剩四十几文还欠着钱家的债，我那点私房钱连路费都不够，先接着绣花攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒够路费再说"
+   },
+   "risk": {
+    "text": "爹娘要是先给我说了亲就走不成了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "眼下走了家里更难"
+   }
+  }
+ }
+}

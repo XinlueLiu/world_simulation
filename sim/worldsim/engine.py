@@ -44,6 +44,7 @@ def step(w: World, model=None) -> None:
     psyche.start_of_turn(w)
     acted = minds.decide_all(w, model) if model is not None else set()
     market_ev = do("集市买粮", systems.market)
+    do("童养媳", life.child_brides)
     do("义仓接济", systems.orphans)
     do("义仓开仓", economy.granary_relief)
     do("社仓", granary.lend)

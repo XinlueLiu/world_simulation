@@ -501,5 +501,20 @@
     "turns": 2,
     "rob_factor": 0.7,
     "lost_share": 0.5
+  },
+  "marriage": {
+    "_note": "成亲的风俗（只在新架构里）：女儿嫁出去是常态，男家出彩礼、女家陪嫁（彩礼的 dowry_share 成，最多家底的 dowry_cap 成），人搬去夫家；有名有姓的里配不上，女子有 no_match_chance_f 的机会嫁到其余村民家（按娘家贫富嫁到相当的人家：富户彩礼一倍半，小户一倍，佃户穷户一半），离开有名有姓的人。只有没儿子、又有 zhaozhui_min_money 文或 zhaozhui_min_mu 亩田的人家才招赘，上门的多是穷户的儿子，女家只出 zhaozhui_gift 文。荒年养不活女儿的人家，每旬有 child_bride_chance 的机会把 child_bride_age 岁的女儿送去做童养媳：先送到有余粮（够 host_food_turns 旬）、有年纪相当没成亲儿子的有名有姓人家，大了圆房，不出彩礼；没有就送到其余村民里的富户、小户。",
+    "dowry_share": 0.5,
+    "dowry_cap": 0.3,
+    "no_match_chance_f": 0.8,
+    "zhaozhui_min_money": 3000,
+    "zhaozhui_min_mu": 8,
+    "zhaozhui_gift": 200,
+    "child_bride_chance": 0.15,
+    "child_bride_age": [
+      6,
+      13
+    ],
+    "host_food_turns": 6
   }
 }

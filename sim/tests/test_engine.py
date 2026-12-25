@@ -899,5 +899,88 @@ class FifthRoundTests(unittest.TestCase):
             self.assertFalse(any(c <= ts for c in CLASHES), ts)
 
 
+class MarriageCustomTests(unittest.TestCase):
+    """Daughters marry out; only sonless families with means take in a son-in-law; child brides in famine."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp())
+        engine.run(WORLD, cls.tmp / "r", seed=42, years=3, model_kind="fake", quiet=True, trend="丙", arch=2)
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp)
+
+    def test_a_daughter_with_a_brother_marries_out_and_her_family_gets_the_bride_price(self):
+        w = engine.open_world(self.tmp / "r")
+        try:
+            import random
+
+            from worldsim import life
+            p = next((p for p in w.people() if p["gender"] == "F" and not w.is_child(p) and not p["spouse"]), None)
+            if p is None:
+                self.skipTest("no unmarried woman")
+            w.con.execute("UPDATE accounts SET money = 100 WHERE id = ?", (p["household"],))
+            self.assertFalse(life.takes_son_in_law(w, w.person(p["id"])))  # a poor family never takes one in
+            before = w.account(p["household"])["money"]
+            size = w.account("g_village")["size"]
+            ev = life.marry_out(w, random.Random(1), p["id"], w.turn_event())
+            self.assertIsNotNone(ev)
+            self.assertFalse(w.person(p["id"])["alive"])
+            self.assertEqual(w.person(p["id"])["death_cause"], "出嫁")
+            self.assertEqual(w.account("g_village")["size"], size + 1)
+            if not w.account(p["household"])["closed"]:
+                self.assertGreater(w.account(p["household"])["money"], before)  # bride price beats the dowry
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_a_sonless_family_with_land_takes_in_a_son_in_law(self):
+        w = engine.open_world(self.tmp / "r")
+        try:
+            from worldsim import life
+            p = next((p for p in w.people() if p["gender"] == "F" and not w.is_child(p) and not p["spouse"]), None)
+            if p is None:
+                self.skipTest("no unmarried woman")
+            for q in w.people():
+                if q["id"] != p["id"] and q["gender"] == "M" and (
+                        (p["father"] and q["father"] == p["father"]) or (p["mother"] and q["mother"] == p["mother"])
+                        or q["household"] == p["household"]):
+                    w.con.execute("UPDATE people SET alive = 0 WHERE id = ?", (q["id"],))
+            w.con.execute("UPDATE accounts SET money = 5000 WHERE id = ?", (p["household"],))
+            self.assertTrue(life.takes_son_in_law(w, w.person(p["id"])))
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_famine_sends_a_daughter_to_a_household_with_food_as_child_bride(self):
+        w = engine.open_world(self.tmp / "r")
+        try:
+            from worldsim import life, unrest
+            girl = next((p for p in w.people() if p["gender"] == "F" and w.is_child(p)), None)
+            if girl is None:
+                self.skipTest("no girl")
+            w.con.execute("UPDATE people SET age = 9 WHERE id = ?", (girl["id"],))
+            w.con.execute("UPDATE accounts SET food = 0, money = 0 WHERE id = ?", (girl["household"],))
+            host = next(p for p in w.people() if p["gender"] == "M" and not p["spouse"] and p["household"] != girl["household"]
+                        and "道" not in p["job"])
+            w.con.execute("UPDATE people SET age = 12 WHERE id = ?", (host["id"],))
+            w.con.execute("UPDATE accounts SET food = 500 WHERE id = ?", (host["household"],))
+            w.cfg["tunables"]["marriage"]["child_bride_chance"] = 1.0
+            real = unrest.famine
+            unrest.famine = lambda _w: True
+            try:
+                life.child_brides(w)
+            finally:
+                unrest.famine = real
+            moved = w.person(girl["id"])
+            self.assertTrue(moved["household"] != girl["household"] or not moved["alive"])
+            if moved["alive"]:
+                self.assertIn(girl["id"], w.ws("child_brides", {}))
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+
 if __name__ == "__main__":
     unittest.main()

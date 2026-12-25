@@ -208,13 +208,27 @@ def _close_kin(a, b) -> bool:
             or (a["father"] and a["father"] == b["father"]) or (a["mother"] and a["mother"] == b["mother"]))
 
 
-def marry(w: World, groom: str, bride: str, causes, *, decision=None, how="说媒") -> int:
+def marriage_tun(w: World) -> dict:
+    """The marriage customs section (architecture 2): daughters marry out, sonless families take in a son-in-law."""
+    if w.cfg.get("architecture", 1) < 2:
+        return {}
+    return w.cfg.get("tunables", {}).get("marriage") or {}
+
+
+def marry(w: World, groom: str, bride: str, causes, *, decision=None, how="说媒", price=None) -> int:
     g, b = w.person(groom), w.person(bride)
-    price = life_cfg(w)["bride_price"]
+    price = life_cfg(w)["bride_price"] if price is None else price
     gacc, bacc = g["household"], b["household"]
     paid = min(price, w.account(gacc)["money"])
     if paid and gacc != bacc:
         w.transfer(gacc, bacc, money=paid)
+    dowry = 0
+    mt = marriage_tun(w)
+    if mt and gacc != bacc:
+        # The bride's family sends a dowry with her, as much as it can spare.
+        dowry = int(min(price * mt.get("dowry_share", 0.5), w.account(bacc)["money"] * mt.get("dowry_cap", 0.3)))
+        if dowry > 0:
+            w.transfer(bacc, gacc, money=dowry)
     alone = len(w.members(bacc)) == 1
     w.con.execute("UPDATE people SET spouse = ? WHERE id = ?", (bride, groom))
     w.con.execute("UPDATE people SET spouse = ?, household = ?, home = ?, location = ? WHERE id = ?",
@@ -227,7 +241,10 @@ def marry(w: World, groom: str, bride: str, causes, *, decision=None, how="说�
         _drop_widowhood(w, x)
     from .economy import wedding_feast
     wedding_feast(w, gacc)
-    ev = w.event("marriage", f"{g['name']}娶{b['name']}过门（{how}），男家出彩礼{cal.cn_num(paid)}文。",
+    gifts = f"男家出彩礼{cal.cn_num(paid)}文" if paid else "没有彩礼"
+    if dowry:
+        gifts += f"，女家陪嫁{cal.cn_num(dowry)}文"
+    ev = w.event("marriage", f"{g['name']}娶{b['name']}过门（{how}），{gifts}。",
                  causes=list(causes), decision=decision, actors=[groom, bride], place=g["home"], important=True,
                  data={"bride_from": bacc, "groom_hh": gacc})
     if alone and bacc != gacc:
@@ -284,12 +301,26 @@ def marriage_season(w: World) -> None:
     rng = w.rng("marriage", w.turn)
     te = w.turn_event()
     done: set[str] = set()
+    mt = marriage_tun(w)
+    betrothed = w.ws("child_brides", {}) or {}
+    for girl, boy in sorted(betrothed.items()):
+        # A girl taken in young is married to the son of the house once both are of age.
+        if w.is_person(girl) and w.is_person(boy) and _eligible(w, w.person(girl)) and _eligible(w, w.person(boy)):
+            marry(w, boy, girl, [te], how="童养媳圆房", price=0)
+            done |= {girl, boy}
+    for girl in [g for g, b in betrothed.items() if g in done or not w.is_person(g) or not w.person(g)["alive"]
+                 or not w.is_person(b) or not w.person(b)["alive"] or w.person(b)["spouse"]]:
+        betrothed.pop(girl)
+    if mt:
+        w.set_ws("child_brides", betrothed)
+    promised = set(betrothed) | set(betrothed.values())
     for p in w.people():
-        if p["id"] in done or not _eligible(w, p) or rng.random() >= lc["marriage_chance"]:
+        if p["id"] in done or p["id"] in promised or not _eligible(w, p) or rng.random() >= lc["marriage_chance"]:
             continue
         best, best_score = None, 0
         for q in w.people():
-            if q["id"] in done or q["gender"] == p["gender"] or not _eligible(w, q) or _close_kin(p, q):
+            if q["id"] in done or q["id"] in promised or q["gender"] == p["gender"] or not _eligible(w, q) \
+                    or _close_kin(p, q):
                 continue
             ab, ba = w.trust(p["id"], q["id"]), w.trust(q["id"], p["id"])
             if ab >= 40 and ba >= 40 and ab + ba > best_score:
@@ -308,10 +339,136 @@ def marriage_season(w: World) -> None:
                 continue
             marry(w, groom, bride, [te])
             done |= {groom, bride}
+        elif mt and p["gender"] == "F":
+            # No match among the named: a daughter marries out into another village family, unless her
+            # family has no son and the means to take in a son-in-law to carry the household on.
+            if rng.random() < mt.get("no_match_chance_f", 0.8) and w.account("g_village")["size"] > 20:
+                ev = marry_in(w, rng, p["id"], te) if takes_son_in_law(w, p) else marry_out(w, rng, p["id"], te)
+                if ev:
+                    done.add(p["id"])
         elif rng.random() < lc["marry_in_chance"] and w.account("g_village")["size"] > 20:
             ev = marry_in(w, rng, p["id"], te)
             if ev:
                 done.add(p["id"])
+
+
+def has_son(w: World, p) -> bool:
+    """Whether the woman's parents have a living son (her brother) to carry the family on."""
+    parents = {x for x in (p["father"], p["mother"]) if x}
+    if not parents:  # no parents on record: a brother is a man of the household of about her generation
+        return any(m["gender"] == "M" and m["id"] != p["spouse"] and m["origin"] != "married_in"
+                   and abs(m["age"] - p["age"]) <= 15 for m in w.members(p["household"]))
+    return any(q["alive"] and q["gender"] == "M" and (q["father"] in parents or q["mother"] in parents)
+               for q in w.con.execute("SELECT * FROM people WHERE father IN ({0}) OR mother IN ({0})".format(
+                   ",".join("?" * len(parents))), (*parents, *parents)).fetchall())
+
+
+def takes_son_in_law(w: World, p) -> bool:
+    """招赘 is for a sonless family with land or savings: a poor man marries in to carry the household on."""
+    mt = marriage_tun(w)
+    acc = w.account(p["household"])
+    well_off = acc["money"] >= mt.get("zhaozhui_min_money", 3000) or acc["rice_mu"] + acc["wheat_mu"] >= mt.get(
+        "zhaozhui_min_mu", 8)
+    return well_off and not has_son(w, p)
+
+
+def marry_out(w: World, rng, pid: str, te: int) -> int | None:
+    """A named daughter marries a man of the other villagers: his family pays the bride price, hers sends a
+    dowry, and she moves to his household (and so leaves the named people, living on in that group)."""
+    from . import villagers
+    p = w.person(pid)
+    lc, mt = life_cfg(w), marriage_tun(w)
+    acc = w.account(p["household"])
+    # She marries into a family of about her own family's standing.
+    rich = acc["money"] >= mt.get("zhaozhui_min_money", 3000) or acc["rice_mu"] + acc["wheat_mu"] >= 8
+    order = ("gv_rich", "gv_small") if rich else ("gv_small", "gv_tenant", "gv_poor")
+    have = {g["id"]: g for g in villagers.groups(w) if g["size"] > 0} if villagers.enabled(w) else {}
+    grp = next((have[k] for k in order if k in have), None) or (max(have.values(), key=lambda g: (g["size"], g["id"]))
+                                                                 if have else None)
+    gid = grp["id"] if grp else "g_village"
+    gacc = w.account(gid)
+    price = int(min(lc["bride_price"] * (1.5 if gid == "gv_rich" else 1.0 if gid == "gv_small" else 0.5),
+                    gacc["money"]))
+    dowry = int(min(price * mt.get("dowry_share", 0.5), (acc["money"] + price) * mt.get("dowry_cap", 0.3)))
+    if price:
+        w.transfer(gid, p["household"], money=price)
+    if dowry:
+        w.transfer(p["household"], gid, money=dowry)
+    alone = len(w.members(p["household"])) == 1
+    w.con.execute("UPDATE people SET alive = 0, died_turn = ?, death_cause = '出嫁', away_until = 0 WHERE id = ?",
+                  (w.turn, pid))
+    w.con.execute("UPDATE accounts SET size = size + 1 WHERE id = ?", (gid,))
+    if villagers.enabled(w):
+        villagers.sync(w)
+    name = {"gv_rich": "殷实人家", "gv_small": "小户人家", "gv_tenant": "佃户人家", "gv_poor": "穷苦人家"}.get(gid, "人家")
+    gifts = f"男家出彩礼{cal.cn_num(price)}文" if price else "男家穷，没出彩礼"
+    if dowry:
+        gifts += f"，娘家陪嫁{cal.cn_num(dowry)}文"
+    ev = w.event("marry_out", f"{p['name']}嫁给了村里一户{name}，{gifts}。", causes=[te], actors=[pid],
+                 place=p["home"], important=True, data={"group": gid, "price": price, "dowry": dowry})
+    settle_love_want(w, pid)
+    if alone:
+        left = w.account(p["household"])
+        w.transfer(p["household"], gid, money=left["money"], food=left["food"])
+        w.con.execute("UPDATE accounts SET closed = 1 WHERE id = ?", (p["household"],))
+    return ev
+
+
+def child_brides(w: World) -> None:
+    """In a famine a family that cannot feed its daughter may send her young to another household as a
+    童养媳: a household with food and an unmarried son takes her in to marry him when both come of age."""
+    from . import unrest, villagers
+    mt = marriage_tun(w)
+    if not mt or not mt.get("child_bride_chance") or not unrest.famine(w):
+        return
+    rng = w.rng("child_bride", w.turn)
+    te = w.turn_event()
+    price = max(w.price(), 1)
+    betrothed = w.ws("child_brides", {}) or {}
+    lo, hi = mt.get("child_bride_age", [6, 13])
+    for acc in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0 AND id != 'h_yicang'"
+                             " ORDER BY id").fetchall():
+        need = w.household_need(acc["id"])
+        if acc["food"] >= need or acc["money"] >= price * need:
+            continue
+        girls = [m for m in w.members(acc["id"]) if m["gender"] == "F" and lo <= m["age"] <= hi
+                 and m["id"] not in betrothed]
+        adults = [m for m in w.members(acc["id"]) if not w.is_child(m)]
+        if not girls or not adults or rng.random() >= mt["child_bride_chance"]:
+            continue
+        girl = max(girls, key=lambda m: (m["age"], m["id"]))
+        hosts = []
+        for h in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0 AND id NOT IN (?, ?)"
+                               " ORDER BY id", (acc["id"], "h_yicang")).fetchall():
+            if h["food"] < w.household_need(h["id"]) * mt.get("host_food_turns", 6):
+                continue
+            sons = [m for m in w.members(h["id"]) if m["gender"] == "M" and not m["spouse"] and "道" not in m["job"]
+                    and girl["age"] - 2 <= m["age"] <= girl["age"] + 10 and not _close_kin(girl, m)
+                    and m["id"] not in betrothed.values()]
+            if sons:
+                hosts.append((h, min(sons, key=lambda m: (abs(m["age"] - girl["age"] - 2), m["id"]))))
+        if hosts:
+            h, son = max(hosts, key=lambda x: (x[0]["food"], x[0]["id"]))
+            w.con.execute("UPDATE people SET household = ?, home = ?, location = ?, work_place = ? WHERE id = ?",
+                          (h["id"], son["home"], son["home"], son["home"], girl["id"]))
+            betrothed[girl["id"]] = son["id"]
+            relate(w, girl["id"], son["id"], "童养媳", 20, 20)
+            w.event("child_bride", f"荒年{acc['name']}养不活{girl['name']}，送到{h['name']}做童养媳，"
+                    f"等大了配给{son['name']}。", causes=[te], actors=[girl["id"], son["id"]], place=son["home"],
+                    important=True, data={"from": acc["id"], "to": h["id"]})
+        elif villagers.enabled(w):
+            grp = next((g for g in sorted(villagers.groups(w), key=lambda g: (-g["food"], g["id"]))
+                        if g["id"] in ("gv_rich", "gv_small") and g["food"] > 0), None)
+            if grp is None:
+                continue
+            w.con.execute("UPDATE people SET alive = 0, died_turn = ?, death_cause = '送去做童养媳', away_until = 0"
+                          " WHERE id = ?", (w.turn, girl["id"]))
+            w.con.execute("UPDATE accounts SET size = size + 1 WHERE id = ?", (grp["id"],))
+            villagers.sync(w)
+            w.event("child_bride", f"荒年{acc['name']}养不活{girl['name']}，送到{grp['name']}里的一户人家做童养媳。",
+                    causes=[te], actors=[girl["id"]], place=girl["home"], important=True,
+                    data={"from": acc["id"], "to": grp["id"]})
+    w.set_ws("child_brides", betrothed)
 
 
 def marry_in(w: World, rng, pid: str, te: int) -> int | None:
@@ -328,7 +485,8 @@ def marry_in(w: World, rng, pid: str, te: int) -> int | None:
     if gender == "F" and w.account(p["household"])["money"] < lc["bride_price"]:
         return None
     takes_in = gender == "M" and w.cfg.get("architecture", 1) >= 2  # 招赘: the bride's family gives the gift
-    if takes_in and w.account(p["household"])["money"] < lc["bride_price"]:
+    zz = marriage_tun(w).get("zhaozhui_gift") if takes_in else None
+    if takes_in and w.account(p["household"])["money"] < (zz if zz is not None else lc["bride_price"]):
         return None
     traits = pick_traits(rng, avoid_clash=w.cfg.get("architecture", 1) >= 2)
     job = "种田" if gender == "M" else "操持家务"
@@ -342,8 +500,10 @@ def marry_in(w: World, rng, pid: str, te: int) -> int | None:
     w.con.execute("UPDATE people SET want = ?, fear = ?, secret = ? WHERE id = ?",
                   (jdump(want), jdump(fear), secret, newcomer))
     from . import villagers
+    from_gid = None
     if villagers.enabled(w):
-        villagers.take_one(w, prefer=("gv_small", "gv_tenant"))
+        # A man who marries in is most often from a poor family that could not pay a bride price.
+        from_gid = villagers.take_one(w, prefer=("gv_poor", "gv_tenant") if zz is not None else ("gv_small", "gv_tenant"))
     else:
         w.con.execute("UPDATE accounts SET size = size - 1 WHERE id = 'g_village'")
     side = "嫁进" if gender == "F" else "入赘到"
@@ -354,7 +514,7 @@ def marry_in(w: World, rng, pid: str, te: int) -> int | None:
     for q in w.people():  # the neighbours have known the family for years
         if q["id"] not in (newcomer, pid) and q["home"] == p["home"] and not w.is_child(q):
             relate(w, q["id"], newcomer, "邻居", 10, 10)
-    price = lc["bride_price"]
+    price = zz if zz is not None else lc["bride_price"]
     groom, bride = (pid, newcomer) if p["gender"] == "M" else (newcomer, pid)
     if p["gender"] == "M":
         w.transfer(p["household"], "g_village", money=price)
@@ -374,6 +534,13 @@ def marry_in(w: World, rng, pid: str, te: int) -> int | None:
         if p[k] and w.is_person(p[k]):
             relate(w, p[k], newcomer, "翁婆与儿媳" if p["gender"] == "M" else "岳家与女婿", 20, 20)
     gift = f"女家出礼金{cal.cn_num(price)}文" if takes_in else f"彩礼{cal.cn_num(price)}文"
+    mt = marriage_tun(w)
+    if mt and gender == "F" and from_gid:
+        # The bride's family among the other villagers sends what dowry it can.
+        dowry = int(min(price * mt.get("dowry_share", 0.5), w.account(from_gid)["money"] * 0.05))
+        if dowry > 0:
+            w.transfer(from_gid, p["household"], money=dowry)
+            gift += f"，娘家陪嫁{cal.cn_num(dowry)}文"
     ev = w.event("marriage", f"{w.name(groom)}和{w.name(bride)}成亲（{how}），{gift}。",
                  causes=[te], actors=[groom, bride], place=p["home"], important=True)
     w.learn(newcomer, w.new_fact("deed", f"{w.name(groom)}和{w.name(bride)}成了亲", subject=pid, spread=0.4,

@@ -1,0 +1,63 @@
+{
+ "answers": {
+  "li_shitou": {
+   "action": "propose",
+   "args": {
+    "target": "zhou_xiaolian"
+   },
+   "evidence": [],
+   "reason": "攒了一千五百多文，周小莲也到了年纪，开春托媒人去周家提亲",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "娶上周小莲"
+   },
+   "risk": {
+    "text": "彩礼不够或周家看不上猎户",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "再等一年怕被别人家抢先"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "我是讲古的，开荒的力气活干不来，雇人又花钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "守着现钱过冬"
+   },
+   "risk": {
+    "text": "田少，年景不好时吃紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "一个人开不动，雇工要花钱"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "背后的闲话越辩越多，当族长的沉住气，照常办事",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不把旧事闹大"
+   },
+   "risk": {
+    "text": "闲话越传越真",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "rebut",
+    "args": {},
+    "why": "当众辩白反倒让人想起义仓的旧账"
+   }
+  }
+ }
+}

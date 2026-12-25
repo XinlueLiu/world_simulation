@@ -1,0 +1,48 @@
+{
+ "answers": {
+  "tao_yiqing": {
+   "action": "ask_help",
+   "args": {
+    "target": "sun_dehou",
+    "need": "food",
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "庙里断粮三旬，徒弟跟着挨饿，老道病得下不了地，只能去求族长从义仓匀几斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "师徒俩熬过这个冬天"
+   },
+   "risk": {
+    "text": "族长不肯开口子",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_land",
+    "args": {},
+    "why": "庙里只剩一亩田，卖了往后更没着落"
+   }
+  },
+  "li_shitou": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "荒年卖了两亩田，只剩一亩，冬闲我和小莲一起去南坡开一亩回来",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里田多些，往后不再断粮"
+   },
+   "risk": {
+    "text": "开出来头几年收成薄",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "田太少，明年又要断粮"
+   }
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "li_shitou": {
+   "action": "buy_food",
+   "args": {
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "家里只剩三升米，先买两斗糊口，亲事周家刚回绝过两回，过阵子再说",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "这一个多月有饭吃"
+   },
+   "risk": {
+    "text": "米价贵，彩礼钱少了些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "周家刚回绝，这会儿再提也是白搭"
+   }
+  }
+ }
+}

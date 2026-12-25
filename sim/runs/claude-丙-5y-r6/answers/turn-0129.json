@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "relief",
+   "args": {
+    "account": "h_qian",
+    "qty": 15,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "如今有了九品虚衔，又怕被骂为富不仁，青黄不接时拿十五斗出来施粥，花不了几个钱，脸面上好看",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里人念钱家的好，官身也有体面"
+   },
+   "risk": {
+    "text": "施了一回，往后年年有人等着",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "麦子歉收，囤着涨价被人戳脊梁骨"
+   }
+  }
+ }
+}

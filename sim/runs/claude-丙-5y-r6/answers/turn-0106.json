@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "tao_yiqing": {
+   "action": "ask_help",
+   "args": {
+    "target": "feng_si",
+    "need": "food",
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "田卖不成，冯四开杂货铺手头宽，平日待我也还好，豁出老脸去村东求他几斗米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "师徒俩能吃上饭"
+   },
+   "risk": {
+    "text": "冯四不肯",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "吴婆婆自己也揭不开锅"
+   }
+  }
+ }
+}

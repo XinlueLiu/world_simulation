@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "feng_si": {
+   "action": "propose",
+   "args": {
+    "target": "he_xiuying"
+   },
+   "evidence": [],
+   "reason": "杂货铺开起来了，手里六千多文，何秀英守寡多年一个人拉扯孩子，托媒人去说说，孩子我也养",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "成个家，有个知冷知热的人"
+   },
+   "risk": {
+    "text": "她惦着亡夫，不肯再嫁",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "一个人过到老太冷清"
+   }
+  }
+ }
+}

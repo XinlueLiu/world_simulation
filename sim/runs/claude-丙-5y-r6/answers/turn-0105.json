@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "tao_yiqing": {
+   "action": "sell_land",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "求族长也没求来粮，师徒俩饿了四旬，再不卖田人就没了，卖了这一亩换口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "师徒俩活过这个冬天"
+   },
+   "risk": {
+    "text": "庙里从此没有田",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "村里能帮的都帮不上了"
+   }
+  }
+ }
+}

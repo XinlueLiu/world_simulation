@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "answer_refugees",
+   "args": {
+    "accept": true
+   },
+   "evidence": [],
+   "reason": "一户三口带着家财来的，不白吃义仓，荒地也还多，收下添人手，族里也多一份田赋",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里添一户殷实人家"
+   },
+   "risk": {
+    "text": "乱世来人底细不清",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "answer_refugees",
+    "args": {},
+    "why": "大户避乱也是落难，拒之门外坏了族里的名声"
+   }
+  }
+ }
+}

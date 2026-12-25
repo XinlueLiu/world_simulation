@@ -12,8 +12,11 @@ Lue 的长篇中文网文需要一个规则自洽、能自己运转的世界，�
 
 - 引擎是第二版架构（`--arch 2`）：平常的事由代码按性子定，只有重要的岔路口才问 AI；人物有小传和底色；山外有世界大势（甲 王朝初立、乙 鼎盛渐衰、丙 乱世）。
 - 云岫村已经能跑三十年：婚丧嫁娶、过继、分家、租佃、借贷、义仓和社仓、闲话、官府、过兵、流民、吃大户、运粮、童养媳都有。
-- 用 Claude 当 AI 真跑过三次乱世五年（在 Claude Duet 里逐旬读文件作答），每次都能重放到完全一致。每次真跑以后按发现的毛病修一轮，假模型六个种子跑三十年对比改前改后。
-- 下一步：等 Lue 看完迁移报告，再真跑一次乱世五年；之后真跑三十年，再搬到 OpenCode 一类工具直接调 API。
+- 用 Claude 当 AI 真跑过五次乱世五年（在 Claude Duet 里逐旬读文件作答），每次都能重放到完全一致。每次真跑以后按发现的毛病修一轮，假模型六个种子跑三十年对比改前改后。
+- 有体检脚本（`checkup`）：跑完扫一遍存档，找真跑里出过的十二类老毛病，真跑之前先过一遍。
+- 粮铺怎么卖粮、救不救人，看当家的性子（厚道、平常、黑心）；荒年看连着断粮的户数。
+- 最近一次（第五次）真跑：42 次调用、约 12.6 万 token，体检全过；两家粮铺当家的都算黑心，没救过人，山神庙老道饿死。报告列了八条毛病，等 Lue 定（`docs/丙-第五次真跑五年.md`）。
+- 下一步：按 Lue 的决定改第五次真跑的八条，再真跑一次乱世五年；之后真跑三十年，再搬到 OpenCode 一类工具直接调 API。
 
 ## 快速上手
 
@@ -23,6 +26,7 @@ Lue 的长篇中文网文需要一个规则自洽、能自己运转的世界，�
 cd sim
 python3 -m worldsim run --out runs/试一次 --seed 42 --years 5 --model fake --trend 丙 --arch 2
 python3 -m worldsim report --run runs/试一次
+python3 -m worldsim checkup --run runs/试一次
 python3 -m worldsim replay --from runs/试一次 --out runs/试一次-重放
 python3 -m unittest discover -s tests -q
 ```
@@ -33,7 +37,7 @@ python3 -m unittest discover -s tests -q
 - `advance`：文件作答模式，引擎停在要回答的那一旬，把题目写进 `pending.json`，答案写进 `answers/turn-NNNN.json` 后接着跑。Claude Duet 里的真跑都是这样做的。
 - 跑完的 `runs/<名字>/` 里有 `world.db`（唯一的事实来源，不进 git）、`replies.jsonl`（全部模型回复）、`run.json`（种子、哈希、AI 用量估算）、`chronicle.md`（编年史）、`people_worth_following.md` 和 `site/`（本地网页）。
 
-假模型跑三十年约五到十分钟；测试约三到五分钟。
+假模型跑三十年约五到十分钟；测试约五到十分钟。
 
 ## 目录
 
@@ -44,13 +48,13 @@ python3 -m unittest discover -s tests -q
 | `docs/迁移计划.md` | 每一轮改动的简要记录，搬家时要带上的东西 |
 | `docs/测试模板.md` | 每次改规则后的测试三步和“常见问题”清单 |
 | `docs/村子真实度检查.md` | 几轮真实度检查和改前改后的数字 |
-| `docs/丙-*.md` | 三次真跑乱世五年的报告 |
+| `docs/丙-*.md` | 五次真跑乱世五年的报告 |
 | `docs/云岫村环境设定.md`、`docs/世界大势.md` | 示例世界的地理和山外大势（草稿，placeholder） |
 | `docs/layers.md` | 两层结构：人性层和世界的皮 |
 | `world/world1.md` | 世界 1 文档，全部未决定 |
 | `world/example/` | 云岫村的设定文件：人物、地点、债、消息、可调数字（`tunables.json`）、大势（`trends.json`）、村规 |
 | `sim/worldsim/` | 引擎代码（约一万行，标准库） |
-| `sim/tests/` | 测试（65 个） |
+| `sim/tests/` | 测试（82 个） |
 | `sim/runs/` | 保存下来的运行 |
 
 ## 在这里干活的规矩

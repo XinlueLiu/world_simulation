@@ -1,0 +1,44 @@
+{
+ "answers": {
+  "zhao_liu": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "手里攒了四千多文，一亩田都没有，冬闲雇人开一亩荒，往后娶亲也有份家业",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有自己的田"
+   },
+   "risk": {
+    "text": "开出来头几年收成薄",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光给钱家扛活，一辈子没自己的地"
+   }
+  },
+  "niu_dali": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "肉铺生意够吃，冬天杀猪的活多，开荒那点地不划算",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "守着铺子过冬"
+   },
+   "risk": {
+    "text": "田少，荒年要买粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "铺子离不开人"
+   }
+  }
+ }
+}

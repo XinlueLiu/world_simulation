@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "zhou_wenyuan": {
+   "action": "answer_proposal",
+   "args": {
+    "accept": true
+   },
+   "evidence": [],
+   "reason": "这大半年李石头攒下三千文，荒年里还拿米接济马老栓，是个靠得住的，连着提了三回，诚心也够了",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "女儿嫁个踏实的人，茶棚也有个帮手"
+   },
+   "risk": {
+    "text": "猎户进山有风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "answer_proposal",
+    "args": {},
+    "why": "再回绝就把好人家推走了"
+   }
+  }
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "answers": {
+  "zhou_wenyuan": {
+   "action": "answer_proposal",
+   "args": {
+    "accept": false
+   },
+   "evidence": [],
+   "reason": "才过了一个月，李石头还是那个进山打猎的，家底也没多出多少，我还是信不过",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "女儿嫁个稳当人家"
+   },
+   "risk": {
+    "text": "回绝两回，得罪李家",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "answer_proposal",
+    "args": {},
+    "why": "答应了心里不踏实"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "亲事已经托媒人去说了，等周家回话，这旬先去打猎多挣点彩礼",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒够彩礼"
+   },
+   "risk": {
+    "text": "周家还是不答应",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "刚托人去过，再催显得急"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里欠着钱家的债，现钱只剩几十文，这会儿走不了，先多绣几幅攒路费",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒够出山的路费"
+   },
+   "risk": {
+    "text": "一直攒不够",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "身上没钱，家里也离不开人"
+   }
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "rebut",
+   "args": {
+    "fact": "R5"
+   },
+   "evidence": [],
+   "reason": "仓里压着陈米的话传出去，人家要骂我囤粮，得当众说清楚粮是留着青黄不接时卖的",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住钱家的名声"
+   },
+   "risk": {
+    "text": "越辩越有人盯着粮仓",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "不吭声等于认了"
+   }
+  }
+ }
+}

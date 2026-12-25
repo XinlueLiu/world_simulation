@@ -1,0 +1,63 @@
+{
+ "answers": {
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "前年开的一亩还没熟，讲古的也种不过来两块新地，冬天在村口多讲几场",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "守着家过冬"
+   },
+   "risk": {
+    "text": "田少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "新开的还没熟，再开种不过来"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "娘俩种三亩够了，钱攒着给小石进私塾",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒下束脩"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "家里没男劳力，雇人开荒不划算"
+   }
+  },
+  "n007": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "落户三年才一亩新地，手里钱多，冬闲再雇人开一亩",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "往后自家田够吃"
+   },
+   "risk": {
+    "text": "头几年收成薄",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光靠买粮心里不踏实"
+   }
+  }
+ }
+}

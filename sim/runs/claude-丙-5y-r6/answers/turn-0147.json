@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "仓里六百多斗，陈米放久了要霉，今年不囤了，照常开门卖粮，钱慢慢挣",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "粮不霉烂，生意照常"
+   },
+   "risk": {
+    "text": "春荒米价涨时少赚些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "去年正月才霉过一回陈米，再囤亏得更多"
+   }
+  }
+ }
+}

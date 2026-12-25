@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米价刚到一百五，村里心情还过得去，义仓一百五十斗先守着，真有人断粮再开",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "留着粮防大荒"
+   },
+   "risk": {
+    "text": "涨快了来不及",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "眼下还没到要开仓的地步"
+   }
+  }
+ }
+}

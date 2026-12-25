@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "hoard",
+   "args": {},
+   "evidence": [],
+   "reason": "乱世米价只会涨，存粮先收着少卖，等青黄不接再出手",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "开春米价高时多赚"
+   },
+   "risk": {
+    "text": "被人骂囤粮、陈米放久了霉",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "现在卖价钱不好"
+   }
+  }
+ }
+}

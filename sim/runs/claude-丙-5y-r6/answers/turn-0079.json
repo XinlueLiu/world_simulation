@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "feng_si": {
+   "action": "propose",
+   "args": {
+    "target": "cao_guizhi"
+   },
+   "evidence": [],
+   "reason": "何秀英没那个意思，曹桂枝跟我有货款往来，人能干，也是一个人撑着磨坊，托人去说说",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "成个家，磨坊杂货铺互相帮衬"
+   },
+   "risk": {
+    "text": "她看不上货郎，或者嫌我嘴快",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "再等下去年纪更大"
+   }
+  }
+ }
+}

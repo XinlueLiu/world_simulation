@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米价是涨了，可村里还没到断粮的地步，义仓七十多斗先守着，等真有人家揭不开锅再开",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "留着粮应付青黄不接最难的时候"
+   },
+   "risk": {
+    "text": "涨得快了来不及",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "这会儿开仓，到真荒的时候就没了"
+   }
+  }
+ }
+}

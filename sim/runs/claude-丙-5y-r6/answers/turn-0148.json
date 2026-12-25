@@ -1,0 +1,46 @@
+{
+ "answers": {
+  "tao_yiqing": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.7
+   },
+   "evidence": [],
+   "reason": "庙里只剩六十文，先买七升米熬粥，师徒俩撑一旬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "这一旬有口吃的"
+   },
+   "risk": {
+    "text": "钱花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "冯四已经帮过两回，不好再开口"
+   }
+  },
+  "n016": {
+   "action": "venture",
+   "args": {
+    "kind": "外出做工"
+   },
+   "evidence": [],
+   "reason": "一个人守着一亩田，没牵没挂，趁年轻出山去镇上做工，看看外面",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "见见世面，挣些钱回来"
+   },
+   "risk": {
+    "text": "路上不太平，在外头受欺负",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "在村里种一辈子一亩田没出息"
+   }
+  }
+ }
+}

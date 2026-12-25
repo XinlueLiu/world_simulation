@@ -1,0 +1,26 @@
+{
+ "answers": {
+  "feng_si": {
+   "action": "give",
+   "args": {
+    "target": "tao_yiqing",
+    "food": 2
+   },
+   "evidence": [],
+   "reason": "老道长师徒饿病了，上回给的二斗八升撑不了几旬，米价贱，再送两斗，积点德",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "庙里熬过冬天，村里人也念我的好"
+   },
+   "risk": {
+    "text": "自己存粮少了些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "眼看着人饿死心里过不去"
+   }
+  }
+ }
+}

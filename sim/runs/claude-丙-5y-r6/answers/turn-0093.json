@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "venture",
+   "args": {
+    "kind": "捐官"
+   },
+   "evidence": [],
+   "reason": "手里快十万文，乱世里光有钱守不住，托人去县里捐个虚衔，往后溃兵官差上门也有个说法，顺便看看山外的世道",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "钱家有个官身护着"
+   },
+   "risk": {
+    "text": "乱世捐的官不值钱，路上钱被人吞",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hire_guards",
+    "args": {},
+    "why": "乡勇只能守一季，官身能护一家"
+   }
+  }
+ }
+}

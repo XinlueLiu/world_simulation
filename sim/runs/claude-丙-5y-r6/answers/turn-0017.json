@@ -1,0 +1,66 @@
+{
+ "answers": {
+  "he_xiuying": {
+   "action": "repay",
+   "args": {
+    "debt": 5,
+    "amount": 325
+   },
+   "evidence": [],
+   "reason": "白秋亭的钱下旬就到期，手头还有八百多文，先还清，免得人家上门",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "了一桩债，不落话柄"
+   },
+   "risk": {
+    "text": "米价涨，剩下的钱买粮紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "拖着要被人说闲话"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "周家回绝了两回，这阵子米贵，先多打猎攒钱，过了年再托人",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "彩礼攒得更足"
+   },
+   "risk": {
+    "text": "周小莲被别家定了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "刚回绝过，再提也没用"
+   }
+  },
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 0.8
+   },
+   "evidence": [],
+   "reason": "家里米快没了，何家的钱下旬就还，先拿手头的钱买点米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "这一旬有饭吃"
+   },
+   "risk": {
+    "text": "钱花光了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {},
+    "why": "还没到期，上门逼债难看"
+   }
+  }
+ }
+}

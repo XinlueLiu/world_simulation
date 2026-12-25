@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "li_shitou": {
+   "action": "propose",
+   "args": {
+    "target": "zhou_xiaolian"
+   },
+   "evidence": [],
+   "reason": "秋收后手里有了近三千文、十九斗粮，荒年里还帮过人，再托媒人去周家提一回",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "娶上周小莲"
+   },
+   "risk": {
+    "text": "周文远还是看不上猎户",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "再拖下去周小莲要被别家定了"
+   }
+  }
+ }
+}

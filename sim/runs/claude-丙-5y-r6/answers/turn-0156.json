@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "goushen": {
+   "action": "ask_help",
+   "args": {
+    "target": "zhou_wenyuan",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "饿病了三旬，周小莲家帮不上，去求茶棚的周掌柜，我常在他檐下住，求他赏口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "活过这几旬"
+   },
+   "risk": {
+    "text": "周掌柜知道我偷过钱匣",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "病着干不了活"
+   }
+  }
+ }
+}

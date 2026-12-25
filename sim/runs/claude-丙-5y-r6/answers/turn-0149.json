@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "yang_xiaohe": {
+   "action": "ask_help",
+   "args": {
+    "target": "feng_si",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "师父病着离不了人，我不能丢下他出山，再去求冯四匀两斗米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "师父不饿死"
+   },
+   "risk": {
+    "text": "冯四烦了不给",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "走了师父没人照顾"
+   }
+  }
+ }
+}

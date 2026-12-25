@@ -1,0 +1,48 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "answer_troops",
+   "args": {
+    "choice": "pay"
+   },
+   "evidence": [],
+   "reason": "四十多个溃兵已经到了山口，躲来不及，硬顶要出人命，义仓今年有二百多斗，凑钱粮打发走",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不死人，不让溃兵进村"
+   },
+   "risk": {
+    "text": "义仓又空一截，溃兵年年来",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "answer_troops",
+    "args": {},
+    "why": "青壮没打过仗，硬顶死伤难料"
+   }
+  },
+  "yang_xiaohe": {
+   "action": "ask_help",
+   "args": {
+    "target": "feng_si",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "庙里又断粮了，冯四去年冬天救过师父，去村东求他再匀两斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "师徒俩撑到开春"
+   },
+   "risk": {
+    "text": "冯四不肯再给",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "帮工的钱不够买米"
+   }
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "feng_si": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "村里没有合适的人，米价又涨了，先把杂货铺守好，等山外来人再说",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家底攒得更厚"
+   },
+   "risk": {
+    "text": "一个人到老",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "眼前没有能说的人"
+   }
+  }
+ }
+}

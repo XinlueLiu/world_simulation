@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "answer_refugees",
+   "args": {
+    "accept": true
+   },
+   "evidence": [],
+   "reason": "又是带着家财来的一户，荒地还有一百多亩，邵家落户后也安分，收下",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里添人添田赋"
+   },
+   "risk": {
+    "text": "溃兵刚走，来人多了招眼",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "answer_refugees",
+    "args": {},
+    "why": "同样的人家，上回收了这回不收说不过去"
+   }
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "feng_si": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "连着被回绝两回，先把杂货铺做好，过阵子再托人",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒下家底，往后好说亲"
+   },
+   "risk": {
+    "text": "一直说不上亲",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "刚被回绝，再提丢面子"
+   }
+  }
+ }
+}

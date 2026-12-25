@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚成亲，丢下秀兰一个人出山不像话，先在村口多讲几场古挣点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "守着家过日子"
+   },
+   "risk": {
+    "text": "大旱米价涨，钱不经花",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "新婚就走，丈人家要骂"
+   }
+  }
+ }
+}

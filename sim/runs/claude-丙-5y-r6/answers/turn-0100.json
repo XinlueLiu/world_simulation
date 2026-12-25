@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "feng_si": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "村里还是没有合适的人，山口也封了，杂货铺过冬生意要紧",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱"
+   },
+   "risk": {
+    "text": "一个人到老",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "眼前没人可说"
+   }
+  }
+ }
+}

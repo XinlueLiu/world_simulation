@@ -1,0 +1,42 @@
+{
+ "answers": {
+  "zhou_wenyuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "闺女嫁了，茶棚一个人照看，钱够花，没什么大主意，照常开茶棚",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "日子安稳"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "这把年纪不想再折腾"
+   }
+  },
+  "yan_jimin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "医馆生意照常，存粮不多，钱留着荒年给穷人看病垫诊金",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里有病能治"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "lend",
+    "args": {},
+    "why": "放债的事做不来"
+   }
+  }
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "answers": {
+  "tao_yiqing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "社仓的粮今天到期，拿新粮还上，庙里留够过冬的",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还清社仓"
+   },
+   "risk": {
+    "text": "余粮不多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {},
+    "why": "粮要留着"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "社仓的八斗粮今天拿新粮还上，剩下的够娘俩过冬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还清社仓"
+   },
+   "risk": {
+    "text": "现钱少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {},
+    "why": "粮要留着"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "repay",
+   "args": {
+    "debt": 3,
+    "amount": 1265
+   },
+   "evidence": [],
+   "reason": "钱家的债下旬到期，手里一千二百多文先全还上，剩下的再卖粮凑",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少欠钱家的利钱"
+   },
+   "risk": {
+    "text": "手里一文不剩",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {},
+    "why": "米价贱，卖粮吃亏"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "社仓的五斗粮今天拿新粮还上",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还清社仓"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {},
+    "why": "用不着"
+   }
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "answers": {
+  "bai_qiuting": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "添了个闺女，一亩田不够吃，手头有五千多文，雇人开一亩荒",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里多份口粮"
+   },
+   "risk": {
+    "text": "讲古的不会种田，收成靠人",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "田太少，荒年又要断粮"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "三亩田娘俩够种，冬天正是做豆腐的时候，钱攒着给小石进私塾",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒下束脩"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "家里没男劳力，开荒得雇人，不如攒钱供儿子读书"
+   }
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "answer_troops",
+   "args": {
+    "choice": "pay"
+   },
+   "evidence": [],
+   "reason": "二十几个溃兵又饿又乱，硬顶要出人命，躲进山老小受罪，凑些钱粮打发走，村里平安最要紧",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不死人，不让溃兵进村"
+   },
+   "risk": {
+    "text": "义仓又少一截，溃兵尝到甜头还来",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "answer_troops",
+    "args": {},
+    "why": "硬顶就算打得过也要死伤青壮"
+   }
+  },
+  "n007": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "落了户还没有一亩田，手里有钱，趁冬闲雇人开一亩，往后有自己的口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "在村里扎下根"
+   },
+   "risk": {
+    "text": "开荒头几年收成薄",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光靠买粮坐吃山空"
+   }
+  },
+  "n002": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "只有一亩田，存粮钱都够，冬闲开一亩荒，多份收成",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "田多一倍"
+   },
+   "risk": {
+    "text": "一个人开得慢，要雇人",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "田太少，荒年怕断粮"
+   }
+  }
+ }
+}

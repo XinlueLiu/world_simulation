@@ -1,0 +1,42 @@
+{
+ "answers": {
+  "yang_xiaohe": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "师父七十多了下不了地，我一个人开不动荒，还是去陈家帮工挣口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "师徒俩有口饭吃"
+   },
+   "risk": {
+    "text": "工钱少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "一个人开不动，也雇不起人"
+   }
+  },
+  "n007": {
+   "action": "see_doctor",
+   "args": {},
+   "evidence": [],
+   "reason": "病着下不了地，先请严郎中看病，开荒等病好了再说",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把病治好"
+   },
+   "risk": {
+    "text": "诊金八十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "病着开不了荒"
+   }
+  }
+ }
+}

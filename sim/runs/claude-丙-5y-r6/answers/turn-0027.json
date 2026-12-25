@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "zheng_guixiang": {
+   "action": "sell_food",
+   "args": {
+    "qty": 15
+   },
+   "evidence": [],
+   "reason": "钱家的债今天到期，还差一千三百文，卖十五斗新粮凑钱，剩八斗够吃到年底",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "尽快还上钱家，少滚利钱"
+   },
+   "risk": {
+    "text": "米价贱，卖粮吃亏，开春缺粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_elder",
+    "args": {},
+    "why": "去求族长评理也躲不掉这笔债"
+   }
+  }
+ }
+}

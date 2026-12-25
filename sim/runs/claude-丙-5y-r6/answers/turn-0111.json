@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "n013": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "我是上门的女婿，钱家的大主意轮不到我拿，掌柜的说了算，我把仓里的活干好就是",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "让丈人和村里人看见我踏实"
+   },
+   "risk": {
+    "text": "一直被人看轻",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "lend",
+    "args": {},
+    "why": "拿钱家的钱放债，丈人知道了要骂"
+   }
+  }
+ }
+}

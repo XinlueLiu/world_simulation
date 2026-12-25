@@ -1,0 +1,101 @@
+{
+ "answers": {
+  "zhang_erniu": {
+   "action": "sell_food",
+   "args": {
+    "qty": 14
+   },
+   "evidence": [],
+   "reason": "社仓的借粮秋后拿新粮还就是，钱家那一千多文月底到期，手里只有几十文，卖十几斗新粮凑上",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "按时还清钱家的债"
+   },
+   "risk": {
+    "text": "米价跌了，卖粮吃亏",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "欠钱家的拖不得，利钱滚得快"
+   }
+  },
+  "tao_yiqing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "社仓借的粮，新粮打下来了，到期拿粮还上就是，庙里留够两人的口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "按时还了社仓，不欠人情"
+   },
+   "risk": {
+    "text": "余粮不多，冬天紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {},
+    "why": "粮要留着，不能卖"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "社仓的五斗粮下旬拿新粮还，家里有五十多斗，不愁",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "按时还清"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {},
+    "why": "用不着卖粮换钱"
+   }
+  },
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "新粮有二十多斗，社仓的五斗到期拿粮还就是",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还清社仓"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {},
+    "why": "用不着"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "社仓的八斗粮下旬拿新粮还，剩下的够娘俩吃到开春",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还清社仓，不欠祠堂"
+   },
+   "risk": {
+    "text": "豆腐生意差，现钱少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {},
+    "why": "粮要留着过冬"
+   }
+  }
+ }
+}

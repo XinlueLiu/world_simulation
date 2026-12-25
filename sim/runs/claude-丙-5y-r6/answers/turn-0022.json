@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 30,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "村里饿得人心浮动，再不开仓要出乱子，拿出三十斗施粥，留十几斗等秋收",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "稳住人心，村里不出乱子"
+   },
+   "risk": {
+    "text": "义仓见底，秋后收不上来",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "守着粮看人饿死，族长的脸面也保不住"
+   }
+  }
+ }
+}

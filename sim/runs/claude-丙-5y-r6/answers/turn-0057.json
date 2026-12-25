@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "hire_guards",
+   "args": {
+    "count": 3
+   },
+   "evidence": [],
+   "reason": "又是大旱，去年就有人聚到大院门口求平粜，乱世里家底厚的最招眼，雇几个乡勇守仓",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "守住粮仓和家财"
+   },
+   "risk": {
+    "text": "一季要花不少工钱，被人说防着乡亲",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "等出了事再雇就晚了"
+   }
+  }
+ }
+}

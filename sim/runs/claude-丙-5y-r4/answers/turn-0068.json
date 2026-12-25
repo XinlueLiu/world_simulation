@@ -1,0 +1,44 @@
+{
+ "answers": {
+  "yang_xiaohe": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "我才十四，开荒干不动；观里快断炊了，我跟师父多做些活计，帮人念经扫院子换口吃的",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "观里有口饭吃"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "我和师父两个人开不了荒"
+   }
+  },
+  "n002": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "家里一亩田都没了，光当长工心里不踏实；冬闲去南坡开一亩，钱不够两个劳力就雇个帮手，开出来往后自己有口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "自家有一亩田，荒年不慌"
+   },
+   "risk": {
+    "text": "雇人要花几百文，头几年收成薄",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "当一辈子长工，学不成手艺也攒不下家业"
+   }
+  }
+ }
+}

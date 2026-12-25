@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "relief",
+   "args": {
+    "account": "h_qian",
+    "qty": 10,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "去年荒年村里骂钱家的不少，如今仓里五百多斗，拿十斗出来在祠堂前施粥，花不了几个钱，换个乐善的名声",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "让村里人高看钱家一眼"
+   },
+   "risk": {
+    "text": "有人得寸进尺，荒年都来伸手",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光守着仓，名声好不起来"
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 15,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "米价涨到二百八，村里人心惶惶；前年没开仓的话还在传，这回我得先开仓施粥，不能再落人口实",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "压住人心，村里不出乱子，也堵住闲话"
+   },
+   "risk": {
+    "text": "义仓只剩四十几斗，开多了真到大荒年就没了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "守着不动，真饿死了人，族长的脸面就保不住了"
+   }
+  }
+ }
+}

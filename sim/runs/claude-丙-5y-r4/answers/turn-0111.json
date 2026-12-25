@@ -1,0 +1,46 @@
+{
+ "answers": {
+  "yan_jimin": {
+   "action": "buy_food",
+   "args": {
+    "qty": 15
+   },
+   "evidence": [],
+   "reason": "这几年年年春夏米价翻几番，饿过的人最容易闹病；趁米价六十，多存十几斗，到时候自家不慌，还能接济来看病的穷人",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "荒年有粮，能帮病人熬过去"
+   },
+   "risk": {
+    "text": "陈米放久了要生虫",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "lend",
+    "args": {},
+    "why": "借钱给人，荒年他们也还不上"
+   }
+  },
+  "n012": {
+   "action": "buy_food",
+   "args": {
+    "qty": 10
+   },
+   "evidence": [],
+   "reason": "在这村里住了一年，看明白了：春夏米价要涨好几倍；趁冬天米贱多存十斗，比把钱压在箱底强",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "荒年不用高价买米"
+   },
+   "risk": {
+    "text": "米价要是不涨，白占了地方",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光攒钱，到了荒年钱也买不到米"
+   }
+  }
+ }
+}

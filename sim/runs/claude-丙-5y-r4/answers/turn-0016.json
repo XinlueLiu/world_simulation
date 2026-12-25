@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "上旬刚施了十五斗，义仓只剩三十来斗，再开就见底了；麦子刚收，先看看米价落不落，留着这点底子防真正的大荒",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "义仓留个底，真到要命的时候还能开仓"
+   },
+   "risk": {
+    "text": "米价不落，村里又要埋怨族长",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "再开一回义仓就空了，往后真饿死人更没法交代"
+   }
+  }
+ }
+}

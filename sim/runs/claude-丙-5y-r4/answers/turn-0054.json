@@ -1,0 +1,42 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "上旬刚放了十斗，义仓只剩三十斗，再放就见底；等秋前真有人家断粮，按族规接济他们",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "义仓留着救命的底子"
+   },
+   "risk": {
+    "text": "米价三百多，怨声又要起来",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "一下放空了，秋前断粮的人家就没处求了"
+   }
+  },
+  "hu_delu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "义仓的粮族长刚放过，我管账的不好越过族长再开仓；守好账，别让人挑出毛病",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "账目清楚，族长信得过我"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "擅自开仓是抢族长的风头，惹他猜忌"
+   }
+  }
+ }
+}

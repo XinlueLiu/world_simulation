@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "rebut",
+   "args": {
+    "fact": "R5"
+   },
+   "evidence": [],
+   "reason": "村里传我仓里压着三百斗陈米不卖，这话传开了就要说我为富不仁，我得当众说清楚，钱家的米是照市价在卖的",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "压下闲话，保住钱家的脸面"
+   },
+   "risk": {
+    "text": "有人真去仓里看，反倒坐实了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "白白施粥是赔本买卖，还显得心虚"
+   }
+  }
+ }
+}

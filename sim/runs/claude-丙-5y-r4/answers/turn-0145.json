@@ -1,0 +1,88 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "answer_troops",
+   "args": {
+    "choice": "pay"
+   },
+   "evidence": [],
+   "reason": "四十七个溃兵已经堵在山口，没风声来不及藏；村里青壮六十个，可都是庄稼人，硬顶要死人还未必打得过；义仓有九十三斗，凑一份粮打发他们走",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少死人，丢一份粮换个平安"
+   },
+   "risk": {
+    "text": "他们拿了粮嫌少，还要进村搜",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "resist",
+    "args": {},
+    "why": "硬顶打不过，打输了粮和人都保不住"
+   }
+  },
+  "n018": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "嫁过来才知道冯家只有一亩田，钱倒攒了不少；趁冬闲和冯四开一亩荒，往后家里有口粮，村里人也看得起",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里多一亩田"
+   },
+   "risk": {
+    "text": "开荒累，头几年收成薄",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光靠货担挣钱，荒年米价一涨就难"
+   }
+  },
+  "n013": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "去年开的两亩还没熟，家里三个大人有力气；再开一亩，过几年就是像样的人家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "田多了，孩子饿不着"
+   },
+   "risk": {
+    "text": "雇人要花钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "钱放着不生粮"
+   }
+  },
+  "n003": {
+   "action": "buy_food",
+   "args": {
+    "qty": 6
+   },
+   "evidence": [],
+   "reason": "家里只剩两斗多米，三张嘴；米价才六十，先买够一个月的",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "闺女饿不着"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "秋亭干不动，我带着孩子也开不了荒"
+   }
+  }
+ }
+}

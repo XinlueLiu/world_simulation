@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "社仓的债这一旬到期，家里收了稻子，按粮还给义仓；我接着绣花，攒钱把家里的窟窿补上",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还清社仓的粮，家里不欠债"
+   },
+   "risk": {
+    "text": "还了粮，开春又紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {},
+    "why": "手里四百来文还不上一千多，按粮还更合适"
+   }
+  }
+ }
+}

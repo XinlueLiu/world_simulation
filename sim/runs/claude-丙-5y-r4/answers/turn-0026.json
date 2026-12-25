@@ -1,0 +1,68 @@
+{
+ "answers": {
+  "liu_chunni": {
+   "action": "ask_elder",
+   "args": {
+    "debt": 1
+   },
+   "evidence": [],
+   "reason": "大有刚走，家里一文钱没有，只剩秋收这点粮，要是全拿去还钱家，娘仨开春就得饿死；请族长出面评个理，宽限些、免点利钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住口粮，债慢慢还"
+   },
+   "risk": {
+    "text": "钱家强硬，族长未必肯得罪钱家",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {},
+    "why": "卖十几斗粮还债，开春就断粮"
+   }
+  },
+  "zhang_erniu": {
+   "action": "sell_food",
+   "args": {
+    "qty": 10
+   },
+   "evidence": [],
+   "reason": "秋收打了八十多斗，卖十斗就够还钱家的债，省得赵六上门",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还清债，不欠钱家的"
+   },
+   "risk": {
+    "text": "八折卖粮亏一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干活挣的那点钱一旬内还不上"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "repay",
+   "args": {
+    "debt": 3,
+    "amount": 2300
+   },
+   "evidence": [],
+   "reason": "欠钱家的债拖了好些年，这回秋收后手头有两千多文，先还上大头，心里踏实",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "债快还清了"
+   },
+   "risk": {
+    "text": "手里只剩一百多文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "再拖下去利钱越滚越多"
+   }
+  }
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "answers": {
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开荒我干不动，冬天茶棚人多，多讲几场古",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "雇人开荒一亩八百文，不划算"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "前两年开的两亩还没熟，家里人手有限，先把已开的地伺候好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "新地慢慢变熟，家里够吃"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "再开就顾不过来了"
+   }
+  },
+  "n002": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "佃义田这两年攒下一百多斗粮，自家只有一亩还没熟的地；趁冬闲再开一亩，钱够雇个帮手",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "自家田多一亩，将来娶亲也有底气"
+   },
+   "risk": {
+    "text": "雇人花八百文，头几年收成薄",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光佃别人的田，心里不踏实"
+   }
+  }
+ }
+}

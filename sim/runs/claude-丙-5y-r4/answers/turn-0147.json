@@ -1,0 +1,45 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "仓里六百多斗，正月米贱，正好守着；等春荒按市价平平稳稳地卖，不囤不抬价，就不至于挨骂",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "铺子照常做买卖，名声不坏"
+   },
+   "risk": {
+    "text": "春荒有人嫌米贵",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "眼下米价六十，施粥没人领情"
+   }
+  },
+  "zhou_wenyuan": {
+   "action": "give",
+   "args": {
+    "target": "li_shitou",
+    "money": 2000
+   },
+   "evidence": [],
+   "reason": "茶棚这几年攒了两万多文，我一个人用不了；小莲他们添了孩子，一直想盖间自己的房子，我这当爹的帮一把",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "女儿女婿日子好过些，一家人亲近"
+   },
+   "risk": {
+    "text": "钱给出去自己手头紧一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "钱攒着也带不走，不如帮女儿"
+   }
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "chen_tiesheng": {
+   "action": "buy_outside",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "村里米卖三百六，青石镇才一百出头，我身子好了，背三斗回来比在村里买省一大半；家里只剩三斗，说亲的事等熬过这一季再说",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "省下钱，家里有粮吃到秋收"
+   },
+   "risk": {
+    "text": "乱世路上可能被抢，来回两旬打不了铁",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {},
+    "why": "在村里买三斗要一千多文，太亏"
+   }
+  }
+ }
+}

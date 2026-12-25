@@ -1,0 +1,46 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "answer_refugees",
+   "args": {
+    "accept": true
+   },
+   "evidence": [],
+   "reason": "来的是带着家财的人家，只有三口，不白吃村里的粮；荒地还有一百五十亩，多一户人多一份田赋和义仓秋征",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里添一户殷实人家，义仓多一份来路"
+   },
+   "risk": {
+    "text": "乱世里来路不明，万一招来追兵或者麻烦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "answer_refugees",
+    "args": {},
+    "why": "拒了他们，人家带着钱去别处，村里落个不近人情的名声"
+   }
+  },
+  "niu_dali": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "去年大旱米价翻了几番，光靠卖肉买米心里没底；趁冬闲和媳妇去南坡开一亩，往后自家多收几斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "自家多一亩田，荒年不慌"
+   },
+   "risk": {
+    "text": "开荒累，开出来头几年收成薄",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "肉铺冬天生意也就那样，不如给自家添点田"
+   }
+  }
+ }
+}

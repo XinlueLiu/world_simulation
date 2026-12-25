@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "上旬刚放了十五斗，稻子再有两旬就熟了；剩下四十几斗留给真断粮的人家按族规接济",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑到秋收，义仓不见底"
+   },
+   "risk": {
+    "text": "米价三百多，还有人埋怨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "稻子快熟了，再放就是白耗义仓"
+   }
+  }
+ }
+}

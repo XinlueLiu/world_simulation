@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "answer_refugees",
+   "args": {
+    "accept": true
+   },
+   "evidence": [],
+   "reason": "又是一户带家财的，三口人，不白吃村里的粮；去年收的邵家也安分；荒地还多",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里多一户殷实人家"
+   },
+   "risk": {
+    "text": "溃兵眼看要来，多一户有钱的更招眼",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "answer_refugees",
+    "args": {},
+    "why": "拒了他们，人家在山口撞上溃兵，村里落个见死不救"
+   }
+  }
+ }
+}

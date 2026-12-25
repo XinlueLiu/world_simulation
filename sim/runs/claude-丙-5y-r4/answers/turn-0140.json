@@ -1,0 +1,65 @@
+{
+ "answers": {
+  "zhou_xiaolian": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "去年开的那亩还没熟，家里三张嘴，熟田才三亩；趁冬闲跟石头哥再开一亩，过两年就够吃了",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里田多一些，孩子饿不着"
+   },
+   "risk": {
+    "text": "开荒累，冬天带着孩子不方便",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "在茶棚帮工挣不了几个钱"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "前年卖了几亩田还债，如今家里四口人只剩七亩；春生和我趁冬闲去开一亩，把卖掉的慢慢补回来",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多一亩田，家里不再挨饿"
+   },
+   "risk": {
+    "text": "雇人要花钱，新地头几年收成薄",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光绣花补不回卖掉的田"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开荒我干不动，冬天茶棚人多，多讲几场古挣点钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "雇人开荒一亩八百文，不划算"
+   }
+  }
+ }
+}

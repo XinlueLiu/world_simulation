@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "liu_chunni": {
+   "action": "sell_land",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "钱家的债下旬就到期，滚到两千三百多文，家里只有几十文；拖下去钱家要拿田抵债，按他们的价要拿走更多；不如自己先卖一亩，把钱家的债清了",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还清钱家的债，保住其余十亩"
+   },
+   "risk": {
+    "text": "少一亩田，往后收成少一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "多做活计一旬挣一百来文，还不上两千多"
+   }
+  }
+ }
+}

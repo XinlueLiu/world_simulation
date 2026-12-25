@@ -1,0 +1,44 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "仓里还有一百五十斗，米价一百出头，照市价卖就是；麦子收了，眼下没什么大事要拿主意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "铺子照常做买卖"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "囤粮等涨价又要挨骂"
+   }
+  },
+  "n012": {
+   "action": "buy_food",
+   "args": {
+    "qty": 8
+   },
+   "evidence": [],
+   "reason": "家里只剩五斗多，开的荒还没熟；米价一百出头不算高，先买八斗，免得秋前涨价",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "钱放着不能吃"
+   }
+  }
+ }
+}

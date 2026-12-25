@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "lin_qing": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "我一个人开荒要雇人，一亩八百文；冬天进山采药卖给严郎中更划算，顺便去看看那片药田",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "采药卖钱，离灵药更近一步"
+   },
+   "risk": {
+    "text": "冬天山里冷，路滑",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "一个人开不动，雇人又贵"
+   }
+  }
+ }
+}

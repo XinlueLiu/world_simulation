@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "社仓的粮是借的粮，稻子刚收，到期按粮还就是了；我人还在山口，回去接着绣花挣钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋后把社仓的粮还上，家里不断顿"
+   },
+   "risk": {
+    "text": "今年收成要是不够，还了粮又紧",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {},
+    "why": "社仓收粮，不用卖粮换钱"
+   }
+  }
+ }
+}

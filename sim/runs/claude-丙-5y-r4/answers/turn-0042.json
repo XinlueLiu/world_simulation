@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "在邵家当长工一旬有六十文，饭也管着；乱世出山谋生，路上不太平，还不如在村里攒点钱，再找机会跟陈铁匠学打铁",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱，将来学门手艺"
+   },
+   "risk": {
+    "text": "长工活累，学不到手艺",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "外出做工路上不太平，去了也未必找得到活"
+   }
+  }
+ }
+}

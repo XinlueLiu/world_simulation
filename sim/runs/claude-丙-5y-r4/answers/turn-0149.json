@@ -1,0 +1,42 @@
+{
+ "answers": {
+  "zhang_erniu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "想出去看看是真的，可刚娶了月娥，地里一百多斗粮要守，山外又在打仗，这时候出山是找死",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "守着家和田，太平了再说"
+   },
+   "risk": {
+    "text": "一辈子困在山里",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {},
+    "why": "山外在打仗，扔下新媳妇和粮仓出去说不过去"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "山外在打仗，孩子还小，出山的心思先收着；在家把新开的地种好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一家人平平安安"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "travel",
+    "args": {},
+    "why": "带着孩子出山，路上不太平"
+   }
+  }
+ }
+}

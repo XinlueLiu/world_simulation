@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "wu_popo": {
+   "action": "ask_help",
+   "args": {
+    "target": "liu_chunni",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "道长那边自己也断了粮，只有春妮还肯搭理我；再去求她一回，哪怕给一升也好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨口粮熬到秋收"
+   },
+   "risk": {
+    "text": "春妮家也紧，可能拒了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "没钱上香"
+   }
+  }
+ }
+}

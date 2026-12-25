@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米价涨到一百八，可村里人心还稳，麦子正在收；义仓只有四十来斗，又借出去不少社仓粮，先守着，等真有人家断粮再按族规开仓",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "义仓留底，大荒时还开得出来"
+   },
+   "risk": {
+    "text": "米价再涨，有人埋怨族长",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "这会儿开仓，到了秋前青黄不接就没粮了"
+   }
+  }
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "answers": {
+  "li_shitou": {
+   "action": "propose",
+   "args": {
+    "target": "zhou_xiaolian"
+   },
+   "evidence": [],
+   "reason": "小莲到了出嫁的年纪，我手里攒了一千五百多文，够出彩礼，再拖她爹就要给她另许人家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "娶到小莲"
+   },
+   "risk": {
+    "text": "周文远一向看不上我，可能当场回绝，丢了脸面",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "再干一冬也攒不了多少，小莲等不起"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "tell",
+   "args": {
+    "target": "zhou_wenyuan",
+    "fact": "S_zhou_xiaolian"
+   },
+   "evidence": [],
+   "reason": "与其让爹从别人嘴里听说，不如我自己跟他说清楚，我只嫁石头哥",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "爹知道我的心意，石头哥来提亲时不至于一口回绝"
+   },
+   "risk": {
+    "text": "爹会发火，怪我私下定情，说不定把我关在家里",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "闷着不说，爹随时可能把我许给别人"
+   }
+  },
+  "bai_qiuting": {
+   "action": "travel",
+   "args": {
+    "place": "shanmiao"
+   },
+   "evidence": [],
+   "reason": "后山夜里有光，听说是仙人现身，我去山神庙问问道长，说不定真能得个仙人故事",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "找到一个真的仙人故事"
+   },
+   "risk": {
+    "text": "道长跟我说法不对付，可能白跑一趟",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "我一个人开荒要雇人，八百文一亩，不划算"
+   }
+  },
+  "sun_dehou": {
+   "action": "rebut",
+   "args": {
+    "fact": "R7"
+   },
+   "evidence": [],
+   "reason": "村里有人翻前年冻死人的旧账，我这个族长不出来说清楚，往后说话没人听",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住族长的脸面，压下闲话"
+   },
+   "risk": {
+    "text": "越描越黑，反倒让人追问义仓的账",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "这时候开仓施粥，等于认了当年没开仓是错"
+   }
+  }
+ }
+}

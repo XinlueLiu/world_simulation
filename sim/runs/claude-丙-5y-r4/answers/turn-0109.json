@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "bai_qiuting": {
+   "action": "buy_food",
+   "args": {
+    "qty": 6
+   },
+   "evidence": [],
+   "reason": "家里只剩一斗多米，添了闺女，米价才六十，先买够一个多月的口粮；开荒我这身板干不了，雇人又贵",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里有粮，闺女饿不着"
+   },
+   "risk": {
+    "text": "米价要是再落，买早了亏一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "讲古的人哪会开荒，雇人一亩八百文不划算"
+   }
+  }
+ }
+}

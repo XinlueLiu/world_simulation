@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 15,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "米价涨到快三百，村里怨气起来了；义仓今年攒了六十多斗，说好涨到两三百就开，先放十五斗施粥",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "稳住人心，不出乱子"
+   },
+   "risk": {
+    "text": "义仓少一截，秋前要是更紧就难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "说好的事不做，族长的话就不灵了"
+   }
+  }
+ }
+}

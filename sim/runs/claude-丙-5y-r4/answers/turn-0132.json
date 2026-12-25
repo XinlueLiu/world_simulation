@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 10,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "米价还在涨，村里心情越来越差，怕有人去围大户；再放十斗，熬到稻子下来",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不出围仓抢粮的乱子"
+   },
+   "risk": {
+    "text": "义仓只剩三十来斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "再等下去要出事"
+   }
+  }
+ }
+}

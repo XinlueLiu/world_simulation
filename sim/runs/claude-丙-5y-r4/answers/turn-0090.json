@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "wu_popo": {
+   "action": "ask_help",
+   "args": {
+    "target": "liu_chunni",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "饿了三旬又病倒了，道长那边也断了粮；春妮是老邻居，从前我也帮过她，只好厚着脸皮去求她两斗米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨两斗米先熬过去"
+   },
+   "risk": {
+    "text": "春妮家人口多，也未必拿得出",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "pray",
+    "args": {},
+    "why": "上香要五十文，我一文钱都没有"
+   }
+  }
+ }
+}

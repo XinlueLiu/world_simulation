@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "goushen": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "欠义仓两百多文，我一文钱也没有，只能多帮人跑腿干活，挣一点还一点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "慢慢把债还上，族里不赶我走"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "小莲姐刚帮过我，不好总去讨"
+   }
+  }
+ }
+}

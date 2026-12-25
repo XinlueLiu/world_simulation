@@ -1,0 +1,64 @@
+{
+ "answers": {
+  "zheng_guixiang": {
+   "action": "repay",
+   "args": {
+    "debt": 3,
+    "amount": 200
+   },
+   "evidence": [],
+   "reason": "只剩两百多文的尾巴，手头这两百先还上，剩几十文过两旬再补",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "债差不多两清"
+   },
+   "risk": {
+    "text": "手里一文不剩，接生的营生得接着跑",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "拖着尾巴不还，钱家照样记着利钱"
+   }
+  },
+  "wang_qiaoer": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里欠钱家一千九百多文，卖粮还债开春就要饿肚子；我多绣几幅花，能还一点是一点，娘那边再想办法",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些钱贴补还债"
+   },
+   "risk": {
+    "text": "钱家等不及，派赵六上门",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {},
+    "why": "把口粮卖了还债，开春弟弟就没吃的"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "家里有粮有钱了，想讨个媳妇，可认识的人里没有合适的，先把铺子的活干好，托人留意着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒着钱，等有合适的人家"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "眼下没有说得上的人家，乱提亲只会被人笑话"
+   }
+  }
+ }
+}

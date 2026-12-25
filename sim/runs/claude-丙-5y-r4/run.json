@@ -1,0 +1,65 @@
+{
+ "seed": 42,
+ "years": 5,
+ "trend": "丙",
+ "architecture": 2,
+ "turns": 180,
+ "model": "file",
+ "seconds": 0.51,
+ "digest": "fe3efd3851919173392d31fe37961e9d71c27dc8862c73f7dcd6a41c527c9b42",
+ "events": 3326,
+ "important_events": 527,
+ "decisions": 1440,
+ "accepted": 1408,
+ "rejected": 32,
+ "births": 9,
+ "deaths": 4,
+ "marriages": 8,
+ "outsiders": 0,
+ "immortal_sightings": 0,
+ "living_named": 49,
+ "ever_named": 53,
+ "village_size": 173,
+ "ai_usage": {
+  "ai_calls": 46,
+  "ai_decisions": 76,
+  "code_decisions": 1364,
+  "forks_ruled_by_code": 88,
+  "est_prompt_tokens": 136897,
+  "est_reply_tokens": 7951,
+  "est_tokens": 144848,
+  "by_year": {
+   "1": {
+    "ai_calls": 15,
+    "ai_decisions": 26,
+    "code_decisions": 262,
+    "est_tokens": 46180
+   },
+   "2": {
+    "ai_calls": 13,
+    "ai_decisions": 17,
+    "code_decisions": 271,
+    "est_tokens": 36763
+   },
+   "3": {
+    "ai_calls": 5,
+    "ai_decisions": 8,
+    "code_decisions": 280,
+    "est_tokens": 15890
+   },
+   "4": {
+    "ai_calls": 8,
+    "ai_decisions": 12,
+    "code_decisions": 276,
+    "est_tokens": 24368
+   },
+   "5": {
+    "ai_calls": 5,
+    "ai_decisions": 13,
+    "code_decisions": 275,
+    "est_tokens": 21647
+   }
+  },
+  "note": "token 数是代码按字数估算的，不是模型账单"
+ }
+}

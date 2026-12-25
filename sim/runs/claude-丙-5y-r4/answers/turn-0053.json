@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 10,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "米价又冲到二百七，跟去年一个样；去年开得晚，村里怨声四起，今年早些放十斗，稳住人心",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里不出乱子，族长的话还管用"
+   },
+   "risk": {
+    "text": "义仓剩三十斗，秋前要是再紧就难办",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "再等下去，跟去年一样等到人心散了才开"
+   }
+  }
+ }
+}

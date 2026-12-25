@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "ma_laoshuan": {
+   "action": "ask_help",
+   "args": {
+    "target": "li_shitou",
+    "need": "food",
+    "qty": 2
+   },
+   "evidence": [],
+   "reason": "饿了三旬又病着，手里五百多文买不了几升米；石头是我带大的徒弟，开口求他不丢人",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "讨两斗米先活下来"
+   },
+   "risk": {
+    "text": "石头家刚成亲，也未必宽裕",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_food",
+    "args": {},
+    "why": "二百多文一斗，买两斗钱就光了，病也没钱看"
+   }
+  }
+ }
+}

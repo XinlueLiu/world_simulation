@@ -1,0 +1,46 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "answer_troops",
+   "args": {
+    "choice": "hide"
+   },
+   "evidence": [],
+   "reason": "有一旬的风声，来得及把粮和青壮藏进后山；溃兵又饿又乱，硬顶要见血，打发又要凑钱粮，义仓一文钱也没有",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少死人，大半的粮保得住"
+   },
+   "risk": {
+    "text": "藏得不严被他们翻出来，或者把空房子烧了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "resist",
+    "args": {},
+    "why": "硬顶就算打赢也要死伤几个，我这个族长担不起"
+   }
+  },
+  "n008": {
+   "action": "reclaim",
+   "args": {
+    "mu": 2
+   },
+   "evidence": [],
+   "reason": "手里有一万七千文，却一亩田也没有，在村里落脚靠的是田；趁冬闲开两亩，人手不够就雇人",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有自家的田，在村里扎下根"
+   },
+   "risk": {
+    "text": "开荒头几年收成薄，雇人要花钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光靠手里的钱坐吃山空"
+   }
+  }
+ }
+}

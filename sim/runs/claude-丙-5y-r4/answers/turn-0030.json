@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "wang_qiaoer": {
+   "action": "ask_elder",
+   "args": {
+    "debt": 1
+   },
+   "evidence": [],
+   "reason": "爹刚没了，家里添了人口，手里一千出头，全拿去还钱家，开春就揭不开锅；债已经过期，请族长评个理，看能不能免些利钱、宽限些日子",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少还些利钱，口粮保住"
+   },
+   "risk": {
+    "text": "族长未必肯得罪钱家",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {},
+    "why": "一千文全还了也还不清，家里一文不剩"
+   }
+  }
+ }
+}

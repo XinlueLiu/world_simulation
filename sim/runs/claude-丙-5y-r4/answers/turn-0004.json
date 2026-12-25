@@ -1,0 +1,84 @@
+{
+ "answers": {
+  "zhou_wenyuan": {
+   "action": "answer_proposal",
+   "args": {
+    "accept": true
+   },
+   "evidence": [],
+   "reason": "小莲亲口跟我说了，她只嫁石头；我再硬拦，这倔丫头怕要做出傻事来。石头穷是穷，人倒肯干",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "女儿安心，家里太平，茶棚照常开"
+   },
+   "risk": {
+    "text": "石头家底薄，小莲嫁过去要吃苦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "answer_proposal",
+    "args": {},
+    "why": "再回绝一次，父女就要结仇了"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "亲事等周家回话，眼下多打几只野物，把彩礼钱攒足",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒够彩礼"
+   },
+   "risk": {
+    "text": "进山遇上野兽",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "已经托人去说了，再催反倒惹周文远烦"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "爹在考虑，我先在茶棚多帮忙，让他看我懂事",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "爹点头"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "tell",
+    "args": {},
+    "why": "该说的都跟爹说了，再说就成顶嘴了"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "travel",
+   "args": {
+    "place": "cundong"
+   },
+   "evidence": [],
+   "reason": "爹不会让我走，我先去村东找冯四，多打听打听山外的路和营生",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "知道出山以后怎么活"
+   },
+   "risk": {
+    "text": "爹知道了要骂",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "现在就走，爹一个人撑族里的事，我开不了这个口"
+   }
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "n003": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚进门，家里粮不多，我针线活好，多接几双鞋做，贴补家用，也让村里人看看白家媳妇能干",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些钱，让人高看一眼"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "我一个刚进门的媳妇，哪能扔下男人出山去"
+   }
+  }
+ }
+}

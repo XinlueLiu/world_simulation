@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "眼下太平，春贷秋后才收，与其乱花钱，不如守着铺子把账算细，多卖几斗米",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣些钱，仓里照旧满着"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "捐官要五千文，钱家守的是粮仓，不图那个虚名"
+   }
+  }
+ }
+}

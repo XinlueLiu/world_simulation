@@ -1,0 +1,44 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "义仓只剩二十一斗，刚放过两回粥，再放就空了；留着给真断了粮的人家按族规接济",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "义仓不至于见底"
+   },
+   "risk": {
+    "text": "米价还在三百多，怨声难平",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "再放八斗，秋前就一点不剩了"
+   }
+  },
+  "qian_shouye": {
+   "action": "buy_outside",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "仓里卖得只剩三十几斗，镇上米才一百出头；我亲自去青石镇走一趟，看看行情，背点回来，往后好找人运粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "摸清镇上的行情，铺子不断货"
+   },
+   "risk": {
+    "text": "乱世路上不太平，可能被抢",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hoard",
+    "args": {},
+    "why": "囤着这点粮也赚不了几个钱，还要挨骂"
+   }
+  }
+ }
+}

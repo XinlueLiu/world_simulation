@@ -1,0 +1,65 @@
+{
+ "answers": {
+  "li_shitou": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "家里添了儿子，三亩田不够吃；冬闲我和小莲去南坡开一亩，往后多几斗口粮，盖房子的钱也慢慢攒",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多一亩田，一家人吃得饱"
+   },
+   "risk": {
+    "text": "开荒累，头几年收成薄",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "打猎挣的钱时有时无，不如给家里添块田"
+   }
+  },
+  "he_xiuying": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开荒得雇人，一亩八百文，这钱我要留着供小石读书；冬天豆腐好卖，多磨几锅",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒下私塾的束脩"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "雇人开荒花的钱够小石念半年书"
+   }
+  },
+  "n013": {
+   "action": "reclaim",
+   "args": {
+    "mu": 2
+   },
+   "evidence": [],
+   "reason": "家里有钱却一亩田也没有，乱世里钱不顶饿；趁冬闲开两亩，人手不够就雇人，往后孩子饿不着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "自家有田有粮"
+   },
+   "risk": {
+    "text": "雇人开荒花钱，头几年收成薄",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光靠钱买米，米价一涨就慌"
+   }
+  }
+ }
+}

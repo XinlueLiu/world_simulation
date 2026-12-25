@@ -1,0 +1,46 @@
+{
+ "answers": {
+  "hu_delu": {
+   "action": "see_doctor",
+   "args": {},
+   "evidence": [],
+   "reason": "病着管不了账，先请郎中看好，免得族长另找人接手义仓的账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "病好了接着管账，位子不丢"
+   },
+   "risk": {
+    "text": "花八十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "义仓的事族长自己拿主意，我病着少出头"
+   }
+  },
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 8,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "村里怨气起来了，大旱米价三百多，再不拿点粮出来要出乱子；义仓只剩二十八斗，先放八斗，留个底",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "稳住人心，不闹出围仓抢粮的事"
+   },
+   "risk": {
+    "text": "义仓见底，往后再荒就没得开了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "守着不动，村里人要说族长又见死不救"
+   }
+  }
+ }
+}

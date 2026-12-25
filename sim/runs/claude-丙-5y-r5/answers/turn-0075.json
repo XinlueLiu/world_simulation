@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "n012": {
+   "action": "reclaim",
+   "args": {
+    "mu": 2
+   },
+   "evidence": [],
+   "reason": "刚落户，手里有钱没田，趁农闲雇人开两亩荒地，有了田才算村里人",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有自己的田，安稳过日子"
+   },
+   "risk": {
+    "text": "头几年收成少",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "干坐着花老本，几年就空了"
+   }
+  }
+ }
+}

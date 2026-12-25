@@ -1,0 +1,44 @@
+{
+ "answers": {
+  "yang_xiaohe": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "我才十四，开荒是大人的事，道长年纪大了，我帮观里多做点活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "观里有口饭吃"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "观里没有壮劳力，开不动"
+   }
+  },
+  "zhao_liu": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "家里一亩田都没有，攒了四千多文，冬闲和媳妇去河滩开一亩，雇人补上人手，几年后就有自己的田",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有自己的一亩田，不全靠掌柜"
+   },
+   "risk": {
+    "text": "掌柜嫌我耽误活计",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "长工一辈子没田，掌柜一辞退就没饭吃"
+   }
+  }
+ }
+}

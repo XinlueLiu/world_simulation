@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "answer_refugees",
+   "args": {
+    "accept": true
+   },
+   "evidence": [],
+   "reason": "带着家财来的人家，只有三口，不抢口粮，还能出钱买地开荒，村里荒地还多，收下是村里的福气",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里多一户殷实人家，义仓多一份进项"
+   },
+   "risk": {
+    "text": "外人进村，日后有摩擦",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "answer_refugees",
+    "args": {},
+    "why": "乱世里把求生的人往外推，坏了族里的名声"
+   }
+  }
+ }
+}

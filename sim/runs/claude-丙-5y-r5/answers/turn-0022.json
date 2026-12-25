@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 5
+   },
+   "evidence": [],
+   "reason": "米价落到一百四了，家里又只剩不到一斗，趁便宜多买几斗",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里不断顿"
+   },
+   "risk": {
+    "text": "过几旬米价又涨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_outside",
+    "args": {},
+    "why": "镇上路上在抢人，太险"
+   }
+  }
+ }
+}

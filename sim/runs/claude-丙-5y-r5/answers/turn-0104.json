@@ -1,0 +1,63 @@
+{
+ "answers": {
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "男人在医馆帮工，家里没壮劳力开荒，雇人不划算，冬天做针线攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "没劳力"
+   }
+  },
+  "n009": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开春刚开了两亩还没熟，家里孩子小，今冬先不开了",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把孩子拉扯好"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "手上那两亩还没熟，再开顾不过来"
+   }
+  },
+  "n003": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "家里只有一亩田，添了闺女，手里攒了六千多文，冬天雇人在河滩开一亩，日后多份口粮",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多一亩田"
+   },
+   "risk": {
+    "text": "头几年收成薄",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "一亩田养三口人不够"
+   }
+  }
+ }
+}

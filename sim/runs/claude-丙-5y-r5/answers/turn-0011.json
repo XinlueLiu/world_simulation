@@ -1,0 +1,26 @@
+{
+ "answers": {
+  "ma_laoshuan": {
+   "action": "repay",
+   "args": {
+    "debt": 6,
+    "amount": 650
+   },
+   "evidence": [],
+   "reason": "赵六那笔赌债下旬就到期，拖着他要嚷出去，手头的钱先都还给他，剩下几十文再想办法",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "堵住赵六的嘴，不让赌债传开"
+   },
+   "risk": {
+    "text": "手里没了现钱，荒年买不起粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {},
+    "why": "找徒弟借钱，我这张老脸挂不住"
+   }
+  }
+ }
+}

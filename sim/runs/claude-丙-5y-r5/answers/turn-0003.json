@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开春才过，米还便宜，钱放在手里等荒月子再说，眼下没什么值得冒险的",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "守住家底"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "hire_guards",
+    "args": {},
+    "why": "还没到荒年，雇乡勇白花钱"
+   }
+  }
+ }
+}

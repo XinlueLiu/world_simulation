@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米价才八十一，陈米压着也卖不上价，嘴长在别人身上，犯不着去辩，照常做买卖",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "秋后米贵再出手"
+   },
+   "risk": {
+    "text": "被人多骂几句为富不仁",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "rebut",
+    "args": {},
+    "why": "当众辩白反倒让人去数我仓里的米"
+   }
+  }
+ }
+}

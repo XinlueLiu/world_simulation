@@ -1,0 +1,1 @@
+{"answers": {"n009": {"action": "work", "args": {}, "evidence": [], "reason": "两个孩子还小，我一个当娘的不能丢下出山，男人在家开荒，我在村里做活补贴", "expected_gain": {"serves_want": true, "text": "守着孩子把日子过下去"}, "risk": {"text": "带来的钱一年年花掉", "facts": []}, "rejected_alternative": {"action": "venture", "args": {}, "why": "当娘的出山，孩子没人管"}}}}

@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "relief",
+   "args": {
+    "account": "h_qian",
+    "qty": 20,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "运回来的米卖得动，可村里人饿着骂我为富不仁，拿二十斗出来施粥，堵堵嘴，也落个好名声",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "让村里人高看钱家一眼"
+   },
+   "risk": {
+    "text": "白送二十斗，少卖几千文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "只顾赚钱，荒年里招人恨，围仓的事就要找上门"
+   }
+  }
+ }
+}

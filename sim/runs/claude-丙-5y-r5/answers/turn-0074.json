@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "answer_refugees",
+   "args": {
+    "accept": true
+   },
+   "evidence": [],
+   "reason": "又是一户带家财的人家，三口人，邵家收下以后安分守己，还出钱开荒，荒地还多，收下",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里多一户殷实人家"
+   },
+   "risk": {
+    "text": "溃兵快到了，外人多了不好管",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "answer_refugees",
+    "args": {},
+    "why": "拒之门外，人家在山口遇上溃兵就没命了"
+   }
+  }
+ }
+}

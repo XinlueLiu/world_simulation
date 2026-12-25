@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "wu_popo": {
+   "action": "ask_help",
+   "args": {
+    "target": "liu_chunni",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "米缸空了，道长自己也紧，春妮心善，求她匀一斗米，等稻子下来再还",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "熬到秋收"
+   },
+   "risk": {
+    "text": "春妮家也难",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着肚子干不动活"
+   }
+  }
+ }
+}

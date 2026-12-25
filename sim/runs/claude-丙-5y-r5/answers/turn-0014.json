@@ -1,0 +1,26 @@
+{
+ "answers": {
+  "li_shitou": {
+   "action": "give",
+   "args": {
+    "target": "zhou_wenyuan",
+    "money": 200
+   },
+   "evidence": [],
+   "reason": "周掌柜两回都说信不过我，光托媒人没用，先常去茶棚帮衬、送点山货钱，让他看看我是个实在人",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "让周掌柜改看法，日后好提亲"
+   },
+   "risk": {
+    "text": "钱送了他还是不松口",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "刚回绝两回，再提只会让他更烦"
+   }
+  }
+ }
+}

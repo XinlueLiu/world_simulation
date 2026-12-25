@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "relief",
+   "args": {
+    "account": "h_qian",
+    "qty": 15,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "夏荒又来，米价一百四十多，拿十五斗出来施粥，荒年里钱家出一把力，村里人才会高看一眼",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "落个积善人家的名声"
+   },
+   "risk": {
+    "text": "白送十几斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光赚不舍，围仓的事早晚找上门"
+   }
+  }
+ }
+}

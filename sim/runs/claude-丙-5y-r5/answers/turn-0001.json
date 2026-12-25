@@ -1,0 +1,84 @@
+{
+ "answers": {
+  "li_shitou": {
+   "action": "propose",
+   "args": {
+    "target": "zhou_xiaolian"
+   },
+   "evidence": [],
+   "reason": "小莲跟我定了情，手头攒够了彩礼，趁早托媒人上门",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "娶到周小莲"
+   },
+   "risk": {
+    "text": "周文远看不上我，可能不答应",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "再拖下去她爹给她另说人家"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "姑娘家不好自己去提，先在茶棚好好干活，等石头托人上门",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点体己，等石头来提亲"
+   },
+   "risk": {
+    "text": "爹要是不答应，只能再磨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "女家没有自己上门提亲的道理"
+   }
+  },
+  "bai_qiuting": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开荒得雇人，一亩八百文，我一个讲古的不划算，冬天茶棚人多，多讲几场",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多挣几个钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "一个人开不动，雇人太贵"
+   }
+  },
+  "sun_dehou": {
+   "action": "rebut",
+   "args": {
+    "fact": "R7"
+   },
+   "evidence": [],
+   "reason": "前年冬天的事被翻出来，族长的脸面要紧，当众说清楚那年义仓也空",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "保住族长的名声"
+   },
+   "risk": {
+    "text": "越描越黑，引人去翻义仓的账",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "不吭声等于认了"
+   }
+  }
+ }
+}

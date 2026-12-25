@@ -1,0 +1,44 @@
+{
+ "answers": {
+  "zhou_wenyuan": {
+   "action": "answer_proposal",
+   "args": {
+    "accept": true
+   },
+   "evidence": [],
+   "reason": "大半年里这后生荒年也攒下三千多文，常来茶棚帮衬，送钱也不图回报；小莲认死理，再拦父女要生分，就依了她",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "女儿嫁个肯吃苦、真心待她的人"
+   },
+   "risk": {
+    "text": "猎户进山总有风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "answer_proposal",
+    "args": {},
+    "why": "再回绝一次，小莲怕是要恨我"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "石头又托人上门了，这回爹脸色松了些，我好好干活，别惹爹改主意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "等爹点头"
+   },
+   "risk": {
+    "text": "爹还回绝",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "这时候去求人反而坏事"
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "answers": {
+  "hu_delu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "义仓开不开是族长的事，我一个账房抢着开仓，族长要疑心我，先看族长怎么定",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不得罪族长"
+   },
+   "risk": {
+    "text": "村里人骂义仓见死不救",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "越过族长开仓，日后查账我最吃亏"
+   }
+  },
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 30,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "米价涨到四百文，钱家的脚夫还在路上，这时候不开仓要出乱子，拿出三十斗施粥",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑到钱家的米运回来，村里不出乱子"
+   },
+   "risk": {
+    "text": "义仓少了三成",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米价翻了一倍还不开仓，要被人骂到祠堂门口"
+   }
+  }
+ }
+}

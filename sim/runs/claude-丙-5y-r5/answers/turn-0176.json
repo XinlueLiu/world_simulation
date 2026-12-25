@@ -1,0 +1,44 @@
+{
+ "answers": {
+  "yang_xiaohe": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "亲事还得道长做主，先干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "观里过得下去"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "不好开口"
+   }
+  },
+  "n005": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "家里攒了两万多文，只有五亩田，添了闺女，冬闲雇人开一亩，日后多份家业",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多一亩田"
+   },
+   "risk": {
+    "text": "头几年收成薄",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "钱放着不生田"
+   }
+  }
+ }
+}

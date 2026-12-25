@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "钱家的米运回来了，米价落到两百六，上旬刚施过三十斗，义仓剩一百斗要留到冬天",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "守住义仓的底"
+   },
+   "risk": {
+    "text": "大旱又起，秋收怕不好",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "接连开仓，冬天就空了"
+   }
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "磨坊离不开人，手里一文现钱都没有，仓里压着百来斗粮，先把粮卖出去回本，出山的事往后放",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "磨坊周转过来"
+   },
+   "risk": {
+    "text": "出山的念头一年年拖",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "没钱又丢不下磨坊"
+   }
+  }
+ }
+}

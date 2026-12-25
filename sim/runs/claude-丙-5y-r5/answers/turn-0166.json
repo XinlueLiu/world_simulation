@@ -1,0 +1,42 @@
+{
+ "answers": {
+  "yang_xiaohe": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "亲事轮不到我自己做主，先干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "观里过得下去"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "不好开口"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米价一百八，村里心情还好，钱家也施了粥，义仓留着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "守住义仓"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "还没到开仓的时候"
+   }
+  }
+ }
+}

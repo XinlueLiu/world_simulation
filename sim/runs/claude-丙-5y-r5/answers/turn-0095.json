@@ -1,0 +1,46 @@
+{
+ "answers": {
+  "hu_delu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开仓的事族长定，我不抢这个头",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不得罪族长"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "越过族长开仓要被疑心"
+   }
+  },
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 25,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "米价一旬翻了一倍到三百多，稻子还有两旬才熟，拿二十五斗施粥，撑到秋收",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "村里撑到秋收不出乱子"
+   },
+   "risk": {
+    "text": "义仓又少四分之一",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "翻倍的米价再不开仓，穷户要饿死人"
+   }
+  }
+ }
+}

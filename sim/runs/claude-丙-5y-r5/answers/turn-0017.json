@@ -1,0 +1,44 @@
+{
+ "answers": {
+  "n003": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "何家那笔钱下旬才到期，我还在山口路上背米，等回到村里到期了再好好去要",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "米背回家，钱到期再收"
+   },
+   "risk": {
+    "text": "何家也断粮还不上",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "press_debt",
+    "args": {},
+    "why": "还没到期就上门逼，坏了邻里情分"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "see_doctor",
+   "args": {
+    "target": "chen_tiesheng"
+   },
+   "evidence": [],
+   "reason": "身上病着打不了铁，说亲的事先放一放，先请郎中把病看好",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把病养好接着干活"
+   },
+   "risk": {
+    "text": "花八十文",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "病着去提亲，人家也不会答应"
+   }
+  }
+ }
+}

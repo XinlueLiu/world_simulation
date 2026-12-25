@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "今天到期，可我手里一文钱也没有，社仓来收就拿粮还，我接着帮工",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还上社仓"
+   },
+   "risk": {
+    "text": "还完又要断粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "狗剩也没有"
+   }
+  }
+ }
+}

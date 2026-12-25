@@ -1,0 +1,44 @@
+{
+ "answers": {
+  "yang_xiaohe": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "我是观里的小道姑，开荒干不动，帮道长守着庙，开春香客多了就有饭吃",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "观里有口饭"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "观里没劳力"
+   }
+  },
+  "zhao_liu": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "去年开的一亩还没熟，今年手头宽裕，再开一亩，盖房子将来也得有田撑着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多一亩田"
+   },
+   "risk": {
+    "text": "掌柜嫌我误工",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光当长工攒不下盖房的钱"
+   }
+  }
+ }
+}

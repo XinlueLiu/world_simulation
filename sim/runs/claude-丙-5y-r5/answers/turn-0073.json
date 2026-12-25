@@ -1,0 +1,69 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "answer_troops",
+   "args": {
+    "choice": "hide"
+   },
+   "evidence": [],
+   "reason": "溃兵一旬后才到，来得及把粮和青壮藏进山里；硬顶要死人，凑钱粮又喂不饱这群饿狼，藏起来最稳",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少死人、少丢粮"
+   },
+   "risk": {
+    "text": "藏不严实还是要被搜走一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "answer_troops",
+    "args": {},
+    "why": "硬顶万一打不过，全村遭殃"
+   }
+  },
+  "yang_xiaohe": {
+   "action": "ask_help",
+   "args": {
+    "target": "tao_yiqing",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "观里一粒米都没了，我才十四，开不了荒，只能求道长想办法，或者下山去讨",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "先填饱肚子"
+   },
+   "risk": {
+    "text": "道长也没粮",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "开荒是大人的活"
+   }
+  },
+  "n008": {
+   "action": "reclaim",
+   "args": {
+    "mu": 2
+   },
+   "evidence": [],
+   "reason": "带着家财进山却没一亩田，冬天雇人去南坡开两亩，过几年就有自己的田，在村里才算扎下根",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有自己的田，不再是外人"
+   },
+   "risk": {
+    "text": "头几年收成少，雇人花钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光有钱没田，在山里早晚坐吃山空"
+   }
+  }
+ }
+}

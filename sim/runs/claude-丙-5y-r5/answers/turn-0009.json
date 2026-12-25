@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 6
+   },
+   "evidence": [],
+   "reason": "家里米缸快见底了，爹算账糊涂没顾上，我先去粮铺买几斗，亲事急不来",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里先有口粮"
+   },
+   "risk": {
+    "text": "大旱米价还要涨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "米缸空了再干活也填不饱肚子"
+   }
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "answers": {
+  "zheng_guixiang": {
+   "action": "repay",
+   "args": {
+    "debt": 3,
+    "amount": 127
+   },
+   "evidence": [],
+   "reason": "只差两百多文了，手里的一百多先还上，剩下的过几天卖点米补齐",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "快些两清"
+   },
+   "risk": {
+    "text": "还差一点要拖几天",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {},
+    "why": "今天就到期，先把现钱还了显得有诚意"
+   }
+  },
+  "chen_tiesheng": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "想成家，可眼下也没相中谁，托郑桂香留意着，先把铺子的活干好攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒下钱，等有合适的再提"
+   },
+   "risk": {
+    "text": "一年年拖着",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "没有相中的人，提亲没对象"
+   }
+  }
+ }
+}

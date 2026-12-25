@@ -1,0 +1,85 @@
+{
+ "answers": {
+  "wu_popo": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "社仓的粮账今天到期，收成刚进了五斗，祠堂来收就拿粮还，我照常去庙里帮厨",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还上祠堂的粮"
+   },
+   "risk": {
+    "text": "还完剩不多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "欠的是祠堂的，求人也没用"
+   }
+  },
+  "zhang_erniu": {
+   "action": "sell_food",
+   "args": {
+    "qty": 13
+   },
+   "evidence": [],
+   "reason": "钱家的债下旬就到，手里只有几十文，稻子收了八十多斗，卖十几斗凑齐，免得赵六上门",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "按时还清钱家的债"
+   },
+   "risk": {
+    "text": "卖粮打八折，亏一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {},
+    "why": "手里没钱，先得卖粮"
+   }
+  },
+  "zheng_guixiang": {
+   "action": "repay",
+   "args": {
+    "debt": 3,
+    "amount": 2300
+   },
+   "evidence": [],
+   "reason": "欠钱家这笔债压了好些年，手头的钱先还两千三，剩下的卖几斗米补上",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "早点还清钱家的债"
+   },
+   "risk": {
+    "text": "手里没现钱了",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "extend_debt",
+    "args": {},
+    "why": "求钱守业宽限，又要多付利钱"
+   }
+  },
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "欠社仓的是粮，祠堂来收就拿粮还，家里收了五十多斗，够还",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还清社仓"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {},
+    "why": "用不着卖粮换钱"
+   }
+  }
+ }
+}

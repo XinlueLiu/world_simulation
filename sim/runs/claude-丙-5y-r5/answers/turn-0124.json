@@ -1,0 +1,44 @@
+{
+ "answers": {
+  "hu_delu": {
+   "action": "see_doctor",
+   "args": {
+    "target": "hu_delu"
+   },
+   "evidence": [],
+   "reason": "病了先看病，开仓的事族长拿主意",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把病看好"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "不是我该拿的主意"
+   }
+  },
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米价一百七，麦收刚过，义仓攒到一百六十多斗，还没到开仓的时候",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "义仓留着防大荒"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "开早了秋后不够"
+   }
+  }
+ }
+}

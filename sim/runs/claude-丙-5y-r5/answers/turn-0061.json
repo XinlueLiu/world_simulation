@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "欠社仓的是春上借的粮，稻子收了拿粮还，用不着凑钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还清祠堂的粮"
+   },
+   "risk": {
+    "text": "还了口粮紧些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {},
+    "why": "卖粮换钱再还要亏"
+   }
+  }
+ }
+}

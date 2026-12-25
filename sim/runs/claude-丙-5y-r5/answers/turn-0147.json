@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "仓里有近七百斗，米价才六十，正月不是卖粮的时候，等夏荒再出手，到时施点粥也有面子",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "夏天米贵时卖个好价"
+   },
+   "risk": {
+    "text": "陈米放久了要霉",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "米贱时施粥没人记情"
+   }
+  }
+ }
+}

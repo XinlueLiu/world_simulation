@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 30,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "米价涨到两百七，村里心情掉到三十八，义仓有一百六十多斗，拿三十斗施粥稳住人心",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑到秋收不出乱子"
+   },
+   "risk": {
+    "text": "义仓少一些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "再不开仓要闹出吃大户的事"
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 30,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "米价还在涨，到三百八了，离稻子熟还有一个月，再拿三十斗，剩一百斗留冬天",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "撑到稻熟"
+   },
+   "risk": {
+    "text": "义仓只剩一百斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "这个月最难熬，不能省在这时候"
+   }
+  }
+ }
+}

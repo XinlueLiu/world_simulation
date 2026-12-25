@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "qian_shouye": {
+   "action": "hire_guards",
+   "args": {
+    "count": 3
+   },
+   "evidence": [],
+   "reason": "开春溃兵从我仓里搜走一百七十多斗，乱世还长，雇三个青壮守仓，一季也就几千文",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "守住粮仓"
+   },
+   "risk": {
+    "text": "雇的人靠不住，白花钱",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "没荒年施粥换不来几句好话，先守住家业"
+   }
+  }
+ }
+}

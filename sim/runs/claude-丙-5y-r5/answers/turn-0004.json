@@ -1,0 +1,82 @@
+{
+ "answers": {
+  "zhou_wenyuan": {
+   "action": "answer_proposal",
+   "args": {
+    "accept": false
+   },
+   "evidence": [],
+   "reason": "才过了两旬，李石头还是那个打猎的穷后生，钱还少了，小莲跟着他要吃苦，我还是信不过他",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "让女儿嫁个靠得住的人家"
+   },
+   "risk": {
+    "text": "女儿倔，怕她跟我闹",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "answer_proposal",
+    "args": {},
+    "why": "心软答应了，日后女儿过苦日子我更后悔"
+   }
+  },
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "已经又托媒人去了，周掌柜还没回话，先多打几趟猎攒钱，让他看看我能养家",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "多攒彩礼，让周掌柜改主意"
+   },
+   "risk": {
+    "text": "周掌柜还是不答应",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "刚托过人，再催显得没规矩"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "石头又托人来了，爹还在犹豫，我先老老实实干活，不惹爹生气",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "让爹松口"
+   },
+   "risk": {
+    "text": "爹再回绝",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "这事外人帮不上"
+   }
+  },
+  "sun_xiaoman": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "心里想出去，可爹管着义仓正发愁，今年又大旱，这时候走他要气坏的，先在家帮着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不跟爹闹翻"
+   },
+   "risk": {
+    "text": "一年年拖下去出不了山",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "大旱年景丢下爹一个人不像话"
+   }
+  }
+ }
+}

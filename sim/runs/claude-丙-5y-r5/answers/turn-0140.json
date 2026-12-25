@@ -1,0 +1,42 @@
+{
+ "answers": {
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "前年开的那亩快熟了，孩子还小，今冬先不开了，在茶棚多帮忙",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把孩子带好"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "带着孩子顾不上"
+   }
+  },
+  "song_huaijin": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "读书人去刨荒地不像话，雇人又不如把钱留着办私塾，冬天正好多收几个学生",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "私塾办下去"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "教书的去开荒，斯文扫地"
+   }
+  }
+ }
+}

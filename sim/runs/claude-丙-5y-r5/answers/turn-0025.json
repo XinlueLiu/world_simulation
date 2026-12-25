@@ -1,0 +1,42 @@
+{
+ "answers": {
+  "n002": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "社仓借的是粮，说好秋后还五斗，稻子刚收下来，到时候拿粮还，用不着凑钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还上社仓，不欠祠堂的"
+   },
+   "risk": {
+    "text": "还了粮自家口粮少些",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "sell_food",
+    "args": {},
+    "why": "卖粮换钱再还，平白亏两成"
+   }
+  },
+  "wu_popo": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "欠社仓的是粮，秋后拿粮还，我还能在庙里帮厨换口饭，先干着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不欠祠堂的账"
+   },
+   "risk": {
+    "text": "还了粮冬天怕不够吃",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "老求道长，他家也不宽裕"
+   }
+  }
+ }
+}

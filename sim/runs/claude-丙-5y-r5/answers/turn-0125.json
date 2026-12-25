@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "hu_delu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米价一百九，族长还没说开仓，我管好账就是",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不得罪族长"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "不是我拿的主意"
+   }
+  }
+ }
+}

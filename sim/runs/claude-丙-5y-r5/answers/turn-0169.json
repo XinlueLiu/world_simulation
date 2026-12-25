@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "he_xiaoshi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "欠社仓的是粮，稻子收了拿粮还，我先去给人帮工换口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "熬过去"
+   },
+   "risk": {
+    "text": "还了粮又要挨饿",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "狗剩自己也没粮"
+   }
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "answers": {
+  "zhou_xiaolian": {
+   "action": "reclaim",
+   "args": {
+    "mu": 1
+   },
+   "evidence": [],
+   "reason": "刚成了家，只有三亩田，冬闲我和石头两个人去河滩开一亩，几年后就多一份收成",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里多一亩田，日后够吃"
+   },
+   "risk": {
+    "text": "头几年收成少，白出力气",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "光靠打猎和三亩田，养孩子不够"
+   }
+  },
+  "n007": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "男人是教书的，家里没壮劳力，开荒要雇人，一亩八百文太贵，冬天我做点针线活攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒点钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "没劳力，雇人划不来"
+   }
+  }
+ }
+}

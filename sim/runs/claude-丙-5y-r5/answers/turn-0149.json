@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "cao_guizhi": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "仓里压着四百斗，一文现钱没有，米又贱，这时候走了磨坊就垮了，先守着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "守住磨坊"
+   },
+   "risk": {
+    "text": "出山的念头又拖一年",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "没钱也走不开"
+   }
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "cao_guizhi": {
+   "action": "sell_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "病着，手里一文现钱没有，先卖几斗粮换钱请郎中，出山的事等病好了再说",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "有钱看病"
+   },
+   "risk": {
+    "text": "米价低，卖得亏",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "see_doctor",
+    "args": {},
+    "why": "手里没钱请不起"
+   }
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "n003": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "刚过门，男人在家讲古，我一个媳妇丢下家出山做工不像话，在村里帮人做活也能攒钱",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "一点点攒盖房的钱"
+   },
+   "risk": {
+    "text": "日子紧一点",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "venture",
+    "args": {},
+    "why": "新媳妇出山，村里要说闲话"
+   }
+  }
+ }
+}

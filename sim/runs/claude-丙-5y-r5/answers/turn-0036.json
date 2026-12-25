@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "wu_popo": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "欠祠堂的还剩一百来文，我手里一文没有，只能接着在庙里帮厨、给大户帮工，挣一点还一点",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "慢慢还上祠堂"
+   },
+   "risk": {
+    "text": "冬天身子吃不消",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "道长已经帮了好几回，不能老去求"
+   }
+  }
+ }
+}

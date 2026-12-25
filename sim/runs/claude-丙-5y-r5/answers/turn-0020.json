@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "hu_delu": {
+   "action": "relief",
+   "args": {
+    "account": "h_yicang",
+    "qty": 10,
+    "to": "village"
+   },
+   "evidence": [],
+   "reason": "村里人饿得心浮气躁，义仓拿出十斗施粥，大家记的是我胡德禄的好，日后接族长位子用得上",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "在村里落个好名声"
+   },
+   "risk": {
+    "text": "义仓本就不多，秋后族长查账要问",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "眼看人心散了，再不动我这个账房也要挨骂"
+   }
+  }
+ }
+}

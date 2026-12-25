@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "yang_xiaohe": {
+   "action": "buy_food",
+   "args": {
+    "qty": 4
+   },
+   "evidence": [],
+   "reason": "观里米缸空了，手头还有一千多文，先买几斗米，说亲的事我一个小道姑也做不了主",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "观里有饭吃"
+   },
+   "risk": {
+    "text": "米价还高",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "饿着肚子干不动"
+   }
+  }
+ }
+}

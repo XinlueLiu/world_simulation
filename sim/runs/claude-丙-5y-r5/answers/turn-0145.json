@@ -1,0 +1,82 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "answer_troops",
+   "args": {
+    "choice": "pay"
+   },
+   "evidence": [],
+   "reason": "溃兵已经到了山口，来不及藏；四十几个溃兵手里有刀，村里青壮硬顶要死人，义仓有近两百斗，凑些钱粮打发走最稳",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "少死人，保住大半粮"
+   },
+   "risk": {
+    "text": "他们嫌少还是要闯",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "answer_troops",
+    "args": {},
+    "why": "硬顶打起来死的是村里的后生"
+   }
+  },
+  "n019": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "才十六，一个人一亩田，开荒干不动，先给人帮工学点本事",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱学手艺"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "一个人开不动"
+   }
+  },
+  "n013": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "前年开的两亩还没熟，孩子小，今年先不开",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "顾好家里"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "手上的地还没熟"
+   }
+  },
+  "n003": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "去年冬天刚开了一亩，还没熟，今年先不开了",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "reclaim",
+    "args": {},
+    "why": "顾不过来"
+   }
+  }
+ }
+}

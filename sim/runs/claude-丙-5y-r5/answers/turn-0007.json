@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "zhou_xiaolian": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "爹又回绝了，我一个姑娘家没法自己去提，只能先熬着，让爹看看我心意不改",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "等爹松口"
+   },
+   "risk": {
+    "text": "拖久了石头也灰心",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "找外人去劝爹，爹会更恼"
+   }
+  }
+ }
+}

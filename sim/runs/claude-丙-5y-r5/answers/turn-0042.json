@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "wu_popo": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "手里一文没有，祠堂的账只能慢慢还，开春庙里活多，我去帮厨换口饭",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "熬过春荒"
+   },
+   "risk": {
+    "text": "身子越来越不行",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "道长家里也紧，两回都没答应"
+   }
+  }
+ }
+}

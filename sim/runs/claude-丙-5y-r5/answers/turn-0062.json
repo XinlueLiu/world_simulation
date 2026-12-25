@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "ma_laoshuan": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "社仓的粮今天到期，祠堂来收就拿仓里的粮还，我照常干活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "还上祠堂的粮"
+   },
+   "risk": {
+    "text": "还完口粮不多",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "repay",
+    "args": {},
+    "why": "手里那点钱不够，拿粮还更实在"
+   }
+  }
+ }
+}

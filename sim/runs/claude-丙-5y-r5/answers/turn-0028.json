@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "li_shitou": {
+   "action": "propose",
+   "args": {
+    "target": "zhou_xiaolian"
+   },
+   "evidence": [],
+   "reason": "大半年过去了，荒月子里我照样攒下三千多文，还常帮衬茶棚，这回再托媒人去，让周掌柜看看我养得起小莲",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "娶到小莲"
+   },
+   "risk": {
+    "text": "周掌柜还是不点头",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "work",
+    "args": {},
+    "why": "再拖一年小莲就十九了"
+   }
+  }
+ }
+}

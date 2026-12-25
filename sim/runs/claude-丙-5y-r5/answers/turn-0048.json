@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "wu_popo": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "祠堂每隔一旬拨一点米，饿不死，祠堂的账我还不上，只能在庙里帮厨慢慢挣",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "熬到麦收"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "道长也紧，不能老去求"
+   }
+  }
+ }
+}

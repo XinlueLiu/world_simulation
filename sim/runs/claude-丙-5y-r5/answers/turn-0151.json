@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "yang_xiaohe": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "亲事得道长做主，我一个小道姑自己说不了，先干观里的活",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "观里日子过得下去"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "这事不好求人"
+   }
+  }
+ }
+}

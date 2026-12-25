@@ -1,0 +1,27 @@
+{
+ "answers": {
+  "wu_popo": {
+   "action": "ask_help",
+   "args": {
+    "target": "liu_chunni",
+    "need": "food",
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "病倒了，米缸只剩一点，道长刚帮过，再去求春妮，她心善，借一斗米先熬过去",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "熬过这场病"
+   },
+   "risk": {
+    "text": "春妮家也刚死了男人，未必拿得出",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "see_doctor",
+    "args": {},
+    "why": "请郎中要八十文，我拿不出来"
+   }
+  }
+ }
+}

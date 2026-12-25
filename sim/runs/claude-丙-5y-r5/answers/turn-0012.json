@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "ma_laoshuan": {
+   "action": "sell_food",
+   "args": {
+    "qty": 1
+   },
+   "evidence": [],
+   "reason": "还差八十几文，今天就到期，卖一斗米凑上，下旬就能还清",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "凑齐赌债"
+   },
+   "risk": {
+    "text": "自家口粮少了一斗",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "borrow",
+    "args": {},
+    "why": "跟徒弟开口借钱丢脸"
+   }
+  }
+ }
+}

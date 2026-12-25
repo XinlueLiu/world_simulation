@@ -1,0 +1,25 @@
+{
+ "answers": {
+  "hu_delu": {
+   "action": "see_doctor",
+   "args": {
+    "target": "hu_delu"
+   },
+   "evidence": [],
+   "reason": "义仓开不开仓是族长拿主意，我病着先把自己看好，八十文我出得起",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "把病看好"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "义仓就剩六十几斗，没族长点头我不敢动"
+   }
+  }
+ }
+}

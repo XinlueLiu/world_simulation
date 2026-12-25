@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "wu_popo": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "欠祠堂的还剩八十几文，没钱还，只能接着帮厨，祠堂也知道我拿不出",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "熬过夏荒"
+   },
+   "risk": {
+    "text": "身子撑不住",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "ask_help",
+    "args": {},
+    "why": "刚求过道长两回"
+   }
+  }
+ }
+}

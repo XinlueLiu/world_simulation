@@ -1,0 +1,44 @@
+{
+ "answers": {
+  "li_shitou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "上旬刚给周掌柜送过钱，过几旬再托人去，眼下米价一下涨到近三百，多打猎换钱要紧",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "攒钱，等周掌柜松口"
+   },
+   "risk": {
+    "text": "周掌柜还是不答应",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "propose",
+    "args": {},
+    "why": "刚送了礼马上又提亲，显得是拿钱买人"
+   }
+  },
+  "zhou_xiaolian": {
+   "action": "buy_food",
+   "args": {
+    "qty": 3
+   },
+   "evidence": [],
+   "reason": "米价一下涨到快三百文，家里只剩一斗多米，再不买就断顿了，先买三斗顶着",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "家里不断粮"
+   },
+   "risk": {
+    "text": "米价可能还要涨",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "buy_outside",
+    "args": {},
+    "why": "姑娘家一个人出山去镇上不放心"
+   }
+  }
+ }
+}

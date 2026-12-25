@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "sun_dehou": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "米价落到两百三，接连开了两回仓，剩一百斗留着过冬",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "守住冬天的底"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "再开就撑不到冬天"
+   }
+  }
+ }
+}

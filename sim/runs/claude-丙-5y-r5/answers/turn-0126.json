@@ -1,0 +1,23 @@
+{
+ "answers": {
+  "hu_delu": {
+   "action": "work",
+   "args": {},
+   "evidence": [],
+   "reason": "开仓是族长的事，我照旧管账",
+   "expected_gain": {
+    "serves_want": true,
+    "text": "不得罪族长"
+   },
+   "risk": {
+    "text": "没什么大风险",
+    "facts": []
+   },
+   "rejected_alternative": {
+    "action": "relief",
+    "args": {},
+    "why": "不该我拿主意"
+   }
+  }
+ }
+}

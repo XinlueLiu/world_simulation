@@ -426,5 +426,19 @@
   "inheritance": {
     "_note": "adopt：绝户时过继承嗣（先亲侄子，再同姓人家多出来的男孩，再从其余村民的远房里挑，最后这条只为有田或有积蓄的人家）。关掉就照旧归祠堂义仓。",
     "adopt": true
+  },
+  "clan_granary": {
+    "_note": "义仓自己的来路。义田：祠堂开局有 yitian_mu 亩田（绝户没人继承的田也归进来），每年正月佃出去，先佃给有余力的有名有姓人家，剩下的佃给其余村民里的佃户，秋收交 rent_share 成租进义仓。社仓：每年第 lend_tiy 旬之间青黄不接，缺粮又买不起的人家可以从义仓借够 lend_turns 旬吃的粮，第 due_tiy 旬（稻子收完）还本加 interest 成利，按粮还；义仓总要留着 reserve 斗或存粮的 reserve_share 成备荒年开仓，不往外借。",
+    "yitian_mu": 20,
+    "rent_share": 0.5,
+    "lend_tiy": [
+      9,
+      15
+    ],
+    "lend_turns": 6,
+    "due_tiy": 26,
+    "interest": 0.2,
+    "reserve": 30,
+    "reserve_share": 0.4
   }
 }

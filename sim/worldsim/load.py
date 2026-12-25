@@ -90,6 +90,8 @@ def build(world_dir: str | Path, db_path: str | Path, seed: int, overrides: dict
         scales.init(World(con, cfg))
         from . import villagers
         villagers.init(World(con, cfg))
+        from . import granary
+        granary.init(World(con, cfg))
 
     for r in read_json(world_dir / "relationships.json")["relationships"]:
         con.execute("INSERT INTO relationships VALUES (?,?,?,?)", (r["a"], r["b"], r["kind"], r["ab"]))

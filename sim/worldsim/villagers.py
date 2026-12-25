@@ -169,6 +169,9 @@ def harvest(w: World, col: str, unit: float, sell) -> tuple[float, float]:
         share = spec(w, g["id"]).get("rent_share", 0)
         if share and landlord and landlord != g["id"]:
             w.transfer(g["id"], landlord, food=floor1(amount * share))
+    if col == "rice_mu":
+        from . import granary
+        granary.collect_groups(w)
     for g in groups(w):
         keep = need(w, g, w.cfg["base_price"]) * spec(w, g["id"]).get("keep_turns", t.get("keep_turns", 20))
         extra = floor1(min(w.account(g["id"])["food"], w.account(g["id"])["food"] - keep))

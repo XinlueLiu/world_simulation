@@ -729,5 +729,50 @@ class FourthRoundTests(unittest.TestCase):
             w.con.close()
 
 
+class GranaryTests(unittest.TestCase):
+    """The clan granary's 义田 and 社仓."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp())
+        engine.run(WORLD, cls.tmp / "r", seed=42, years=3, model_kind="fake", quiet=True, trend="丙", arch=2)
+        cls.db = cls.tmp / "r" / "world.db"
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp)
+
+    def test_yitian_is_rented_out_each_year_and_rent_reaches_the_granary(self):
+        self.assertEqual(len(q(self.db, "SELECT id FROM events WHERE kind = 'yitian'")), 3)
+        rents = q(self.db, "SELECT summary FROM events WHERE kind = 'harvest' AND summary LIKE '%义仓租子%'")
+        self.assertGreater(len(rents), 0)
+
+    def test_shecang_loans_are_debts_to_the_granary_with_interest(self):
+        loans = q(self.db, "SELECT * FROM debts WHERE note = '社仓借粮'")
+        self.assertGreater(len(loans), 0)
+        for d in loans:
+            self.assertEqual(d["lender"], "h_yicang")
+            self.assertAlmostEqual(d["balance"] if d["status"] == "open" else d["principal"] * 1.2,
+                                   d["principal"] * 1.2, delta=1)
+
+    def test_granary_keeps_a_reserve_when_it_lends(self):
+        w = engine.open_world(self.tmp / "r")
+        try:
+            from worldsim import cal, granary
+            from worldsim.db import set_meta
+            set_meta(w.con, "turn", str(cal.abs_turn(2, 10)))  # a spring turn that has a price
+            w.con.execute("UPDATE accounts SET food = 100 WHERE id = 'h_yicang'")
+            w.con.execute("UPDATE accounts SET food = 0, money = 0 WHERE kind IN ('household', 'vgroup')"
+                          " AND id != 'h_yicang'")
+            w.set_ws("shecang_groups", {})
+            granary.lend(w)
+            self.assertGreaterEqual(w.account("h_yicang")["food"], 40 - 0.05)
+            self.assertTrue(w.con.execute("SELECT 1 FROM events WHERE kind = 'shecang_lend' AND turn = ?",
+                                          (w.turn,)).fetchone())
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+
 if __name__ == "__main__":
     unittest.main()

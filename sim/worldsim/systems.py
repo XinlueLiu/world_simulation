@@ -121,7 +121,7 @@ def harvest(w: World) -> int | None:
         total += amount
         for r, worked in rented:
             rent = floor1(worked * unit * r["rent_share"])
-            if rent > 0 and w.members(r["landlord"]):
+            if rent > 0 and (w.members(r["landlord"]) or r["landlord"] == "h_yicang"):
                 w.transfer(acc["id"], r["landlord"], food=min(rent, w.account(acc["id"])["food"]))
                 parts.append(f"{acc['name']}交{w.account(r['landlord'])['name']}租子{cal.cn_dou(rent)}")
         if acc["landlord"]:
@@ -131,8 +131,12 @@ def harvest(w: World) -> int | None:
     parts.insert(0, f"有名有姓的各家共收{crop}{cal.cn_dou(total)}")
     from . import villagers
     if villagers.enabled(w):
+        from . import granary
+        yitian = granary.group_harvest(w, per_mu * cond * water) if col == "rice_mu" else 0.0
         got, sold = villagers.harvest(w, col, per_mu * cond * water, _sell_to_sellers)
         parts.append(f"其余村民各家收{crop}{cal.cn_dou(got)}，把{cal.cn_dou(sold)}新粮卖给粮仓和磨坊")
+        if yitian:
+            parts.append(f"佃种义田的人家交义仓租子{cal.cn_dou(yitian)}")
     else:
         # The other villagers sell part of their own harvest to the grain sellers.
         village_sale = round(sale * cond, 1)
@@ -440,11 +444,18 @@ def debts(w: World) -> None:
         borrower = w.account(d["borrower"])
         lender_name, borrower_name = w.name(d["lender"]), w.name(d["borrower"])
         keep = int(w.household_need(d["borrower"]) * w.price() * 2)
+        if d["note"] == "社仓借粮" and (d["status"] == "overdue" or d["due"] == t):
+            from . import granary
+            if granary.repay_in_grain(w, d):
+                continue
+            d = w.con.execute("SELECT * FROM debts WHERE id = ?", (d["id"],)).fetchone()
+            balance = d["balance"]
         if d["status"] == "open" and d["due"] == t:
             pay = min(int(round(balance)), max(0, borrower["money"] - keep))
             if pay >= int(round(balance)):
                 w.transfer(d["borrower"], d["lender"], money=int(round(balance)))
                 w.con.execute("UPDATE debts SET balance = 0, status = 'paid' WHERE id = ?", (d["id"],))
+                _forget_grain(w, d)
                 w.event("debt_paid", f"{borrower_name}到期还清欠{lender_name}的{cal.cn_num(balance)}文。",
                         causes=[te, d["origin_event"]], data={"debt": d["id"]})
             else:
@@ -468,8 +479,15 @@ def debts(w: World) -> None:
         elif d["status"] == "overdue" and borrower["money"] - keep >= int(round(balance)):
             w.transfer(d["borrower"], d["lender"], money=int(round(balance)))
             w.con.execute("UPDATE debts SET balance = 0, status = 'paid' WHERE id = ?", (d["id"],))
+            _forget_grain(w, d)
             w.event("debt_paid", f"{borrower_name}凑够了钱，还清拖欠{lender_name}的{cal.cn_num(balance)}文。",
                     causes=[te, d["origin_event"]], data={"debt": d["id"]}, important=True)
+
+
+def _forget_grain(w: World, d) -> None:
+    if d["note"] == "社仓借粮":
+        from . import granary
+        granary.settle_money(w, d["id"])
 
 
 def work_off(w: World) -> None:

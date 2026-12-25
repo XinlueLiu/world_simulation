@@ -7,7 +7,7 @@ import json
 import time
 from pathlib import Path
 
-from . import cal, economy, land, life, load, match, minds, psyche, refugee, scales, systems, trend, unrest, worldwill
+from . import cal, economy, land, law, life, load, match, minds, psyche, refugee, scales, systems, tenancy, trend, unrest, worldwill
 from .db import connect, get_meta, history_digest, jdump, set_meta
 from .nature.decide import usage_summary
 from .models import Recorder, ReplayModel, make_model
@@ -31,6 +31,7 @@ def step(w: World, model=None) -> None:
     do("山外大势", trend.each_turn)
     if w.cfg.get("architecture", 1) >= 2:
         scales.tick(w)
+    do("佃田", tenancy.year_start)
     do("收成与交租", systems.harvest)
     systems.set_price(w)
     do("工钱与开销", systems.income)
@@ -59,6 +60,8 @@ def step(w: World, model=None) -> None:
     do("流民", refugee.resolve)
     do("再提亲", match.lapse)
     do("吃大户", unrest.tick)
+    do("小偷小摸", law.petty)
+    do("议罪", law.lapse_cases)
     do("外来人", life.outsiders)
     life.immortal_sighting(w)
     systems.return_home(w, acted)

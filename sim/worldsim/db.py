@@ -94,6 +94,11 @@ CREATE TABLE knowledge (
     PRIMARY KEY (person, fact)
 );
 
+CREATE TABLE tenancies (
+    id INTEGER PRIMARY KEY, landlord TEXT NOT NULL, tenant TEXT NOT NULL, mu REAL NOT NULL,
+    rent_share REAL NOT NULL, start INTEGER NOT NULL, ended INTEGER, origin_event INTEGER
+);
+
 CREATE TABLE debts (
     id INTEGER PRIMARY KEY, lender TEXT NOT NULL, borrower TEXT NOT NULL,
     principal INTEGER NOT NULL, balance REAL NOT NULL, rate REAL NOT NULL,
@@ -168,7 +173,7 @@ def set_meta(con: sqlite3.Connection, key: str, value) -> None:
 HISTORY_TABLES = (
     "places", "edges", "factions", "accounts", "people", "relationships", "facts",
     "knowledge", "debts", "weather", "prices", "village", "events", "decisions", "snapshots",
-    "flows", "jobs", "ventures", "usage", "world_state", "regions",
+    "flows", "jobs", "ventures", "usage", "world_state", "regions", "tenancies",
 )
 
 

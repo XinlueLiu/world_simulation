@@ -43,6 +43,10 @@ class FakeModel:
             return jdump(_d("answer_refugees", {"accept": accept},
                             "能帮一把是一把，村里还有地" if accept else "村里粮也紧，多几张嘴养不起",
                             "落个好名声，多几个劳力" if accept else "保住村里的口粮"))
+        if fork.startswith("族里要你来断一桩事"):
+            level = rng.choice(["从轻", "罚钱", "罚钱", "责打"])
+            return jdump(_d("judge_case", {"level": level}, "族长家里人犯了规，不能偏袒，也不能逼人太甚",
+                            "族里人心服"))
         if fork.startswith("饿急了"):
             target = _hoard_head(obs)
             r = rng.random()

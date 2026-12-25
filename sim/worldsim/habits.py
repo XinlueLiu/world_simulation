@@ -18,7 +18,10 @@ def fork_reason(w: World, p, obs: dict) -> str | None:
     r = refugee.pending(w)
     if r and r["answer"] is None and refugee.headman(w) == p["id"]:
         return refugee.fork_text(w)
-    from . import match
+    from . import law, match
+    case = law.case_fork(w, p["id"])
+    if case:
+        return case
     again = match.fork_for(w, p["id"])
     if again:
         return again

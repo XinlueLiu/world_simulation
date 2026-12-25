@@ -4,6 +4,7 @@ whether it is hostile, and how code resolves it. The model only picks among thes
 from __future__ import annotations
 
 import json
+import math
 import re
 from dataclasses import dataclass, field
 from typing import Callable
@@ -948,6 +949,131 @@ def resolve_reclaim(w, pid, a, d, causes):
                    data={"mu": mu, "cost": cost})
 
 
+# ---- debts that will not be paid: land, labour, or the elder's word -------------------------
+
+def debt_tun(w) -> dict:
+    t = {"cap_times_principal": 2.0, "overdue_turns": 18, "work_off_per_turn": 60, "work_off_max_turns": 36,
+         "elder_cut": 0.5, "elder_turns": 18}
+    t.update(w.cfg.get("tunables", {}).get("debts", {}))
+    return t
+
+
+def _overdue_long(w, debt) -> bool:
+    return debt["status"] == "overdue" and w.turn - debt["due"] >= debt_tun(w)["overdue_turns"]
+
+
+def check_take_land(w, pid, a):
+    probs = Problems()
+    debt = _debt(w, a, probs)
+    if debt is None:
+        return probs
+    if not w.controls(pid, debt["lender"]):
+        probs.add("role", "这笔债不归他管")
+    if not _overdue_long(w, debt):
+        probs.add("invalid", f"要拖欠满{debt_tun(w)['overdue_turns']}旬才能拿田抵债")
+    if w.account(debt["borrower"])["rice_mu"] < 0.5:
+        probs.add("invalid", f"{w.name(debt['borrower'])}家没有田可以抵")
+    return probs
+
+
+def resolve_take_land(w, pid, a, d, causes):
+    debt = w.con.execute("SELECT * FROM debts WHERE id = ?", (_int(a, "debt"),)).fetchone()
+    price = land_price(w)
+    owned = w.account(debt["borrower"])["rice_mu"]
+    mu = min(owned, max(0.5, math.ceil(debt["balance"] / price * 2) / 2))
+    value = int(mu * price)
+    rest = round(max(0.0, debt["balance"] - value), 2)
+    w.con.execute("UPDATE accounts SET rice_mu = round(rice_mu - ?, 1) WHERE id = ?", (mu, debt["borrower"]))
+    w.con.execute("UPDATE accounts SET rice_mu = round(rice_mu + ?, 1) WHERE id = ?", (mu, debt["lender"]))
+    w.con.execute("UPDATE debts SET balance = ?, status = ? WHERE id = ?",
+                  (rest, "paid" if rest < 1 else debt["status"], debt["id"]))
+    borrowers = [m["id"] for m in w.members(debt["borrower"])]
+    for b in borrowers:
+        w.adjust_trust(b, pid, -20)
+    tail = "，债算清了" if rest < 1 else f"，还欠{cal.cn_num(rest)}文"
+    ev = w.event("land_for_debt", f"{w.name(pid)}拿走{w.name(debt['borrower'])}家{mu:g}亩田抵债（作价{cal.cn_num(value)}文）{tail}。",
+                 causes=causes + [debt["origin_event"]], decision=d, actors=[pid] + borrowers[:2], important=True,
+                 data={"debt": debt["id"], "mu": mu, "value": value, "from": debt["borrower"], "to": debt["lender"]})
+    from . import tenancy
+    tenancy.rent_back(w, debt["lender"], debt["borrower"], mu, ev)
+    return ev
+
+
+def check_take_labor(w, pid, a):
+    probs = Problems()
+    debt = _debt(w, a, probs)
+    if debt is None:
+        return probs
+    if not w.controls(pid, debt["lender"]):
+        probs.add("role", "这笔债不归他管")
+    if not _overdue_long(w, debt):
+        probs.add("invalid", f"要拖欠满{debt_tun(w)['overdue_turns']}旬才能叫人做工抵债")
+    if not _bond_worker(w, debt):
+        probs.add("invalid", f"{w.name(debt['borrower'])}家没有能来做工的人")
+    return probs
+
+
+def _bond_worker(w, debt):
+    bonded = w.ws("bonded", {}) or {}
+    able = [m for m in w.members(debt["borrower"]) if 15 <= m["age"] <= 55 and not m["sick"]
+            and m["away_until"] <= w.turn and m["id"] not in bonded]
+    able.sort(key=lambda m: (m["gender"] != "M", -m["age"], m["id"]))
+    return able[0] if able else None
+
+
+def resolve_take_labor(w, pid, a, d, causes):
+    t = debt_tun(w)
+    debt = w.con.execute("SELECT * FROM debts WHERE id = ?", (_int(a, "debt"),)).fetchone()
+    worker = _bond_worker(w, debt)
+    turns = min(t["work_off_max_turns"], math.ceil(debt["balance"] / t["work_off_per_turn"]))
+    ev = w.event("bonded", f"{worker['name']}被叫到{w.name(debt['lender'])}家做工抵债，每旬抵{cal.cn_num(t['work_off_per_turn'])}文，"
+                 f"最多做{cal.cn_num(turns)}旬。", causes=causes + [debt["origin_event"]], decision=d,
+                 actors=[pid, worker["id"]], important=True, data={"debt": debt["id"], "turns": turns})
+    bonded = w.ws("bonded", {}) or {}
+    bonded[worker["id"]] = {"debt": debt["id"], "until": w.turn + turns, "event": ev}
+    w.set_ws("bonded", bonded)
+    w.adjust_trust(worker["id"], pid, -10)
+    return ev
+
+
+def check_ask_elder(w, pid, a):
+    from . import refugee
+    probs = Problems()
+    debt = _debt(w, a, probs)
+    if debt is None:
+        return probs
+    me = w.person(pid)["household"]
+    if me not in (debt["lender"], debt["borrower"]):
+        probs.add("role", "只有欠债和放债的两家能请族长评理")
+    if debt["status"] != "overdue":
+        probs.add("invalid", "债还没到期拖欠，用不着评理")
+    head = refugee.headman(w)
+    if head is None or w.person(head)["household"] in (debt["lender"], debt["borrower"]):
+        probs.add("reach", "族长自己就是一方，没人能评这个理")
+    return probs
+
+
+def resolve_ask_elder(w, pid, a, d, causes):
+    """The elder's ruling, by the village's custom: a starving household has the debt cut and time to pay;
+    otherwise the debt stands and a deadline is set, after which land may be taken."""
+    from . import refugee
+    t = debt_tun(w)
+    debt = w.con.execute("SELECT * FROM debts WHERE id = ?", (_int(a, "debt"),)).fetchone()
+    head = refugee.headman(w)
+    hungry = any(m["hunger"] for m in w.members(debt["borrower"]))
+    due = w.turn + t["elder_turns"]
+    if hungry:
+        rest = round(max(debt["principal"], debt["balance"] * (1 - t["elder_cut"])), 2)
+        ruling = f"念{w.name(debt['borrower'])}家断粮，利钱免去一半，还欠{cal.cn_num(rest)}文，宽到{cal.label(due)}"
+    else:
+        rest = debt["balance"]
+        ruling = f"债照欠，{cal.label(due)}前还清，还不上就拿田抵"
+    w.con.execute("UPDATE debts SET balance = ?, due = ?, status = 'open' WHERE id = ?", (rest, due, debt["id"]))
+    return w.event("elder_ruling", f"{w.name(pid)}请族长{w.name(head)}评理{w.name(debt['lender'])}和"
+                   f"{w.name(debt['borrower'])}的债：{ruling}。", causes=causes + [debt["origin_event"]], decision=d,
+                   actors=[pid, head], important=True, data={"debt": debt["id"], "hungry": hungry})
+
+
 # ---- selling land in hard times -------------------------------------------------------------
 
 def land_sale_tun(w) -> dict:
@@ -995,10 +1121,13 @@ def resolve_sell_land(w, pid, a, d, causes):
     w.transfer(buyer["id"], acc["id"], money=cost)
     w.con.execute("UPDATE accounts SET rice_mu = round(rice_mu - ?, 1) WHERE id = ?", (mu, acc["id"]))
     w.con.execute("UPDATE accounts SET rice_mu = round(rice_mu + ?, 1) WHERE id = ?", (mu, buyer["id"]))
-    return w.event("land_sale", f"{w.name(pid)}把{mu:g}亩田卖给{buyer['name']}，得了{cal.cn_num(cost)}文（每亩"
-                   f"{cal.cn_num(land_price(w))}文）。", causes=causes, decision=d,
-                   actors=[pid] + [m["id"] for m in w.members(buyer["id"])][:2], important=True,
-                   data={"mu": mu, "cost": cost, "buyer": buyer["id"]})
+    ev = w.event("land_sale", f"{w.name(pid)}把{mu:g}亩田卖给{buyer['name']}，得了{cal.cn_num(cost)}文（每亩"
+                 f"{cal.cn_num(land_price(w))}文）。", causes=causes, decision=d,
+                 actors=[pid] + [m["id"] for m in w.members(buyer["id"])][:2], important=True,
+                 data={"mu": mu, "cost": cost, "buyer": buyer["id"], "from": acc["id"], "to": buyer["id"]})
+    from . import tenancy
+    tenancy.rent_back(w, buyer["id"], acc["id"], mu, ev)
+    return ev
 
 
 # ---- 吃大户: theft, a crowd at the granary door, and guards -----------------------------------
@@ -1054,6 +1183,8 @@ def resolve_steal(w, pid, a, d, causes):
         ev = w.event("theft", text, causes=causes, decision=d, actors=[pid] + victims[:2], important=True,
                      data={"caught": True, "hurt": hurt})
         _deed(w, text.rstrip("。"), pid, ev, victims, harm_to=pid)
+        from . import law
+        law.judge(w, "theft", pid, aid, ev)
         return ev
     if rng.random() >= t["steal_success"]:
         return w.event("theft", f"{w.name(pid)}夜里摸到{owner}仓边，没找到下手的地方，空手回来了。", causes=causes,
@@ -1121,6 +1252,8 @@ def resolve_rally(w, pid, a, d, causes):
         ev = w.event("seize", text, causes=causes, decision=d, actors=[pid] + victims[:2], important=True,
                      data={"ok": False, "crowd": crowd, "defend": defend, "hurt": hurt})
     _deed(w, text.rstrip("。"), pid, ev, victims, harm_to=target)
+    from . import law
+    law.judge(w, "seize_famine", pid, aid, ev)
     return ev
 
 
@@ -1155,6 +1288,25 @@ def resolve_guards(w, pid, a, d, causes):
     fid = w.new_fact("deed", f"{owner}雇了乡勇守仓", subject=pid, spread=0.7, source_event=ev)
     w.learn(pid, fid, None, ev)
     return ev
+
+
+# ---- an elder judging a case the rules cannot settle -----------------------------------------
+
+LEVELS = ("从轻", "罚钱", "责打", "逐出")
+
+
+def check_judge(w, pid, a):
+    probs = Problems()
+    if pid not in (w.ws("cases", {}) or {}):
+        probs.add("invalid", "眼下没有要你断的事")
+    if a.get("level") not in LEVELS:
+        probs.add("invalid", f"处置只能是：{'、'.join(LEVELS)}")
+    return probs
+
+
+def resolve_judge(w, pid, a, d, causes):
+    from . import law
+    return law.decide_case(w, pid, a["level"], causes[0] if causes else w.turn_event())
 
 
 # ---- a second proposal ------------------------------------------------------------------------
@@ -1229,6 +1381,13 @@ ACTIONS: dict[str, Spec] = {s.name: s for s in [
          hostile=_always, serves=frozenset({"money", "safety", "family"}),
          traits=frozenset({"精明", "强硬", "贪财", "泼辣"})),
     Spec("extend_debt", "答应宽限还债日期", {"debt": "债务编号", "turns": "旬数1-9"}, check_extend, resolve_extend),
+    Spec("take_land_for_debt", "拖欠很久的债，拿欠债人家的田抵债（按当时田价作价）", {"debt": "债务编号"},
+         check_take_land, resolve_take_land, hostile=_always, serves=frozenset({"money", "safety", "family", "status"}),
+         traits=frozenset({"精明", "强硬", "贪财", "吝啬"})),
+    Spec("take_labor_for_debt", "拖欠很久的债，叫欠债人家出一个人来自家做工抵债", {"debt": "债务编号"},
+         check_take_labor, resolve_take_labor),
+    Spec("ask_elder", "为一笔拖欠的债请族长评理（欠债或放债的一方都能请）", {"debt": "债务编号"},
+         check_ask_elder, resolve_ask_elder),
     Spec("hoard", "把存粮收起来少卖，等涨价", {}, check_hoard, resolve_hoard,
          hostile=_always, serves=frozenset({"money", "status"}), traits=frozenset({"精明", "贪财", "吝啬"})),
     Spec("relief", "拿粮施粥或接济某人", {"account": "账户编号", "qty": "斗", "to": "village 或 人物编号"},
@@ -1257,6 +1416,7 @@ ACTIONS: dict[str, Spec] = {s.name: s for s in [
          check_guards, resolve_guards),
     Spec("sell_land", "把家里的熟田卖给村里拿得出钱的人家（荒年田贱）", {"mu": "亩数"},
          check_sell_land, resolve_sell_land),
+    Spec("judge_case", "替族里断一桩犯村规的事", {"level": "从轻、罚钱、责打 或 逐出"}, check_judge, resolve_judge),
     Spec("answer_proposal", "回复又来提亲的人家：答应还是回绝", {"accept": "true 答应 / false 回绝"},
          check_answer_proposal, resolve_answer_proposal),
     Spec("answer_refugees", "替村里决定收不收山口来求落户的人", {"accept": "true 收 / false 不收"},

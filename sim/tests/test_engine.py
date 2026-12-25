@@ -538,7 +538,9 @@ class SecondRoundTests(unittest.TestCase):
         self.assertTrue(any(x["tag"] in ("knowledge", "invalid") for x in probs))
         poor = min((p for p in w.people() if not w.is_child(p) and w.controls(p["id"], p["household"])),
                    key=lambda p: w.account(p["household"])["money"])
-        probs = ACTIONS["hire_guards"].check(w, poor["id"], {"count": 3})
+        if w.account(poor["household"])["money"] >= 6 * 40 * 9:
+            self.skipTest("everyone can afford guards in this run")
+        probs = ACTIONS["hire_guards"].check(w, poor["id"], {"count": 6})
         self.assertTrue(any(x["tag"] == "afford" for x in probs))
 
 

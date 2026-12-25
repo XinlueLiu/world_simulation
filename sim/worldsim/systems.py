@@ -109,13 +109,21 @@ def harvest(w: World) -> int | None:
             continue
         if col == "wheat_mu" and land.fallow(w, acc["id"]):
             continue  # resting this season
-        mu = acc[col] + (acc["young_mu"] * land.young_share(w, acc) if col == "rice_mu" else 0)
-        amount = round(mu * per_mu * cond * water * land.fert_factor(acc["fertility"]), 1)
+        from . import tenancy
+        young = acc["young_mu"] * land.young_share(w, acc) if col == "rice_mu" else 0
+        mu, rented = tenancy.farmed(w, acc, col, young)   # only as much as the household's hands can work
+        unit = per_mu * cond * water * land.fert_factor(acc["fertility"])
+        amount = round(mu * unit, 1)
         if amount <= 0:
             continue
         produce(w, acc["id"], amount)
         per_household[acc["id"]] = amount
         total += amount
+        for r, worked in rented:
+            rent = floor1(worked * unit * r["rent_share"])
+            if rent > 0 and w.members(r["landlord"]):
+                w.transfer(acc["id"], r["landlord"], food=min(rent, w.account(acc["id"])["food"]))
+                parts.append(f"{acc['name']}交{w.account(r['landlord'])['name']}租子{cal.cn_dou(rent)}")
         if acc["landlord"]:
             rent = floor1(amount * acc["rent_share"])
             w.transfer(acc["id"], acc["landlord"], food=rent)
@@ -399,8 +407,12 @@ def eat(w: World, market_event: int) -> None:
 def debts(w: World) -> None:
     t = w.turn
     te = w.turn_event()
+    from .actions import debt_tun
+    cap = debt_tun(w)["cap_times_principal"]
+    work_off(w)
     for d in w.con.execute("SELECT * FROM debts WHERE status IN ('open', 'overdue') ORDER BY id").fetchall():
-        balance = round(d["balance"] * (1 + d["rate"]), 2)
+        # 一本一利: interest stops once what is owed reaches the cap (twice the principal by default).
+        balance = round(min(d["balance"] * (1 + d["rate"]), max(d["balance"], d["principal"] * cap)), 2)
         w.con.execute("UPDATE debts SET balance = ? WHERE id = ?", (balance, d["id"]))
         borrower = w.account(d["borrower"])
         lender_name, borrower_name = w.name(d["lender"]), w.name(d["borrower"])
@@ -435,6 +447,31 @@ def debts(w: World) -> None:
             w.con.execute("UPDATE debts SET balance = 0, status = 'paid' WHERE id = ?", (d["id"],))
             w.event("debt_paid", f"{borrower_name}凑够了钱，还清拖欠{lender_name}的{cal.cn_num(balance)}文。",
                     causes=[te, d["origin_event"]], data={"debt": d["id"]}, important=True)
+
+
+def work_off(w: World) -> None:
+    """Someone working off a household's debt at the lender's: each turn's labour comes off what is owed."""
+    from .actions import debt_tun
+    t = debt_tun(w)
+    bonded = w.ws("bonded", {}) or {}
+    for pid in sorted(bonded):
+        b = bonded[pid]
+        d = w.con.execute("SELECT * FROM debts WHERE id = ?", (b["debt"],)).fetchone()
+        p = w.person(pid)
+        if d is None or d["status"] not in ("open", "overdue") or not p["alive"] or w.turn > b["until"]:
+            bonded.pop(pid)
+            if d is not None and p["alive"]:
+                w.event("bonded_end", f"{p['name']}在{w.name(d['lender'])}家做工抵债期满回家。",
+                        causes=[w.turn_event(), b["event"]], actors=[pid])
+            continue
+        rest = round(max(0.0, d["balance"] - t["work_off_per_turn"]), 2)
+        w.con.execute("UPDATE debts SET balance = ?, status = ? WHERE id = ?",
+                      (rest, "paid" if rest < 1 else d["status"], d["id"]))
+        if rest < 1:
+            bonded.pop(pid)
+            w.event("debt_paid", f"{p['name']}在{w.name(d['lender'])}家做工，把债抵清了。",
+                    causes=[w.turn_event(), b["event"]], actors=[pid], data={"debt": d["id"]}, important=True)
+    w.set_ws("bonded", bonded)
 
 
 def granary(w: World) -> int | None:

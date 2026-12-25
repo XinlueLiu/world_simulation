@@ -19,6 +19,8 @@ def load_config(world_dir: str | Path) -> dict:
     cfg["tunables"] = read_json(tun) if tun.exists() else {}
     bg = Path(world_dir) / "marry_in.json"
     cfg["marry_in"] = read_json(bg) if bg.exists() else {}
+    rules = Path(world_dir) / "village_rules.json"
+    cfg["village_rules"] = read_json(rules) if rules.exists() else {}
     apply_calendar(cfg)
     apply_tunables(cfg)
     return cfg

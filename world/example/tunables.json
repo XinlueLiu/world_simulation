@@ -52,12 +52,13 @@
   "band_able_share": 0.3
  },
  "forks": {
-  "_note": "岔路口的重要度（0到100）。到了门槛才问 AI，没到的由代码按这个人的性子和上回的主意来答。",
+  "_note": "岔路口的重要度（0到100）。到了门槛才问 AI，没到的由代码按这个人的性子和上回的主意来答。 别人欠的钱不到自家家底的small_loan_share，重要度减small_loan_points；同一户同一件事一旬只问一个人（household_once）。",
   "threshold": 50,
   "repeat_window": 9,
   "repeat_penalty": 45,
   "base": {
    "山口来了": 95,
+   "又有人来提亲": 85,
    "管着公家的粮": 80,
    "饿到走投无路": 75,
    "手里有对头的把柄": 70,
@@ -68,7 +69,9 @@
    "到了说亲的年纪": 55,
    "想走出山去": 55,
    "家里田少人多，冬闲了": 55,
-   "家里田少人多，要不要出山": 55
+   "家里田少人多，要不要出山": 55,
+   "饿急了": 75,
+   "村里饿的人多": 70
   },
   "turned": {
    "_note": "上回拿主意以后处境变坏才重新问 AI：米价涨了这么多成而且到了荒年价（平常价的famine_price倍），存粮少了这么多成而且只剩不到food_turns_left旬口粮，开始挨饿，或者多了一笔到期没还的债。",
@@ -78,7 +81,10 @@
    "food_turns_left": 3
   },
   "granary_price_step": 0.25,
-  "granary_step_points": 10
+  "granary_step_points": 10,
+  "small_loan_share": 0.1,
+  "small_loan_points": 25,
+  "household_once": true
  },
  "bio": {
   "max_lines": 6,
@@ -113,7 +119,7 @@
   ]
  },
  "wants": {
-  "_note": "心愿了了以后挑新心愿的分量：基础分，加上性子的加减分；年纪大了某些心愿打折；外来户少想出山；以前拒过两次的事不再变成心愿。",
+  "_note": "心愿了了以后挑新心愿的分量：基础分，加上性子的加减分；年纪大了某些心愿打折；外来户少想出山；以前拒过两次的事不再变成心愿。 没法判断成没成的心愿（比如学手艺），盼了give_up_years年以后每年年底有三成机会放下，换一个新心愿。",
   "base": 10,
   "min": 1,
   "traits": {
@@ -185,7 +191,8 @@
      "venture"
     ]
    }
-  }
+  },
+  "give_up_years": 10
  },
  "outside_buy": {
   "_note": "出山买粮：一个人一趟最多背几斗，来回几旬，每斗路费；路上被抢的机会=基础+山外匪患×系数（丙乱世约两成），被抢时挨打病倒的机会。",
@@ -197,5 +204,47 @@
   "hurt_chance": 0.3,
   "min_age": 16,
   "max_age": 55
+ },
+ "rich": {
+  "_note": "大户每年腊月的花销：家底超过threshold的部分，每年花掉share_per_year这么多成；其中helper_share给帮工的穷邻居（每家最多helper_cap文），outside_share从山外买绸缎茶叶家具（钱出了山），其余变成村里的工钱和买卖。",
+  "threshold": 20000,
+  "share_per_year": 0.2,
+  "helper_share": 0.3,
+  "helper_cap": 3000,
+  "outside_share": 0.3
+ },
+ "land_sale": {
+  "_note": "荒年卖田：平常每亩卖price_per_mu文；荒年米价越高，田越不值钱（米价到平常的两倍时只值famine_floor这么多成）。买家要留够reserve文才肯买。",
+  "price_per_mu": 4000,
+  "famine_floor": 0.5,
+  "reserve": 3000
+ },
+ "unrest": {
+  "_note": "吃大户：米价到平常的famine_price倍、挨饿的人家有hungry_households户以上，就算荒年；存粮够hoard_turns旬（至少hoard_min斗）的人家会被村里议论。偷粮一次最多steal_max斗；每个乡勇、每个自家男人或长工让偷粮被抓的机会各加catch_per_guard、catch_per_man；围仓时人多就容易成，自家男人按defender_weight、乡勇按guard_weight算人头，成了分走rally_take这么多成。乡勇每人每旬guard_money文、guard_food斗，一雇guard_season旬。",
+  "hungry_households": 3,
+  "famine_price": 1.5,
+  "hoard_turns": 30,
+  "hoard_min": 40,
+  "steal_max": 2.0,
+  "steal_success": 0.65,
+  "catch_per_guard": 0.12,
+  "catch_per_man": 0.05,
+  "rally_take": 0.3,
+  "defender_weight": 1.5,
+  "guard_weight": 2.5,
+  "hurt_chance": 0.3,
+  "guard_money": 40,
+  "guard_food": 0.3,
+  "guard_season": 9,
+  "max_guards": 6,
+  "talk_every": 6,
+  "spirited": [
+   "胆大",
+   "强硬",
+   "泼辣",
+   "倔强",
+   "心野",
+   "记仇"
+  ]
  }
 }

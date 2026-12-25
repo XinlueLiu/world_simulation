@@ -457,5 +457,90 @@ class FixTests(unittest.TestCase):
         self.assertIn("最多背", too_much[0]["text"])
 
 
+class SecondRoundTests(unittest.TestCase):
+    """Second proposals, births after weddings, wishes that can be met, people marrying in, land sales and
+    吃大户."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp())
+        engine.run(WORLD, cls.tmp / "r", seed=42, years=8, model_kind="fake", quiet=True, trend="丙", arch=2)
+        cls.db = cls.tmp / "r" / "world.db"
+        cls.w = engine.open_world(cls.tmp / "r")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.w.con.close()
+        shutil.rmtree(cls.tmp)
+
+    def test_a_refused_match_is_put_to_the_one_who_refused(self):
+        from worldsim import habits, life, match
+        w = self.w
+        grown = [p for p in w.people() if not w.is_child(p)]
+        m = next(p for p in grown if p["gender"] == "M")
+        f = next(p for p in grown if p["gender"] == "F" and not life._close_kin(m, p) and p["household"] != m["household"])
+        match.remember_refusal(w, m["id"], f["id"], f["id"], "嫌他家穷")
+        self.assertIsNotNone(match.ask_again(w, m["id"], f["id"], "媒人说合", [w.turn_event()]))
+        why = habits.fork_reason(w, w.person(f["id"]), minds.observation(w, f["id"]))
+        self.assertTrue(why.startswith("又有人来提亲"))
+        self.assertIn("嫌他家穷", why)
+        match.answer(w, f["id"], False, "还是不合适")
+        self.assertEqual(match.refusal(w, m["id"], f["id"])["reason"], "还是不合适")
+        self.assertNotIn(f["id"], match.pending(w))
+        w.con.rollback()
+
+    def test_no_child_born_within_nine_months_of_a_wedding(self):
+        wed = {}
+        for r in q(self.db, "SELECT turn, actors FROM events WHERE kind = 'marriage' ORDER BY turn"):
+            for x in json.loads(r["actors"]):
+                wed[x] = r["turn"]
+        for r in q(self.db, "SELECT turn, actors FROM events WHERE kind = 'birth'"):
+            mother = json.loads(r["actors"])[0]
+            if mother in wed and r["turn"] >= wed[mother]:
+                self.assertGreaterEqual(r["turn"] - wed[mother], 27)
+
+    def test_wishes_already_met_at_the_start_do_not_count(self):
+        early = q(self.db, "SELECT summary FROM events WHERE kind = 'want_met' AND turn <= 3")
+        self.assertEqual([r["summary"] for r in early if "钱守业" in r["summary"]], [])
+        for p in self.w.people():
+            self.assertIn("since", self.w.want(p["id"]))
+
+    def test_people_marrying_in_have_their_own_past(self):
+        rows = q(self.db, "SELECT want, background FROM people WHERE origin = 'married_in'")
+        self.assertGreater(len(rows), 0)
+        pasts = {json.loads(r["background"])["past"] for r in rows}
+        self.assertEqual(len(pasts), len(rows))
+        for r in rows:
+            self.assertNotEqual(json.loads(r["want"])["category"], "love")
+            self.assertNotIn("年年", json.loads(r["background"])["past"])
+
+    def test_land_sale_moves_land_for_money(self):
+        from worldsim.actions import ACTIONS, land_price
+        w = self.w
+        seller = next(p for p in w.people() if not w.is_child(p) and w.account(p["household"])["rice_mu"] >= 1
+                      and w.controls(p["id"], p["household"]) and w.account(p["household"])["money"] < 20000)
+        before = w.account(seller["household"])
+        probs = ACTIONS["sell_land"].check(w, seller["id"], {"mu": 1.0})
+        if probs:
+            self.skipTest(probs[0]["text"])
+        ACTIONS["sell_land"].resolve(w, seller["id"], {"mu": 1.0}, None, [w.turn_event()])
+        after = w.account(seller["household"])
+        self.assertAlmostEqual(after["rice_mu"], before["rice_mu"] - 1)
+        self.assertEqual(after["money"], before["money"] + land_price(w))
+        w.con.rollback()
+
+    def test_hoarding_talk_theft_and_guards_are_checked(self):
+        from worldsim.actions import ACTIONS
+        w = self.w
+        someone = next(p for p in w.people() if not w.is_child(p) and not p["sick"])
+        other = next(p for p in w.people() if p["household"] != someone["household"] and not w.is_child(p))
+        probs = ACTIONS["steal_grain"].check(w, someone["id"], {"target": other["id"]})
+        self.assertTrue(any(x["tag"] in ("knowledge", "invalid") for x in probs))
+        poor = min((p for p in w.people() if not w.is_child(p) and w.controls(p["id"], p["household"])),
+                   key=lambda p: w.account(p["household"])["money"])
+        probs = ACTIONS["hire_guards"].check(w, poor["id"], {"count": 3})
+        self.assertTrue(any(x["tag"] == "afford" for x in probs))
+
+
 if __name__ == "__main__":
     unittest.main()

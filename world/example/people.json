@@ -22,8 +22,9 @@
     "text": "秋后把春贷连本带利收回来，把粮仓填满",
     "category": "money",
     "goal": {
-     "type": "money_at_least",
-     "value": 30000
+     "type": "loans_collected",
+     "food": 450,
+     "after_tiy": 27
     }
    },
    "fear": {
@@ -63,7 +64,7 @@
     "text": "自己做主婚事，不被许给胡家侄子",
     "category": "freedom",
     "goal": {
-     "type": "none"
+     "type": "married"
     }
    },
    "fear": {
@@ -223,7 +224,7 @@
     "text": "走出山口，去外面看看",
     "category": "freedom",
     "goal": {
-     "type": "none"
+     "type": "went_out"
     }
    },
    "fear": {
@@ -262,7 +263,7 @@
     "text": "将来接族长的位子",
     "category": "status",
     "goal": {
-     "type": "none"
+     "type": "headman"
     }
    },
    "fear": {
@@ -340,7 +341,8 @@
     "text": "吃饱饭，下山看热闹",
     "category": "food",
     "goal": {
-     "type": "food_secure"
+     "type": "food_secure",
+     "turns": 9
     }
    },
    "fear": {
@@ -574,7 +576,8 @@
     "text": "看着徒弟成家立业",
     "category": "family",
     "goal": {
-     "type": "debt_free"
+     "type": "person_married",
+     "person": "li_shitou"
     }
    },
    "fear": {
@@ -689,8 +692,8 @@
     "text": "供儿子进私塾读书",
     "category": "family",
     "goal": {
-     "type": "money_at_least",
-     "value": 1500
+     "type": "schooled",
+     "person": "he_xiaoshi"
     }
    },
    "fear": {
@@ -727,7 +730,7 @@
     "text": "进私塾读书",
     "category": "knowledge",
     "goal": {
-     "type": "none"
+     "type": "schooled"
     }
    },
    "fear": {
@@ -998,7 +1001,7 @@
     "text": "走出山去县城绣坊学手艺",
     "category": "freedom",
     "goal": {
-     "type": "none"
+     "type": "went_out"
     }
    },
    "fear": {
@@ -1152,7 +1155,8 @@
     "text": "冬天有个能住的地方",
     "category": "safety",
     "goal": {
-     "type": "food_secure"
+     "type": "food_secure",
+     "turns": 9
     }
    },
    "fear": {

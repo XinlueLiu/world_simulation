@@ -26,6 +26,93 @@ def _knows(w, p, goal):
     return w.knows(p["id"], goal.get("fact"))
 
 
+def _married(w, p, goal):
+    return p["spouse"] is not None
+
+
+def _married_to(w, p, goal):
+    return p["spouse"] == goal.get("person")
+
+
+def _married_to_failed(w, p, goal):
+    q = w.person(goal["person"]) if w.is_person(goal.get("person")) else None
+    return q is None or not q["alive"] or (q["spouse"] is not None and q["spouse"] != p["id"]) \
+        or (p["spouse"] is not None and p["spouse"] != goal["person"])
+
+
+def _person_married(w, p, goal):
+    q = w.person(goal["person"]) if w.is_person(goal.get("person")) else None
+    return bool(q and q["spouse"])
+
+
+def _person_gone(w, p, goal):
+    q = w.person(goal["person"]) if w.is_person(goal.get("person")) else None
+    return q is None or not q["alive"]
+
+
+def _food_secure(w, p, goal):
+    """Through a whole year without the household going hungry, and food in store for the winter."""
+    if cal.tiy(w.turn) != cal.TURNS_PER_YEAR:
+        return False
+    members = [m["id"] for m in w.members(p["household"])]
+    start = w.turn - cal.TURNS_PER_YEAR
+    hungry = any(w.con.execute("SELECT 1 FROM events WHERE kind = 'hunger' AND turn > ? AND actors LIKE ? LIMIT 1",
+                               (start, f'%"{m}"%')).fetchone() for m in members)
+    return not hungry and w.account(p["household"])["food"] >= w.household_need(p["household"]) * goal.get("turns", 9)
+
+
+def _loans_collected(w, p, goal):
+    """After the autumn: this year's loans are back with interest, and the granary holds enough."""
+    if cal.tiy(w.turn) < goal.get("after_tiy", 27):
+        return False
+    aid = p["household"]
+    year_start = w.turn - cal.tiy(w.turn)
+    if w.con.execute("SELECT 1 FROM debts WHERE lender = ? AND status IN ('open','overdue') AND due <= ?",
+                     (aid, w.turn)).fetchone():
+        return False
+    if not w.con.execute("SELECT 1 FROM debts WHERE lender = ? AND status = 'paid' AND created_turn > ? - 36",
+                         (aid, year_start)).fetchone():
+        return False
+    return w.account(aid)["food"] >= goal.get("food", 0)
+
+
+def _went_out(w, p, goal):
+    return w.con.execute("SELECT 1 FROM ventures WHERE person = ? AND kind IN ('外出做工','出山买粮','赶考') "
+                         "AND status IN ('back','done')", (p["id"],)).fetchone() is not None
+
+
+def _respected(w, p, goal):
+    if set(json.loads(p["traits"])) & {"秀才", "有虚衔"}:
+        return True
+    rows = w.con.execute("SELECT trust FROM relationships r JOIN people q ON q.id = r.a "
+                         "WHERE r.b = ? AND q.alive = 1", (p["id"],)).fetchall()
+    return len(rows) >= 5 and sum(r[0] for r in rows) / len(rows) >= goal.get("trust", 35)
+
+
+def _headman(w, p, goal):
+    return p["id"] in json.loads(w.account("h_yicang")["controllers"])
+
+
+def _schooled(w, p, goal):
+    who = goal.get("person") or p["id"]
+    return w.con.execute("SELECT 1 FROM events WHERE kind = 'school' AND actors LIKE ? LIMIT 1",
+                         (f'%"{who}"%',)).fetchone() is not None
+
+
+def _parents(w, p):
+    return [w.person(p[k]) for k in ("father", "mother") if p[k] and w.is_person(p[k])]
+
+
+def _parents_cared(w, p, goal):
+    """A parent lived out their years to die old, at home."""
+    return any(not q["alive"] and q["death_cause"] == "老死" for q in _parents(w, p))
+
+
+def _parents_lost(w, p, goal):
+    ps = _parents(w, p)
+    return not ps or all(not q["alive"] and q["death_cause"] != "老死" for q in ps)
+
+
 def want_tun(w: World) -> dict:
     return w.cfg.get("tunables", {}).get("wants", {})
 
@@ -64,11 +151,22 @@ def want_weight(w: World, p, cat: str) -> float:
     return max(t.get("min", 1), weight)
 
 
+def fitting_want(w, p, rng, exclude=()) -> dict:
+    """A first wish for someone grown, weighted by their temper, age and standing."""
+    from .life import WANTS
+    options = [x for x in WANTS if x[1] not in exclude and x[2]["type"] != "debt_free"]
+    weights = [want_weight(w, p, x[1]) for x in options]
+    text, cat, goal = rng.choices(options, weights if any(weights) else None)[0]
+    if goal["type"] == "money_at_least":
+        goal = {"type": "money_at_least", "value": max(goal["value"], w.account(p["household"])["money"] * 2)}
+    return {"text": text, "category": cat, "goal": goal}
+
+
 def _new_want(w, p, old, rng):
     from .life import WANTS
     in_debt = w.con.execute("SELECT 1 FROM debts WHERE borrower = ? AND status IN ('open','overdue')",
                             (p["household"],)).fetchone()
-    options = [x for x in WANTS if x[1] != old.get("category") and x[2]["type"] != "married"
+    options = [x for x in WANTS if x[1] != old.get("category") and (x[2]["type"] != "married" or not p["spouse"])
                and (x[2]["type"] != "debt_free" or in_debt)]
     weights = [want_weight(w, p, x[1]) for x in options]
     if not any(weights):
@@ -106,7 +204,12 @@ SKIN = mind.Skin(
                   "hunger": ("actors", 6), "spread": ("subject", 25), "expose": ("subject", 35),
                   "marriage": ("actors", 15), "venture": ("actors", 20), "hire": ("actors", 10),
                   "rebut": ("actors", 10), "distort": ("subject", 15)},
-    goal_checks={"money_at_least": _money_enough, "debt_free": _debt_free, "know_fact": _knows},
+    goal_checks={"money_at_least": _money_enough, "debt_free": _debt_free, "know_fact": _knows,
+                 "married": _married, "married_to": _married_to, "person_married": _person_married,
+                 "food_secure": _food_secure, "loans_collected": _loans_collected, "went_out": _went_out,
+                 "respected": _respected, "headman": _headman, "schooled": _schooled,
+                 "parents_cared": _parents_cared},
+    goal_failed={"married_to": _married_to_failed, "person_married": _person_gone, "parents_cared": _parents_lost},
     new_want=_new_want,
     childhood_marks=_childhood,
     drift_rules=[("hunger", 6, "节俭"), ("help", 5, "重义"), ("refused", 5, "记仇"), ("give", 5, "心软")],

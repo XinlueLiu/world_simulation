@@ -43,6 +43,8 @@ def select_key_people(w: World) -> list[tuple[str, list[int]]]:
     refugee_wait = refugee.pending(w)
     refugee_wait = refugee_wait if refugee_wait and refugee_wait["answer"] is None else None
     refugee_headman = refugee.headman(w) if refugee_wait else None
+    from . import match, unrest
+    proposals = match.pending(w)
     for p in w.people():
         if p["age"] < w.cfg["min_decision_age"]:
             continue
@@ -77,6 +79,11 @@ def select_key_people(w: World) -> list[tuple[str, list[int]]]:
         if p["id"] == refugee_headman and refugee_wait:
             score += 100  # people are waiting at the pass for the village's answer
             triggers.append(refugee_wait["event"])
+        if unrest.fork_hoarder(w, p):
+            score += 50  # the village is talking about this household's full store
+        if p["id"] in proposals:
+            score += 100  # a family waits for an answer to a second proposal
+            triggers.append(proposals[p["id"]]["event"])
         score += rng.random() * 2.5
         scored.append((-score, p["id"], sorted({x for x in triggers if x})))
     scored.sort()
@@ -443,6 +450,7 @@ def decide_all(w: World, model) -> set[str]:
     arch2 = w.cfg.get("architecture", 1) >= 2
     fork_keys: dict[str, str] = {}
     fork_reasons: dict[str, str] = {}
+    household_forks: set[tuple[str, str]] = set()
     ruled = 0
     for pid, triggers in select_key_people(w):
         obs = observation(w, pid)
@@ -455,12 +463,19 @@ def decide_all(w: World, model) -> set[str]:
         if arch2 and mode == "forks":
             imp, key, notes = importance.score(w, p, why, obs)
             fork_keys[pid] = key
+            # A household's fork (a debt, its land, its stores) is put to one of its people a turn, not to
+            # husband and wife both: the second goes by habit.
+            hh_key = (p["household"], key)
+            if importance.tun(w)["household_once"] and key in importance.HOUSEHOLD_FORKS and hh_key in household_forks:
+                imp, notes = 0, notes + ["家里已经有人在拿这个主意"]
             if imp < importance.tun(w)["threshold"]:
                 ruled += 1  # not worth asking: code answers from temperament and the last answer
                 d = importance.rule_answer(w, p, key, obs)
                 d["fork"] = {"reason": why, "importance": imp, "notes": notes}
                 pending.append([pid, triggers, "code", jdump(d)])
                 continue
+        if arch2 and mode == "forks":
+            household_forks.add((p["household"], fork_keys[pid]))
         obs["fork"] = why
         _, user, sha = build_prompt(w, obs)
         item = {"turn": w.turn, "person": pid, "sha": sha, "obs": obs, "name": w.name(pid), "fork": why,

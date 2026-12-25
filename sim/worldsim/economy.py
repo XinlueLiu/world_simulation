@@ -106,15 +106,23 @@ def rich_spending(w: World) -> None:
         build(w)
 
 
+def rich_tun(w: World) -> dict:
+    t = {"threshold": 20000, "share_per_year": 0.2, "helper_share": 0.3, "helper_cap": 3000, "outside_share": 0.3}
+    t.update(w.cfg.get("tunables", {}).get("rich", {}))
+    return t
+
+
 def build(w: World) -> None:
     """A rich household mends or enlarges its compound; the work pays craftsmen and poor neighbours."""
     te = w.turn_event()
     for acc in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0 AND money > 10000"
                              " ORDER BY id").fetchall():
+        t = rich_tun(w)
         if acc["id"] == "h_yicang":
             spend = (acc["money"] - 10000) * 3 // 10  # the clan puts its money into canals, roads and the school
-        elif acc["money"] > 20000:
-            spend = min(8000, (acc["money"] - 20000) // 5)
+        elif acc["money"] > t["threshold"]:
+            # A big house spends in step with its fortune: the richer, the more it builds, keeps and buys.
+            spend = int((acc["money"] - t["threshold"]) * t["share_per_year"])
         else:
             continue
         if spend < 500:
@@ -122,10 +130,14 @@ def build(w: World) -> None:
         helpers = [h for h in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0"
                                             " AND money < 1500 AND id != ? ORDER BY money, id", (acc["id"],))
                    if any(not w.is_child(m) and not m["sick"] for m in w.members(h["id"]))][:8 if acc["id"] == "h_yicang" else 4]
-        share = spend // 2 // max(1, len(helpers)) if helpers else 0
+        share = int(spend * t["helper_share"]) // max(1, len(helpers)) if helpers else 0
+        share = min(share, t["helper_cap"])
+        outside = int(spend * t["outside_share"]) if acc["id"] != "h_yicang" else 0
         for h in helpers:
             w.transfer(acc["id"], h["id"], money=share)
-        w.transfer(acc["id"], "g_village", money=spend - share * len(helpers))
+        if outside:
+            w.transfer(acc["id"], "g_outside", money=outside)  # silk, tea and furniture from beyond the pass
+        w.transfer(acc["id"], "g_village", money=spend - share * len(helpers) - outside)
         names = "、".join(h["name"] for h in helpers)
         what = "出钱修渠修路" if acc["id"] == "h_yicang" else "修院子"
         w.event("build", f"{acc['name']}{what}，花了{cal.cn_num(spend)}文" +

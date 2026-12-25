@@ -14,12 +14,15 @@ from .state import World
 
 
 KEEP = ("work", "extend_debt")   # decisions to hold off, which a quick repeat follows
+# Forks about the household rather than the person: asked of one of its people a turn.
+HOUSEHOLD_FORKS = ("债到了要紧的时候", "饿到走投无路", "饿急了", "家里田少人多，冬闲了", "家里田少人多，要不要出山", "家底厚")
 
 
 def tun(w: World) -> dict:
     t = {"threshold": 50, "repeat_window": 9, "repeat_penalty": 45, "base": {},
          "turned": {"price_rise": 0.4, "famine_price": 1.5, "food_drop": 0.5,
-                                                  "food_turns_left": 3}, "granary_price_step": 0.25, "granary_step_points": 10}
+                                                  "food_turns_left": 3}, "granary_price_step": 0.25, "granary_step_points": 10,
+         "small_loan_share": 0.1, "small_loan_points": 25, "household_once": True}
     t.update(w.cfg.get("tunables", {}).get("forks", {}))
     return t
 
@@ -87,6 +90,8 @@ def score(w: World, p, reason: str, obs: dict) -> tuple[int, str, list[str]]:
         theirs = [d for d in obs["debts"] if d["role"] != "欠债"]
         if mine and all(d["balance"] <= acc["money"] for d in mine) and not theirs:
             adj(-30, "钱够还")
+        elif theirs and not mine and sum(d["balance"] for d in theirs) <= acc["money"] * t["small_loan_share"]:
+            adj(-t["small_loan_points"], "别人欠的是小数目")
     elif key.startswith("饿"):
         if acc["food"] >= need * 2:
             adj(-50, "家里已经有粮")

@@ -693,17 +693,31 @@ def check_propose(w, pid, a):
 
 
 def resolve_propose(w, pid, a, d, causes):
+    from . import match
     from .life import marry
     target = a["target"]
     me, t = w.person(pid), w.person(target)
+    if match.refusal(w, pid, target):
+        # Turned down before: this time the one who refused answers it themselves.
+        return match.ask_again(w, pid, target, "提亲", causes) or w.event(
+            "refused", f"{w.name(pid)}又想向{w.name(target)}提亲，上回的话还没回，先搁着。", causes=causes,
+            decision=d, actors=[pid, target])
     groom = pid if me["gender"] == "M" else target
     price = w.cfg["life"]["bride_price"]
     heads = [m["id"] for m in w.members(t["household"]) if m["id"] != target and not w.is_child(m)]
-    family_ok = all(w.trust(h, pid) >= 0 for h in heads)
+    against = sorted(heads, key=lambda h: (w.trust(h, pid), h))
+    family_ok = not against or w.trust(against[0], pid) >= 0
     if w.trust(target, pid) < 40 or not family_ok or _money(w, groom) < price:
-        why = "对方没看上" if w.trust(target, pid) < 40 else "家里长辈不答应" if not family_ok else "男家拿不出彩礼"
+        if w.trust(target, pid) < 40:
+            why, by = f"{w.name(target)}对{w.name(pid)}没那个意思", target
+        elif not family_ok:
+            why, by = f"{w.name(against[0])}信不过{w.name(pid)}，不答应", against[0]
+        else:
+            why, by = "男家拿不出彩礼", target
         w.adjust_trust(pid, target, -5)
-        return w.event("refused", f"{w.name(pid)}托郑桂香去向{w.name(target)}提亲，{why}。", causes=causes,
+        if by != target or w.trust(target, pid) < 40:
+            match.remember_refusal(w, pid, target, by, why)
+        return w.event("refused", f"{w.name(pid)}托媒人去向{w.name(target)}提亲，{why}。", causes=causes,
                        decision=d, actors=[pid, target], important=True)
     return marry(w, groom, pid if groom != pid else target, causes, decision=d, how="提亲")
 
@@ -934,6 +948,236 @@ def resolve_reclaim(w, pid, a, d, causes):
                    data={"mu": mu, "cost": cost})
 
 
+# ---- selling land in hard times -------------------------------------------------------------
+
+def land_sale_tun(w) -> dict:
+    t = {"price_per_mu": 4000, "famine_floor": 0.5, "reserve": 3000}
+    t.update(w.cfg.get("tunables", {}).get("land_sale", {}))
+    return t
+
+
+def land_price(w) -> int:
+    """What a mu of paddy fetches now: in a famine, land is cheap and rice dear."""
+    t = land_sale_tun(w)
+    ratio = w.price() / w.cfg["base_price"]
+    factor = 1.0 if ratio <= 1 else max(t["famine_floor"], 1 - (ratio - 1) * (1 - t["famine_floor"]))
+    return int(t["price_per_mu"] * factor)
+
+
+def land_buyers(w, seller_household: str, mu: float) -> list:
+    t = land_sale_tun(w)
+    cost = int(land_price(w) * mu)
+    return w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0 AND id NOT IN (?, 'h_yicang')"
+                         " AND money >= ? ORDER BY money DESC, id", (seller_household, cost + t["reserve"])).fetchall()
+
+
+def check_sell_land(w, pid, a):
+    probs = Problems()
+    mu = _num(a, "mu", 0.5, 50)
+    acc = w.account(w.person(pid)["household"])
+    if mu is None:
+        probs.add("invalid", "卖田要写亩数，至少半亩")
+        return probs
+    if acc["rice_mu"] < mu:
+        probs.add("afford", f"家里只有熟田{acc['rice_mu']}亩")
+    if not w.controls(pid, acc["id"]) or w.is_child(w.person(pid)):
+        probs.add("role", "田是家里的，要当家的人才能卖")
+    if not land_buyers(w, acc["id"], mu):
+        probs.add("reach", f"村里没有人拿得出{int(land_price(w) * mu)}文来买")
+    return probs
+
+
+def resolve_sell_land(w, pid, a, d, causes):
+    mu = _num(a, "mu", 0.5, 50)
+    acc = w.account(w.person(pid)["household"])
+    buyer = land_buyers(w, acc["id"], mu)[0]
+    cost = int(land_price(w) * mu)
+    w.transfer(buyer["id"], acc["id"], money=cost)
+    w.con.execute("UPDATE accounts SET rice_mu = round(rice_mu - ?, 1) WHERE id = ?", (mu, acc["id"]))
+    w.con.execute("UPDATE accounts SET rice_mu = round(rice_mu + ?, 1) WHERE id = ?", (mu, buyer["id"]))
+    return w.event("land_sale", f"{w.name(pid)}把{mu:g}亩田卖给{buyer['name']}，得了{cal.cn_num(cost)}文（每亩"
+                   f"{cal.cn_num(land_price(w))}文）。", causes=causes, decision=d,
+                   actors=[pid] + [m["id"] for m in w.members(buyer["id"])][:2], important=True,
+                   data={"mu": mu, "cost": cost, "buyer": buyer["id"]})
+
+
+# ---- 吃大户: theft, a crowd at the granary door, and guards -----------------------------------
+
+def _hoard_target(w, pid, a, probs):
+    from . import unrest
+    target = _target(w, pid, a, probs)
+    if not target:
+        return None, None
+    aid = w.person(target)["household"]
+    if aid == w.person(pid)["household"]:
+        probs.add("invalid", "不能对自己家下手")
+        return None, None
+    talk = (w.ws("hoard_talk", {}) or {}).get(aid)
+    if not talk or talk["year"] != cal.year_of(w.turn):
+        probs.add("knowledge", f"没听说{w.name(target)}家囤着粮")
+        return None, None
+    if not w.knows(pid, talk["fact"]):
+        probs.add("knowledge", f"{w.name(pid)}不知道{w.name(target)}家囤着粮")
+        return None, None
+    if not unrest.famine(w):
+        probs.add("invalid", "眼下不是荒年")
+    if w.account(aid)["food"] < 1:
+        probs.add("invalid", f"{w.name(target)}家仓里已经没粮了")
+    return target, aid
+
+
+def check_steal(w, pid, a):
+    probs = Problems()
+    p = w.person(pid)
+    if w.is_child(p) or p["sick"]:
+        probs.add("invalid", "病着或者还是孩子，干不了这个")
+    _hoard_target(w, pid, a, probs)
+    return probs
+
+
+def resolve_steal(w, pid, a, d, causes):
+    from . import unrest
+    t = unrest.tun(w)
+    target = a["target"]
+    aid = w.person(target)["household"]
+    rng = w.rng("steal", w.turn, pid)
+    catch = min(0.9, t["catch_per_guard"] * unrest.guards(w, aid) + t["catch_per_man"] * unrest.able_men(w, aid))
+    owner = w.account(aid)["name"]
+    victims = [m["id"] for m in w.members(aid) if not w.is_child(m)]
+    if rng.random() < catch:
+        hurt = rng.random() < t["hurt_chance"]
+        if hurt:
+            w.con.execute("UPDATE people SET sick = 1 WHERE id = ?", (pid,))
+        for v in victims:
+            w.adjust_trust(v, pid, -40)
+        text = f"{w.name(pid)}夜里去{owner}偷粮，被抓了个正着" + ("，挨了一顿打，病倒了。" if hurt else "，空着手被轰了出来。")
+        ev = w.event("theft", text, causes=causes, decision=d, actors=[pid] + victims[:2], important=True,
+                     data={"caught": True, "hurt": hurt})
+        _deed(w, text.rstrip("。"), pid, ev, victims, harm_to=pid)
+        return ev
+    if rng.random() >= t["steal_success"]:
+        return w.event("theft", f"{w.name(pid)}夜里摸到{owner}仓边，没找到下手的地方，空手回来了。", causes=causes,
+                       decision=d, actors=[pid], data={"caught": False, "qty": 0})
+    qty = floor1(min(t["steal_max"], w.account(aid)["food"] * 0.1))
+    w.transfer(aid, w.person(pid)["household"], food=qty)
+    ev = w.event("theft", f"{owner}仓里夜里少了{cal.cn_dou(qty)}粮，不知是谁拿的。", causes=causes, decision=d,
+                 actors=[pid], important=True, data={"caught": False, "qty": qty, "by": pid})
+    fid = w.new_fact("secret", f"{w.name(pid)}夜里偷了{owner}{cal.cn_dou(qty)}粮", subject=pid, harm_to=pid,
+                     spread=0.0, source_event=ev)
+    w.learn(pid, fid, None, ev)
+    return ev
+
+
+def check_rally(w, pid, a):
+    probs = Problems()
+    p = w.person(pid)
+    if w.is_child(p) or p["sick"]:
+        probs.add("invalid", "病着或者还是孩子，挑不起这个头")
+    _hoard_target(w, pid, a, probs)
+    return probs
+
+
+def resolve_rally(w, pid, a, d, causes):
+    from . import unrest
+    t = unrest.tun(w)
+    target = a["target"]
+    aid = w.person(target)["household"]
+    rng = w.rng("rally", w.turn, pid)
+    hungry = set(unrest.hungry_households(w)) - {aid}
+    joiners = [q for q in w.people() if q["household"] in hungry and q["gender"] == "M" and 16 <= q["age"] <= 55
+               and not q["sick"] and q["away_until"] <= w.turn and "怕事" not in w.traits(q["id"])
+               and (q["id"] == pid or w.trust(q["id"], pid) >= 0) and q["household"] != aid][:12]
+    if not any(q["id"] == pid for q in joiners):
+        joiners = [w.person(pid)] + joiners[:11]
+    unmet = w.con.execute("SELECT unmet FROM village ORDER BY turn DESC LIMIT 1").fetchone()
+    crowd = len(joiners) + (int(w.account("g_village")["size"] * 0.03) if unmet and unmet[0] > 0 else 0)
+    defend = unrest.able_men(w, aid) * t["defender_weight"] + unrest.guards(w, aid) * t["guard_weight"]
+    chance = crowd / (crowd + defend) if crowd + defend else 1.0
+    owner = w.account(aid)["name"]
+    victims = [m["id"] for m in w.members(aid) if not w.is_child(m)]
+    others = [q["name"] for q in joiners if q["id"] != pid]
+    names = ("、".join(others[:4]) + ("等" if len(others) > 4 else "")) or "几个"
+    for v in victims:
+        for q in joiners:
+            w.adjust_trust(v, q["id"], -40 if q["id"] == pid else -20)
+    if rng.random() < chance:
+        took = floor1(w.account(aid)["food"] * t["rally_take"])
+        homes = sorted({q["household"] for q in joiners})
+        each = floor1(took * 0.7 / max(1, len(homes)))
+        for h in homes:
+            if each > 0:
+                w.transfer(aid, h, food=each)
+        w.transfer(aid, "g_village", food=round(took - each * len(homes), 1))
+        text = f"{w.name(pid)}领着{names}一伙饿急了的人围了{owner}，逼着开仓，分走了{cal.cn_dou(took)}粮。"
+        ev = w.event("seize", text, causes=causes, decision=d, actors=[pid] + victims[:2], important=True,
+                     data={"ok": True, "took": took, "crowd": crowd, "defend": defend})
+    else:
+        hurt = rng.random() < t["hurt_chance"]
+        if hurt:
+            w.con.execute("UPDATE people SET sick = 1 WHERE id = ?", (pid,))
+        by = "家里人和乡勇" if unrest.guards(w, aid) else "家里人和长工"
+        text = (f"{w.name(pid)}领着{names}去围{owner}，被{owner}的{by}打散了"
+                + ("，领头的挨了打，病倒在家。" if hurt else "。"))
+        ev = w.event("seize", text, causes=causes, decision=d, actors=[pid] + victims[:2], important=True,
+                     data={"ok": False, "crowd": crowd, "defend": defend, "hurt": hurt})
+    _deed(w, text.rstrip("。"), pid, ev, victims, harm_to=target)
+    return ev
+
+
+def check_guards(w, pid, a):
+    from . import unrest
+    t = unrest.tun(w)
+    probs = Problems()
+    n = _int(a, "count")
+    aid = w.person(pid)["household"]
+    if n is None or not 1 <= n <= t["max_guards"]:
+        probs.add("invalid", f"乡勇一次雇一到{t['max_guards']}个")
+        return probs
+    if not w.controls(pid, aid) or w.is_child(w.person(pid)):
+        probs.add("role", "要当家的人才能雇人")
+    cost = n * t["guard_money"] * t["guard_season"]
+    if _money(w, pid) < cost:
+        probs.add("afford", f"雇{n}个乡勇一季要{cost}文，家里只有{_money(w, pid)}文")
+    return probs
+
+
+def resolve_guards(w, pid, a, d, causes):
+    from . import unrest
+    t = unrest.tun(w)
+    n = _int(a, "count")
+    aid = w.person(pid)["household"]
+    g = w.ws("guards", {}) or {}
+    g[aid] = {"count": n, "until": w.turn + t["guard_season"]}
+    w.set_ws("guards", g)
+    owner = w.account(aid)["name"]
+    ev = w.event("guards", f"{owner}雇了{cal.cn_num(n)}个乡勇守仓，每人每旬{cal.cn_num(t['guard_money'])}文管饭。",
+                 causes=causes, decision=d, actors=[pid], important=True, data={"count": n})
+    fid = w.new_fact("deed", f"{owner}雇了乡勇守仓", subject=pid, spread=0.7, source_event=ev)
+    w.learn(pid, fid, None, ev)
+    return ev
+
+
+# ---- a second proposal ------------------------------------------------------------------------
+
+def check_answer_proposal(w, pid, a):
+    from . import match
+    probs = Problems()
+    if pid not in match.pending(w):
+        probs.add("invalid", "眼下没有人等你回话")
+    if not isinstance(a.get("accept"), bool):
+        probs.add("invalid", "accept 要写 true 或 false")
+    return probs
+
+
+def resolve_answer_proposal(w, pid, a, d, causes):
+    import json as _json
+
+    from . import match
+    row = w.con.execute("SELECT parsed FROM decisions WHERE id = ?", (d,)).fetchone() if d else None
+    reason = (_json.loads(row[0]).get("reason") if row and row[0] else "") or "还是不合适"
+    return match.answer(w, pid, a["accept"], reason, d, causes)
+
+
 # ---- refugees at the pass -------------------------------------------------------------------
 
 def check_refugees(w, pid, a):
@@ -956,6 +1200,10 @@ def resolve_refugees(w, pid, a, d, causes):
 
 def _always(w, pid, a):
     return True
+
+
+# Hunger trumps any wish: grain taken for a starving household serves whatever the person wants.
+_ANY_WANT = frozenset({"money", "love", "food", "safety", "freedom", "status", "knowledge", "family"})
 
 
 ACTIONS: dict[str, Spec] = {s.name: s for s in [
@@ -999,6 +1247,18 @@ ACTIONS: dict[str, Spec] = {s.name: s for s in [
     Spec("rebut", "为别人说你的闲话当众辩白", {"fact": "消息编号"}, check_rebut, resolve_rebut),
     Spec("reclaim", "冬天农闲去南坡或河滩开荒（两个劳力一冬开一亩，人手不够每亩雇人八百文）",
          {"mu": "亩数"}, check_reclaim, resolve_reclaim),
+    Spec("steal_grain", "荒年夜里去囤粮的人家偷粮（一次最多两斗，被抓住要挨打、名声坏）", {"target": "人物编号"},
+         check_steal, resolve_steal, hostile=_always, serves=_ANY_WANT,
+         traits=frozenset({"胆大", "心野", "倔强", "泼辣", "强硬", "记仇"})),
+    Spec("rally_seize", "荒年领着饿急了的人去围囤粮的人家，逼他开仓（吃大户）", {"target": "人物编号"},
+         check_rally, resolve_rally, hostile=_always, serves=_ANY_WANT,
+         traits=frozenset({"胆大", "强硬", "泼辣", "倔强", "重义", "直爽"})),
+    Spec("hire_guards", "雇村里的青壮当乡勇守家守仓（每人每旬四十文管饭，一雇一季）", {"count": "人数"},
+         check_guards, resolve_guards),
+    Spec("sell_land", "把家里的熟田卖给村里拿得出钱的人家（荒年田贱）", {"mu": "亩数"},
+         check_sell_land, resolve_sell_land),
+    Spec("answer_proposal", "回复又来提亲的人家：答应还是回绝", {"accept": "true 答应 / false 回绝"},
+         check_answer_proposal, resolve_answer_proposal),
     Spec("answer_refugees", "替村里决定收不收山口来求落户的人", {"accept": "true 收 / false 不收"},
          check_refugees, resolve_refugees),
 ]}

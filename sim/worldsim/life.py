@@ -26,10 +26,10 @@ WANTS = [
     ("娶（嫁）个知冷知热的人", "love", {"type": "married"}),
     ("一家人吃饱过冬", "food", {"type": "food_secure"}),
     ("还清家里的债", "safety", {"type": "debt_free"}),
-    ("走出山口，看看外面", "freedom", {"type": "none"}),
-    ("让村里人高看一眼", "status", {"type": "none"}),
+    ("走出山口，看看外面", "freedom", {"type": "went_out"}),
+    ("让村里人高看一眼", "status", {"type": "respected"}),
     ("学一门手艺", "knowledge", {"type": "none"}),
-    ("把爹娘照顾到老", "family", {"type": "none"}),
+    ("把爹娘照顾到老", "family", {"type": "parents_cared"}),
 ]
 FEARS = [
     ("荒年断粮", "food"), ("被人看不起", "status"), ("家里有人病倒", "family"), ("欠债还不上", "money"),
@@ -127,12 +127,12 @@ def grown_background(w: World, pid: str, past: str, ties: str) -> dict:
 def childhood(w: World, pid: str) -> str:
     """What the log says happened around a child while growing up."""
     p = w.person(pid)
-    parts = [f"{cal.year_name(cal.year_of(max(p['born_turn'], 1)))}年生在{w.name(p['household'])}"]
+    parts = [f"{cal.year_name(cal.year_of(max(p['born_turn'], 1)))}生在{w.name(p['household'])}"]
     for k, word in (("father", "父亲"), ("mother", "母亲")):
         if p[k]:
             q = w.person(p[k])
             if not q["alive"] and q["died_turn"] and q["died_turn"] > p["born_turn"]:
-                parts.append(f"{cal.year_name(cal.year_of(q['died_turn']))}年{word}{q['name']}{q['death_cause']}")
+                parts.append(f"{cal.year_name(cal.year_of(q['died_turn']))}{word}{q['name']}{q['death_cause']}")
     hungry = w.con.execute("SELECT COUNT(*) FROM events WHERE kind = 'hunger' AND actors LIKE ?",
                            (f'%"{pid}"%',)).fetchone()[0]
     if hungry >= 6:
@@ -280,6 +280,12 @@ def marriage_season(w: World) -> None:
             if ab >= 40 and ba >= 40 and ab + ba > best_score:
                 best, best_score = q["id"], ab + ba
         if best:
+            from . import match
+            if match.refusal(w, p["id"], best):
+                # Turned down before: the matchmaker goes, but the answer is the one who refused.
+                match.ask_again(w, p["id"], best, "媒人说合", [te])
+                done |= {p["id"], best}
+                continue
             groom, bride = (p["id"], best) if p["gender"] == "M" else (best, p["id"])
             if w.account(w.person(groom)["household"])["money"] < lc["bride_price"]:
                 w.event("marriage_delay", f"{w.name(groom)}和{w.name(bride)}情投意合，但男家凑不齐彩礼，婚事拖了下来。",
@@ -312,15 +318,17 @@ def marry_in(w: World, rng, pid: str, te: int) -> int | None:
                           work_place=p["home"], job=job, income=90 if gender == "M" else 70, traits=traits,
                           want=CHILD_WANT, fear=CHILD_FEAR, origin="married_in")
     want, fear, secret = adult_profile(w, rng, newcomer)
+    from . import psyche
+    # A wish that fits the newcomer's temper, and never one to marry: they have just married.
+    want = psyche.fitting_want(w, w.person(newcomer), rng, exclude=("love",))
     w.con.execute("UPDATE people SET want = ?, fear = ?, secret = ? WHERE id = ?",
                   (jdump(want), jdump(fear), secret, newcomer))
     w.con.execute("UPDATE accounts SET size = size - 1 WHERE id = 'g_village'")
     side = "嫁进" if gender == "F" else "入赘到"
+    past, kin_line = marry_in_past(w, rng, gender, family)
     w.con.execute("UPDATE people SET background = ? WHERE id = ?", (jdump(grown_background(
-        w, newcomer, f"村里{family}姓人家的{'女儿' if gender == 'F' else '儿子'}，"
-                     f"{cal.year_name(cal.year_of(w.turn))}年{side}{w.name(p['household'])}",
-        f"配偶{p['name']}；娘家是村里其余人家" if gender == "F" else f"配偶{p['name']}；本家是村里其余人家")),
-        newcomer))
+        w, newcomer, f"{past}；{cal.year_name(cal.year_of(w.turn))}{side}{w.name(p['household'])}",
+        f"配偶{p['name']}；{kin_line}")), newcomer))
     for q in w.people():  # the neighbours have known the family for years
         if q["id"] not in (newcomer, pid) and q["home"] == p["home"] and not w.is_child(q):
             relate(w, q["id"], newcomer, "邻居", 10, 10)
@@ -347,6 +355,26 @@ def marry_in(w: World, rng, pid: str, te: int) -> int | None:
     return ev
 
 
+def marry_in_past(w: World, rng, gender: str, family: str) -> tuple[str, str]:
+    """Where a newcomer by marriage comes from, from the world's marry_in tables: the family's means, the
+    place among the children, a skill, and how things stand with the new family."""
+    t = w.cfg.get("marry_in") or {}
+    child = "女儿" if gender == "F" else "儿子"
+    if not t:
+        return f"村里{family}姓人家的{child}", "娘家是村里其余人家"
+    wealth, wealth_text = rng.choice(t["family_wealth"])
+    orders = [o for o in t["birth_order"] if ("女" in o) == (gender == "F") or o in ("老二", "老幺")]
+    order = rng.choice(orders)
+    banned = set(t.get("male_only_skills" if gender == "F" else "female_only_skills", []))
+    _, skill_text = rng.choice([s for s in t["skills"] if s[0] not in banned])
+    _, in_law_text = rng.choice(t["in_laws"])
+    if gender == "M":
+        in_law_text = in_law_text.replace("婆家", "岳家")
+        wealth_text = wealth_text.replace("娘家", "本家").replace("陪嫁", "带来的家当")
+    past = f"村里{family}姓人家的{order}，{wealth_text}；{skill_text}"
+    return past, f"娘家姓{family}（{wealth}）；{in_law_text}" if gender == "F" else f"本家姓{family}（{wealth}）；{in_law_text}"
+
+
 # ---- birth --------------------------------------------------------------------------------
 
 def births(w: World) -> None:
@@ -360,6 +388,10 @@ def births(w: World) -> None:
         if not father["alive"] or w.turn - mother["last_birth"] < 30 or mother["away_until"] > w.turn \
                 or father["away_until"] > w.turn:
             continue
+        wed = w.con.execute("SELECT MAX(turn) FROM events WHERE kind = 'marriage' AND actors LIKE ?",
+                            (f'%"{mother["id"]}"%',)).fetchone()[0]
+        if wed is not None and w.turn - wed < lc.get("turns_to_first_birth", 27):
+            continue  # nine months at least after the wedding
         rng = w.rng("birth", w.turn, mother["id"])
         if rng.random() >= p_turn:
             continue
@@ -651,7 +683,7 @@ def outsiders(w: World) -> None:
                      origin="outsider", location="shankou")
     _, _, secret = adult_profile(w, rng, pid)
     w.con.execute("UPDATE people SET secret = ?, background = ? WHERE id = ?", (secret, jdump(grown_background(
-        w, pid, f"{cal.year_name(cal.year_of(w.turn))}年从山外翻过山口来的{kind}", "在村里没有亲人")), pid))
+        w, pid, f"{cal.year_name(cal.year_of(w.turn))}从山外翻过山口来的{kind}", "在村里没有亲人")), pid))
     ev = w.event("outsider", f"山口来了一个{kind}，叫{name}，{'打算在村里住下' if stays else '说是歇几天就走'}。",
                  causes=[te, w.weather()["event"]], actors=[pid], place="shankou", important=True)
     news, truth = rng.choice(OUTSIDE_NEWS)
@@ -757,7 +789,7 @@ def outsider_family(w: World, rng, rich: bool = False, name: str | None = None) 
                      fear={"text": "被村里人当成外人赶走", "category": "safety"}, origin="settler", location="cundong")
     _, _, secret = adult_profile(w, rng, pid)
     w.con.execute("UPDATE people SET secret = ?, background = ? WHERE id = ?", (secret, jdump(grown_background(
-        w, pid, f"{cal.year_name(cal.year_of(w.turn))}年从山外翻过山口来的{kind}", "在村里没有亲人")), pid))
+        w, pid, f"{cal.year_name(cal.year_of(w.turn))}从山外翻过山口来的{kind}", "在村里没有亲人")), pid))
     from .psyche import SKIN
     from .nature import mind
     w.con.execute("UPDATE people SET numeracy = ?, rationality = ? WHERE id = ?",

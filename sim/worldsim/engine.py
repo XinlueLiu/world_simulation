@@ -7,7 +7,7 @@ import json
 import time
 from pathlib import Path
 
-from . import cal, economy, land, life, load, minds, psyche, refugee, scales, systems, trend, worldwill
+from . import cal, economy, land, life, load, match, minds, psyche, refugee, scales, systems, trend, unrest, worldwill
 from .db import connect, get_meta, history_digest, jdump, set_meta
 from .nature.decide import usage_summary
 from .models import Recorder, ReplayModel, make_model
@@ -57,6 +57,8 @@ def step(w: World, model=None) -> None:
     land.storm_damage(w)
     do("山外", economy.outside)
     do("流民", refugee.resolve)
+    do("再提亲", match.lapse)
+    do("吃大户", unrest.tick)
     do("外来人", life.outsiders)
     life.immortal_sighting(w)
     systems.return_home(w, acted)
@@ -121,7 +123,7 @@ def _finish(w: World, out: Path, *, seed: int, years: int, model_kind: str, elap
 def source_hash(world_dir) -> str:
     """Fingerprint of the world files and the engine code: a saved run can only be continued by the same."""
     h = hashlib.sha256()
-    for path in sorted(Path(world_dir).glob("*.json")) + sorted(Path(__file__).parent.glob("*.py")):
+    for path in sorted(Path(world_dir).glob("*.json")) + sorted(Path(__file__).parent.rglob("*.py")):
         h.update(path.name.encode())
         h.update(path.read_bytes())
     return h.hexdigest()

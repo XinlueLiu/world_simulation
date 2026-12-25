@@ -18,6 +18,10 @@ def fork_reason(w: World, p, obs: dict) -> str | None:
     r = refugee.pending(w)
     if r and r["answer"] is None and refugee.headman(w) == p["id"]:
         return refugee.fork_text(w)
+    from . import match
+    again = match.fork_for(w, p["id"])
+    if again:
+        return again
     for d in obs["debts"]:
         # The weeks a debt falls due, and every so often while it stays unpaid: lend more, press, put off.
         if (d["status"] == "open" and 0 <= d["due_in_turns"] <= 1) or (d["status"] == "overdue" and t % 6 == 0):
@@ -38,6 +42,10 @@ def fork_reason(w: World, p, obs: dict) -> str | None:
                                     (p["id"], f["id"])).fetchone()
             if learned and w.turn - learned[0] <= 2:
                 return "刚听说别人在背后说自己"
+    from . import unrest
+    hoard = unrest.fork_hoarder(w, p) or unrest.fork_hungry(w, p)
+    if hoard:
+        return hoard
     if p["hunger"] >= 3:
         return "饿到走投无路"
     from . import land
@@ -108,6 +116,9 @@ def _routine(w: World, p, obs: dict) -> dict:
             qty = round(max(0.5, min(need * 4 - hh["food"], affordable)), 1)
             return _decision("buy_food", {"qty": qty}, "家里粮快吃完了，先买些", "这几旬有口饭吃",
                              alt=("ask_help", {}, "能自己买就不求人"))
+        sale = _sell_land(w, p, acc, need, price)
+        if sale:
+            return sale
         helpers = sorted((k for k in obs["people_you_know"] if k["household"] != hh["id"]),
                          key=lambda k: (-(k["trust"] + (40 if k["relation"] in KIN else 0)), k["id"]))
         if helpers:
@@ -128,6 +139,17 @@ def _routine(w: World, p, obs: dict) -> dict:
     if p["sick"]:
         return _decision("work", {}, "病着，在家歇着", "养好身子", serves=False)
     return _decision("work", {}, "照常干活挣钱", "日子一点点过好")
+
+
+def _sell_land(w: World, p, acc, need: float, price: int) -> dict | None:
+    """With nothing left to buy rice with and the household going hungry, the head sells a mu of paddy."""
+    from .actions import land_buyers, land_price
+    if not p["hunger"] or acc["rice_mu"] < 1 or not w.controls(p["id"], acc["id"]) or w.is_child(p):
+        return None
+    if not land_buyers(w, acc["id"], 1.0) or land_price(w) < price * need * 3:
+        return None
+    return _decision("sell_land", {"mu": 1.0}, "家里断粮了，没别的法子，卖一亩田换口粮", "一家人先活下来",
+                     alt=("ask_help", {}, "求过人了，人家也难"))
 
 
 def _town_trip(w: World, p, obs: dict, acc, need: float) -> dict | None:

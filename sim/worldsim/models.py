@@ -43,6 +43,29 @@ class FakeModel:
             return jdump(_d("answer_refugees", {"accept": accept},
                             "能帮一把是一把，村里还有地" if accept else "村里粮也紧，多几张嘴养不起",
                             "落个好名声，多几个劳力" if accept else "保住村里的口粮"))
+        if fork.startswith("饿急了"):
+            target = _hoard_head(obs)
+            r = rng.random()
+            if target and r < 0.25:
+                return jdump(_d("steal_grain", {"target": target}, "家里断粮了，他家仓里堆着粮，夜里去拿一点",
+                                "家里人先活下来", risk="被抓住要挨打", risk_facts=_hoard_facts(obs),
+                                alt=("ask_help", {"target": target, "need": "food", "qty": 1.0}, "求过了，人家不给")))
+            if target and r < 0.4:
+                return jdump(_d("rally_seize", {"target": target}, "饿死的人越来越多，大伙一起去逼他开仓",
+                                "全村饿着的人家都分点粮", risk="人家有人有乡勇", risk_facts=_hoard_facts(obs),
+                                alt=("ask_help", {"target": target, "need": "food", "qty": 1.0}, "一家一家去求没用")))
+        if fork.startswith("村里饿的人多"):
+            r = rng.random()
+            if r < 0.4:
+                return jdump(_d("relief", {"account": obs["household"]["id"], "qty": 10.0, "to": "village"},
+                                "村里饿的人多，施点粥，免得出乱子", "邻里念好，也少些人打仓的主意"))
+            if r < 0.75:
+                return jdump(_d("hire_guards", {"count": 3}, "荒年人心乱，雇几个乡勇守仓", "仓里的粮守得住"))
+        if fork.startswith("又有人来提亲"):
+            accept = rng.random() < (0.6 if "没有什么变化" not in fork else 0.15)
+            return jdump(_d("answer_proposal", {"accept": accept},
+                            "这几年变了不少，这门亲可以结" if accept else "和上回一样，还是不合适",
+                            "成个家" if accept else "不委屈自己"))
         if "开荒" in fork and rng.random() < 0.6:
             return jdump(_d("reclaim", {"mu": 1.0}, "田少人多，趁冬闲开一亩荒", "几年后多一亩田"))
         if "出山" in fork and rng.random() < 0.35:
@@ -52,6 +75,22 @@ class FakeModel:
             if d:
                 return jdump(d)
         return jdump(_decide(obs, rng))
+
+
+def _hoard_facts(obs: dict) -> list:
+    return [f["id"] for f in obs.get("facts", []) if "仓里还堆着" in f.get("text", "")][:1]
+
+
+def _hoard_head(obs: dict) -> str | None:
+    """The head of the household the village talks about, if this person knows them."""
+    names = [f["text"].split("仓里")[0] for f in obs.get("facts", []) if "仓里还堆着" in f.get("text", "")]
+    for k in obs.get("people_you_know", []):
+        if names and k.get("household_name") == names[0]:
+            return k["id"]
+    for f in obs.get("facts", []):
+        if "仓里还堆着" in f.get("text", "") and f.get("about"):
+            return f["about"]
+    return None
 
 
 def _d(action, args, reason, gain, risk="", risk_facts=(), alt=("work", {}, "眼下不划算"), evidence=(),

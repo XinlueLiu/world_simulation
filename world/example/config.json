@@ -162,7 +162,8 @@
   "funeral_cost": 300,
   "outsider_per_turn": 0.003,
   "immortal_per_turn": 0.0005,
-  "outsider_stay_chance": 0.5
+  "outsider_stay_chance": 0.5,
+  "turns_to_first_birth": 27
  },
  "living_cost_adult": 35,
  "living_cost_child": 12,

@@ -26,6 +26,8 @@ class Skin:
     drive_events: dict[str, tuple[str, int]]          # event kind -> (who is stirred, how much)
     goal_checks: dict[str, Callable] = field(default_factory=dict)   # goal type -> fn(w, person, goal)
     new_want: Callable | None = None    # fn(w, person, old_want, rng) -> new want
+    goal_failed: dict[str, Callable] = field(default_factory=dict)  # goal type -> fn(w, person, goal): out of reach
+    give_up_years: int = 10             # a wish with no way to tell it is met is let go after this many years
     childhood_marks: Callable | None = None           # fn(w, person, rng) -> (traits to add, schooled)
     drift_rules: list[tuple[str, int, str]] = field(default_factory=list)  # (event kind, times a year, trait)
 
@@ -100,18 +102,51 @@ def stir(w, skin: Skin, who_of: Callable) -> None:
 # ---- wishes -----------------------------------------------------------------------------------
 
 def wishes_met(w, skin: Skin) -> None:
-    """A long-run wish stays until it is met; then the person takes up a new one."""
+    """A long-run wish stays until it is met; then the person takes up a new one. A wish already met when it
+    was taken does not count until it has been out of reach and met again. A wish that has become impossible
+    is let go, and so, after enough years, is one nothing in the world can tell is met."""
+    from .. import cal
+    year_end = cal.tiy(w.turn) == cal.TURNS_PER_YEAR
+    give_up = w.cfg.get("tunables", {}).get("wants", {}).get("give_up_years", skin.give_up_years)
     for p in w.people():
         want = json.loads(p["want"])
         goal = want.get("goal", {})
         check = skin.goal_checks.get(goal.get("type"))
-        if not check or not check(w, p, goal) or skin.new_want is None:
+        met = bool(check and check(w, p, goal))
+        if "start_met" not in want:
+            want.update(start_met=met, since=w.turn)
+            w.con.execute("UPDATE people SET want = ? WHERE id = ?", (jdump(want), p["id"]))
+            continue
+        if want["start_met"]:
+            if not met:
+                want["start_met"] = False
+                w.con.execute("UPDATE people SET want = ? WHERE id = ?", (jdump(want), p["id"]))
+            continue
+        failed = skin.goal_failed.get(goal.get("type"))
+        why = None
+        if met:
+            why = "met"
+        elif failed and failed(w, p, goal):
+            why = "failed"
+        elif not check and year_end and not w.is_child(p) and (w.turn - want["since"]) >= give_up * cal.TURNS_PER_YEAR \
+                and w.rng("giveup", p["id"], w.turn).random() < 0.3:
+            why = "gave_up"
+        if why is None or skin.new_want is None:
             continue
         new = skin.new_want(w, p, want, w.rng("newwant", p["id"], w.turn))
         new["was"] = want.get("text")
-        w.con.execute("UPDATE people SET want = ?, drive = min(100, drive + 10) WHERE id = ?", (jdump(new), p["id"]))
-        w.event("want_met", f"{p['name']}了了一桩心愿（{want.get('text')}），如今想的是{new['text']}。",
-                causes=[w.turn_event()], actors=[p["id"]], important=True)
+        new.update(start_met=bool(skin.goal_checks.get(new["goal"]["type"], lambda *_: False)(w, p, new["goal"])),
+                   since=w.turn)
+        if why == "met":
+            w.con.execute("UPDATE people SET want = ?, drive = min(100, drive + 10) WHERE id = ?",
+                          (jdump(new), p["id"]))
+            w.event("want_met", f"{p['name']}了了一桩心愿（{want.get('text')}），如今想的是{new['text']}。",
+                    causes=[w.turn_event()], actors=[p["id"]], important=True)
+        else:
+            w.con.execute("UPDATE people SET want = ? WHERE id = ?", (jdump(new), p["id"]))
+            how = "眼看是成不了了" if why == "failed" else "盼了多年没有着落，慢慢放下了"
+            w.event("want_dropped", f"{p['name']}的心愿（{want.get('text')}）{how}，如今想的是{new['text']}。",
+                    causes=[w.turn_event()], actors=[p["id"]], important=True)
 
 
 # ---- temperament -------------------------------------------------------------------------------
@@ -156,7 +191,7 @@ def temper_drift(w, skin: Skin) -> None:
                 if len(traits) > 5:
                     traits.pop(0)
                 bg = json.loads(p["background"] or "{}")
-                bg["temper"] = (bg.get("temper", "") + f"；{cal.year_name(cal.year_of(w.turn))}年后添了{trait}的性子").lstrip("；")
+                bg["temper"] = (bg.get("temper", "") + f"；{cal.year_name(cal.year_of(w.turn))}后添了{trait}的性子").lstrip("；")
                 w.con.execute("UPDATE people SET traits = ?, background = ? WHERE id = ?",
                               (jdump(traits), jdump(bg), p["id"]))
                 break

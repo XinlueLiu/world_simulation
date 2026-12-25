@@ -16,7 +16,7 @@ def world_summary(w) -> str:
     lo = cal.abs_turn(year, 1)
     def n(sql, *a):
         return w.con.execute(sql, a).fetchone()[0]
-    return (f"{cal.year_name(year)}年：有名有姓的活人{n('SELECT COUNT(*) FROM people WHERE alive = 1')}口；"
+    return (f"{cal.year_name(year)}：有名有姓的活人{n('SELECT COUNT(*) FROM people WHERE alive = 1')}口；"
             f"今年挨饿{n('SELECT COUNT(*) FROM events WHERE kind = ? AND turn >= ?', 'hunger', lo)}户·旬，"
             f"死{n('SELECT COUNT(*) FROM events WHERE kind = ? AND turn >= ?', 'death', lo)}人，"
             f"生{n('SELECT COUNT(*) FROM events WHERE kind = ? AND turn >= ?', 'birth', lo)}人；"

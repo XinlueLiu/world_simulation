@@ -108,6 +108,10 @@ def select_key_people(w: World) -> list[tuple[str, list[int]]]:
         if p["id"] in cases:
             score += 100  # a case waits for this elder's judgement
             triggers.append(cases[p["id"]]["event"])
+        if acc["seller"]:
+            from . import shop
+            if shop.stance_fork(w, p):
+                score += 100  # time for the shop head to settle how to sell this season
         if p["id"] in proposals:
             score += 100  # a family waits for an answer to a second proposal
             triggers.append(proposals[p["id"]]["event"])
@@ -147,6 +151,8 @@ def observation(w: World, pid: str) -> dict:
         if prompt_tun(w).get("mark_people"):
             from .actions import _eligible
             known[-1]["no_match"] = not q["spouse"] and not w.is_child(q) and not _eligible(w, q)
+            known[-1]["own_kin"] = bool(prompt_tun(w).get("mark_kin")) and not q["spouse"] and not w.is_child(q) and (
+                (p["father"] and q["father"] == p["father"]) or (p["mother"] and q["mother"] == p["mother"]))
             known[-1]["unreachable"] = not w.can_reach(pid, q["location"])
     known.sort(key=lambda k: (-abs(k["trust"]), k["id"]))
     facts = w.known_facts(pid)
@@ -332,7 +338,7 @@ def render_text(w: World, obs: dict) -> str:
     lines.append("【认识的人】编号 名字 年龄 职业 关系 你对他的信任 他待你如何 在哪")
     for k in obs["people_you_know"][:10]:
         extra = ("，有配偶" if k["married"] else "，单身") + ("，生病" if k["sick"] else "")
-        extra += ("，不在议亲的年纪" if k.get("no_match") else "") + ("，这一旬见不着" if k.get("unreachable") else "")
+        extra += ("，自家兄弟姐妹，不能议亲" if k.get("own_kin") else "，不在议亲的年纪" if k.get("no_match") else "") + ("，这一旬见不着" if k.get("unreachable") else "")
         lines.append(f"- {k['id']} {k['name']} {k['age']}岁 {k['job']} {k['relation'] or '相识'} 信任{k['trust']} {k['feels']} "
                      f"在{w.name(k['where'])}{extra}")
     lines.append("【你知道的消息】编号：内容")
@@ -593,6 +599,10 @@ def decide_all(w: World, model) -> set[str]:
              jdump(triggers)))
         did = cur.lastrowid
         if probs:
+            if arch2 and sha != "code" and pid in fork_keys and importance.tun(w).get("remember_rejected"):
+                # The person did think it over: what could not be done is not asked again next turn.
+                importance.remember(w, pid, fork_keys[pid],
+                                    {**(parsed or {}), **habits.work_instead("上回想的办不成，先照常过日子")})
             label = ACTIONS[parsed["action"]].label if parsed and parsed.get("action") in ACTIONS else "做一件事"
             w.event("rejected", f"{w.name(pid)}想{label}，被规则拦下：{probs[0]['text']}。",
                     causes=[te], decision=did, actors=[pid],

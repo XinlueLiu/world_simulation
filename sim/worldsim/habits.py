@@ -26,6 +26,10 @@ def fork_reason(w: World, p, obs: dict) -> str | None:
     ransom = troops.ransom_fork(w, p)
     if ransom and w.controls(p["id"], p["household"]):
         return ransom
+    from . import shop
+    stance = shop.stance_fork(w, p)
+    if stance:
+        return stance
     case = law.case_fork(w, p["id"])
     if case:
         return case

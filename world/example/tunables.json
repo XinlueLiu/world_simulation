@@ -54,7 +54,7 @@
     "band_able_share": 0.3
   },
   "forks": {
-    "_note": "岔路口的重要度（0到100）。到了门槛才问 AI，没到的由代码按这个人的性子和上回的主意来答。 别人欠的钱不到自家家底的small_loan_share，重要度减small_loan_points；同一户同一件事一旬只问一个人（household_once）。 men_propose：“到了说亲的年纪”只问男子（女家的婚事在有人来提亲时答应或回绝）；head_asks：开荒、出山谋生先问家里的成年男人，嫁了人的女人不问出山；granary_one_manager：义仓一旬只问一个管事的（族长在家就问族长）；granary_turned：义仓拿过主意以后，米价涨过 price_rise 或村里心情跌了 mood_drop 才再问；debt_turned：“债到了要紧的时候”问过以后，又有债到期没还、或欠的钱涨过 owed_rise 才再问，债主催债、宽限不算新消息；match_turned：“到了说亲的年纪”问过以后，米价、存粮的起落不算新情况，只有跟这个人有关的大事或过了 repeat_window 才再问。 grain_debt_covered：社仓借的粮，家里存粮够还的，不问“债到了要紧的时候”（到期自动拿粮还）；elder_decides：“家底厚，有大主意要拿”家里有更年长的当家人在，谁都减分（以前只减女子）。 debt_news：问过“债到了要紧的时候”以后，只有这些钱粮上的事才算新消息、重新问（12月25日 Lue 同意）。",
+    "_note": "岔路口的重要度（0到100）。到了门槛才问 AI，没到的由代码按这个人的性子和上回的主意来答。 别人欠的钱不到自家家底的small_loan_share，重要度减small_loan_points；同一户同一件事一旬只问一个人（household_once）。 men_propose：“到了说亲的年纪”只问男子（女家的婚事在有人来提亲时答应或回绝）；head_asks：开荒、出山谋生先问家里的成年男人，嫁了人的女人不问出山；granary_one_manager：义仓一旬只问一个管事的（族长在家就问族长）；granary_turned：义仓拿过主意以后，米价涨过 price_rise 或村里心情跌了 mood_drop 才再问；debt_turned：“债到了要紧的时候”问过以后，又有债到期没还、或欠的钱涨过 owed_rise 才再问，债主催债、宽限不算新消息；match_turned：“到了说亲的年纪”问过以后，米价、存粮的起落不算新情况，只有跟这个人有关的大事或过了 repeat_window 才再问。 grain_debt_covered：社仓借的粮，家里存粮够还的，不问“债到了要紧的时候”（到期自动拿粮还）；elder_decides：“家底厚，有大主意要拿”家里有更年长的当家人在，谁都减分（以前只减女子）。 debt_news：问过“债到了要紧的时候”以后，只有这些钱粮上的事才算新消息、重新问（12月25日 Lue 同意）。 remember_rejected：AI 的答案被规则拦下，也记成想过了，不在下一旬马上再问；match_news：问过说亲以后，只有被回绝、婚事、家里死人、彩礼攒够这类事才重新问（12月25日 Lue 同意）。",
     "threshold": 50,
     "repeat_window": 9,
     "repeat_penalty": 45,
@@ -78,7 +78,8 @@
       "山外有": 95,
       "家里的": 80,
       "官府催田赋": 80,
-      "县里可以告状": 70
+      "县里可以告状": 70,
+      "粮铺这一季怎么卖粮": 90
     },
     "turned": {
       "_note": "上回拿主意以后处境变坏才重新问 AI：米价涨了这么多成而且到了荒年价（平常价的famine_price倍），存粮少了这么多成而且只剩不到food_turns_left旬口粮，开始挨饿，或者多了一笔到期没还的债。",
@@ -117,6 +118,17 @@
       "press",
       "rent_evict",
       "fire"
+    ],
+    "remember_rejected": true,
+    "match_news": [
+      "refused",
+      "marriage",
+      "marry_out",
+      "death",
+      "propose",
+      "repropose",
+      "marriage_delay",
+      "want_met"
     ]
   },
   "bio": {
@@ -695,12 +707,56 @@
     "keep_years": 1,
     "trade_money": 3000,
     "work_wage": 60,
-    "relief_needs_money": false
+    "relief_needs_money": false,
+    "stance": {
+      "_note": "12月25日 Lue 同意：粮铺当家大约每季由 AI 定一次卖法（麦收稻收以后、荒年开始结束、换当家、过兵来去、山口封三旬以上；一季最多一次），代码每旬照办。level 比行情的倍数，floor 最低卖到基准价几成（不再是代码写死的底价），kin_off/friend_off 给亲戚熟人让几成，credit 赊给谁、credit_cap 每家最多赊几斗，work 让不让帮工换粮。defaults 是不问 AI 或答案被拦下时按性子的卖法。friend_trust 当家家里有人对买米的人家信任到这个数就算熟人。",
+      "level_range": [
+        0.5,
+        1.5
+      ],
+      "floor_range": [
+        0.3,
+        1.5
+      ],
+      "credit_cap_max": 10,
+      "friend_trust": 30,
+      "min_turns": 9,
+      "defaults": {
+        "kind": {
+          "level": 0.9,
+          "floor": 0.4,
+          "kin_off": 0.2,
+          "friend_off": 0.1,
+          "credit": "known",
+          "credit_cap": 3,
+          "work": true
+        },
+        "plain": {
+          "level": 1.0,
+          "floor": 0.5,
+          "kin_off": 0.1,
+          "friend_off": 0.0,
+          "credit": "kin",
+          "credit_cap": 2,
+          "work": true
+        },
+        "greedy": {
+          "level": 1.15,
+          "floor": 0.8,
+          "kin_off": 0.0,
+          "friend_off": 0.0,
+          "credit": "none",
+          "credit_cap": 0,
+          "work": false
+        }
+      }
+    }
   },
   "prompt": {
-    "_note": "给 AI 的处境文字。split_fields：家里有麦地时分开写水田和麦地，新开荒地注明还不能卖；麦地也能卖（先卖水田，水田卖光再卖麦地）。mark_people：“认识的人”里标出不在议亲年纪的人和这一旬见不着的人。",
+    "_note": "给 AI 的处境文字。split_fields：家里有麦地时分开写水田和麦地，新开荒地注明还不能卖；麦地也能卖（先卖水田，水田卖光再卖麦地）。mark_people：“认识的人”里标出不在议亲年纪的人和这一旬见不着的人。 mark_kin：认识的人里标出同胞兄弟姐妹“自家兄弟姐妹，不能议亲”。",
     "split_fields": true,
-    "mark_people": true
+    "mark_people": true,
+    "mark_kin": true
   },
   "checks": {
     "_note": "每旬结束时的检查（违反就停下报错）：全村的钱只在账户之间挪（山外也算一个账户）；粮只从收成进来、吃掉或霉掉出去，和流水记录对得上；这一旬往外送粮的人家，这一旬不该断粮；在山外做工的人不在村里拿主意。",

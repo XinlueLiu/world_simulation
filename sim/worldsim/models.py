@@ -22,6 +22,36 @@ class HistoryDiverged(RuntimeError):
 
 # ---- fake model -------------------------------------------------------------------------------
 
+def _fake_stance(obs: dict, fork: str, rng) -> dict:
+    """A shop head's stance by temper: the soft-hearted sell cheaper, let kin and friends off and give credit;
+    the grasping raise prices in a famine and give nothing; a stock that would last a year makes all but the
+    grasping lower what they will take."""
+    import re
+    traits = set(obs.get("you", {}).get("traits") or [])
+    kind = bool(traits & {"心软", "重义", "好客", "温和"})
+    greedy = bool(traits & {"贪财", "吝啬"})
+    m = re.search(r"够卖(\d+)旬", fork)
+    glut = int(m.group(1)) >= 36 if m else False
+    famine = "闹饥荒" in fork
+    if greedy and not kind:
+        a = {"level": 1.3 if famine else 1.1, "floor": 0.7 if glut else 0.9, "kin_off": 0.0, "friend_off": 0.0,
+             "credit": "none", "credit_cap": 0, "work": False}
+        why = "荒年米金贵，不能贱卖" if famine else "粮是自家的本钱，不急着出手"
+    elif kind and not greedy:
+        a = {"level": 0.9, "floor": 0.35 if glut else 0.5, "kin_off": 0.2, "friend_off": 0.1, "credit": "known",
+             "credit_cap": 3, "work": True}
+        why = "乡里乡亲，都不容易，便宜些卖，熟人先赊着"
+    else:
+        a = {"level": 1.0, "floor": 0.45 if glut else 0.6, "kin_off": 0.1, "friend_off": 0.0, "credit": "kin",
+             "credit_cap": 2, "work": True}
+        why = "跟着行情卖，亲戚照应一点"
+    if glut and not greedy:
+        why += "；仓里压的粮多，再不卖要成陈米"
+    return _d("price_stance", a, why, "粮卖得出去，人情也顾到",
+              alt=("price_stance", {**a, "level": 1.2, "credit": "none"}, "趁机涨价会被人戳脊梁骨"
+                   if not greedy else "压着不卖也是烂在仓里"))
+
+
 class FakeModel:
     """Deterministic rule-based decisions. About one reply in ten is deliberately wrong
     (unaffordable, unknown fact, unreachable, or a hostile act with no real alternative)
@@ -61,6 +91,8 @@ class FakeModel:
             return jdump(_d("report_to_county", {"go": go},
                             "吃了亏不能不吭声" if go else "打官司花钱又结仇，算了",
                             "把东西要回来，叫人不敢再犯" if go else "省下打点钱"))
+        if fork.startswith("粮铺这一季怎么卖粮"):
+            return jdump(_fake_stance(obs, fork, rng))
         if fork.startswith("族里要你来断一桩事"):
             level = rng.choice(["从轻", "罚钱", "罚钱", "责打"])
             return jdump(_d("judge_case", {"level": level}, "族长家里人犯了规，不能偏袒，也不能逼人太甚",

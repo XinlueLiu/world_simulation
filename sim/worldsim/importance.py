@@ -97,6 +97,14 @@ def fresh_memo(w: World, p, key: str) -> dict | None:
                              f"AND kind IN ({','.join('?' * len(debt_news))}) LIMIT 1",
                              (memo["turn"], f'%"{p["id"]}"%', *debt_news)).fetchone()
         return None if news else memo
+    match_news = tun(w).get("match_news")
+    if match_news and key.startswith("到了说亲"):
+        # Only news about a match reopens it: a refusal, a wedding or a death close to the person, the bride money
+        # saved; falling ill or a neighbour asking for help does not.
+        news = w.con.execute(f"SELECT 1 FROM events WHERE turn > ? AND actors LIKE ? "
+                             f"AND kind IN ({','.join('?' * len(match_news))}) LIMIT 1",
+                             (memo["turn"], f'%"{p["id"]}"%', *match_news)).fetchone()
+        return None if news else memo
     if tun(w).get("debt_turned") and key.startswith("债到了要紧"):
         quiet += ["default", "extend", "repay", "borrow", "debt_paid"]  # the debt's own news is judged by turned()
     news = w.con.execute(f"SELECT 1 FROM events WHERE turn > ? AND important = 1 AND actors LIKE ? "
@@ -189,6 +197,12 @@ def rule_answer(w: World, p, key: str, obs: dict) -> dict:
             d["evidence"] = []
             d["by"] = "code"
             return d
+    from . import shop
+    if key.startswith(shop.STANCE_KEY):
+        s = shop.default_stance(w, p["household"])
+        return habits._decision("price_stance", {k: s[k] for k in ("level", "floor", "kin_off", "friend_off", "credit",
+                                                                   "credit_cap", "work")},
+                                "照自家一向的做法卖", "生意照做")
     if key.startswith("债"):
         acc = w.account(p["household"])
         for debt in obs["debts"]:

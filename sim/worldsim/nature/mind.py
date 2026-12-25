@@ -186,7 +186,9 @@ def temper_drift(w, skin: Skin) -> None:
         for kind, times, trait in skin.drift_rules:
             n = w.con.execute("SELECT COUNT(*) FROM events WHERE kind = ? AND turn BETWEEN ? AND ? AND actors LIKE ?",
                               (kind, lo, hi, f'%"{p["id"]}"%')).fetchone()[0]
-            if n >= times and trait not in traits and rng.random() < 0.3:
+            from ..life import CLASHES
+            clash = any(c <= set(traits) | {trait} for c in CLASHES)  # no 心软 on top of 吝啬 and the like
+            if n >= times and trait not in traits and not clash and rng.random() < 0.3:
                 traits.append(trait)
                 if len(traits) > 5:
                     traits.pop(0)

@@ -1370,6 +1370,21 @@ def resolve_judge(w, pid, a, d, causes):
     return law.decide_case(w, pid, a["level"], causes[0] if causes else w.turn_event())
 
 
+# ---- the shop head's selling stance ----------------------------------------------------------
+
+def check_price_stance(w, pid, a):
+    from . import shop
+    probs = Problems()
+    for e in shop.check_stance(w, pid, a):
+        probs.add("invalid" if "当家" not in e else "role", e)
+    return probs
+
+
+def resolve_price_stance(w, pid, a, d, causes):
+    from . import shop
+    return shop.set_stance(w, pid, a, d, causes)
+
+
 # ---- soldiers -------------------------------------------------------------------------------
 
 def check_troops(w, pid, a):
@@ -1578,6 +1593,11 @@ ACTIONS: dict[str, Spec] = {s.name: s for s in [
          check_guards, resolve_guards),
     Spec("sell_land", "把家里的熟田卖给村里拿得出钱的人家（荒年田贱）", {"mu": "亩数"},
          check_sell_land, resolve_sell_land),
+    Spec("price_stance", "粮铺当家定这一季怎么卖粮",
+         {"level": "比行情的倍数，0.5 到 1.5（1 照行情）", "floor": "最低卖到基准价的几成，0.3 到 1.5",
+          "kin_off": "给亲戚让几成，0 到 0.5", "friend_off": "给熟人让几成，0 到 0.5",
+          "credit": "none 谁都不赊、kin 只赊亲戚、known 亲戚熟人都赊", "credit_cap": "每家最多赊几斗，0 到 10",
+          "work": "true 让没钱的人帮工换粮 / false 不让"}, check_price_stance, resolve_price_stance),
     Spec("judge_case", "替族里断一桩犯村规的事", {"level": "从轻、罚钱、责打 或 逐出"}, check_judge, resolve_judge),
     Spec("answer_troops", "替村里决定怎么对付要进村的兵", {"choice": "pay（凑钱粮打发）、hide（藏粮藏人进山）或 resist（硬顶）"},
          check_troops, resolve_troops),

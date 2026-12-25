@@ -111,6 +111,8 @@ def relief(w: World) -> None:
             if room < short:
                 continue
             owner = head(w, aid)
+            if able and stances_on(w) and not stance(w, aid)["work"]:
+                continue  # this season the head takes no one on to work for grain
             if able:
                 # Work for grain: anyone who sells rice will take a strong back for a few sheng.
                 qty = floor1(max(short, t.get("work_dou", 0.6) * len(able)))
@@ -191,3 +193,222 @@ def _next_harvest(w: World) -> int:
     wheat, rice = w.cfg["wheat_harvest_turn"], w.cfg["rice_harvest_turn"]
     nxt = wheat if k < wheat else rice if k < rice else cal.TURNS_PER_YEAR + wheat
     return w.turn - k + nxt + 1
+
+
+# ---- 卖法: the head's stance on selling, set by the model about once a season (shop_owner.stance) -------------
+
+STANCE_KEY = "粮铺这一季怎么卖粮"
+CREDIT = ("none", "kin", "known")
+
+
+def stance_tun(w: World) -> dict:
+    return tun(w).get("stance") or {}
+
+
+def stances_on(w: World) -> bool:
+    return enabled(w) and bool(stance_tun(w))
+
+
+def default_stance(w: World, aid: str) -> dict:
+    """What a head of this nature does without thinking it over (also code's answer when the model is not asked or
+    its answer is turned away)."""
+    d = stance_tun(w).get("defaults", {}).get(nature(w, aid)) or {}
+    return {"level": d.get("level", 1.0), "floor": d.get("floor", tun(w).get("floor", {}).get(nature(w, aid), 0.6)),
+            "kin_off": d.get("kin_off", 0.0), "friend_off": d.get("friend_off", 0.0),
+            "credit": d.get("credit", "none"), "credit_cap": d.get("credit_cap", 0.0), "work": d.get("work", True)}
+
+
+def stance(w: World, aid: str) -> dict:
+    s = (w.ws("price_stance", {}) or {}).get(aid)
+    return s if s and s.get("head") == head(w, aid) else default_stance(w, aid)
+
+
+def _stock_turns(w: World, aid: str) -> int:
+    """How many turns the shop's stock would last at what the whole village eats."""
+    from . import systems, villagers
+    need = sum(w.need(p) for p in w.people()) + (villagers.demand(w, 1) if villagers.enabled(w)
+                                                  else systems.village_demand(w, w.turn))
+    return int(w.account(aid)["food"] / max(need, 1))
+
+
+def _situation(w: World, aid: str) -> dict:
+    from . import troops, unrest
+    pass_shut = sum(1 for (o,) in w.con.execute("SELECT pass_open FROM weather WHERE turn > ? AND turn <= ?",
+                                                (w.turn - 3, w.turn)) if not o)
+    return {"famine": unrest.famine(w), "troops": bool(troops.pending(w)), "pass_shut": pass_shut >= 3,
+            "head": head(w, aid)}
+
+
+def stance_fork(w: World, p) -> str | None:
+    """The fork for a shop head when it is time to settle how to sell: after each harvest, when a famine begins
+    or ends, at a new head, when soldiers come or go or the pass has been shut for three turns; once a season."""
+    if not stances_on(w):
+        return None
+    aid = p["household"]
+    acc = w.account(aid)
+    if not acc["seller"] or head(w, aid) != p["id"]:
+        return None
+    st = stance_tun(w)
+    last = (w.ws("price_stance", {}) or {}).get(aid)
+    now = _situation(w, aid)
+    k = cal.tiy(w.turn)
+    after_harvest = k in (w.cfg["wheat_harvest_turn"] + 1, w.cfg["rice_harvest_turn"] + 1)
+    if last and last.get("head") == p["id"]:
+        changed = after_harvest or any(now[x] != last["situation"].get(x) for x in ("famine", "troops", "pass_shut"))
+        if not changed or w.turn - last["turn"] < st.get("min_turns", 9):
+            return None
+    return STANCE_KEY + "：" + stance_brief(w, aid)
+
+
+def stance_brief(w: World, aid: str) -> str:
+    """What the head is shown: stock and how long it lasts, stale rice, prices, the pass, and the village by
+    closeness (kin, people the family knows, the rest): how many houses are going without and how many are broke."""
+    from . import actions
+    acc = w.account(aid)
+    turns = _stock_turns(w, aid)
+    stale = floor1(max(0.0, acc["food"] - acc["reserve"]) * tun(w).get("spoil_rate", 0.1))
+    town = actions.town_price(w)
+    s = _situation(w, aid)
+    groups = {"kin": [0, 0, 0], "known": [0, 0, 0], "other": [0, 0, 0]}
+    for h in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0 AND seller = 0"
+                           " AND id != 'h_yicang' ORDER BY id").fetchall():
+        members = w.members(h["id"])
+        if not members:
+            continue
+        g = groups[relation(w, aid, h["id"])]
+        g[0] += 1
+        g[1] += any(m["hunger"] for m in members)
+        g[2] += h["money"] < w.price() * w.household_need(h["id"]) * 2
+    names = {"kin": "亲戚", "known": "熟人", "other": "其余人家"}
+    village = "；".join(f"{names[k]}{v[0]}户（断粮{v[1]}户、没钱买米{v[2]}户）" for k, v in groups.items() if v[0])
+    return (f"仓里存粮{cal.cn_dou(acc['food'])}，按全村的吃法够卖{turns}旬，明年开春约有{cal.cn_dou(stale)}要成陈米；"
+            f"现钱{cal.cn_num(acc['money'])}文。米价每斗{cal.cn_num(w.price())}文"
+            + (f"，青石镇每斗{cal.cn_num(town)}文" if town else "") + "。"
+            + ("山口封了几旬。" if s["pass_shut"] else "") + ("有兵在附近。" if s["troops"] else "")
+            + ("村里在闹饥荒。" if s["famine"] else "") + f"村里：{village}。"
+            + "定这一季怎么卖：比行情高几成或低几成、最低卖到多少、给亲戚熟人让几成、赊给谁、让不让没钱的人帮工换粮")
+
+
+def check_stance(w: World, pid: str, a: dict) -> list[str]:
+    st = stance_tun(w)
+    errs = []
+    acc = w.account(w.person(pid)["household"])
+    if not stances_on(w) or not acc["seller"] or head(w, acc["id"]) != pid:
+        errs.append("只有粮铺当家的能定粮铺的卖法")
+    lo, hi = st.get("level_range", [0.5, 1.5])
+    flo, fhi = st.get("floor_range", [0.3, 1.5])
+    for key, (a_lo, a_hi) in (("level", (lo, hi)), ("floor", (flo, fhi)), ("kin_off", (0, 0.5)),
+                              ("friend_off", (0, 0.5)), ("credit_cap", (0, st.get("credit_cap_max", 10)))):
+        try:
+            v = float(a.get(key))
+        except (TypeError, ValueError):
+            errs.append(f"{key} 要填数字")
+            continue
+        if not a_lo <= v <= a_hi:
+            errs.append(f"{key} 只能在 {a_lo} 到 {a_hi} 之间")
+    if a.get("credit") not in CREDIT:
+        errs.append("credit 只能是 none（谁都不赊）、kin（只赊亲戚）或 known（亲戚熟人都赊）")
+    return errs
+
+
+def set_stance(w: World, pid: str, a: dict, decision: int | None, causes: list) -> int:
+    aid = w.person(pid)["household"]
+    s = {k: float(a[k]) for k in ("level", "floor", "kin_off", "friend_off", "credit_cap")}
+    s.update(credit=a["credit"], work=a.get("work") not in (False, "false", "否", 0), turn=w.turn, head=pid,
+             situation=_situation(w, aid))
+    all_s = w.ws("price_stance", {}) or {}
+    all_s[aid] = s
+    w.set_ws("price_stance", all_s)
+    base = w.cfg["base_price"]
+    lv = s["level"]
+    level = "照行情" if abs(lv - 1) < 0.05 else (f"比行情高{cal.cn_num(round((lv - 1) * 10))}成" if lv > 1
+                                                else f"比行情低{cal.cn_num(round((1 - lv) * 10))}成")
+    off = "；".join(x for x in (f"亲戚让{cal.cn_num(round(s['kin_off'] * 10))}成" if s["kin_off"] >= 0.05 else "",
+                               f"熟人让{cal.cn_num(round(s['friend_off'] * 10))}成" if s["friend_off"] >= 0.05 else "")
+                    if x) or "谁来都一个价"
+    credit = {"none": "谁都不赊", "kin": "只赊亲戚", "known": "亲戚熟人都赊"}[s["credit"]]
+    if s["credit"] != "none":
+        credit += f"，每家最多赊{cal.cn_dou(s['credit_cap'])}"
+    return w.event("price_stance", f"{w.name(pid)}定下这一季{w.account(aid)['name']}的卖法：{level}，最低每斗"
+                   f"{cal.cn_num(int(base * s['floor']))}文；{off}；{credit}；"
+                   + ("没钱的可以来帮工换粮。" if s["work"] else "不让人帮工换粮。"),
+                   causes=causes, decision=decision, actors=[pid], important=True, data={k: s[k] for k in s
+                                                                                         if k != "situation"})
+
+
+def relation(w: World, seller: str, buyer: str) -> str:
+    """kin (close family across the two houses), known (someone in the shop family trusts someone there), or other."""
+    from . import life
+    sellers_ = w.members(seller)
+    buyers_ = {m["id"] for m in w.members(buyer)}
+    for m in sellers_:
+        k = life.kin(w, m["id"])
+        if buyers_ & set(k["children"] + k["parents"] + k["siblings"] + k["spouse"]):
+            return "kin"
+    friend = stance_tun(w).get("friend_trust", 30)
+    if any(w.trust(m["id"], b) >= friend for m in sellers_ for b in buyers_):
+        return "known"
+    return "other"
+
+
+def price_for(w: World, seller: str, buyer: str, price: float) -> int:
+    """The price this shop asks this buyer: the going price less what the head lets kin and friends have off."""
+    if not stances_on(w):
+        return int(price)
+    s = stance(w, seller)
+    rel = relation(w, seller, buyer)
+    off = s["kin_off"] if rel == "kin" else s["friend_off"] if rel == "known" else 0.0
+    return max(1, round(price * (1 - off)))
+
+
+def credit_room(w: World, seller: str, buyer: str, price: float) -> float:
+    """Grain the shop will let this household take on credit now, by the head's stance."""
+    if not stances_on(w):
+        return 0.0
+    s = stance(w, seller)
+    rel = relation(w, seller, buyer)
+    if s["credit"] == "none" or (s["credit"] == "kin" and rel != "kin") or rel == "other":
+        return 0.0
+    owed = w.con.execute("SELECT COALESCE(SUM(balance), 0) FROM debts WHERE lender = ? AND borrower = ? AND"
+                         " note = '赊米' AND status IN ('open', 'overdue')", (seller, buyer)).fetchone()[0]
+    return floor1(max(0.0, s["credit_cap"] - owed / max(price, 1)))
+
+
+def stance_terms(w: World, offered: dict[str, float]) -> tuple[float, float]:
+    """The heads' floors and levels, weighted by how much each has to sell."""
+    total = sum(q for q in offered.values() if q > 0)
+    if total <= 0:
+        return 0.6, 1.0
+    floor = sum(stance(w, aid)["floor"] * q for aid, q in offered.items() if q > 0) / total
+    level = sum(stance(w, aid)["level"] * q for aid, q in offered.items() if q > 0) / total
+    return floor, level
+
+
+def credit_total(w: World) -> float:
+    """Grain the shops would let all the households take on credit this season (for reckoning what can be paid)."""
+    if not stances_on(w):
+        return 0.0
+    total = 0.0
+    for s in sellers(w):
+        st = stance(w, s["id"])
+        if st["credit"] == "none":
+            continue
+        for h in w.con.execute("SELECT id FROM accounts WHERE kind = 'household' AND seller = 0 AND closed = 0"
+                               " AND id != 'h_yicang'").fetchall():
+            if w.members(h["id"]):
+                total += credit_room(w, s["id"], h["id"], w.price())
+    return total
+
+
+def on_credit(w: World, seller: str, buyer: str, qty: float, price: int) -> None:
+    """Rice taken on credit: a debt to the shop, due after the next harvest."""
+    value = round(qty * price)
+    k = cal.tiy(w.turn)
+    wheat, rice = w.cfg["wheat_harvest_turn"], w.cfg["rice_harvest_turn"]
+    ahead = (wheat - k) if k < wheat else (rice - k) if k < rice else (cal.TURNS_PER_YEAR - k + wheat)
+    ev = w.event("credit_rice", f"{w.account(buyer)['name']}在{w.account(seller)['name']}赊了{cal.cn_dou(qty)}米，"
+                 f"作价{cal.cn_num(value)}文，收了新粮再还。", causes=[w.turn_event()],
+                 actors=[m["id"] for m in w.members(buyer)][:2], data={"seller": seller, "qty": qty, "value": value})
+    w.con.execute("INSERT INTO debts (lender, borrower, principal, balance, rate, due, status, note, created_turn,"
+                  " origin_event) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                  (seller, buyer, value, float(value), 0.0, w.turn + max(ahead, 1) + 3, "open", "赊米", w.turn, ev))

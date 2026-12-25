@@ -1629,6 +1629,88 @@ class SixthRoundTests(unittest.TestCase):
         finally:
             w.con.rollback(); w.con.close()
 
+    def _two_shops_with_stance(self, w, **over):
+        from worldsim import shop
+        st = {}
+        for a in shop.sellers(w):
+            s = dict(shop.default_stance(w, a["id"]), **over)
+            s.update(turn=w.turn, head=shop.head(w, a["id"]), situation={})
+            st[a["id"]] = s
+        w.set_ws("price_stance", st)
+        return [a["id"] for a in shop.sellers(w)]
+
+    def test_a_glut_nobody_can_buy_pulls_the_price_down_to_what_the_heads_will_take(self):
+        w = self._world()
+        try:
+            from worldsim import systems
+            ids = self._two_shops_with_stance(w, floor=0.3, level=1.0)
+            for aid in ids:
+                w.con.execute("UPDATE accounts SET food = 5000, reserve = 0, hoard_until = 0 WHERE id = ?", (aid,))
+            w.con.execute("UPDATE accounts SET money = 0 WHERE (kind = 'household' AND seller = 0) OR id LIKE 'gv_%'")
+            old = w.price(w.turn - 1)
+            w.con.execute("DELETE FROM prices WHERE turn = ?", (w.turn,))
+            systems.set_price(w)
+            mult = w.ws("price_mult", 1.0) or 1.0
+            self.assertLessEqual(w.price(), round(0.5 * old + 0.5 * w.cfg["base_price"] * mult * 0.32))
+        finally:
+            w.con.rollback(); w.con.close()
+
+    def test_kin_pay_less_and_only_allowed_houses_get_credit(self):
+        w = self._world()
+        try:
+            from worldsim import shop
+            ids = self._two_shops_with_stance(w, kin_off=0.2, friend_off=0.1, credit="kin", credit_cap=3)
+            sid = ids[0]
+            kin_house = other = None
+            for a in w.con.execute("SELECT id FROM accounts WHERE kind = 'household' AND seller = 0 AND closed = 0"
+                                   " AND id != 'h_yicang' ORDER BY id"):
+                if not w.members(a["id"]):
+                    continue
+                rel = shop.relation(w, sid, a["id"])
+                if rel == "kin" and not kin_house:
+                    kin_house = a["id"]
+                if rel == "other" and not other:
+                    other = a["id"]
+            self.assertIsNotNone(other)
+            self.assertEqual(shop.price_for(w, sid, other, 100), 100)
+            self.assertEqual(shop.credit_room(w, sid, other, 100), 0)
+            if kin_house:
+                self.assertEqual(shop.price_for(w, sid, kin_house, 100), 80)
+                self.assertEqual(shop.credit_room(w, sid, kin_house, 100), 3)
+                shop.on_credit(w, sid, kin_house, 2, 100)
+                self.assertEqual(shop.credit_room(w, sid, kin_house, 100), 1)
+        finally:
+            w.con.rollback(); w.con.close()
+
+    def test_an_out_of_range_stance_is_turned_away(self):
+        w = self._world()
+        try:
+            from worldsim import actions, shop
+            sid = shop.sellers(w)[0]["id"]
+            pid = shop.head(w, sid)
+            good = {"level": 1.0, "floor": 0.5, "kin_off": 0.1, "friend_off": 0, "credit": "kin", "credit_cap": 2,
+                    "work": True}
+            self.assertFalse(actions.check_price_stance(w, pid, good))
+            self.assertTrue(actions.check_price_stance(w, pid, dict(good, level=3)))
+            self.assertTrue(actions.check_price_stance(w, pid, dict(good, credit="everyone")))
+            other = next(p["id"] for p in w.people() if not w.account(p["household"])["seller"])
+            self.assertTrue(actions.check_price_stance(w, other, good))
+        finally:
+            w.con.rollback(); w.con.close()
+
+    def test_falling_ill_does_not_reopen_a_match_but_a_refusal_does(self):
+        w = self._world()
+        try:
+            from worldsim import importance
+            p = next(p for p in w.people() if not w.is_child(p))
+            w.set_ws("fork_memo", {p["id"]: {"到了说亲的年纪": {"turn": w.turn - 1, "situation": {}, "decision": {}}}})
+            w.event("sick", "病了。", causes=[w.turn_event()], actors=[p["id"]], important=True)
+            self.assertIsNotNone(importance.fresh_memo(w, w.person(p["id"]), "到了说亲的年纪"))
+            w.event("refused", "回绝了。", causes=[w.turn_event()], actors=[p["id"]], important=True)
+            self.assertIsNone(importance.fresh_memo(w, w.person(p["id"]), "到了说亲的年纪"))
+        finally:
+            w.con.rollback(); w.con.close()
+
     def test_money_made_from_nothing_stops_the_run(self):
         w = self._world()
         try:

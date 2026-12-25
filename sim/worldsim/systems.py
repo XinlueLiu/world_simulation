@@ -230,10 +230,19 @@ def set_price(w: World) -> int:
                                            (t - gt.get("dry_lookback", 6), t)) if r[0] <= gt.get("dry_rain", 0))
         if dry >= gt.get("dry_turns", 2):
             demand *= gt.get("dry_factor", 1.3)  # a dry season: they expect a poor harvest and hold back
-    ratio = demand / offered if offered > 0 else 5.0
     from . import shop
-    floor = shop.price_floor(w, offered_stock(w, t)) if shop.enabled(w) else 0.6  # who runs the shops decides
-    target = w.cfg["base_price"] * (w.ws("price_mult", 1.0) or 1.0) * max(floor, min(5.0, ratio ** 0.8))
+    if shop.stances_on(w):
+        # Only buyers who can pay (or get credit) count: rice nobody can buy does not hold the price up.
+        demand *= _can_pay_share(w, demand)
+    ratio = demand / offered if offered > 0 else 5.0
+    if shop.stances_on(w):
+        # Each head's stance for the season: how far above or below the going rate, and the least he will take.
+        floor, level = shop.stance_terms(w, offered_stock(w, t))
+        market = min(5.0, ratio ** 0.8) * level
+    else:
+        floor = shop.price_floor(w, offered_stock(w, t)) if shop.enabled(w) else 0.6  # who runs the shops decides
+        market = min(5.0, ratio ** 0.8)
+    target = w.cfg["base_price"] * (w.ws("price_mult", 1.0) or 1.0) * max(floor, market)
     old = w.price(t - 1)
     price = int(round(0.5 * old + 0.5 * target))
     causes = [w.turn_event(), w.weather()["event"]]
@@ -252,6 +261,17 @@ def set_price(w: World) -> int:
                  important=abs(change) >= 0.15)
     w.con.execute("INSERT INTO prices VALUES (?,?,?,?,?)", (t, price, offered, demand, ev))
     return ev
+
+
+def _can_pay_share(w: World, demand: float) -> float:
+    """Of the grain wanted until the next harvest, the share its buyers could pay for at the current price: the
+    money in their hands and what the shops would let them have on credit."""
+    price = max(w.price(w.turn - 1) or w.cfg["base_price"], 1)
+    money = w.con.execute("SELECT COALESCE(SUM(money), 0) FROM accounts WHERE (kind = 'household' AND seller = 0"
+                          " AND closed = 0 AND id != 'h_yicang') OR id LIKE 'gv_%'").fetchone()[0]
+    from . import shop
+    credit = shop.credit_total(w) * price
+    return max(0.05, min(1.0, (money + credit) / max(demand * price, 1)))
 
 
 def econ_tun(w: World) -> dict:
@@ -332,18 +352,35 @@ def income(w: World) -> int:
 
 
 def buy(w: World, buyer: str, qty: float, price: int, offered: dict[str, float]) -> float:
-    """Buy up to qty from the sellers at price, spreading across whoever has stock."""
+    """Buy up to qty from the sellers at price, spreading across whoever has stock. With the shop heads' stances
+    each shop asks this buyer its own price (kin and friends get something off) and the buyer goes to the
+    cheapest first; a household short of money takes what the shops will let it have on credit."""
+    from . import shop
     got = 0.0
-    for sid in sorted(offered, key=lambda s: (-offered[s], s)):
-        if sid == buyer or got >= qty:
-            continue
-        take = floor1(min(qty - got, offered[sid], w.account(buyer)["money"] / max(price, 1)))
+    named = shop.stances_on(w) and w.account(buyer)["kind"] == "household"
+    asks = {sid: (shop.price_for(w, sid, buyer, price) if named else price) for sid in offered if sid != buyer}
+    for sid in sorted(asks, key=lambda s: (asks[s], -offered[s], s)):
+        if got >= qty:
+            break
+        p = asks[sid]
+        take = floor1(min(qty - got, offered[sid], w.account(buyer)["money"] / max(p, 1)))
         if take <= 0:
             continue
-        w.transfer(buyer, sid, money=min(w.account(buyer)["money"], int(round(take * price))))
+        w.transfer(buyer, sid, money=min(w.account(buyer)["money"], int(round(take * p))))
         w.transfer(sid, buyer, food=take)
         offered[sid] = round(offered[sid] - take, 1)
         got = round(got + take, 1)
+    if named and got < qty:
+        for sid in sorted(asks, key=lambda s: (asks[s], s)):
+            if got >= qty:
+                break
+            take = floor1(min(qty - got, offered[sid], shop.credit_room(w, sid, buyer, asks[sid])))
+            if take <= 0:
+                continue
+            w.transfer(sid, buyer, food=take)
+            shop.on_credit(w, sid, buyer, take, asks[sid])
+            offered[sid] = round(offered[sid] - take, 1)
+            got = round(got + take, 1)
     return got
 
 

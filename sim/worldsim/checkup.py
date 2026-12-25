@@ -186,12 +186,18 @@ def away_decided(c) -> list[str]:
 
 
 def flat_price(c, turns: int = 36) -> list[str]:
-    """The rice price not moving at all for a year or more: something in the price rules is stuck."""
+    """The rice price not moving at all for a year or more: something in the price rules is stuck. A price held at
+    the least a shop head said he would take, decided in that year, is his choice and is not counted."""
     found, streak, last = [], 0, None
+    base = json.loads(c.execute("SELECT value FROM meta WHERE key = 'config'").fetchone()[0])["base_price"]
+    held = [(t, json.loads(d)["floor"]) for t, d in c.execute("SELECT turn, data FROM events WHERE kind = 'price_stance'")]
     for turn, price in c.execute("SELECT turn, price FROM prices ORDER BY turn"):
         streak = streak + 1 if price == last else 1
         last = price
         if streak == turns:
+            floors = [f for t, f in held if turn - turns < t <= turn]
+            if floors and base * min(floors) - 2 <= price <= base * max(floors) + 2:
+                continue  # resting at the floors the shop heads chose this year
             found.append(f"米价到第{turn}旬已经一年纹丝不动（{price}文）")
     return found
 
@@ -337,6 +343,36 @@ def idle_leases(c) -> list[str]:
     return found
 
 
+def frozen_unasked(c, span: int = 9) -> list[str]:
+    """The price unchanged for a season and more while no shop head had settled how to sell for a year before it
+    or during it: the formula stuck, not anyone's choice. (A price resting at the floors the heads chose between
+    two asks is their choice.)"""
+    asked = {t for (t,) in c.execute("SELECT turn FROM events WHERE kind = 'price_stance'")}
+    if not asked and not c.execute("SELECT 1 FROM meta WHERE key = 'config' AND value LIKE '%\"stance\"%'").fetchone():
+        return []
+    found, start, last = [], None, None
+    rows = c.execute("SELECT turn, price FROM prices ORDER BY turn").fetchall()
+    for i, (turn, price) in enumerate(rows + [(None, None)]):
+        if price != last:
+            if start is not None and rows[i - 1][0] - start + 1 >= span and \
+                    not any(start - 36 <= a <= rows[i - 1][0] for a in asked):
+                found.append(f"第{start}到{rows[i - 1][0]}旬米价卡在{last}文，这一年多粮铺当家一次也没定过卖法")
+            start, last = turn, price
+    return found
+
+
+def unsellable_glut(c) -> list[str]:
+    """Seasons the shops sat on more than a year's grain while hardly anyone could buy (how deep the want of cash
+    went; a finding to read, not a fault)."""
+    found = []
+    rows = c.execute("SELECT turn, offered, demand FROM prices ORDER BY turn").fetchall()
+    for i in range(0, len(rows) - 8, 9):
+        season = rows[i:i + 9]
+        if all(o > 36 * max(d / 9, 1) for _, o, d in season):
+            found.append(f"第{season[0][0]}到{season[-1][0]}旬粮铺压着够吃一年以上的粮，村里没几个人买得起")
+    return found
+
+
 CHECKS = [
     ("同一件事连着几旬问", repeated_forks),
     ("义仓同一旬问两个人", granary_twice),
@@ -359,6 +395,8 @@ CHECKS = [
     ("佃了田却没交租", tenants_paid_nothing),
     ("山口不通山外的钱照样进村", outside_money_through_shut_pass),
     ("家里没人能下地还佃着田", idle_leases),
+    ("米价卡住一季，一年多没人定过卖法", frozen_unasked),
+    ("粮铺压着一年的粮没人买得起（看钱荒）", unsellable_glut),
 ]
 
 

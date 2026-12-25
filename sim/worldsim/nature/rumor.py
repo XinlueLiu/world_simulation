@@ -20,17 +20,18 @@ def believes(w, listener: str, speaker: str, rng) -> bool:
     return rng.random() < 0.7
 
 
-def distortion_chance(w, speaker, subject, mouthy: set[str]) -> float:
+def distortion_chance(w, speaker, subject, mouthy: set[str], weights: dict | None = None) -> float:
     """How likely the teller is to make the story worse: a loose tongue, a grudge, or envy of the better off."""
-    chance = 0.03
+    k = {"base": 0.03, "mouthy": 0.07, "grudge": 0.15, "envy": 0.1, **(weights or {})}
+    chance = k["base"]
     if mouthy & set(json.loads(speaker["traits"])):
-        chance += 0.07
+        chance += k["mouthy"]
     if subject is not None:
         if w.trust(speaker["id"], subject["id"]) <= -10:
-            chance += 0.15  # a grudge
+            chance += k["grudge"]
         mine, theirs = w.account(speaker["household"])["money"], w.account(subject["household"])["money"]
         if theirs > max(2000, 3 * mine):
-            chance += 0.1   # envy
+            chance += k["envy"]
     return min(chance, 0.5)
 
 

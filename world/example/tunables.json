@@ -1,371 +1,430 @@
 {
- "_note": "placeholder：可调的数字都放在这里，改设定不用碰代码。每一项的意思见 docs/layers.md 的“可调数字”。",
- "land": {
-  "other_paddy": 450,
-  "water_by_rain": {
-   "0": 450,
-   "1": 520,
-   "2": 600,
-   "3": 600,
-   "4": 600
-  },
-  "south_slope": 150,
-  "flats": 60,
-  "young_field_ramp": [
-   0.3,
-   0.5,
-   0.7,
-   0.85
-  ],
-  "hire_per_mu": 800,
-  "dike_cost": 5000
- },
- "refugees": {
-  "wait_turns": 2,
-  "families_light": [
-   1,
-   1,
-   2,
-   2,
-   3
-  ],
-  "families_heavy": [
-   1,
-   2,
-   2,
-   3,
-   4
-  ],
-  "people_per_family": [
-   3,
-   5
-  ],
-  "raid_chance_by_hunger": {
-   "1": 0.0,
-   "2": 0.12,
-   "3": 0.45
-  },
-  "raid_success_base": 0.35,
-  "raid_success_per_ratio": 3,
-  "raid_success_cap": 0.8,
-  "village_able_share": 0.25,
-  "band_able_share": 0.3
- },
- "forks": {
-  "_note": "岔路口的重要度（0到100）。到了门槛才问 AI，没到的由代码按这个人的性子和上回的主意来答。 别人欠的钱不到自家家底的small_loan_share，重要度减small_loan_points；同一户同一件事一旬只问一个人（household_once）。",
-  "threshold": 50,
-  "repeat_window": 9,
-  "repeat_penalty": 45,
-  "base": {
-   "山口来了": 95,
-   "又有人来提亲": 85,
-   "管着公家的粮": 80,
-   "饿到走投无路": 75,
-   "手里有对头的把柄": 70,
-   "债到了要紧的时候": 65,
-   "家底厚": 60,
-   "刚听说别人在背后说自己": 55,
-   "心里憋着一股劲": 55,
-   "到了说亲的年纪": 55,
-   "想走出山去": 55,
-   "家里田少人多，冬闲了": 55,
-   "家里田少人多，要不要出山": 55,
-   "饿急了": 75,
-   "村里饿的人多": 70,
-   "族里要你来断一桩事": 80,
-   "山外有": 95,
-   "家里的": 80
-  },
-  "turned": {
-   "_note": "上回拿主意以后处境变坏才重新问 AI：米价涨了这么多成而且到了荒年价（平常价的famine_price倍），存粮少了这么多成而且只剩不到food_turns_left旬口粮，开始挨饿，或者多了一笔到期没还的债。",
-   "price_rise": 0.4,
-   "famine_price": 1.5,
-   "food_drop": 0.5,
-   "food_turns_left": 3
-  },
-  "granary_price_step": 0.25,
-  "granary_step_points": 10,
-  "small_loan_share": 0.1,
-  "small_loan_points": 25,
-  "household_once": true
- },
- "bio": {
-  "max_lines": 6,
-  "line_chars": 44,
-  "decisions_kept": 2
- },
- "scales": {
-  "_note": "分层时间：村里按旬算，邻村和集镇按季（九旬）算，天下大势按年算，更远的地方只算粗数。",
-  "season_turns": 9,
-  "regions": [
-   {
-    "id": "linjiacun",
-    "name": "林家坳（邻村）",
-    "kind": "邻村",
-    "population": 300,
-    "detail": "coarse"
-   },
-   {
-    "id": "qingshizhen",
-    "name": "青石镇（集镇）",
-    "kind": "集镇",
-    "population": 2000,
-    "detail": "coarse"
-   },
-   {
-    "id": "xiancheng",
-    "name": "县城",
-    "kind": "县城",
-    "population": 20000,
-    "detail": "coarse"
-   }
-  ]
- },
- "wants": {
-  "_note": "心愿了了以后挑新心愿的分量：基础分，加上性子的加减分；年纪大了某些心愿打折；外来户少想出山；以前拒过两次的事不再变成心愿。 没法判断成没成的心愿（比如学手艺），盼了give_up_years年以后每年年底有三成机会放下，换一个新心愿。",
-  "base": 10,
-  "min": 1,
-  "traits": {
-   "freedom": {
-    "胆大": 12,
-    "心野": 15,
-    "爱幻想": 12,
-    "好奇": 12,
-    "独来独往": 6,
-    "怕事": -8,
-    "老实": -6,
-    "谨慎": -6,
-    "温和": -3
-   },
-   "money": {
-    "精明": 8,
-    "贪财": 12,
-    "节俭": 5,
-    "吝啬": 8
-   },
-   "status": {
-    "好面子": 12,
-    "好强": 10,
-    "清高": 6,
-    "强硬": 5
-   },
-   "knowledge": {
-    "识字": 8,
-    "好学": 12,
-    "心灵手巧": 8,
-    "机灵": 5
-   },
-   "family": {
-    "心软": 6,
-    "重义": 6,
-    "老实": 4,
-    "温和": 4
-   },
-   "food": {
-    "节俭": 5,
-    "怕事": 5,
-    "谨慎": 4,
-    "勤快": 4
-   },
-   "safety": {
-    "谨慎": 6,
-    "怕事": 6
-   }
-  },
-  "old_age": {
-   "freedom": {
-    "over": 45,
-    "factor": 0.3
-   }
-  },
-  "origin": {
-   "freedom": {
-    "settler": -8
-   }
-  },
-  "declined_limit": 2,
-  "declined": {
-   "freedom": {
-    "forks": [
-     "想走出山去",
-     "家里田少人多，要不要出山"
+  "_note": "placeholder：可调的数字都放在这里，改设定不用碰代码。每一项的意思见 docs/layers.md 的“可调数字”。",
+  "land": {
+    "other_paddy": 450,
+    "water_by_rain": {
+      "0": 450,
+      "1": 520,
+      "2": 600,
+      "3": 600,
+      "4": 600
+    },
+    "south_slope": 150,
+    "flats": 60,
+    "young_field_ramp": [
+      0.3,
+      0.5,
+      0.7,
+      0.85
     ],
-    "yes": [
-     "venture"
+    "hire_per_mu": 800,
+    "dike_cost": 5000
+  },
+  "refugees": {
+    "wait_turns": 2,
+    "families_light": [
+      1,
+      1,
+      2,
+      2,
+      3
+    ],
+    "families_heavy": [
+      1,
+      2,
+      2,
+      3,
+      4
+    ],
+    "people_per_family": [
+      3,
+      5
+    ],
+    "raid_chance_by_hunger": {
+      "1": 0.0,
+      "2": 0.12,
+      "3": 0.45
+    },
+    "raid_success_base": 0.35,
+    "raid_success_per_ratio": 3,
+    "raid_success_cap": 0.8,
+    "village_able_share": 0.25,
+    "band_able_share": 0.3
+  },
+  "forks": {
+    "_note": "岔路口的重要度（0到100）。到了门槛才问 AI，没到的由代码按这个人的性子和上回的主意来答。 别人欠的钱不到自家家底的small_loan_share，重要度减small_loan_points；同一户同一件事一旬只问一个人（household_once）。",
+    "threshold": 50,
+    "repeat_window": 9,
+    "repeat_penalty": 45,
+    "base": {
+      "山口来了": 95,
+      "又有人来提亲": 85,
+      "管着公家的粮": 80,
+      "饿到走投无路": 75,
+      "手里有对头的把柄": 70,
+      "债到了要紧的时候": 65,
+      "家底厚": 60,
+      "刚听说别人在背后说自己": 55,
+      "心里憋着一股劲": 55,
+      "到了说亲的年纪": 55,
+      "想走出山去": 55,
+      "家里田少人多，冬闲了": 55,
+      "家里田少人多，要不要出山": 55,
+      "饿急了": 75,
+      "村里饿的人多": 70,
+      "族里要你来断一桩事": 80,
+      "山外有": 95,
+      "家里的": 80,
+      "官府催田赋": 80,
+      "县里可以告状": 70
+    },
+    "turned": {
+      "_note": "上回拿主意以后处境变坏才重新问 AI：米价涨了这么多成而且到了荒年价（平常价的famine_price倍），存粮少了这么多成而且只剩不到food_turns_left旬口粮，开始挨饿，或者多了一笔到期没还的债。",
+      "price_rise": 0.4,
+      "famine_price": 1.5,
+      "food_drop": 0.5,
+      "food_turns_left": 3
+    },
+    "granary_price_step": 0.25,
+    "granary_step_points": 10,
+    "small_loan_share": 0.1,
+    "small_loan_points": 25,
+    "household_once": true
+  },
+  "bio": {
+    "max_lines": 6,
+    "line_chars": 44,
+    "decisions_kept": 2
+  },
+  "scales": {
+    "_note": "分层时间：村里按旬算，邻村和集镇按季（九旬）算，天下大势按年算，更远的地方只算粗数。",
+    "season_turns": 9,
+    "regions": [
+      {
+        "id": "linjiacun",
+        "name": "林家坳（邻村）",
+        "kind": "邻村",
+        "population": 300,
+        "detail": "coarse"
+      },
+      {
+        "id": "qingshizhen",
+        "name": "青石镇（集镇）",
+        "kind": "集镇",
+        "population": 2000,
+        "detail": "coarse"
+      },
+      {
+        "id": "xiancheng",
+        "name": "县城",
+        "kind": "县城",
+        "population": 20000,
+        "detail": "coarse"
+      }
     ]
-   }
   },
-  "give_up_years": 10
- },
- "outside_buy": {
-  "_note": "出山买粮：一个人一趟最多背几斗，来回几旬，每斗路费；路上被抢的机会=基础+山外匪患×系数（丙乱世约两成），被抢时挨打病倒的机会。",
-  "max_qty": 3.0,
-  "turns": 2,
-  "road_fee_per_dou": 20,
-  "rob_base": 0.03,
-  "rob_per_bandits": 30,
-  "hurt_chance": 0.3,
-  "min_age": 16,
-  "max_age": 55
- },
- "rich": {
-  "_note": "大户每年腊月的花销：家底超过threshold的部分，每年花掉share_per_year这么多成；其中helper_share给帮工的穷邻居（每家最多helper_cap文），outside_share从山外买绸缎茶叶家具（钱出了山），其余变成村里的工钱和买卖。",
-  "threshold": 20000,
-  "share_per_year": 0.2,
-  "helper_share": 0.3,
-  "helper_cap": 3000,
-  "outside_share": 0.3
- },
- "land_sale": {
-  "_note": "荒年卖田：平常每亩卖price_per_mu文；荒年米价越高，田越不值钱（米价到平常的两倍时只值famine_floor这么多成）。买家要留够reserve文才肯买。",
-  "price_per_mu": 4000,
-  "famine_floor": 0.5,
-  "reserve": 3000
- },
- "unrest": {
-  "_note": "吃大户：米价到平常的famine_price倍、挨饿的人家有hungry_households户以上，就算荒年；存粮够hoard_turns旬（至少hoard_min斗）的人家会被村里议论。偷粮一次最多steal_max斗；每个乡勇、每个自家男人或长工让偷粮被抓的机会各加catch_per_guard、catch_per_man；围仓时人多就容易成，自家男人按defender_weight、乡勇按guard_weight算人头，成了分走rally_take这么多成。乡勇每人每旬guard_money文、guard_food斗，一雇guard_season旬。",
-  "hungry_households": 3,
-  "famine_price": 1.5,
-  "hoard_turns": 30,
-  "hoard_min": 40,
-  "steal_max": 2.0,
-  "steal_success": 0.65,
-  "catch_per_guard": 0.12,
-  "catch_per_man": 0.05,
-  "rally_take": 0.3,
-  "defender_weight": 1.5,
-  "guard_weight": 2.5,
-  "hurt_chance": 0.3,
-  "guard_money": 40,
-  "guard_food": 0.3,
-  "guard_season": 9,
-  "max_guards": 6,
-  "talk_every": 6,
-  "spirited": [
-   "胆大",
-   "强硬",
-   "泼辣",
-   "倔强",
-   "心野",
-   "记仇"
-  ],
-  "leader_chance": 0.3
- },
- "labour": {
-  "_note": "一个成年男人最多种mu_per_man亩，女人算woman_share个劳力，十二到十五岁算youth_share个；长工和做工抵债的人各算一个。种不过来的田佃出去，收成rent_share成交租。",
-  "mu_per_man": 10.0,
-  "woman_share": 0.5,
-  "youth_share": 0.3,
-  "rent_share": 0.5
- },
- "debts": {
-  "_note": "一本一利：利息最多滚到本钱的cap_times_principal倍。拖欠满overdue_turns旬，债主可以拿田抵债或叫人做工抵债（每旬抵work_off_per_turn文，最多work_off_max_turns旬）。请族长评理：欠债的人家断粮就免掉elder_cut这么多利钱、宽elder_turns旬；不断粮就限期还清。",
-  "cap_times_principal": 2.0,
-  "overdue_turns": 18,
-  "work_off_per_turn": 60,
-  "work_off_max_turns": 36,
-  "elder_cut": 0.5,
-  "elder_turns": 18
- },
- "village_groups": {
-  "_note": "其余村民分几群人家：share 占人口几成，land_share 占其余村民田亩几成，money_per_head 和 food_turns 是开局每人的钱和几旬存粮，wage_weight 是做短工挣钱的分量，rent_share 是佃户交租几成（交给 landlord 那群），death_rate、flee_rate 是断粮三旬以后每旬按缺粮多少饿死、逃荒的比例。food_per_head 每人每旬吃几斗，keep_turns 收成后留几旬口粮、多的卖给粮仓。 wage_per_head 是每人每旬按 wage_weight 加权的短工工钱，从村里的钱袋子里出，钱袋子不够就少发。 land_total 是其余村民一共种的田亩（平年收的粮比吃的多一点，余下的卖给粮仓）。 每人每旬日常开销living_cost_per_head文；人均存钱超过savings_per_head文的部分，每旬再花掉spend_share_per_turn。 每群的keep_turns是收成后自家留几旬口粮（穷的留得少，卖得多）。 哪群这一年挨过饿或者人均钱不到broke_per_head文，就有fall_share这么多人家道中落，掉进下一群。",
-  "food_per_head": 0.5,
-  "belt_tightening": 0.3,
-  "stock_turns": 1,
-  "keep_turns": 20,
-  "wheat_per_rice": 0.25,
-  "wage_share_of_pool": 0.5,
-  "hungry_share": 0.25,
-  "groups": [
-   {
-    "id": "gv_rich",
-    "name": "殷实自耕的人家",
-    "share": 0.15,
-    "land_share": 0.35,
-    "money_per_head": 150,
-    "food_turns": 26,
-    "wage_weight": 0.3,
-    "landlord": true,
-    "death_rate": 0.002,
-    "flee_rate": 0.002,
-    "keep_turns": 36
-   },
-   {
-    "id": "gv_small",
-    "name": "勉强够吃的小户",
-    "share": 0.35,
-    "land_share": 0.35,
-    "money_per_head": 40,
-    "food_turns": 20,
-    "wage_weight": 1.0,
-    "death_rate": 0.006,
-    "flee_rate": 0.008,
-    "keep_turns": 30
-   },
-   {
-    "id": "gv_tenant",
-    "name": "佃户人家",
-    "share": 0.3,
-    "land_share": 0.3,
-    "money_per_head": 15,
-    "food_turns": 12,
-    "wage_weight": 1.2,
-    "rent_share": 0.5,
-    "death_rate": 0.01,
-    "flee_rate": 0.012,
-    "keep_turns": 20
-   },
-   {
-    "id": "gv_poor",
-    "name": "没田的穷户",
-    "share": 0.2,
-    "land_share": 0.0,
-    "money_per_head": 5,
-    "food_turns": 4,
-    "wage_weight": 1.5,
-    "death_rate": 0.015,
-    "flee_rate": 0.015,
-    "keep_turns": 10
-   }
-  ],
-  "wage_per_head": 30,
-  "land_total": 300,
-  "living_cost_per_head": 12,
-  "savings_per_head": 400,
-  "spend_share_per_turn": 0.01,
-  "fall_share": 0.05,
-  "broke_per_head": 20
- },
- "troops": {
-  "_note": "过兵：官兵人少有刀枪，来拉壮丁征粮（每十人拉men_per_ten个丁，打发要每人fee_per_man文的三倍）；溃兵人多又饿，来抢粮（打发要每人grain_per_man斗）。有warning_chance的机会事先有风声。硬顶时村里青壮一人算village_fight个兵，有风声守山口再乘pass_bonus。打发成功的机会见pay_success；藏进山能保住hide_keep成粮，兵扑空有burn_chance放火。赎回被拉的丁要ransom文，雇人顶替要substitute文。抗过官兵，每年有retaliate_chance的机会官府派双倍的兵来追究。",
-  "官兵": {
-   "size": [
-    15,
-    30
-   ],
-   "armed": 1.0,
-   "fee_per_man": 120,
-   "men_per_ten": 1
+  "wants": {
+    "_note": "心愿了了以后挑新心愿的分量：基础分，加上性子的加减分；年纪大了某些心愿打折；外来户少想出山；以前拒过两次的事不再变成心愿。 没法判断成没成的心愿（比如学手艺），盼了give_up_years年以后每年年底有三成机会放下，换一个新心愿。",
+    "base": 10,
+    "min": 1,
+    "traits": {
+      "freedom": {
+        "胆大": 12,
+        "心野": 15,
+        "爱幻想": 12,
+        "好奇": 12,
+        "独来独往": 6,
+        "怕事": -8,
+        "老实": -6,
+        "谨慎": -6,
+        "温和": -3
+      },
+      "money": {
+        "精明": 8,
+        "贪财": 12,
+        "节俭": 5,
+        "吝啬": 8
+      },
+      "status": {
+        "好面子": 12,
+        "好强": 10,
+        "清高": 6,
+        "强硬": 5
+      },
+      "knowledge": {
+        "识字": 8,
+        "好学": 12,
+        "心灵手巧": 8,
+        "机灵": 5
+      },
+      "family": {
+        "心软": 6,
+        "重义": 6,
+        "老实": 4,
+        "温和": 4
+      },
+      "food": {
+        "节俭": 5,
+        "怕事": 5,
+        "谨慎": 4,
+        "勤快": 4
+      },
+      "safety": {
+        "谨慎": 6,
+        "怕事": 6
+      }
+    },
+    "old_age": {
+      "freedom": {
+        "over": 45,
+        "factor": 0.3
+      }
+    },
+    "origin": {
+      "freedom": {
+        "settler": -8
+      }
+    },
+    "declined_limit": 2,
+    "declined": {
+      "freedom": {
+        "forks": [
+          "想走出山去",
+          "家里田少人多，要不要出山"
+        ],
+        "yes": [
+          "venture"
+        ]
+      }
+    },
+    "give_up_years": 10
   },
-  "溃兵": {
-   "size": [
-    20,
-    50
-   ],
-   "armed": 0.6,
-   "grain_per_man": 1.0
+  "outside_buy": {
+    "_note": "出山买粮：一个人一趟最多背几斗，来回几旬，每斗路费；路上被抢的机会=基础+山外匪患×系数（丙乱世约两成），被抢时挨打病倒的机会。",
+    "max_qty": 3.0,
+    "turns": 2,
+    "road_fee_per_dou": 20,
+    "rob_base": 0.03,
+    "rob_per_bandits": 30,
+    "hurt_chance": 0.3,
+    "min_age": 16,
+    "max_age": 55
   },
-  "warning_chance": 0.5,
-  "village_fight": 0.3,
-  "pass_bonus": 2.0,
-  "pay_success": {
-   "官兵": 0.85,
-   "溃兵": 0.7
+  "rich": {
+    "_note": "大户每年腊月的花销：家底超过threshold的部分，每年花掉share_per_year这么多成；其中helper_share给帮工的穷邻居（每家最多helper_cap文），outside_share从山外买绸缎茶叶家具（钱出了山），其余变成村里的工钱和买卖。",
+    "threshold": 20000,
+    "share_per_year": 0.2,
+    "helper_share": 0.3,
+    "helper_cap": 3000,
+    "outside_share": 0.3
   },
-  "hide_keep": 0.7,
-  "burn_chance": 0.3,
-  "ransom": 3000,
-  "substitute": 1500,
-  "retaliate_chance": 0.5
- }
+  "land_sale": {
+    "_note": "荒年卖田：平常每亩卖price_per_mu文；荒年米价越高，田越不值钱（米价到平常的两倍时只值famine_floor这么多成）。买家要留够reserve文才肯买。",
+    "price_per_mu": 4000,
+    "famine_floor": 0.5,
+    "reserve": 3000
+  },
+  "unrest": {
+    "_note": "吃大户：米价到平常的famine_price倍、挨饿的人家有hungry_households户以上，就算荒年；存粮够hoard_turns旬（至少hoard_min斗）的人家会被村里议论。偷粮一次最多steal_max斗；每个乡勇、每个自家男人或长工让偷粮被抓的机会各加catch_per_guard、catch_per_man；围仓时人多就容易成，自家男人按defender_weight、乡勇按guard_weight算人头，成了分走rally_take这么多成。乡勇每人每旬guard_money文、guard_food斗，一雇guard_season旬。",
+    "hungry_households": 3,
+    "famine_price": 1.5,
+    "hoard_turns": 30,
+    "hoard_min": 40,
+    "steal_max": 2.0,
+    "steal_success": 0.65,
+    "catch_per_guard": 0.12,
+    "catch_per_man": 0.05,
+    "rally_take": 0.3,
+    "defender_weight": 1.5,
+    "guard_weight": 2.5,
+    "hurt_chance": 0.3,
+    "guard_money": 40,
+    "guard_food": 0.3,
+    "guard_season": 9,
+    "max_guards": 6,
+    "talk_every": 6,
+    "spirited": [
+      "胆大",
+      "强硬",
+      "泼辣",
+      "倔强",
+      "心野",
+      "记仇"
+    ],
+    "leader_chance": 0.3
+  },
+  "labour": {
+    "_note": "一个成年男人最多种mu_per_man亩，女人算woman_share个劳力，十二到十五岁算youth_share个；长工和做工抵债的人各算一个。种不过来的田佃出去，收成rent_share成交租。",
+    "mu_per_man": 10.0,
+    "woman_share": 0.5,
+    "youth_share": 0.3,
+    "rent_share": 0.5
+  },
+  "debts": {
+    "_note": "一本一利：利息最多滚到本钱的cap_times_principal倍。拖欠满overdue_turns旬，债主可以拿田抵债或叫人做工抵债（每旬抵work_off_per_turn文，最多work_off_max_turns旬）。请族长评理：欠债的人家断粮就免掉elder_cut这么多利钱、宽elder_turns旬；不断粮就限期还清。",
+    "cap_times_principal": 2.0,
+    "overdue_turns": 18,
+    "work_off_per_turn": 60,
+    "work_off_max_turns": 36,
+    "elder_cut": 0.5,
+    "elder_turns": 18
+  },
+  "village_groups": {
+    "_note": "其余村民分几群人家：share 占人口几成，land_share 占其余村民田亩几成，money_per_head 和 food_turns 是开局每人的钱和几旬存粮，wage_weight 是做短工挣钱的分量，rent_share 是佃户交租几成（交给 landlord 那群），death_rate、flee_rate 是断粮三旬以后每旬按缺粮多少饿死、逃荒的比例。food_per_head 每人每旬吃几斗，keep_turns 收成后留几旬口粮、多的卖给粮仓。 wage_per_head 是每人每旬按 wage_weight 加权的短工工钱，从村里的钱袋子里出，钱袋子不够就少发。 land_total 是其余村民一共种的田亩（平年收的粮比吃的多一点，余下的卖给粮仓）。 每人每旬日常开销living_cost_per_head文；人均存钱超过savings_per_head文的部分，每旬再花掉spend_share_per_turn。 每群的keep_turns是收成后自家留几旬口粮（穷的留得少，卖得多）。 哪群这一年挨过饿或者人均钱不到broke_per_head文，就有fall_share这么多人家道中落，掉进下一群。",
+    "food_per_head": 0.5,
+    "belt_tightening": 0.3,
+    "stock_turns": 1,
+    "keep_turns": 20,
+    "wheat_per_rice": 0.25,
+    "wage_share_of_pool": 0.5,
+    "hungry_share": 0.25,
+    "groups": [
+      {
+        "id": "gv_rich",
+        "name": "殷实自耕的人家",
+        "share": 0.15,
+        "land_share": 0.35,
+        "money_per_head": 150,
+        "food_turns": 26,
+        "wage_weight": 0.3,
+        "landlord": true,
+        "death_rate": 0.002,
+        "flee_rate": 0.002,
+        "keep_turns": 36
+      },
+      {
+        "id": "gv_small",
+        "name": "勉强够吃的小户",
+        "share": 0.35,
+        "land_share": 0.35,
+        "money_per_head": 40,
+        "food_turns": 20,
+        "wage_weight": 1.0,
+        "death_rate": 0.006,
+        "flee_rate": 0.008,
+        "keep_turns": 30
+      },
+      {
+        "id": "gv_tenant",
+        "name": "佃户人家",
+        "share": 0.3,
+        "land_share": 0.3,
+        "money_per_head": 15,
+        "food_turns": 12,
+        "wage_weight": 1.2,
+        "rent_share": 0.5,
+        "death_rate": 0.01,
+        "flee_rate": 0.012,
+        "keep_turns": 20
+      },
+      {
+        "id": "gv_poor",
+        "name": "没田的穷户",
+        "share": 0.2,
+        "land_share": 0.0,
+        "money_per_head": 5,
+        "food_turns": 4,
+        "wage_weight": 1.5,
+        "death_rate": 0.015,
+        "flee_rate": 0.015,
+        "keep_turns": 10
+      }
+    ],
+    "wage_per_head": 30,
+    "land_total": 300,
+    "living_cost_per_head": 12,
+    "savings_per_head": 400,
+    "spend_share_per_turn": 0.01,
+    "fall_share": 0.05,
+    "broke_per_head": 20
+  },
+  "troops": {
+    "_note": "过兵：官兵人少有刀枪，来拉壮丁征粮（每十人拉men_per_ten个丁，打发要每人fee_per_man文的三倍）；溃兵人多又饿，来抢粮（打发要每人grain_per_man斗）。有warning_chance的机会事先有风声。硬顶时村里青壮一人算village_fight个兵，有风声守山口再乘pass_bonus。打发成功的机会见pay_success；藏进山能保住hide_keep成粮，兵扑空有burn_chance放火。赎回被拉的丁要ransom文，雇人顶替要substitute文。抗过官兵，每年有retaliate_chance的机会官府派双倍的兵来追究。",
+    "官兵": {
+      "size": [
+        15,
+        30
+      ],
+      "armed": 1.0,
+      "fee_per_man": 120,
+      "men_per_ten": 1
+    },
+    "溃兵": {
+      "size": [
+        20,
+        50
+      ],
+      "armed": 0.6,
+      "grain_per_man": 1.0
+    },
+    "warning_chance": 0.5,
+    "village_fight": 0.3,
+    "pass_bonus": 2.0,
+    "pay_success": {
+      "官兵": 0.85,
+      "溃兵": 0.7
+    },
+    "hide_keep": 0.7,
+    "burn_chance": 0.3,
+    "ransom": 3000,
+    "substitute": 1500,
+    "retaliate_chance": 0.5
+  },
+  "gossip": {
+    "_note": "闲话：嘴快、泼辣、爱说笑的人见人就传（mouthy 倍）；沉默寡言的性子（quiet_traits）不传；其他人只跟信任到 close_trust 的亲近的人说，概率打 close_share 折。distortion 是传走样的几率：base 人人都有，mouthy 嘴快再加，grudge 有仇再加，envy 眼红再加。",
+    "mouthy": 1.0,
+    "close_share": 0.3,
+    "close_trust": 30,
+    "quiet_traits": [
+      "沉默",
+      "孤僻",
+      "独来独往",
+      "谨慎",
+      "老实"
+    ],
+    "distortion": {
+      "base": 0.01,
+      "mouthy": 0.04,
+      "grudge": 0.08,
+      "envy": 0.04
+    }
+  },
+  "mood": {
+    "_note": "按户算情绪：每户、每群其余村民各有一个 0 到 100 的情绪，平常是 60，每旬往 60 回 drift 这么多。挨饿（hungry、starving）、欠债逾期（overdue）、受罚（punished）、家里死了人（bereaved）、被偷被抢（raided）、粮价高过 dear_price（dear）、天旱（drought）往下拉；粮价低于 cheap_price 又吃得饱就往上（good）。有名有姓的人家里挨饿的占几成，人人再往下拉 neighbours 乘这个比例。“其余村民心情”是四群人家按人头平均。情绪低于 join_below 的人家才会跟着去围仓，越低跟的人越多；低于 grim 的人家，不胆大的人饿急了也会动念头。",
+    "drift": 0.1,
+    "hungry": 8,
+    "starving": 15,
+    "overdue": 4,
+    "punished": 12,
+    "bereaved": 10,
+    "raided": 10,
+    "dear": 5,
+    "drought": 2,
+    "good": 1,
+    "dear_price": 150,
+    "cheap_price": 110,
+    "join_below": 45,
+    "grim": 25,
+    "corvee": 5,
+    "neighbours": 20
+  },
+  "government": {
+    "_note": "官府（只在 trends.json 里 gov 大于 0 的年景）：每年正月从田最多的 rotation 户里轮一个里长（族长家除外）；腊月田赋有人家交不齐，里长要垫上或报官差，三旬不管，官差照样来，里长赔一半（lizhang_fine_share）；官差催逼时抄粮按欠的 press_share 倍。每年第 corvee_tiy 旬派徭役，每户出一个男人 corvee_turns 旬，家里钱够四倍 corvee_fee 的出钱免役，里长家不出。被偷被抢、家里钱过 report_min_money 的人家可以去县里告状，打点 report_fee 加损失的 report_fee_share 成；告赢的机会是 gov 乘以（0.35 加 0.65 乘自家钱占两家钱的份额），贼是谁不知道的再乘 find_thief；告赢了对方挨板子、坐牢 jail_turns 旬、赔钱。 损失不到 report_min_loss 文的不值得去告。",
+    "rotation": 5,
+    "corvee_tiy": 31,
+    "corvee_turns": 3,
+    "corvee_fee": 500,
+    "report_fee": 800,
+    "report_fee_share": 0.2,
+    "report_min_money": 2000,
+    "jail_turns": 18,
+    "find_thief": 0.3,
+    "lizhang_fine_share": 0.5,
+    "press_share": 1.2,
+    "report_min_loss": 500
+  },
+  "inheritance": {
+    "_note": "adopt：绝户时过继承嗣（先亲侄子，再同姓人家多出来的男孩，再从其余村民的远房里挑，最后这条只为有田或有积蓄的人家）。关掉就照旧归祠堂义仓。",
+    "adopt": true
+  }
 }

@@ -511,7 +511,9 @@ class SecondRoundTests(unittest.TestCase):
         pasts = {json.loads(r["background"])["past"] for r in rows}
         self.assertEqual(len(pasts), len(rows))
         for r in rows:
-            self.assertNotEqual(json.loads(r["want"])["category"], "love")
+            want = json.loads(r["want"])
+            if "was" not in want:  # the wish they came with; a widow may later wish to marry again
+                self.assertNotEqual(want["category"], "love")
             self.assertNotIn("年年", json.loads(r["background"])["past"])
 
     def test_land_sale_moves_land_for_money(self):
@@ -618,6 +620,113 @@ class ThirdRoundTests(unittest.TestCase):
         self.assertIsNotNone(w.con.execute("SELECT 1 FROM events WHERE kind = 'troops' AND turn = ?",
                                            (w.turn,)).fetchone())
         w.con.rollback()
+
+
+class FourthRoundTests(unittest.TestCase):
+    """Adoption, gossip by temper, moods by household, and the county's reach in the good years."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp())
+        engine.run(WORLD, cls.tmp / "jia", seed=42, years=4, model_kind="fake", quiet=True, trend="甲", arch=2)
+        engine.run(WORLD, cls.tmp / "bing", seed=42, years=3, model_kind="fake", quiet=True, trend="丙", arch=2)
+        cls.jia = cls.tmp / "jia" / "world.db"
+        cls.bing = cls.tmp / "bing" / "world.db"
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp)
+
+    def test_county_names_a_lizhang_and_calls_corvee_only_when_it_reaches(self):
+        self.assertGreater(len(q(self.jia, "SELECT id FROM events WHERE kind = 'lizhang'")), 0)
+        self.assertEqual(len(q(self.jia, "SELECT id FROM events WHERE kind = 'corvee'")), 4)
+        self.assertEqual(q(self.bing, "SELECT id FROM events WHERE kind IN ('lizhang', 'corvee', 'lawsuit')"), [])
+
+    def test_lizhang_household_is_spared_corvee(self):
+        w = engine.open_world(self.tmp / "jia")
+        try:
+            for r in q(self.jia, "SELECT turn, data FROM events WHERE kind = 'corvee'"):
+                d = json.loads(r["data"])
+                li = q(self.jia, "SELECT actors FROM events WHERE kind = 'lizhang' AND turn <= ? ORDER BY turn DESC"
+                       " LIMIT 1", r["turn"])
+                if li:
+                    home = w.person(json.loads(li[0]["actors"])[0])["household"]
+                    self.assertNotIn(home, d["sent"] + d["paid"])
+        finally:
+            w.con.close()
+
+    def test_every_household_and_group_has_a_mood(self):
+        w = engine.open_world(self.tmp / "bing")
+        try:
+            moods = w.ws("moods", {})
+            for a in w.con.execute("SELECT id FROM accounts WHERE kind IN ('household', 'vgroup') AND closed = 0"
+                                   " AND id != 'h_yicang'"):
+                if a["id"].startswith("gv_") or w.members(a["id"]):
+                    self.assertIn(a["id"], moods)
+                    self.assertTrue(0 <= moods[a["id"]] <= 100)
+        finally:
+            w.con.close()
+
+    def test_quiet_people_do_not_spread_gossip(self):
+        w = engine.open_world(self.tmp / "bing")
+        try:
+            quiet = set(w.cfg["tunables"]["gossip"]["quiet_traits"])
+            for r in q(self.bing, "SELECT data FROM events WHERE kind = 'gossip'"):
+                for _, speaker, _ in json.loads(r["data"])["learned"]:
+                    traits = set(json.loads(w.con.execute("SELECT traits FROM people WHERE id = ?",
+                                                          (speaker,)).fetchone()[0]))
+                    if not traits & {"嘴快", "泼辣", "爱说笑"}:
+                        self.assertFalse(traits & quiet)
+        finally:
+            w.con.close()
+
+    def test_lizhang_answers_for_unpaid_tax(self):
+        w = engine.open_world(self.tmp / "jia")
+        try:
+            from worldsim import gov, trend
+            li = gov.lizhang(w)
+            self.assertIsNotNone(li)
+            poor = next(a for a in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0"
+                                                 " AND rice_mu > 0 AND id != ? ORDER BY id",
+                                                 (w.person(li)["household"],)) if w.members(a["id"]))
+            w.con.execute("UPDATE accounts SET money = 0, food = 0 WHERE id = ?", (poor["id"],))
+            trend._tax(w, trend.stage(w))
+            arrears = w.ws("arrears")
+            self.assertIn(poor["id"], arrears["owed"])
+            self.assertIn("官府催田赋", gov.arrears_fork(w, li))
+            ev = gov.answer_arrears(w, li, "报官差")
+            self.assertEqual(w.con.execute("SELECT kind FROM events WHERE id = ?", (ev,)).fetchone()[0], "gov_press")
+            self.assertIsNone(w.ws("arrears"))
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_a_household_about_to_die_out_adopts_a_nephew(self):
+        w = engine.open_world(self.tmp / "bing")
+        try:
+            from worldsim import life
+            accs = [a["id"] for a in w.con.execute("SELECT id FROM accounts WHERE kind = 'household' AND closed = 0"
+                                                   " AND id != 'h_yicang' ORDER BY id")]
+            donor = next(a for a in accs if len(w.members(a)) >= 2 and any(
+                m["gender"] == "M" and m["age"] <= 25 and not m["spouse"] for m in w.members(a)))
+            boy = next(m for m in w.members(donor) if m["gender"] == "M" and m["age"] <= 25 and not m["spouse"])
+            w.con.execute("UPDATE people SET age = 17 WHERE id = ?", (boy["id"],))
+            target = next(a for a in accs if a != donor and w.members(a))
+            uncle = w.members(target)[0]
+            dad = next(p for p in w.people() if p["id"] not in (boy["id"], uncle["id"]) and p["age"] >= 30)
+            # Make the boy's father and the head of the other household brothers.
+            w.con.execute("UPDATE people SET father = ? WHERE id = ?", (dad["id"], boy["id"]))
+            w.con.execute("UPDATE people SET father = 'x_grand' WHERE id IN (?, ?)", (uncle["id"], dad["id"]))
+            ev = w.event("seed", "测试", causes=[])
+            out = life.adopt(w, target, w.person(uncle["id"]), ev)
+            self.assertIsNotNone(out)
+            heir = json.loads(w.con.execute("SELECT actors FROM events WHERE id = ?", (out,)).fetchone()[0])[0]
+            self.assertEqual(w.person(heir)["household"], target)
+            self.assertGreaterEqual(w.person(heir)["age"], 14)
+            self.assertIn("亲侄子", w.con.execute("SELECT summary FROM events WHERE id = ?", (out,)).fetchone()[0])
+            w.con.rollback()
+        finally:
+            w.con.close()
 
 
 if __name__ == "__main__":

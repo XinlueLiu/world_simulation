@@ -73,7 +73,7 @@ def _tax(w: World, s: dict) -> None:
     if w.ws("amnesty_year") == cal.year_of(w.turn):
         return
     rate = s["tax_per_mu"] + (w.ws("tax_extra", 0) or 0)
-    total, short = 0, []
+    total, short, owed = 0, [], {}
     for acc in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0 ORDER BY id").fetchall():
         mu = acc["rice_mu"] + acc["wheat_mu"] * 0.5
         if acc["young_mu"] and (w.turn - acc["young_turn"]) // cal.TURNS_PER_YEAR >= s["reclaim_free_years"]:
@@ -90,11 +90,14 @@ def _tax(w: World, s: dict) -> None:
                 w.transfer(acc["id"], "g_outside", food=grain)
             if grain * w.price() + pay < due * 0.9:
                 short.append(acc["name"])
+                owed[acc["id"]] = int(due - pay - grain * w.price())
         total += due
     text = f"官府收田赋，每亩{cal.cn_num(rate)}文，全村有名有姓的人家共{cal.cn_num(total)}文。"
     if short:
         text += f"{'、'.join(short[:5])}{'等' if len(short) > 5 else ''}家交不齐。"
-    w.event("tax", text, causes=[w.turn_event()], data={"rate": rate, "total": total})
+    ev = w.event("tax", text, causes=[w.turn_event()], data={"rate": rate, "total": total})
+    from . import gov
+    gov.tax_arrears(w, {k: v for k, v in owed.items() if v > 0 and k != "h_yicang"}, ev)
 
 
 def _bandits(w: World) -> None:

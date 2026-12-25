@@ -1,28 +1,208 @@
 {
- "_note": "placeholder：世界大势（docs/世界大势.md）。每段的年数、山外的条件和事件池，仙缘渐起叠加在上面。",
- "trends": {
-  "甲": {"name": "王朝初立，百废待兴", "stages": [
-    {"name": "王朝初立", "years": 30, "tax_per_mu": 20, "reclaim_free_years": 3, "trader": 0.6,
-     "refugees": 3.0, "bandits": 0.0, "immortal": 0,
-     "events": [["survey", 2], ["refugee_family", 3], ["road_labor", 2], ["amnesty", 1], ["gentry_buyer", 1], ["remnant_raid", 1]]}
-  ]},
-  "乙": {"name": "王朝鼎盛，盛极渐衰", "stages": [
-    {"name": "王朝鼎盛", "years": 15, "tax_per_mu": 40, "reclaim_free_years": 1, "trader": 1.5,
-     "refugees": 0.5, "bandits": 0.0, "immortal": 1,
-     "events": [["road", 1], ["exam", 2], ["goods_boom", 2], ["survey", 1]]},
-    {"name": "盛极渐衰", "years": 15, "tax_per_mu": 80, "reclaim_free_years": 0, "trader": 1.0,
-     "refugees": 1.0, "bandits": 0.002, "immortal": 2,
-     "events": [["tax_rise", 3], ["cheap_office", 1], ["gentry_buyer", 3], ["locusts", 2], ["corvee", 2]]}
-  ]},
-  "丙": {"name": "乱世", "stages": [
-    {"name": "乱世", "years": 30, "tax_per_mu": 120, "reclaim_free_years": 0, "trader": 0.3,
-     "refugees": 4.0, "bandits": 0.006, "immortal": 3,
-     "events": [["conscription", 3], ["deserters", 2], ["rich_refugees", 2], ["pass_blocked", 2], ["debasement", 1], ["plague", 1]]}
-  ]}
- },
- "immortal_events": {
-  "1": [["lights", 3], ["wandering_daoist", 1]],
-  "2": [["lights", 2], ["herb_buyer", 2], ["root_test", 1], ["beast", 1]],
-  "3": [["herb_buyer", 2], ["root_test", 2], ["beast", 2], ["sect_fight", 1], ["porters", 1]]
- }
+  "_note": "placeholder：世界大势（docs/世界大势.md）。每段的年数、山外的条件和事件池，仙缘渐起叠加在上面。 gov 是官府能管到村里几分（0 管不到，1 鼎盛时）：有里长、徭役、能去县里告状，见 sim/worldsim/gov.py。",
+  "trends": {
+    "甲": {
+      "name": "王朝初立，百废待兴",
+      "stages": [
+        {
+          "name": "王朝初立",
+          "years": 30,
+          "tax_per_mu": 20,
+          "reclaim_free_years": 3,
+          "trader": 0.6,
+          "refugees": 3.0,
+          "bandits": 0.0,
+          "immortal": 0,
+          "events": [
+            [
+              "survey",
+              2
+            ],
+            [
+              "refugee_family",
+              3
+            ],
+            [
+              "road_labor",
+              2
+            ],
+            [
+              "amnesty",
+              1
+            ],
+            [
+              "gentry_buyer",
+              1
+            ],
+            [
+              "remnant_raid",
+              1
+            ]
+          ],
+          "gov": 0.6
+        }
+      ]
+    },
+    "乙": {
+      "name": "王朝鼎盛，盛极渐衰",
+      "stages": [
+        {
+          "name": "王朝鼎盛",
+          "years": 15,
+          "tax_per_mu": 40,
+          "reclaim_free_years": 1,
+          "trader": 1.5,
+          "refugees": 0.5,
+          "bandits": 0.0,
+          "immortal": 1,
+          "events": [
+            [
+              "road",
+              1
+            ],
+            [
+              "exam",
+              2
+            ],
+            [
+              "goods_boom",
+              2
+            ],
+            [
+              "survey",
+              1
+            ]
+          ],
+          "gov": 1.0
+        },
+        {
+          "name": "盛极渐衰",
+          "years": 15,
+          "tax_per_mu": 80,
+          "reclaim_free_years": 0,
+          "trader": 1.0,
+          "refugees": 1.0,
+          "bandits": 0.002,
+          "immortal": 2,
+          "events": [
+            [
+              "tax_rise",
+              3
+            ],
+            [
+              "cheap_office",
+              1
+            ],
+            [
+              "gentry_buyer",
+              3
+            ],
+            [
+              "locusts",
+              2
+            ],
+            [
+              "corvee",
+              2
+            ]
+          ],
+          "gov": 0.7
+        }
+      ]
+    },
+    "丙": {
+      "name": "乱世",
+      "stages": [
+        {
+          "name": "乱世",
+          "years": 30,
+          "tax_per_mu": 120,
+          "reclaim_free_years": 0,
+          "trader": 0.3,
+          "refugees": 4.0,
+          "bandits": 0.006,
+          "immortal": 3,
+          "events": [
+            [
+              "conscription",
+              3
+            ],
+            [
+              "deserters",
+              2
+            ],
+            [
+              "rich_refugees",
+              2
+            ],
+            [
+              "pass_blocked",
+              2
+            ],
+            [
+              "debasement",
+              1
+            ],
+            [
+              "plague",
+              1
+            ]
+          ],
+          "gov": 0.0
+        }
+      ]
+    }
+  },
+  "immortal_events": {
+    "1": [
+      [
+        "lights",
+        3
+      ],
+      [
+        "wandering_daoist",
+        1
+      ]
+    ],
+    "2": [
+      [
+        "lights",
+        2
+      ],
+      [
+        "herb_buyer",
+        2
+      ],
+      [
+        "root_test",
+        1
+      ],
+      [
+        "beast",
+        1
+      ]
+    ],
+    "3": [
+      [
+        "herb_buyer",
+        2
+      ],
+      [
+        "root_test",
+        2
+      ],
+      [
+        "beast",
+        2
+      ],
+      [
+        "sect_fight",
+        1
+      ],
+      [
+        "porters",
+        1
+      ]
+    ]
+  }
 }

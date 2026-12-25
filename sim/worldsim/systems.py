@@ -328,6 +328,9 @@ def market(w: World) -> int:
     if price < 110 and unmet == 0 and share == 0:
         mood += 4
     mood = max(0, min(100, mood))
+    from . import mood as moods
+    if moods.enabled(w):
+        mood = moods.update(w, price, unmet)
     w.con.execute("INSERT INTO village VALUES (?,?,?,?)", (t, w.account("g_village")["size"], mood, unmet))
     summary = f"其余村民买粮{cal.cn_dou(got)}"
     if unmet > 0:
@@ -359,6 +362,9 @@ def _mood(w: World, turn: int | None = None) -> int:
 
 def adjust_mood(w: World, delta: int) -> None:
     t = w.turn
+    from . import mood as moods
+    if moods.enabled(w):
+        moods.shift_all(w, delta)
     row = w.con.execute("SELECT mood FROM village WHERE turn = ?", (t,)).fetchone()
     if row:
         w.con.execute("UPDATE village SET mood = ? WHERE turn = ?", (max(0, min(100, row["mood"] + delta)), t))
@@ -545,9 +551,25 @@ def return_home(w: World, acted: set[str]) -> None:
                     causes=[te, w.weather()["event"]], actors=[p["id"]], place=p["home"])
 
 
+def talkative(w: World, speaker: str, listener: str, gt: dict) -> float:
+    """How readily this person passes a story on. With the gossip tunables, only loose tongues spread news
+    around; everyone else tells only the people closest to them, and less often."""
+    if not gt:
+        return 1.0
+    traits = set(json.loads(w.person(speaker)["traits"]))
+    if traits & psyche.MOUTHY:
+        return gt.get("mouthy", 1.0)
+    if traits & set(gt.get("quiet_traits", [])):
+        return 0.0
+    if w.trust(listener, speaker) >= gt.get("close_trust", 30):
+        return gt.get("close_share", 0.3)
+    return 0.0
+
+
 def gossip(w: World) -> None:
     t = w.turn
     rng = w.rng("gossip", t)
+    gt = w.cfg.get("tunables", {}).get("gossip") or {}
     te = w.turn_event()
     town = {"cunkou", "citang", "qianjia", "cundong"}
     visitors = [p["id"] for p in w.people()
@@ -567,7 +589,10 @@ def gossip(w: World) -> None:
                         continue
                     if f["subject"] == listener:
                         continue  # nobody gossips about you to your face
-                    if rng.random() < place["gossip"] * f["spread"] and rumor.believes(w, listener, speaker, rng):
+                    talk = talkative(w, speaker, listener, gt)
+                    if talk <= 0:
+                        continue
+                    if rng.random() < place["gossip"] * f["spread"] * talk and rumor.believes(w, listener, speaker, rng):
                         learned.append((listener, speaker, f))
         if not learned:
             continue
@@ -583,7 +608,7 @@ def gossip(w: World) -> None:
             fid = f["id"]
             if f["kind"] in ("rumor", "secret", "deed") and f["subject"] and w.is_person(f["subject"]):
                 sp = w.person(speaker)
-                if rng.random() < rumor.distortion_chance(w, sp, w.person(f["subject"]), psyche.MOUTHY) and \
+                if rng.random() < rumor.distortion_chance(w, sp, w.person(f["subject"]), psyche.MOUTHY, gt.get("distortion")) and \
                         not any(e in f["text"] for e in psyche.EMBELLISHMENTS):
                     fid = rumor.distort(w, f, speaker, rng, psyche.EMBELLISHMENTS, ev)
                     w.event("distort", f"{sp['name']}跟{w.name(listener)}说起“{f['text']}”时添了油加了醋："

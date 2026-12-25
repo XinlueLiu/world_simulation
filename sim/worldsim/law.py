@@ -186,7 +186,9 @@ def petty(w: World) -> None:
         else:
             w.transfer(h["id"], p["household"], food=food, money=money)
             ev = w.event("theft", f"{h['name']}丢了{what}，不知是谁拿的。", causes=[w.turn_event()],
-                         actors=[p["id"]], data={"caught": False, "petty": True, "by": p["id"]})
+                         actors=[p["id"]], data={"caught": False, "petty": True, "by": p["id"], "household": h["id"]})
+            from . import gov
+            gov.offer_report(w, h["id"], p["id"], "theft", ev, int(food * w.price() + money), known=False)
             fid = w.new_fact("secret", f"{p['name']}偷拿过{h['name']}的{what}", subject=p["id"], harm_to=p["id"],
                              spread=0.0, source_event=ev)
             w.learn(p["id"], fid, None, ev)

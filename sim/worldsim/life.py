@@ -417,6 +417,15 @@ def births(w: World) -> None:
 
 # ---- illness and death --------------------------------------------------------------------
 
+def _draw(w: World, rng, what: str, p) -> float:
+    """A person's own draw for falling sick, getting well or dying. In the new architecture each person draws
+    on their own, so one more or one fewer person in the village does not change who else lives or dies,
+    and two runs that differ in one rule can be compared fairly."""
+    if w.cfg.get("architecture", 1) >= 2:
+        return w.rng(what, w.turn, p["id"]).random()
+    return rng.random()
+
+
 def illness(w: World) -> None:
     lc = life_cfg(w)
     rng = w.rng("illness", w.turn)
@@ -432,7 +441,7 @@ def illness(w: World) -> None:
             if doctor["household"] != p["household"]:
                 w.transfer(p["household"], doctor["household"], money=lc["doctor_fee"])
             chance, treated = lc["recover_treated"], True
-        if rng.random() < chance:
+        if _draw(w, rng, "recover", p) < chance:
             w.con.execute("UPDATE people SET sick = 0 WHERE id = ?", (p["id"],))
             how = f"请{doctor['name']}抓了药，" if treated else ""
             w.event("recover", f"{p['name']}{how}病好了。", causes=[te], actors=[p["id"]], place=p["home"])
@@ -445,7 +454,7 @@ def illness(w: World) -> None:
         if p["sick"]:
             continue
         chance = lc["illness_per_turn"] * factor + (lc["epidemic_share"] if epidemic else 0)
-        if rng.random() < chance:
+        if _draw(w, rng, "sick", p) < chance:
             w.con.execute("UPDATE people SET sick = 1 WHERE id = ?", (p["id"],))
             w.event("sick", f"{p['name']}{'染上时疫' if epidemic else '病倒了'}。", causes=[epi_ev or te],
                     actors=[p["id"]], place=p["home"], important=p["age"] >= 60 or p["age"] < 5 or epidemic)
@@ -469,7 +478,7 @@ def deaths(w: World) -> None:
             q *= lc["hunger_factor"]
         elif p["hunger"] == 1:
             q *= 1.5
-        if rng.random() >= per_turn(q):
+        if _draw(w, rng, "die", p) >= per_turn(q):
             continue
         if p["age"] < 5:
             cause = "夭折"
@@ -479,6 +488,8 @@ def deaths(w: World) -> None:
             cause = "病故"
         elif p["age"] >= 60:
             cause = "老死"
+        elif p["age"] >= 50:
+            cause = "病故"  # at fifty and past, a death without a long illness first is still no surprise
         else:
             cause = "暴病而亡"
         recent = w.con.execute(
@@ -526,6 +537,64 @@ def die(w: World, pid: str, cause: str, causes) -> int:
     return ev
 
 
+def adopt(w: World, acc_id: str, p, cause_ev: int) -> int | None:
+    """过继: a household that would die out takes a young man to carry on its line: a nephew (a brother's
+    or sister's son) first, else one of the same surname from a family with sons to spare. He must be old
+    enough to keep the household going. He moves in and the household, its land and its debts go on under
+    him. A line is carried on this way once."""
+    family = surname(p)
+    if w.con.execute("SELECT 1 FROM events WHERE kind = 'adopt' AND json_extract(data, '$.to') = ?",
+                     (acc_id,)).fetchone():
+        return None  # a line is carried on once; if the heir dies out too, it ends
+    # The boy must be old enough to keep a household going: a child heir on his own would only starve.
+    lo = w.cfg["child_age"]
+    alive = [q for q in w.people() if q["gender"] == "M" and lo <= q["age"] <= 25 and not q["spouse"]
+             and q["household"] != acc_id and len(w.members(q["household"])) >= 2]
+
+    def kin_of(q):
+        sibs = [x for x in w.people() if x["id"] != p["id"] and (
+            (p["father"] and x["father"] == p["father"]) or (p["mother"] and x["mother"] == p["mother"]))]
+        return any(s["id"] in (q["father"], q["mother"]) for s in sibs)
+
+    def spare(q):
+        return sum(1 for x in w.members(q["household"]) if x["gender"] == "M" and x["age"] <= 30) >= 2
+
+    nephews = sorted((q for q in alive if kin_of(q)), key=lambda q: (-q["age"], q["id"]))
+    clan = sorted((q for q in alive if family and surname(q) == family and spare(q) and not kin_of(q)),
+                  key=lambda q: (-q["age"], q["id"]))
+    boy = (nephews or clan or [None])[0]
+    if boy is None:
+        return _adopt_from_clan(w, acc_id, p, family, cause_ev)
+    old = boy["household"]
+    w.con.execute("UPDATE people SET household = ? , home = ? WHERE id = ?",
+                  (acc_id, p["home"], boy["id"]))
+    relate(w, boy["id"], p["id"], "嗣子", 30, 30)
+    how = "亲侄子" if nephews else "同族的孩子"
+    return w.event("adopt", f"{w.account(acc_id)['name']}眼看要绝户，族里做主把{how}{boy['name']}过继过来承嗣，"
+                   f"家业由他接着。", causes=[cause_ev], actors=[boy["id"], p["id"]], important=True,
+                   data={"from": old, "to": acc_id})
+
+
+def _adopt_from_clan(w: World, acc_id: str, p, family: str, cause_ev: int) -> int | None:
+    """No boy among the named families: the clan finds one among its poorer branches in the rest of the
+    village, but only for a household with land or savings worth carrying on."""
+    from . import villagers
+    acc = w.account(acc_id)
+    if not villagers.enabled(w) or not family or (acc["rice_mu"] + acc["wheat_mu"] <= 0 and acc["money"] < 5000):
+        return None
+    rng = w.rng("adopt", acc_id, w.turn)
+    gid = max((g for g in villagers.groups(w) if g["id"] in ("gv_small", "gv_tenant", "gv_poor")),
+              key=lambda g: (g["size"], g["id"]), default=None)
+    if gid is None or gid["size"] < 5:
+        return None
+    lo = w.cfg["child_age"]
+    boy = villagers.promote(w, gid["id"], rng, gender="M", age=(lo, lo + 8), job="种田",
+                            why=f"是{family}家的远房，过继给{acc['name']}承嗣", family=family, into=acc_id)
+    relate(w, boy, p["id"], "嗣子", 30, 30)
+    return w.event("adopt", f"{acc['name']}眼看要绝户，族里从远房里挑了{w.name(boy)}过继过来承嗣，家业由他接着。",
+                   causes=[cause_ev], actors=[boy, p["id"]], important=True, data={"from": gid["id"], "to": acc_id})
+
+
 def inherit(w: World, acc_id: str, deceased: str, cause_ev: int) -> int:
     acc = w.account(acc_id)
     p = w.person(deceased)
@@ -539,6 +608,11 @@ def inherit(w: World, acc_id: str, deceased: str, cause_ev: int) -> int:
         "SELECT b FROM relationships WHERE a = ? AND (kind LIKE '%父%' OR kind LIKE '%母%' OR kind LIKE '%师徒%')"
         " ORDER BY trust DESC, b", (deceased,)) if r["b"] in alive]
     heir = next(iter(children + parents + siblings + seeded), None)
+    if heir is None and acc["kind"] == "household" and acc_id not in ("h_yicang", "h_guan") \
+            and w.cfg.get("tunables", {}).get("inheritance", {}).get("adopt", False):
+        adopted = adopt(w, acc_id, p, cause_ev)
+        if adopted:
+            return adopted
     dst = w.person(heir)["household"] if heir else "h_yicang"
     money, food = acc["money"], acc["food"]
     if heir is None:
@@ -561,6 +635,8 @@ def inherit(w: World, acc_id: str, deceased: str, cause_ev: int) -> int:
     # The trade and the tenancies pass on too: whoever inherits a grain shop keeps selling grain, and
     # tenants pay their rent to the new owner.
     w.con.execute("UPDATE accounts SET landlord = ? WHERE landlord = ?", (dst, acc_id))
+    w.con.execute("UPDATE tenancies SET landlord = ? WHERE landlord = ? AND ended IS NULL", (dst, acc_id))
+    w.con.execute("UPDATE tenancies SET ended = ? WHERE tenant = ? AND ended IS NULL", (w.turn, acc_id))
     if acc["seller"]:
         w.con.execute("UPDATE accounts SET seller = 1, reserve = max(reserve, ?) WHERE id = ?",
                       (max(acc["reserve"], 40), dst))

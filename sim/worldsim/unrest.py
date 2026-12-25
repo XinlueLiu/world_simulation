@@ -115,7 +115,9 @@ def _crowd_leader(w: World) -> None:
     rng = w.rng("crowd_leader", w.turn)
     if rng.random() >= t.get("leader_chance", 0.3):
         return
-    g = max(starving, key=lambda x: (x["size"], x["id"]))
+    from . import mood
+    g = (min(starving, key=lambda x: (mood.of(w, x["id"]), -x["size"], x["id"])) if mood.enabled(w)
+         else max(starving, key=lambda x: (x["size"], x["id"])))
     pid = villagers.promote(w, g["id"], rng, gender="M", age=(20, 45), job="打短工",
                             why="饿得没了活路，在人前说要去讨个说法", traits_extra=(rng.choice(t["spirited"]),))
     w.con.execute("UPDATE people SET hunger = 3 WHERE id = ?", (pid,))
@@ -144,8 +146,9 @@ def fork_hungry(w: World, p) -> str | None:
     if not p["hunger"] or w.is_child(p) or p["sick"] or not famine(w):
         return None
     t = tun(w)
+    from . import mood
     spirited = set(json.loads(p["traits"])) & set(t["spirited"])
-    if not spirited and p["hunger"] < 3:
+    if not spirited and p["hunger"] < 3 and not (mood.enabled(w) and mood.grim(w, p["household"])):
         return None
     found = target_for(w, p)
     if not found:

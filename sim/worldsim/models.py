@@ -51,6 +51,16 @@ class FakeModel:
             r = rng.random()
             if r < 0.5:
                 return jdump(_d("ransom", {"way": "赎" if r < 0.25 else "顶替"}, "不能看着家里人去送死", "人回来"))
+        if fork.startswith("官府催田赋"):
+            way = "垫上" if obs["household"]["money"] >= 6000 and rng.random() < 0.6 else "报官差"
+            return jdump(_d("answer_arrears", {"way": way},
+                            "都是乡里乡亲，先替他们垫上" if way == "垫上" else "我也垫不起，只能让官差去催",
+                            "交了差，不得罪人" if way == "垫上" else "交了差，自家不赔钱"))
+        if fork.startswith("县里可以告状"):
+            go = obs["household"]["money"] >= 4000 and rng.random() < 0.5
+            return jdump(_d("report_to_county", {"go": go},
+                            "吃了亏不能不吭声" if go else "打官司花钱又结仇，算了",
+                            "把东西要回来，叫人不敢再犯" if go else "省下打点钱"))
         if fork.startswith("族里要你来断一桩事"):
             level = rng.choice(["从轻", "罚钱", "罚钱", "责打"])
             return jdump(_d("judge_case", {"level": level}, "族长家里人犯了规，不能偏袒，也不能逼人太甚",

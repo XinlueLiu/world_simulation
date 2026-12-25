@@ -233,8 +233,10 @@ def hungry_poor(w: World) -> list:
     return [g for g in groups(w) if hunger.get(g["id"], 0) >= 2]
 
 
-def promote(w: World, gid: str, rng, *, gender: str, age: tuple, job: str, why: str, traits_extra=()) -> str:
-    """Bring one of a group's people into the story as a named person with a household of their own."""
+def promote(w: World, gid: str, rng, *, gender: str, age: tuple, job: str, why: str, traits_extra=(),
+            family: str | None = None, into: str | None = None) -> str:
+    """Bring one of a group's people into the story as a named person with a household of their own (or,
+    with into, joining that household, as a boy adopted to carry on a line)."""
     from . import psyche
     from .life import (
         CHILD_FEAR,
@@ -251,19 +253,28 @@ def promote(w: World, gid: str, rng, *, gender: str, age: tuple, job: str, why: 
         g = max(groups(w), key=lambda x: (x["size"], x["id"]))
         gid = g["id"]
     w.con.execute("UPDATE accounts SET size = max(0, size - 1) WHERE id = ?", (gid,))
-    family = rng.choice(SURNAMES)
+    family = family or rng.choice(SURNAMES)
     name = unique_name(w, rng, family, gender)
-    n = w.con.execute("SELECT COUNT(*) FROM accounts WHERE id LIKE 'h_vp%'").fetchone()[0]
-    aid = f"h_vp{n + 1}"
-    w.con.execute("INSERT INTO accounts (id, name, kind, food, money) VALUES (?,?,?,0,0)", (aid, f"{name}家", "household"))
-    size = max(1, g["size"] + 1)
-    w.transfer(gid, aid, money=int(g["money"] / size), food=floor1(g["food"] / size))
+    if into:
+        aid = into
+    else:
+        n = w.con.execute("SELECT COUNT(*) FROM accounts WHERE id LIKE 'h_vp%'").fetchone()[0]
+        aid = f"h_vp{n + 1}"
+        w.con.execute("INSERT INTO accounts (id, name, kind, food, money) VALUES (?,?,?,0,0)",
+                      (aid, f"{name}家", "household"))
+        size = max(1, g["size"] + 1)
+        w.transfer(gid, aid, money=int(g["money"] / size), food=floor1(g["food"] / size))
     traits = list(dict.fromkeys(list(traits_extra) + pick_traits(rng)))[:3]
-    pid = new_person(w, name=name, gender=gender, age=rng.randint(*age), household=aid, home="cundong",
-                     work_place="cundong", job=job, income=60 if gender == "M" else 40, traits=traits,
+    home = w.con.execute("SELECT home FROM people WHERE household = ? ORDER BY alive DESC, died_turn DESC LIMIT 1",
+                         (aid,)).fetchone() if into else None
+    pid = new_person(w, name=name, gender=gender, age=rng.randint(*age), household=aid,
+                     home=home[0] if home else "cundong", work_place="cundong", job=job, income=60 if gender == "M" else 40, traits=traits,
                      want=CHILD_WANT, fear=CHILD_FEAR, origin="promoted")
-    _, fear, secret = adult_profile(w, rng, pid)
-    want = psyche.fitting_want(w, w.person(pid), rng, exclude=("love",))
+    if w.is_child(w.person(pid)):
+        want, fear, secret = CHILD_WANT, CHILD_FEAR, w.person(pid)["secret"]
+    else:
+        _, fear, secret = adult_profile(w, rng, pid)
+        want = psyche.fitting_want(w, w.person(pid), rng, exclude=("love",))
     w.con.execute("UPDATE people SET want = ?, fear = ?, secret = ? WHERE id = ?", (json.dumps(want, ensure_ascii=False),
                   json.dumps(fear, ensure_ascii=False), secret, pid))
     w.con.execute("UPDATE people SET background = ? WHERE id = ?", (json.dumps(grown_background(

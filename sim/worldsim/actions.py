@@ -1192,7 +1192,9 @@ def resolve_steal(w, pid, a, d, causes):
     qty = floor1(min(t["steal_max"], w.account(aid)["food"] * 0.1))
     w.transfer(aid, w.person(pid)["household"], food=qty)
     ev = w.event("theft", f"{owner}仓里夜里少了{cal.cn_dou(qty)}粮，不知是谁拿的。", causes=causes, decision=d,
-                 actors=[pid], important=True, data={"caught": False, "qty": qty, "by": pid})
+                 actors=[pid], important=True, data={"caught": False, "qty": qty, "by": pid, "household": aid})
+    from . import gov
+    gov.offer_report(w, aid, pid, "theft", ev, int(qty * w.price()), known=False)
     fid = w.new_fact("secret", f"{w.name(pid)}夜里偷了{owner}{cal.cn_dou(qty)}粮", subject=pid, harm_to=pid,
                      spread=0.0, source_event=ev)
     w.learn(pid, fid, None, ev)
@@ -1215,15 +1217,23 @@ def resolve_rally(w, pid, a, d, causes):
     aid = w.person(target)["household"]
     rng = w.rng("rally", w.turn, pid)
     hungry = set(unrest.hungry_households(w)) - {aid}
+    from . import mood
+    if mood.enabled(w):
+        # Men from the households in the worst mood join first; a household that is still getting by stays home.
+        hungry = {h for h in hungry if mood.of(w, h) < mood.tun(w).get("join_below", 45)} | {w.person(pid)["household"]}
     joiners = [q for q in w.people() if q["household"] in hungry and q["gender"] == "M" and 16 <= q["age"] <= 55
                and not q["sick"] and q["away_until"] <= w.turn and "怕事" not in w.traits(q["id"])
-               and (q["id"] == pid or w.trust(q["id"], pid) >= 0) and q["household"] != aid][:12]
+               and (q["id"] == pid or w.trust(q["id"], pid) >= 0) and q["household"] != aid]
+    if mood.enabled(w):
+        joiners.sort(key=lambda q: (q["id"] != pid, mood.of(w, q["household"]), q["id"]))
+    joiners = joiners[:12]
     if not any(q["id"] == pid for q in joiners):
         joiners = [w.person(pid)] + joiners[:11]
     from . import villagers
     if villagers.enabled(w):
         # Men of the hungry groups of other villagers join the crowd: a quarter of them able, a third willing.
-        crowd = len(joiners) + int(sum(g["size"] for g in villagers.hungry_poor(w)) * 0.25 * 0.33)
+        share = (lambda g: mood.willing_share(w, g["id"])) if mood.enabled(w) else (lambda g: 0.33)
+        crowd = len(joiners) + int(sum(g["size"] * 0.25 * share(g) for g in villagers.hungry_poor(w)))
     else:
         unmet = w.con.execute("SELECT unmet FROM village ORDER BY turn DESC LIMIT 1").fetchone()
         crowd = len(joiners) + (int(w.account("g_village")["size"] * 0.03) if unmet and unmet[0] > 0 else 0)
@@ -1246,7 +1256,7 @@ def resolve_rally(w, pid, a, d, causes):
         w.transfer(aid, "g_village", food=round(took - each * len(homes), 1))
         text = f"{w.name(pid)}领着{names}一伙饿急了的人围了{owner}，逼着开仓，分走了{cal.cn_dou(took)}粮。"
         ev = w.event("seize", text, causes=causes, decision=d, actors=[pid] + victims[:2], important=True,
-                     data={"ok": True, "took": took, "crowd": crowd, "defend": defend})
+                     data={"ok": True, "took": took, "crowd": crowd, "defend": defend, "household": aid})
     else:
         hurt = rng.random() < t["hurt_chance"]
         if hurt:
@@ -1255,10 +1265,14 @@ def resolve_rally(w, pid, a, d, causes):
         text = (f"{w.name(pid)}领着{names}去围{owner}，被{owner}的{by}打散了"
                 + ("，领头的挨了打，病倒在家。" if hurt else "。"))
         ev = w.event("seize", text, causes=causes, decision=d, actors=[pid] + victims[:2], important=True,
-                     data={"ok": False, "crowd": crowd, "defend": defend, "hurt": hurt})
+                     data={"ok": False, "crowd": crowd, "defend": defend, "hurt": hurt, "household": aid})
     _deed(w, text.rstrip("。"), pid, ev, victims, harm_to=target)
     from . import law
     law.judge(w, "seize_famine", pid, aid, ev)
+    data = json.loads(w.con.execute("SELECT data FROM events WHERE id = ?", (ev,)).fetchone()["data"])
+    if data.get("ok") and w.person(pid)["alive"]:
+        from . import gov
+        gov.offer_report(w, aid, pid, "seize", ev, int(data["took"] * w.price()))
     return ev
 
 
@@ -1334,6 +1348,43 @@ def check_troops(w, pid, a):
 def resolve_troops(w, pid, a, d, causes):
     from . import troops
     return troops.answer(w, pid, a["choice"], d, causes)
+
+
+def check_arrears(w, pid, a):
+    probs = Problems()
+    arr = w.ws("arrears")
+    if not arr or arr["pid"] != pid:
+        probs.add("role", "眼下没有要你这个里长催的田赋")
+        return probs
+    if a.get("way") not in ("垫上", "报官差"):
+        probs.add("invalid", "way 只能是 垫上 或 报官差")
+    elif a["way"] == "垫上" and _money(w, pid) < sum(arr["owed"].values()):
+        probs.add("afford", f"要垫{sum(arr['owed'].values())}文，家里只有{_money(w, pid)}文")
+    return probs
+
+
+def resolve_arrears(w, pid, a, d, causes):
+    from . import gov
+    return gov.answer_arrears(w, pid, a["way"], d, causes)
+
+
+def check_report(w, pid, a):
+    from . import gov
+    probs = Problems()
+    r = (w.ws("reports", {}) or {}).get(pid)
+    if not r:
+        probs.add("invalid", "眼下没有要去县里告的事")
+        return probs
+    if not isinstance(a.get("go"), bool):
+        probs.add("invalid", "go 只能是 true（告）或 false（不告）")
+    elif a["go"] and w.account(r["victim"])["money"] < gov.fee_for(w, r):
+        probs.add("afford", f"打点要{gov.fee_for(w, r)}文，家里只有{w.account(r['victim'])['money']}文")
+    return probs
+
+
+def resolve_report(w, pid, a, d, causes):
+    from . import gov
+    return gov.answer_report(w, pid, a["go"], d, causes)
 
 
 def check_ransom(w, pid, a):
@@ -1488,6 +1539,9 @@ ACTIONS: dict[str, Spec] = {s.name: s for s in [
     Spec("judge_case", "替族里断一桩犯村规的事", {"level": "从轻、罚钱、责打 或 逐出"}, check_judge, resolve_judge),
     Spec("answer_troops", "替村里决定怎么对付要进村的兵", {"choice": "pay（凑钱粮打发）、hide（藏粮藏人进山）或 resist（硬顶）"},
          check_troops, resolve_troops),
+    Spec("answer_arrears", "当里长，替交不齐田赋的人家垫上，或者报给官差催逼", {"way": "垫上 或 报官差"},
+         check_arrears, resolve_arrears),
+    Spec("report_to_county", "家里被偷被抢，去不去县里告状", {"go": "true 告 / false 不告"}, check_report, resolve_report),
     Spec("ransom", "家里人被拉了壮丁：花钱赎回来，或者雇穷人去顶替", {"way": "赎 或 顶替"}, check_ransom, resolve_ransom),
     Spec("answer_proposal", "回复又来提亲的人家：答应还是回绝", {"accept": "true 答应 / false 回绝"},
          check_answer_proposal, resolve_answer_proposal),

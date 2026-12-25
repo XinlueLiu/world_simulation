@@ -10,7 +10,7 @@ import json
 from . import cal
 from .actions import ACTIONS
 from .db import jdump
-from . import bio, land, psyche, scales
+from . import bio, land, mood, psyche, scales
 from .nature import mind
 from .state import World
 
@@ -46,6 +46,9 @@ def select_key_people(w: World) -> list[tuple[str, list[int]]]:
     from . import match, unrest
     proposals = match.pending(w)
     cases = w.ws("cases", {}) or {}
+    gov_wait = {pid: r["event"] for pid, r in (w.ws("reports", {}) or {}).items()}
+    if w.ws("arrears"):
+        gov_wait[w.ws("arrears")["pid"]] = w.ws("arrears")["event"]
     from . import troops
     troop_wait = troops.pending(w)
     troop_wait = troop_wait if troop_wait and troop_wait["answer"] is None else None
@@ -88,6 +91,9 @@ def select_key_people(w: World) -> list[tuple[str, list[int]]]:
         if troop_wait and p["id"] == refugee.headman(w):
             score += 100  # soldiers are on their way
             triggers.append(troop_wait["event"])
+        if gov_wait.get(p["id"]):
+            score += 100
+            triggers.append(gov_wait[p["id"]])
         if p["id"] in cases:
             score += 100  # a case waits for this elder's judgement
             triggers.append(cases[p["id"]]["event"])
@@ -161,6 +167,7 @@ def observation(w: World, pid: str) -> dict:
         "mountain_open": bool(weather["mountain_open"]),
         "village_mood": w.con.execute("SELECT mood FROM village WHERE turn <= ? ORDER BY turn DESC LIMIT 1",
                                       (t,)).fetchone()["mood"] if t > 1 else 60,
+        "home_mood": mood.of(w, p["household"]),
         "debts": debts,
         "people_you_know": known[:20],
         "facts": [{"id": f["id"], "text": f["text"], "kind": f["kind"],
@@ -279,7 +286,8 @@ def render_text(w: World, obs: dict) -> str:
     for c in obs["also_controls"]:
         lines.append(f"你还管着{c['name']}（{c['id']}）：存粮{c['food']}斗，现钱{c['money']}文。")
     lines.append(f"【村里】米价每斗{obs['price']}文；天气{obs['weather']}；山口{'开着' if obs['pass_open'] else '封着'}；"
-                 f"去山神庙的山路{'通' if obs['mountain_open'] else '不通'}；其余村民心情{obs['village_mood']}/100。")
+                 f"去山神庙的山路{'通' if obs['mountain_open'] else '不通'}；其余村民心情{obs['village_mood']}/100"
+                 + (f"；你家心情{obs['home_mood']}/100" if mood.enabled(w) else "") + "。")
     if w.cfg.get("architecture", 1) >= 2:
         lines.append(scales.outside_text(w))
     if obs["debts"]:

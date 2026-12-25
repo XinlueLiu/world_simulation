@@ -29,6 +29,10 @@ def fork_reason(w: World, p, obs: dict) -> str | None:
     case = law.case_fork(w, p["id"])
     if case:
         return case
+    from . import gov
+    official = gov.arrears_fork(w, p["id"]) or gov.report_fork(w, p["id"])
+    if official:
+        return official
     again = match.fork_for(w, p["id"])
     if again:
         return again

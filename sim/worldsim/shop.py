@@ -31,8 +31,10 @@ def head(w: World, aid: str) -> str:
 
 
 def nature(w: World, aid: str) -> str:
-    """kind, greedy or plain, from the traits of whoever runs the shop."""
+    """kind, greedy or plain, from the traits of whoever runs the shop (plain once nobody is left in it)."""
     t = tun(w)
+    if not w.members(aid):
+        return "plain"
     traits = set(w.traits(head(w, aid)))
     kind = bool(traits & set(t.get("kind_traits", [])))
     greedy = bool(traits & set(t.get("greedy_traits", [])))

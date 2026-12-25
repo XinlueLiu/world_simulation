@@ -54,7 +54,7 @@
     "band_able_share": 0.3
   },
   "forks": {
-    "_note": "岔路口的重要度（0到100）。到了门槛才问 AI，没到的由代码按这个人的性子和上回的主意来答。 别人欠的钱不到自家家底的small_loan_share，重要度减small_loan_points；同一户同一件事一旬只问一个人（household_once）。 men_propose：“到了说亲的年纪”只问男子（女家的婚事在有人来提亲时答应或回绝）；head_asks：开荒、出山谋生先问家里的成年男人，嫁了人的女人不问出山；granary_one_manager：义仓一旬只问一个管事的（族长在家就问族长）；granary_turned：义仓拿过主意以后，米价涨过 price_rise 或村里心情跌了 mood_drop 才再问；debt_turned：“债到了要紧的时候”问过以后，又有债到期没还、或欠的钱涨过 owed_rise 才再问，债主催债、宽限不算新消息；match_turned：“到了说亲的年纪”问过以后，米价、存粮的起落不算新情况，只有跟这个人有关的大事或过了 repeat_window 才再问。 grain_debt_covered：社仓借的粮，家里存粮够还的，不问“债到了要紧的时候”（到期自动拿粮还）；elder_decides：“家底厚，有大主意要拿”家里有更年长的当家人在，谁都减分（以前只减女子）。",
+    "_note": "岔路口的重要度（0到100）。到了门槛才问 AI，没到的由代码按这个人的性子和上回的主意来答。 别人欠的钱不到自家家底的small_loan_share，重要度减small_loan_points；同一户同一件事一旬只问一个人（household_once）。 men_propose：“到了说亲的年纪”只问男子（女家的婚事在有人来提亲时答应或回绝）；head_asks：开荒、出山谋生先问家里的成年男人，嫁了人的女人不问出山；granary_one_manager：义仓一旬只问一个管事的（族长在家就问族长）；granary_turned：义仓拿过主意以后，米价涨过 price_rise 或村里心情跌了 mood_drop 才再问；debt_turned：“债到了要紧的时候”问过以后，又有债到期没还、或欠的钱涨过 owed_rise 才再问，债主催债、宽限不算新消息；match_turned：“到了说亲的年纪”问过以后，米价、存粮的起落不算新情况，只有跟这个人有关的大事或过了 repeat_window 才再问。 grain_debt_covered：社仓借的粮，家里存粮够还的，不问“债到了要紧的时候”（到期自动拿粮还）；elder_decides：“家底厚，有大主意要拿”家里有更年长的当家人在，谁都减分（以前只减女子）。 debt_news：问过“债到了要紧的时候”以后，只有这些钱粮上的事才算新消息、重新问（12月25日 Lue 同意）。",
     "threshold": 50,
     "repeat_window": 9,
     "repeat_penalty": 45,
@@ -104,7 +104,20 @@
     },
     "match_turned": true,
     "grain_debt_covered": true,
-    "elder_decides": true
+    "elder_decides": true,
+    "debt_news": [
+      "death",
+      "sick",
+      "theft",
+      "seize",
+      "punish",
+      "land_sale",
+      "land_for_debt",
+      "bonded",
+      "press",
+      "rent_evict",
+      "fire"
+    ]
   },
   "bio": {
     "max_lines": 6,
@@ -305,11 +318,13 @@
     "hunger_turns": 3
   },
   "labour": {
-    "_note": "一个成年男人最多种mu_per_man亩，女人算woman_share个劳力，十二到十五岁算youth_share个；长工和做工抵债的人各算一个。种不过来的田佃出去，收成rent_share成交租。",
+    "_note": "一个成年男人最多种mu_per_man亩，女人算woman_share个劳力，十二到十五岁算youth_share个；长工和做工抵债的人各算一个。种不过来的田佃出去，收成rent_share成交租。 12月25日 Lue 同意：rent_arrears 佃租交不齐记成欠租，下季先补；年初田主看性子，厚道的免了，平常的记着，黑心的收回田（欠的照还），祠堂不再佃给欠义田租的人家。tenant_needs_hands 家里没人能下地就不佃回来，佃着的年初退。",
     "mu_per_man": 10.0,
     "woman_share": 0.5,
     "youth_share": 0.3,
-    "rent_share": 0.5
+    "rent_share": 0.5,
+    "rent_arrears": true,
+    "tenant_needs_hands": true
   },
   "debts": {
     "_note": "一本一利：利息最多滚到本钱的cap_times_principal倍。拖欠满overdue_turns旬，债主可以拿田抵债或叫人做工抵债（每旬抵work_off_per_turn文，最多work_off_max_turns旬）。请族长评理：欠债的人家断粮就免掉elder_cut这么多利钱、宽elder_turns旬；不断粮就限期还清。 12月25日 Lue 同意，看债主底色：逼债拉粮给有孩子的人家留几旬口粮（厚道三旬、平常两旬、黑心一旬）；家里除他以外全是孩子，厚道和平常的债主不叫他去做工抵债。性子按 shop_owner 的 kind_traits、greedy_traits 分。",
@@ -556,7 +571,8 @@
     "join_below": 45,
     "grim": 25,
     "corvee": 5,
-    "neighbours": 20
+    "neighbours": 20,
+    "no_credit": 4
   },
   "government": {
     "_note": "官府（只在 trends.json 里 gov 大于 0 的年景）：每年正月从田最多的 rotation 户里轮一个里长（族长家除外）；腊月田赋有人家交不齐，里长要垫上或报官差，三旬不管，官差照样来，里长赔一半（lizhang_fine_share）；官差催逼时抄粮按欠的 press_share 倍。每年第 corvee_tiy 旬派徭役，每户出一个男人 corvee_turns 旬，家里钱够四倍 corvee_fee 的出钱免役，里长家不出。被偷被抢、家里钱过 report_min_money 的人家可以去县里告状，打点 report_fee 加损失的 report_fee_share 成；告赢的机会是 gov 乘以（0.35 加 0.65 乘自家钱占两家钱的份额），贼是谁不知道的再乘 find_thief；告赢了对方挨板子、坐牢 jail_turns 旬、赔钱。 损失不到 report_min_loss 文的不值得去告。",
@@ -689,5 +705,17 @@
   "checks": {
     "_note": "每旬结束时的检查（违反就停下报错）：全村的钱只在账户之间挪（山外也算一个账户）；粮只从收成进来、吃掉或霉掉出去，和流水记录对得上；这一旬往外送粮的人家，这一旬不该断粮；在山外做工的人不在村里拿主意。",
     "strict": true
+  },
+  "economy": {
+    "_note": "12月25日 Lue 同意（“免费午饭”一类）：outside_income 村里从山外进的钱（山货、手艺卖出山），山口不通时乘 pass_closed、过兵时乘 troops、follow_trend 再乘大势的行商系数；away_no_pay 在山外做工的人不拿村里的工钱；living_credit 日常开销拿不出记赊欠，欠到 limit_turns 旬的开销就赊不到了，家里心情每旬降 mood.no_credit。",
+    "outside_income": {
+      "pass_closed": 0.0,
+      "troops": 0.5,
+      "follow_trend": true
+    },
+    "away_no_pay": true,
+    "living_credit": {
+      "limit_turns": 6
+    }
   }
 }

@@ -89,6 +89,14 @@ def fresh_memo(w: World, p, key: str) -> dict | None:
     if not memo or w.turn - memo["turn"] > tun(w)["repeat_window"] or turned(w, p, memo, key):
         return None
     quiet = ["hunger", "hire", "rejected", "want_met"]
+    debt_news = tun(w).get("debt_news")
+    if debt_news and key.startswith("债到了要紧"):
+        # Only news about money or grain reopens a debt (a death, illness, a theft, land lost, a creditor at the
+        # door); a neighbour asking for help or a baby born does not change what can be done about it.
+        news = w.con.execute(f"SELECT 1 FROM events WHERE turn > ? AND important = 1 AND actors LIKE ? "
+                             f"AND kind IN ({','.join('?' * len(debt_news))}) LIMIT 1",
+                             (memo["turn"], f'%"{p["id"]}"%', *debt_news)).fetchone()
+        return None if news else memo
     if tun(w).get("debt_turned") and key.startswith("债到了要紧"):
         quiet += ["default", "extend", "repay", "borrow", "debt_paid"]  # the debt's own news is judged by turned()
     news = w.con.execute(f"SELECT 1 FROM events WHERE turn > ? AND important = 1 AND actors LIKE ? "

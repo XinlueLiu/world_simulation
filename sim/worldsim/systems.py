@@ -125,8 +125,13 @@ def harvest(w: World) -> int | None:
         for r, worked in rented:
             rent = floor1(worked * unit * r["rent_share"])
             if rent > 0 and (w.members(r["landlord"]) or r["landlord"] == "h_yicang"):
-                w.transfer(acc["id"], r["landlord"], food=min(rent, w.account(acc["id"])["food"]))
-                parts.append(f"{acc['name']}交{w.account(r['landlord'])['name']}租子{cal.cn_dou(rent)}")
+                rent = round(rent + tenancy.arrears_of(w, r["landlord"], acc["id"]), 1)  # last season's shortfall first
+                paid = floor1(min(rent, w.account(acc["id"])["food"]))
+                if paid > 0:
+                    w.transfer(acc["id"], r["landlord"], food=paid)
+                tenancy.set_arrears(w, r["landlord"], acc["id"], round(rent - paid, 1))
+                parts.append(f"{acc['name']}交{w.account(r['landlord'])['name']}租子{cal.cn_dou(paid)}"
+                             + (f"（还欠{cal.cn_dou(rent - paid)}）" if rent - paid >= 0.1 else ""))
         if acc["landlord"]:
             rent = floor1(amount * acc["rent_share"])
             w.transfer(acc["id"], acc["landlord"], food=rent)
@@ -249,13 +254,40 @@ def set_price(w: World) -> int:
     return ev
 
 
+def econ_tun(w: World) -> dict:
+    return w.cfg.get("tunables", {}).get("economy") or {}
+
+
+def outside_share(w: World) -> float:
+    """How much of the village's usual takings from outside (mountain goods and crafts sold beyond the pass)
+    come in this turn (economy.outside_income): none while the pass is shut, less with soldiers about, and as
+    much as trade in the times allows."""
+    oi = econ_tun(w).get("outside_income")
+    if not oi:
+        return 1.0
+    if not w.weather()["pass_open"]:
+        return oi.get("pass_closed", 0.0)
+    share = 1.0
+    from . import troops
+    if troops.pending(w):
+        share *= oi.get("troops", 0.5)
+    if oi.get("follow_trend"):
+        from .trend import stage
+        s = stage(w)
+        share *= s["trader"] if s else 1.0
+    return share
+
+
 def income(w: World) -> int:
     t = w.turn
-    w.transfer("g_outside", "g_village", money=int(w.cfg["village_income"] * village_scale(w)))
+    w.transfer("g_outside", "g_village", money=int(w.cfg["village_income"] * village_scale(w) * outside_share(w)))
     total = 0
+    away_no_pay = econ_tun(w).get("away_no_pay")
     for p in w.people():
         if p["sick"] or p["income"] <= 0:
             continue
+        if away_no_pay and p["away_until"] > t:
+            continue  # working outside: nobody is doing his job in the village
         amount = p["income"]
         if p["id"] == "lin_qing" and cal.season(t) == "winter":
             amount = 0  # no herbs in winter
@@ -263,17 +295,38 @@ def income(w: World) -> int:
             w.transfer("g_village", p["household"], money=amount)
             total += amount
     for acc in w.con.execute("SELECT * FROM accounts WHERE temple_income > 0 ORDER BY id").fetchall():
-        w.transfer("g_village", acc["id"], money=acc["temple_income"])
+        gift = min(acc["temple_income"], w.account("g_village")["money"])  # offerings only from what the village has
+        if gift > 0:
+            w.transfer("g_village", acc["id"], money=gift)
     from . import villagers
     villagers.wages(w)
     # Salt, cloth, oil, tools: everyday costs paid to the other villagers, as far as each household can.
     spent = 0
+    credit = econ_tun(w).get("living_credit")
+    owed = (w.ws("living_owed", {}) or {}) if credit else {}
+    cut = []
     for acc in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0 ORDER BY id").fetchall():
         cost = sum(w.cfg["living_cost_child"] if w.is_child(m) else w.cfg["living_cost_adult"] for m in w.members(acc["id"]))
-        pay = min(cost, acc["money"])
+        due = cost + owed.get(acc["id"], 0)  # what is owed from before is paid off first
+        pay = min(due, acc["money"])
         if pay > 0:
             w.transfer(acc["id"], "g_village", money=pay)
             spent += pay
+        if credit:
+            # What it cannot pay is taken on credit at the village's shops, up to a few turns' worth; past that
+            # nobody gives it more, and the household goes without.
+            left = due - pay
+            limit = cost * credit.get("limit_turns", 6)
+            if left > limit:
+                cut.append(acc["id"])
+                left = limit
+            if left > 0:
+                owed[acc["id"]] = left
+            else:
+                owed.pop(acc["id"], None)
+    if credit:
+        w.set_ws("living_owed", owed)
+        w.set_ws("credit_cut", cut)
     return w.event("income", f"各家照常做工，工钱和香火共{cal.cn_num(total)}文入账；油盐布匹等日常开销共{cal.cn_num(spent)}文。",
                    causes=[w.turn_event()], data={"total": total, "spent": spent})
 

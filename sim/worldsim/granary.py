@@ -46,8 +46,8 @@ def lease(w: World) -> None:
                            " ORDER BY rice_mu + wheat_mu, money, id", (GRANARY,)).fetchall():
         if free < 1:
             break
-        if not w.members(h["id"]):
-            continue
+        if not w.members(h["id"]) or tenancy.arrears_of(w, GRANARY, h["id"]) > 0:
+            continue  # the hall does not rent again to a house that still owes it rent
         room = tenancy.capacity(w, h["id"]) - (h["rice_mu"] - tenancy.rented_out(w, h["id"])) \
             - sum(r["mu"] for r in tenancy.rented_in(w, h["id"]))
         mu = min(free, float(int(room)))

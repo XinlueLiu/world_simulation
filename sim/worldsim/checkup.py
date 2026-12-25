@@ -316,6 +316,27 @@ def tenants_paid_nothing(c) -> list[str]:
     return found
 
 
+def outside_money_through_shut_pass(c) -> list[str]:
+    """The village's takings from outside still coming in while the pass is shut."""
+    found = []
+    for (turn,) in c.execute("SELECT f.turn FROM flows f JOIN weather x ON x.turn = f.turn WHERE f.account = 'g_outside'"
+                             " AND f.phase = '工钱与开销' AND f.money < 0 AND x.pass_open = 0"):
+        found.append(f"第{turn}旬山口不通，山外的钱照样进村")
+    return found
+
+
+def idle_leases(c) -> list[str]:
+    """Rented rice land held through a harvest by a household with nobody who could work it."""
+    found = []
+    for (turn,) in c.execute("SELECT turn FROM events WHERE kind = 'harvest' AND summary LIKE '稻熟%'"):
+        for (tenant,) in c.execute("SELECT DISTINCT tenant FROM tenancies WHERE start < ? AND"
+                                   " (ended IS NULL OR ended > ?)", (turn, turn)):
+            ages = [_age_at(c, q, turn) for q in _living_in(c, tenant, turn)]
+            if ages and not any(12 <= a <= 60 for a in ages):
+                found.append(f"第{turn}旬{_acc(c, tenant)}家里没人能下地，还佃着田")
+    return found
+
+
 CHECKS = [
     ("同一件事连着几旬问", repeated_forks),
     ("义仓同一旬问两个人", granary_twice),
@@ -336,6 +357,8 @@ CHECKS = [
     ("只剩老小的人家还交义仓", dependents_levied),
     ("照看弟妹的被不黑心的债主叫去做工", carer_bonded),
     ("佃了田却没交租", tenants_paid_nothing),
+    ("山口不通山外的钱照样进村", outside_money_through_shut_pass),
+    ("家里没人能下地还佃着田", idle_leases),
 ]
 
 

@@ -1004,7 +1004,8 @@ class SixthRoundTests(unittest.TestCase):
                       "社仓借给孤儿孤老", "当娘的出嫁丢下孩子", "心愿和身份不合", "闲话添的话对不上",
                       "一家几口同一旬都去买米", "在山外的人还在村里拿主意", "米价一年纹丝不动",
                       "一家几口同一旬办同一件事", "家底大主意问到晚辈头上", "粮铺送粮送到自家断粮",
-                      "只剩老小的人家还交义仓", "照看弟妹的被不黑心的债主叫去做工", "佃了田却没交租"):
+                      "只剩老小的人家还交义仓", "照看弟妹的被不黑心的债主叫去做工", "佃了田却没交租",
+                      "山口不通山外的钱照样进村", "家里没人能下地还佃着田"):
             self.assertEqual(results[title], [], title)
 
     def test_a_mother_of_young_children_does_not_marry_out(self):
@@ -1527,6 +1528,104 @@ class SixthRoundTests(unittest.TestCase):
             systems.harvest(w)
             self.assertGreater(w.account(acc["id"])["food"], 0)
             self.assertGreater(w.account("h_yicang")["food"], before)
+        finally:
+            w.con.rollback(); w.con.close()
+
+    def test_no_takings_from_outside_while_the_pass_is_shut(self):
+        w = self._world()
+        try:
+            from worldsim import systems
+            w.con.execute("UPDATE weather SET pass_open = 0 WHERE turn = ?", (w.turn,))
+            self.assertEqual(systems.outside_share(w), 0.0)
+        finally:
+            w.con.rollback(); w.con.close()
+
+    def test_someone_working_outside_draws_no_village_pay(self):
+        w = self._world()
+        try:
+            from worldsim import systems
+            p = next(p for p in w.people() if p["income"] > 0 and not p["sick"]
+                     and not w.account(p["household"])["temple_income"])
+            w.con.execute("UPDATE people SET away_until = ? WHERE household = ?", (w.turn + 20, p["household"]))
+            w.con.execute("UPDATE people SET income = 0 WHERE household = ? AND id != ?", (p["household"], p["id"]))
+            w.con.execute("UPDATE accounts SET money = 0 WHERE id = ?", (p["household"],))
+            w.con.execute("UPDATE accounts SET money = 10000000 WHERE id = 'g_village'")
+            w.phase = "测试"
+            systems.income(w)
+            got = w.con.execute("SELECT COALESCE(SUM(money), 0) FROM flows WHERE turn = ? AND account = ? AND money > 0"
+                                " AND phase = '测试'", (w.turn, p["household"])).fetchone()[0]
+            self.assertEqual(got, 0)
+        finally:
+            w.con.rollback(); w.con.close()
+
+    def test_unpaid_daily_costs_go_on_credit_until_nobody_gives_more(self):
+        w = self._world()
+        try:
+            from worldsim import systems
+            hh = next(p["household"] for p in w.people() if p["household"] != "h_yicang"
+                      and not w.account(p["household"])["temple_income"])
+            w.con.execute("UPDATE people SET income = 0 WHERE household = ?", (hh,))
+            w.con.execute("UPDATE accounts SET money = 0 WHERE id = ?", (hh,))
+            systems.income(w)
+            owed = (w.ws("living_owed", {}) or {}).get(hh, 0)
+            self.assertGreater(owed, 0)
+            for _ in range(10):
+                w.con.execute("UPDATE accounts SET money = 0 WHERE id = ?", (hh,))
+                systems.income(w)
+            self.assertIn(hh, w.ws("credit_cut", []))
+            cost = owed  # one turn's cost
+            self.assertLessEqual(w.ws("living_owed", {})[hh], cost * 6)
+        finally:
+            w.con.rollback(); w.con.close()
+
+    def test_rent_owed_is_kept_and_settled_by_the_landlords_nature(self):
+        from worldsim import shop, tenancy
+        for traits, kept, lease_ends in ((["心软"], False, False), ([], True, False), (["贪财"], True, True)):
+            w = self._world()
+            try:
+                people = w.people()
+                landlord = people[0]["household"]
+                tenant = next(p for p in people if p["household"] not in (landlord, "h_yicang"))["household"]
+                w.con.execute("UPDATE people SET traits = ? WHERE id = ?",
+                              (json.dumps(traits), shop.head(w, landlord)))
+                w.con.execute("INSERT INTO tenancies (landlord, tenant, mu, rent_share, start, origin_event)"
+                              " VALUES (?, ?, 2, 0.5, 0, 1)", (landlord, tenant))
+                tenancy.set_arrears(w, landlord, tenant, 3.0)
+                tenancy.settle_arrears(w)
+                self.assertEqual(tenancy.arrears_of(w, landlord, tenant) > 0, kept, traits)
+                open_lease = w.con.execute("SELECT 1 FROM tenancies WHERE landlord = ? AND tenant = ? AND ended IS NULL",
+                                           (landlord, tenant)).fetchone()
+                self.assertEqual(open_lease is None, lease_ends, traits)
+            finally:
+                w.con.rollback(); w.con.close()
+
+    def test_nobody_rents_back_land_they_cannot_work(self):
+        w = self._world()
+        try:
+            from worldsim import tenancy
+            hh = self._old_and_child_household(w)
+            for m in w.members(hh):
+                w.con.execute("UPDATE people SET age = 75 WHERE id = ?", (m["id"],))
+            self.assertTrue(tenancy.no_hands(w, hh))
+            landlord = next(a["id"] for a in w.con.execute("SELECT id FROM accounts WHERE kind = 'household' AND"
+                                                           " closed = 0 AND id NOT IN (?, 'h_yicang')", (hh,)))
+            w.con.execute("UPDATE accounts SET rice_mu = 500 WHERE id = ?", (landlord,))
+            self.assertIsNone(tenancy.rent_back(w, landlord, hh, 3, None))
+        finally:
+            w.con.rollback(); w.con.close()
+
+    def test_a_neighbour_asking_for_help_does_not_reopen_a_debt(self):
+        w = self._world()
+        try:
+            from worldsim import importance
+            p = next(p for p in w.people() if not w.is_child(p))
+            memo = {"turn": w.turn - 1}
+            w.set_ws("fork_memo", {p["id"]: {"债到了要紧的时候": dict(memo, price=w.price(), food=10, hunger=0,
+                                                                    overdue=0, owed=100, mood=60)}})
+            w.event("help", "有人来求助。", causes=[w.turn_event()], actors=[p["id"]], important=True)
+            self.assertIsNotNone(importance.fresh_memo(w, w.person(p["id"]), "债到了要紧的时候"))
+            w.event("theft", "家里被偷了。", causes=[w.turn_event()], actors=[p["id"]], important=True)
+            self.assertIsNone(importance.fresh_memo(w, w.person(p["id"]), "债到了要紧的时候"))
         finally:
             w.con.rollback(); w.con.close()
 

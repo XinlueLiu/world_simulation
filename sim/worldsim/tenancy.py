@@ -64,10 +64,65 @@ def farmed(w: World, acc, col: str, young: float) -> tuple[float, list[tuple]]:
     return work_own + sum(t for _, t in rent), rent
 
 
+def arrears_of(w: World, landlord: str, tenant: str) -> float:
+    """Rent grain the tenant still owes this landlord from earlier harvests (labour.rent_arrears)."""
+    if not tun(w).get("rent_arrears"):
+        return 0.0
+    return (w.ws("rent_arrears", {}) or {}).get(f"{landlord}|{tenant}", 0.0)
+
+
+def set_arrears(w: World, landlord: str, tenant: str, food: float) -> None:
+    if not tun(w).get("rent_arrears"):
+        return
+    a = w.ws("rent_arrears", {}) or {}
+    key = f"{landlord}|{tenant}"
+    if food >= 0.1:
+        a[key] = round(food, 1)
+    else:
+        a.pop(key, None)
+    w.set_ws("rent_arrears", a)
+
+
+def _landlord_nature(w: World, landlord: str) -> str:
+    if landlord == "h_yicang":
+        return "plain"  # the clan hall goes by its rules: what is owed stays owed
+    from . import shop
+    return shop.nature(w, landlord)
+
+
+def settle_arrears(w: World) -> None:
+    """At the start of the year each landlord deals with rent still owed, by nature: a kind one lets it go, an
+    ordinary one keeps it on the books, a greedy one takes the land back."""
+    if not tun(w).get("rent_arrears"):
+        return
+    for key, food in sorted((w.ws("rent_arrears", {}) or {}).items()):
+        landlord, tenant = key.split("|")
+        if not w.members(tenant) or (landlord != "h_yicang" and not w.members(landlord)):
+            set_arrears(w, landlord, tenant, 0)
+            continue
+        nature = _landlord_nature(w, landlord)
+        lname, tname = w.account(landlord)["name"], w.account(tenant)["name"]
+        actors = [m["id"] for m in w.members(tenant)][:2]
+        if nature == "kind":
+            set_arrears(w, landlord, tenant, 0)
+            w.event("rent_forgiven", f"{lname}免了{tname}欠下的{cal.cn_dou(food)}租子。", causes=[w.turn_event()],
+                    actors=actors)
+        elif nature == "greedy":
+            for r in w.con.execute("SELECT id FROM tenancies WHERE landlord = ? AND tenant = ? AND ended IS NULL",
+                                   (landlord, tenant)).fetchall():
+                w.con.execute("UPDATE tenancies SET ended = ? WHERE id = ?", (w.turn, r["id"]))
+            w.event("rent_evict", f"{tname}欠着{lname}{cal.cn_dou(food)}租子，{lname}把田收了回去，欠的照样要还。",
+                    causes=[w.turn_event()], actors=actors, important=True)
+
+
+def no_hands(w: World, aid: str) -> bool:
+    return bool(tun(w).get("tenant_needs_hands")) and labour(w, aid) <= 0
+
+
 def rent_back(w: World, landlord: str, tenant: str, mu: float, cause: int | None) -> int | None:
     """Land that changed hands is rented back to the household it came from, if the new owner cannot work it."""
     spare = capacity(w, landlord) - (w.account(landlord)["rice_mu"] - rented_out(w, landlord))
-    if spare >= 0 or not w.members(tenant) or not w.members(landlord):
+    if spare >= 0 or not w.members(tenant) or not w.members(landlord) or no_hands(w, tenant):
         return None
     mu = min(mu, round(-spare * 2) / 2)
     if mu < 0.5:
@@ -84,9 +139,16 @@ def year_start(w: World) -> None:
     """At the start of the year, land a household cannot work is rented to households short of land."""
     if cal.tiy(w.turn) != 2:
         return
+    settle_arrears(w)
     for r in w.con.execute("SELECT * FROM tenancies WHERE ended IS NULL").fetchall():
         if not w.members(r["landlord"]) or not w.members(r["tenant"]):
             w.con.execute("UPDATE tenancies SET ended = ? WHERE id = ?", (w.turn, r["id"]))
+        elif no_hands(w, r["tenant"]):
+            # Nobody left at home who can work the land: it goes back after the harvest.
+            w.con.execute("UPDATE tenancies SET ended = ? WHERE id = ?", (w.turn, r["id"]))
+            w.event("tenancy_end", f"{w.account(r['tenant'])['name']}家里没人能下地了，把佃的{r['mu']:g}亩田退给"
+                    f"{w.account(r['landlord'])['name']}。", causes=[w.turn_event()],
+                    actors=[m["id"] for m in w.members(r["tenant"])][:2])
     for acc in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0 ORDER BY rice_mu DESC, id"
                              ).fetchall():
         excess = acc["rice_mu"] - rented_out(w, acc["id"]) - capacity(w, acc["id"])

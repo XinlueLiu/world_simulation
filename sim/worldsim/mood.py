@@ -69,6 +69,7 @@ def update(w: World, price: int, unmet: float) -> int:
     raided = {json.loads(r["data"]).get("household") for r in w.con.execute(
         "SELECT data FROM events WHERE kind IN ('seize', 'theft') AND turn = ?", (w.turn,))} & ids
     overdue = {r[0] for r in w.con.execute("SELECT DISTINCT borrower FROM debts WHERE status = 'overdue'")}
+    no_credit = set(w.ws("credit_cut", []) or [])  # owes the shops too much to get anything more on credit
     weights, group_weights = [], []
     # Neighbours going hungry weigh on everyone.
     hungry_homes = sum(1 for aid in accs if any(x["hunger"] for x in w.members(aid)))
@@ -90,6 +91,8 @@ def update(w: World, price: int, unmet: float) -> int:
             v -= t.get("hungry", 8)
         if aid in overdue:
             v -= t.get("overdue", 4)
+        if aid in no_credit:
+            v -= t.get("no_credit", 4)
         if aid in punished:
             v -= t.get("punished", 12)
         if aid in drafted:

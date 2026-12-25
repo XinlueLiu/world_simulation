@@ -275,23 +275,46 @@ def remittances(w: World) -> None:
             w.transfer("g_outside", p["household"], money=amount)
             w.event("remit", f"在山外做工的{p['name']}托行商捎回{cal.cn_num(amount)}文。", causes=[te, v["origin_event"]],
                     actors=[p["id"]], data={"amount": amount})
-        if w.turn >= v["due"]:
-            r = rng.random()
-            if r < 0.1:
-                from .life import die
-                w.con.execute("UPDATE ventures SET status = 'lost' WHERE id = ?", (v["id"],))
-                w.con.execute("UPDATE people SET away_until = 0 WHERE id = ?", (p["id"],))
-                die(w, p["id"], "客死他乡", [te, v["origin_event"]])
-            elif r < 0.25:
-                w.con.execute("UPDATE ventures SET due = due + 36 WHERE id = ?", (v["id"],))
-                w.con.execute("UPDATE people SET away_until = away_until + 36 WHERE id = ?", (p["id"],))
-                w.event("remit", f"{p['name']}捎信回来，说在山外再做一年。", causes=[te, v["origin_event"]],
-                        actors=[p["id"]])
-            else:
-                w.con.execute("UPDATE ventures SET status = 'back' WHERE id = ?", (v["id"],))
-                w.con.execute("UPDATE people SET away_until = 0, location = home WHERE id = ?", (p["id"],))
-                w.event("return", f"{p['name']}从山外做工回来了。", causes=[te, v["origin_event"]],
-                        actors=[p["id"]], place=p["home"], important=True)
+        if w.turn >= v["due"] and not _term_first(w):
+            _term_up(w, p, v, rng, te)
+
+
+def _term_first(w: World) -> bool:
+    return bool(w.cfg.get("tunables", {}).get("routine", {}).get("term_first"))
+
+
+def term_ends(w: World) -> None:
+    """With routine.term_first: whoever's term outside is up decides at the start of the turn whether to come back,
+    stay another year or is lost, before anyone in the village makes a choice, so nobody is both away and home."""
+    if not _term_first(w):
+        return
+    te = w.turn_event()
+    for p in w.con.execute("SELECT * FROM people WHERE alive = 1 AND away_until > ? ORDER BY id",
+                           (w.turn - 1,)).fetchall():
+        v = w.con.execute("SELECT * FROM ventures WHERE person = ? AND kind = '外出做工' AND status = 'away'",
+                          (p["id"],)).fetchone()
+        if v and w.turn >= v["due"]:
+            _term_up(w, p, v, w.rng("migrant_term", w.turn, p["id"]), te)
+
+
+def _term_up(w: World, p, v, rng, te) -> None:
+    """Back home, another year outside, or lost on the road."""
+    r = rng.random()
+    if r < 0.1:
+        from .life import die
+        w.con.execute("UPDATE ventures SET status = 'lost' WHERE id = ?", (v["id"],))
+        w.con.execute("UPDATE people SET away_until = 0 WHERE id = ?", (p["id"],))
+        die(w, p["id"], "客死他乡", [te, v["origin_event"]])
+    elif r < 0.25:
+        w.con.execute("UPDATE ventures SET due = due + 36 WHERE id = ?", (v["id"],))
+        w.con.execute("UPDATE people SET away_until = away_until + 36 WHERE id = ?", (p["id"],))
+        w.event("remit", f"{p['name']}捎信回来，说在山外再做一年。", causes=[te, v["origin_event"]],
+                actors=[p["id"]])
+    else:
+        w.con.execute("UPDATE ventures SET status = 'back' WHERE id = ?", (v["id"],))
+        w.con.execute("UPDATE people SET away_until = 0, location = home WHERE id = ?", (p["id"],))
+        w.event("return", f"{p['name']}从山外做工回来了。", causes=[te, v["origin_event"]],
+                actors=[p["id"]], place=p["home"], important=True)
 
 
 def resolve_ventures(w: World) -> None:

@@ -516,7 +516,7 @@ def resolve_press(w, pid, a, d, causes):
     rest = round(debt["balance"] - pay, 2)
     seized = 0.0
     if rest > 1:
-        spare = bacc["food"] - w.household_need(debt["borrower"])
+        spare = bacc["food"] - w.household_need(debt["borrower"]) * _press_keep_turns(w, debt)
         unit = w.price() * 0.8
         seized = floor1(max(0.0, min(spare, rest / unit)))
         if seized > 0:
@@ -1009,8 +1009,36 @@ def check_take_labor(w, pid, a):
     if not _overdue_long(w, debt):
         probs.add("invalid", f"要拖欠满{debt_tun(w)['overdue_turns']}旬才能叫人做工抵债")
     if not _bond_worker(w, debt):
-        probs.add("invalid", f"{w.name(debt['borrower'])}家没有能来做工的人")
+        probs.add("invalid", f"{w.name(debt['borrower'])}家没有能来做工的人（只剩照看弟妹的那一个，债主不忍心叫走也算）")
     return probs
+
+
+def _lender_nature(w, debt) -> str:
+    from . import shop
+    return shop.nature(w, debt["lender"])
+
+
+def _has_kids(w, aid) -> bool:
+    return any(m["age"] < debt_tun(w).get("kids_age", 15) for m in w.members(aid))
+
+
+def _press_keep_turns(w, debt) -> int:
+    """Turns of grain a creditor leaves a household with children when he takes grain for the debt, by his nature
+    (debts.press_keep_turns); one turn when the table is off or there are no children."""
+    keep = debt_tun(w).get("press_keep_turns")
+    if not keep or not _has_kids(w, debt["borrower"]):
+        return 1
+    return keep.get(_lender_nature(w, debt), 1)
+
+
+def _only_carer(w, debt, worker) -> bool:
+    """The worker is the one grown-up left looking after younger children, and the creditor's nature
+    (debts.spare_only_carer) will not take him from them."""
+    spare = debt_tun(w).get("spare_only_carer")
+    if not spare or _lender_nature(w, debt) not in spare:
+        return False
+    others = [m for m in w.members(debt["borrower"]) if m["id"] != worker["id"]]
+    return bool(others) and all(m["age"] < debt_tun(w).get("kids_age", 15) for m in others)
 
 
 def _bond_worker(w, debt):
@@ -1018,6 +1046,7 @@ def _bond_worker(w, debt):
     able = [m for m in w.members(debt["borrower"]) if 15 <= m["age"] <= 55 and not m["sick"]
             and m["away_until"] <= w.turn and m["id"] not in bonded]
     able.sort(key=lambda m: (m["gender"] != "M", -m["age"], m["id"]))
+    able = [m for m in able if not _only_carer(w, debt, m)]
     return able[0] if able else None
 
 

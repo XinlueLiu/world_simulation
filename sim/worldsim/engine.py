@@ -42,6 +42,7 @@ def step(w: World, model=None) -> None:
     do("长工工钱", economy.wages)
     do("看病", life.illness)
     do("婚事", life.marriage_season)
+    do("外出到期", economy.term_ends)
     life.births(w)
     psyche.start_of_turn(w)
     acted = minds.decide_all(w, model) if model is not None else set()

@@ -255,6 +255,39 @@ def shop_gave_itself_hungry(c) -> list[str]:
     return found
 
 
+def _living_in(c, hh, turn) -> list[str]:
+    return [q for (q,) in c.execute("SELECT id FROM people WHERE household = ? AND born_turn <= ? AND"
+                                    " (died_turn IS NULL OR died_turn > ?)", (hh, turn, turn))]
+
+
+def dependents_levied(c) -> list[str]:
+    """Households of only children and old people still paying the autumn levy to the clan granary."""
+    found = []
+    for turn, acc in c.execute("SELECT turn, account FROM flows WHERE phase = '义仓秋征' AND (food < 0 OR money < 0)"
+                               " GROUP BY turn, account"):
+        ages = [_age_at(c, q, turn) for q in _living_in(c, acc, turn)]
+        cfg = json.loads(c.execute("SELECT value FROM meta WHERE key = 'config'").fetchone()[0])
+        old = (cfg.get("tunables", {}).get("clan_granary") or {}).get("elder_age", 60)
+        if ages and all(a < cfg["child_age"] or a >= old for a in ages):
+            found.append(f"第{turn}旬{_acc(c, acc)}只剩老小，还交了义仓")
+    return found
+
+
+def carer_bonded(c) -> list[str]:
+    """The one grown-up looking after small children taken for debt labour by a creditor who is not greedy."""
+    found = []
+    for turn, actors, data in c.execute("SELECT turn, actors, data FROM events WHERE kind = 'bonded'"):
+        lender, worker = json.loads(actors)[:2]
+        traits = set(json.loads(c.execute("SELECT traits FROM people WHERE id = ?", (lender,)).fetchone()[0] or "[]"))
+        if traits & GREEDY:
+            continue
+        hh = c.execute("SELECT household FROM people WHERE id = ?", (worker,)).fetchone()[0]
+        others = [q for q in _living_in(c, hh, turn) if q != worker]
+        if others and all(_age_at(c, q, turn) < 15 for q in others):
+            found.append(f"第{turn}旬{_name(c, worker)}被叫去做工抵债，家里只剩弟妹")
+    return found
+
+
 CHECKS = [
     ("同一件事连着几旬问", repeated_forks),
     ("义仓同一旬问两个人", granary_twice),
@@ -272,6 +305,8 @@ CHECKS = [
     ("一家几口同一旬办同一件事", household_double),
     ("家底大主意问到晚辈头上", junior_asked_big),
     ("粮铺送粮送到自家断粮", shop_gave_itself_hungry),
+    ("只剩老小的人家还交义仓", dependents_levied),
+    ("照看弟妹的被不黑心的债主叫去做工", carer_bonded),
 ]
 
 

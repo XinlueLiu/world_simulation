@@ -69,10 +69,11 @@ def keep(w: World, aid: str) -> tuple[int, float]:
 
 
 def can_spare(w: World, aid: str) -> float:
-    """Grain the shop can give this turn without eating into what its family keeps back (0 if it cannot)."""
+    """Grain the shop can give this turn without eating into a year of its family's own food. Cash does not stop it
+    (giving grain costs grain, and work for grain now pays the shop a wage) unless shop_owner.relief_needs_money."""
     shop = w.account(aid)
     money, food = keep(w, aid)
-    if shop["money"] < money:
+    if tun(w).get("relief_needs_money") and shop["money"] < money:
         return 0.0
     free = max(0.0, shop["food"] - shop["reserve"] - food)
     return free * tun(w).get("share_per_turn", 0.05)

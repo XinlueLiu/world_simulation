@@ -405,8 +405,11 @@ def orphans(w: World) -> None:
     elders = [a for a in rows if old_age and w.members(a["id"]) and a["id"] != "h_yicang"
               and all(m["age"] >= old_age for m in w.members(a["id"]))
               and a["money"] < price * w.household_need(a["id"]) * 2]
+    mixed = [a for a in rows if cg.get("old_with_young") and old_age and a not in kids + elders
+             and a["id"] != "h_yicang" and _old_and_young(w, a["id"], old_age)
+             and a["money"] < price * w.household_need(a["id"]) * 2]
     famine = bool(elders) and unrest.famine(w)
-    for acc in kids + elders:
+    for acc in kids + elders + mixed:
         members = w.members(acc["id"])
         is_old = acc in elders
         need = w.household_need(acc["id"])
@@ -421,9 +424,24 @@ def orphans(w: World) -> None:
         w.transfer("h_yicang", acc["id"], food=give)
         first = not w.con.execute("SELECT 1 FROM events WHERE kind = 'orphan_care' AND actors LIKE ?",
                                   (f'%"{members[0]["id"]}"%',)).fetchone()
-        who = "孤老" if is_old else "无依无靠的"
+        who = "孤老" if is_old else "相依为命的一老一小" if acc in mixed else "无依无靠的"
         w.event("orphan_care", f"祠堂按族规从义仓拨{cal.cn_dou(give)}米给{who}{'、'.join(m['name'] for m in members)}。",
                 causes=[w.turn_event()], actors=[m["id"] for m in members], place="citang", important=first)
+
+
+def _old_and_young(w: World, aid: str, old_age: int) -> bool:
+    """Only the old and children live here: nobody of working age (clan_granary.old_with_young)."""
+    members = w.members(aid)
+    return bool(members) and all(w.is_child(m) or m["age"] >= old_age for m in members) \
+        and any(w.is_child(m) for m in members) and any(m["age"] >= old_age for m in members)
+
+
+def dependents_only(w: World, aid: str) -> bool:
+    """Children alone, the old alone, or the old with children: the households the clan granary feeds."""
+    cg = w.cfg.get("tunables", {}).get("clan_granary") or {}
+    old_age = cg.get("elder_age", 60)
+    members = w.members(aid)
+    return bool(members) and all(w.is_child(m) or m["age"] >= old_age for m in members)
 
 
 def eat(w: World, market_event: int) -> None:
@@ -559,6 +577,9 @@ def granary(w: World) -> int | None:
     for acc in w.con.execute("SELECT * FROM accounts WHERE rice_mu + wheat_mu > 0 AND closed = 0 ORDER BY id").fetchall():
         if not w.members(acc["id"]):
             continue
+        if (w.cfg.get("tunables", {}).get("clan_granary") or {}).get("levy_spares_dependents") \
+                and dependents_only(w, acc["id"]):
+            continue  # the granary would only hand it back to them
         due = round((acc["rice_mu"] + acc["wheat_mu"]) * rate, 1)
         food_part = floor1(min(due, acc["food"]))
         if food_part > 0:

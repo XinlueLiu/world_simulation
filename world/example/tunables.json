@@ -310,13 +310,23 @@
     "rent_share": 0.5
   },
   "debts": {
-    "_note": "一本一利：利息最多滚到本钱的cap_times_principal倍。拖欠满overdue_turns旬，债主可以拿田抵债或叫人做工抵债（每旬抵work_off_per_turn文，最多work_off_max_turns旬）。请族长评理：欠债的人家断粮就免掉elder_cut这么多利钱、宽elder_turns旬；不断粮就限期还清。",
+    "_note": "一本一利：利息最多滚到本钱的cap_times_principal倍。拖欠满overdue_turns旬，债主可以拿田抵债或叫人做工抵债（每旬抵work_off_per_turn文，最多work_off_max_turns旬）。请族长评理：欠债的人家断粮就免掉elder_cut这么多利钱、宽elder_turns旬；不断粮就限期还清。 12月25日 Lue 同意，看债主底色：逼债拉粮给有孩子的人家留几旬口粮（厚道三旬、平常两旬、黑心一旬）；家里除他以外全是孩子，厚道和平常的债主不叫他去做工抵债。性子按 shop_owner 的 kind_traits、greedy_traits 分。",
     "cap_times_principal": 2.0,
     "overdue_turns": 18,
     "work_off_per_turn": 60,
     "work_off_max_turns": 36,
     "elder_cut": 0.5,
-    "elder_turns": 18
+    "elder_turns": 18,
+    "press_keep_turns": {
+      "kind": 3,
+      "plain": 2,
+      "greedy": 1
+    },
+    "spare_only_carer": [
+      "kind",
+      "plain"
+    ],
+    "kids_age": 15
   },
   "village_groups": {
     "_note": "其余村民分几群人家：share 占人口几成，land_share 占其余村民田亩几成，money_per_head 和 food_turns 是开局每人的钱和几旬存粮，wage_weight 是做短工挣钱的分量，rent_share 是佃户交租几成（交给 landlord 那群），death_rate、flee_rate 是断粮三旬以后每旬按缺粮多少饿死、逃荒的比例。food_per_head 每人每旬吃几斗，keep_turns 收成后留几旬口粮、多的卖给粮仓。 wage_per_head 是每人每旬按 wage_weight 加权的短工工钱，从村里的钱袋子里出，钱袋子不够就少发。 land_total 是其余村民一共种的田亩（平年收的粮比吃的多一点，余下的卖给粮仓）。 每人每旬日常开销living_cost_per_head文；人均存钱超过savings_per_head文的部分，每旬再花掉spend_share_per_turn。 每群的keep_turns是收成后自家留几旬口粮（穷的留得少，卖得多）。 哪群这一年挨过饿或者人均钱不到broke_per_head文，就有fall_share这么多人家道中落，掉进下一群。",
@@ -566,7 +576,7 @@
     "adopt": true
   },
   "clan_granary": {
-    "_note": "义仓自己的来路。义田：祠堂开局有 yitian_mu 亩田（绝户没人继承的田也归进来），每年正月佃出去，先佃给有余力的有名有姓人家，剩下的佃给其余村民里的佃户，秋收交 rent_share 成租进义仓。社仓：每年第 lend_tiy 旬之间青黄不接，缺粮又买不起的人家可以从义仓借够 lend_turns 旬吃的粮，第 due_tiy 旬（稻子收完）还本加 interest 成利，按粮还；义仓总要留着 reserve 斗或存粮的 reserve_share 成备荒年开仓，不往外借。 孤老：家里全是 elder_age 岁以上、没粮也没钱的人家，像孤儿一样由义仓按旬拨粮；荒年先顾孩子，义仓剩不到 elder_famine_keep 斗时不再拨给孤老，留给有青壮和孩子的人家。 社仓不借给全是孩子的人家，已经借了的一笔勾销；其余村民成群借粮，要手头的粮不到 group_below_turns 旬口粮（真断了粮）才借，一次借 group_lend_turns 旬口粮。 只剩 no_loan_age 岁以下孩子的人家、只剩 elder_age 岁以上老人的人家（no_loans_to_old）社仓不借，已借的勾销；提示里社仓的债写成要还几斗粮。",
+    "_note": "义仓自己的来路。义田：祠堂开局有 yitian_mu 亩田（绝户没人继承的田也归进来），每年正月佃出去，先佃给有余力的有名有姓人家，剩下的佃给其余村民里的佃户，秋收交 rent_share 成租进义仓。社仓：每年第 lend_tiy 旬之间青黄不接，缺粮又买不起的人家可以从义仓借够 lend_turns 旬吃的粮，第 due_tiy 旬（稻子收完）还本加 interest 成利，按粮还；义仓总要留着 reserve 斗或存粮的 reserve_share 成备荒年开仓，不往外借。 孤老：家里全是 elder_age 岁以上、没粮也没钱的人家，像孤儿一样由义仓按旬拨粮；荒年先顾孩子，义仓剩不到 elder_famine_keep 斗时不再拨给孤老，留给有青壮和孩子的人家。 社仓不借给全是孩子的人家，已经借了的一笔勾销；其余村民成群借粮，要手头的粮不到 group_below_turns 旬口粮（真断了粮）才借，一次借 group_lend_turns 旬口粮。 只剩 no_loan_age 岁以下孩子的人家、只剩 elder_age 岁以上老人的人家（no_loans_to_old）社仓不借，已借的勾销；提示里社仓的债写成要还几斗粮。 12月25日 Lue 同意：old_with_young 家里只剩老人和孩子（一老一小）也由义仓接济；levy_spares_dependents 孤儿、孤老、一老一小的人家秋天免交义仓。",
     "yitian_mu": 20,
     "rent_share": 0.5,
     "lend_tiy": [
@@ -584,7 +594,9 @@
     "group_below_turns": 1,
     "group_lend_turns": 3,
     "no_loan_age": 16,
-    "no_loans_to_old": true
+    "no_loans_to_old": true,
+    "old_with_young": true,
+    "levy_spares_dependents": true
   },
   "caravan": {
     "_note": "成批运粮：村里米价到镇上米价的 ratio 倍、山口开着时，卖粮的人家（钱家、磨坊）雇其余村民里的穷户当脚夫去青石镇运米：一趟最多 max_dou 斗、最多花手头 money_share 成的钱，少于 min_dou 斗不值得跑；每斗付脚夫 porter_fee_per_dou 文（进穷户那群），一个脚夫背 dou_per_porter 斗；turns 旬后运到。路上被劫的机会是出山买米的机会乘 rob_factor，被劫丢掉 lost_share 成。 keep_trade_money：粮铺现钱不到自家一年开销加本钱（见shop_owner），不雇脚夫去镇上运粮。",
@@ -625,7 +637,7 @@
     "buy_cash_share": 0.6
   },
   "routine": {
-    "_note": "代码替人拿的日常主意。one_buyer：一家一旬只派一个人去粮铺买米，其余的人照常干活（家里的钱只有一份）；skip_away：在山外做工、出山买粮还没回来的人，这一旬不替他在村里拿主意。 one_per_household：一家一旬只派一个人去办的事（请郎中按病人算，一个病人只请一回），AI 已经派人办了的，代码不再派；smart_help：求助不找自家也断粮、或两旬内刚拒过自己的人家，去求下一个亲近的人。",
+    "_note": "代码替人拿的日常主意。one_buyer：一家一旬只派一个人去粮铺买米，其余的人照常干活（家里的钱只有一份）；skip_away：在山外做工、出山买粮还没回来的人，这一旬不替他在村里拿主意。 one_per_household：一家一旬只派一个人去办的事（请郎中按病人算，一个病人只请一回），AI 已经派人办了的，代码不再派；smart_help：求助不找自家也断粮、或两旬内刚拒过自己的人家，去求下一个亲近的人。 term_first：在山外做工到期的人，一旬开头先定回来、再做一年还是客死他乡，再让村里的人拿主意（以前是先拿主意，同一旬后面才定，人会既在外又在家）。",
     "one_buyer": true,
     "skip_away": true,
     "one_per_household": [
@@ -635,10 +647,11 @@
       "sell_food",
       "buy_outside"
     ],
-    "smart_help": true
+    "smart_help": true,
+    "term_first": true
   },
   "shop_owner": {
-    "_note": "粮铺主人的性子决定粮铺怎么卖、救不救人。当家的（家里最年长的大人）有kind_traits里的性子、没有greedy_traits里的，算厚道；反过来算黑心；两样都有或都没有算平常。精明只是会算账，单独不算黑心（精明加贪财、吝啬才算黑心，精明加心软、重义算厚道）。floor：米价最低压到平常价的几成（按各家可卖存粮加权），黑心的守着六成，厚道的肯降到三成。邻里没米下锅、手里也没钱买时：家里有能干活的（work_min_age岁到六十岁），平常和厚道的粮铺都肯让人帮工换粮（每个劳力work_dou斗）；只剩老小的，厚道的熬粥送去；都不成，厚道的让赊credit_turns旬的米，秋后还。每旬拿出来的不超过可卖存粮的share_per_turn。救过人的粮铺goodwill_turns旬里不会被议论囤粮。每年正月，可卖存粮超过spoil_min斗的粮铺，陈米霉掉spoil_rate。 救人只拿余粮余钱：粮铺家里现钱不到自家keep_years年的日常开销加trade_money文（收新粮、雇脚夫的本钱），或者存粮扣掉自家一年的口粮没剩的，就不往外拿。帮工换粮是干活：每个帮工的人给粮铺挣回work_wage文（多碾的米、多背的货卖给村里，从村里的钱袋子出）。",
+    "_note": "粮铺主人的性子决定粮铺怎么卖、救不救人。当家的（家里最年长的大人）有kind_traits里的性子、没有greedy_traits里的，算厚道；反过来算黑心；两样都有或都没有算平常。精明只是会算账，单独不算黑心（精明加贪财、吝啬才算黑心，精明加心软、重义算厚道）。floor：米价最低压到平常价的几成（按各家可卖存粮加权），黑心的守着六成，厚道的肯降到三成。邻里没米下锅、手里也没钱买时：家里有能干活的（work_min_age岁到六十岁），平常和厚道的粮铺都肯让人帮工换粮（每个劳力work_dou斗）；只剩老小的，厚道的熬粥送去；都不成，厚道的让赊credit_turns旬的米，秋后还。每旬拿出来的不超过可卖存粮的share_per_turn。救过人的粮铺goodwill_turns旬里不会被议论囤粮。每年正月，可卖存粮超过spoil_min斗的粮铺，陈米霉掉spoil_rate。 救人只拿余粮余钱：粮铺家里现钱不到自家keep_years年的日常开销加trade_money文（收新粮、雇脚夫的本钱），或者存粮扣掉自家一年的口粮没剩的，就不往外拿。帮工换粮是干活：每个帮工的人给粮铺挣回work_wage文（多碾的米、多背的货卖给村里，从村里的钱袋子出）。 12月25日 Lue：自家一年口粮谁当家都先留；现钱那道线救人时不看（relief_needs_money false），只管雇脚夫运粮（caravan.keep_trade_money）；余下的粮怎么处置看底色。",
     "kind_traits": [
       "心软",
       "重义",
@@ -663,7 +676,8 @@
     "work_min_age": 14,
     "keep_years": 1,
     "trade_money": 3000,
-    "work_wage": 60
+    "work_wage": 60,
+    "relief_needs_money": false
   },
   "prompt": {
     "_note": "给 AI 的处境文字。split_fields：家里有麦地时分开写水田和麦地，新开荒地注明还不能卖；麦地也能卖（先卖水田，水田卖光再卖麦地）。mark_people：“认识的人”里标出不在议亲年纪的人和这一旬见不着的人。",

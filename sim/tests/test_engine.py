@@ -1003,7 +1003,8 @@ class SixthRoundTests(unittest.TestCase):
         for title in ("同一件事连着几旬问", "义仓同一旬问两个人", "女子被问说亲", "一家的事问到女人头上",
                       "社仓借给孤儿孤老", "当娘的出嫁丢下孩子", "心愿和身份不合", "闲话添的话对不上",
                       "一家几口同一旬都去买米", "在山外的人还在村里拿主意", "米价一年纹丝不动",
-                      "一家几口同一旬办同一件事", "家底大主意问到晚辈头上", "粮铺送粮送到自家断粮"):
+                      "一家几口同一旬办同一件事", "家底大主意问到晚辈头上", "粮铺送粮送到自家断粮",
+                      "只剩老小的人家还交义仓", "照看弟妹的被不黑心的债主叫去做工"):
             self.assertEqual(results[title], [], title)
 
     def test_a_mother_of_young_children_does_not_marry_out(self):
@@ -1378,9 +1379,8 @@ class SixthRoundTests(unittest.TestCase):
         try:
             money, food = shop.keep(w, aid)
             self.assertGreater(money, 0)
-            w.con.execute("UPDATE accounts SET money = ? WHERE id = ?", (money - 1, aid))
-            self.assertEqual(shop.can_spare(w, aid), 0)
-            w.con.execute("UPDATE accounts SET money = ?, food = ? WHERE id = ?", (money + 1, food, aid))
+            # Short of cash no longer stops it giving grain (Lue, Dec 25); the family's year of food still does.
+            w.con.execute("UPDATE accounts SET money = ?, food = ? WHERE id = ?", (money - 1, food, aid))
             self.assertEqual(shop.can_spare(w, aid), 0)
             w.con.execute("UPDATE accounts SET food = ? WHERE id = ?", (food + 1000, aid))
             self.assertGreater(shop.can_spare(w, aid), 0)
@@ -1410,6 +1410,104 @@ class SixthRoundTests(unittest.TestCase):
             w.con.rollback()
         finally:
             w.con.close()
+
+    def _debt_case(self, lender_traits, kids):
+        """A borrower household of one 16-year-old and (optionally) two small siblings, owing a lender whose head
+        has the given traits."""
+        from worldsim import actions
+        w = self._world()
+        people = w.people()
+        lender = people[0]
+        borrower = next(p for p in people if p["household"] != lender["household"])
+        hh = borrower["household"]
+        for m in w.members(hh):
+            if m["id"] != borrower["id"]:
+                w.con.execute("UPDATE people SET household = ? WHERE id = ?", (lender["household"], m["id"]))
+        w.con.execute("UPDATE people SET age = 16, sick = 0, away_until = 0 WHERE id = ?", (borrower["id"],))
+        row = dict(w.person(borrower["id"]))
+        for i in range(kids):
+            kid = dict(row, id=f"kid{i}", name=f"小妹{i}", age=6, gender="F", spouse=None, traits="[]")
+            cols = ", ".join(kid)
+            w.con.execute(f"INSERT INTO people ({cols}) VALUES ({', '.join('?' * len(kid))})", list(kid.values()))
+        from worldsim import shop
+        w.con.execute("UPDATE people SET traits = ? WHERE id = ?", (json.dumps(lender_traits), shop.head(w, lender["household"])))
+        debt = {"lender": lender["household"], "borrower": hh, "id": 0}
+        return w, actions, debt
+
+    def test_a_kind_creditor_leaves_children_more_grain(self):
+        for traits, want in ((["心软"], 3), ([], 2), (["贪财"], 1)):
+            w, actions, debt = self._debt_case(traits, kids=2)
+            try:
+                self.assertEqual(actions._press_keep_turns(w, debt), want)
+            finally:
+                w.con.rollback(); w.con.close()
+        w, actions, debt = self._debt_case(["心软"], kids=0)
+        try:
+            self.assertEqual(actions._press_keep_turns(w, debt), 1)
+        finally:
+            w.con.rollback(); w.con.close()
+
+    def test_only_the_greedy_take_the_one_carer_for_debt_labour(self):
+        for traits, taken in ((["心软"], False), ([], False), (["贪财"], True)):
+            w, actions, debt = self._debt_case(traits, kids=2)
+            try:
+                self.assertEqual(actions._bond_worker(w, debt) is not None, taken)
+            finally:
+                w.con.rollback(); w.con.close()
+
+    def _old_and_child_household(self, w):
+        old = next(p for p in w.people() if not w.is_child(p) and p["household"] != "h_yicang"
+                   and len(w.members(p["household"])) >= 2)
+        hh = old["household"]
+        members = w.members(hh)
+        w.con.execute("UPDATE people SET age = 70 WHERE id = ?", (members[0]["id"],))
+        for m in members[1:]:
+            w.con.execute("UPDATE people SET age = 8 WHERE id = ?", (m["id"],))
+        return hh
+
+    def test_an_old_man_with_a_child_is_fed_by_the_granary(self):
+        w = self._world()
+        try:
+            from worldsim import systems
+            hh = self._old_and_child_household(w)
+            w.con.execute("UPDATE accounts SET food = 0, money = 0 WHERE id = ?", (hh,))
+            w.con.execute("UPDATE accounts SET food = 200 WHERE id = 'h_yicang'")
+            systems.orphans(w)
+            self.assertGreater(w.account(hh)["food"], 0)
+        finally:
+            w.con.rollback(); w.con.close()
+
+    def test_old_and_young_pay_no_autumn_levy(self):
+        w = self._world()
+        try:
+            from worldsim import systems
+            hh = self._old_and_child_household(w)
+            self.assertTrue(systems.dependents_only(w, hh))
+            w.con.execute("UPDATE accounts SET rice_mu = 3, food = 50, money = 1000 WHERE id = ?", (hh,))
+            from worldsim.db import set_meta
+            set_meta(w.con, "turn", str(w.cfg["granary_turn"]))
+            before = w.account(hh)
+            systems.granary(w)
+            after = w.account(hh)
+            self.assertEqual((before["food"], before["money"]), (after["food"], after["money"]))
+        finally:
+            w.con.rollback(); w.con.close()
+
+    def test_whoever_is_back_from_outside_is_settled_before_anyone_decides(self):
+        w = self._world()
+        try:
+            from worldsim import economy
+            p = next(p for p in w.people() if not w.is_child(p))
+            w.con.execute("INSERT INTO ventures (person, household, kind, cost, start, due, status, origin_event)"
+                          " VALUES (?, ?, '外出做工', 0, ?, ?, 'away', 1)", (p["id"], p["household"], w.turn - 36, w.turn))
+            w.con.execute("UPDATE people SET away_until = ? WHERE id = ?", (w.turn, p["id"]))
+            economy.term_ends(w)
+            v = w.con.execute("SELECT status, due FROM ventures WHERE person = ? AND kind = '外出做工'"
+                              " ORDER BY id DESC", (p["id"],)).fetchone()
+            q = w.person(p["id"])
+            self.assertTrue(v["status"] in ("back", "lost") or (v["due"] > w.turn and q["away_until"] > w.turn))
+        finally:
+            w.con.rollback(); w.con.close()
 
     def test_money_made_from_nothing_stops_the_run(self):
         w = self._world()

@@ -141,8 +141,8 @@ def score(w: World, p, reason: str, obs: dict) -> tuple[int, str, list[str]]:
             adj(-40, "家底厚，不缺这份工钱")
     elif key.startswith("家底厚"):
         adults = sorted((m for m in w.members(p["household"]) if not w.is_child(m)), key=lambda m: (-m["age"], m["id"]))
-        if adults and adults[0]["id"] != p["id"] and p["gender"] == "F":
-            adj(-25, "家里的大主意不归自己拿")
+        if adults and adults[0]["id"] != p["id"] and (p["gender"] == "F" or t.get("elder_decides")):
+            adj(-25, "家里的大主意不归自己拿")  # a son-in-law or a grown son does not decide while the head lives
     steps = 0
     if key.startswith("管着公家的粮"):
         steps = int((obs["price"] / w.cfg["base_price"] - 1.5) / t["granary_price_step"])

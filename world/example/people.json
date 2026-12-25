@@ -105,7 +105,8 @@
     "category": "money",
     "goal": {
      "type": "money_at_least",
-     "value": 5000
+     "value": 5000,
+     "then": "married"
     }
    },
    "fear": {

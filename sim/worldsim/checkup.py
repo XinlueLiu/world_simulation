@@ -193,6 +193,54 @@ def flat_price(c, turns: int = 36) -> list[str]:
     return found
 
 
+def asked_the_empty(c, run_len: int = 3) -> list[str]:
+    """Someone asking the same person for help turn after turn and being turned down every time."""
+    found, last = [], {}
+    for turn, actors in c.execute("SELECT turn, actors FROM events WHERE kind = 'refused' AND summary LIKE '%求助%'"
+                                  " ORDER BY id"):
+        a = json.loads(actors or "[]")
+        if len(a) < 2:
+            continue
+        key = (a[0], a[1])
+        prev_turn, streak = last.get(key, (None, 0))
+        streak = streak + 1 if prev_turn == turn - 1 else 1
+        last[key] = (turn, streak)
+        if streak == run_len:
+            found.append(f"{_name(c, a[0])}第{turn - run_len + 1}到{turn}旬连着求{_name(c, a[1])}，回回被拒")
+    return found
+
+
+def household_double(c) -> list[str]:
+    """Two people of one household doing the same household errand in the same turn."""
+    found = []
+    rows = c.execute("SELECT d.turn, p.household, json_extract(d.parsed, '$.action'),"
+                     " COALESCE(json_extract(d.parsed, '$.args.target'), d.person), COUNT(*) FROM decisions d"
+                     " JOIN people p ON p.id = d.person WHERE d.status = 'accepted'"
+                     " AND json_extract(d.parsed, '$.action') IN ('see_doctor','sell_land','sell_food','buy_outside')"
+                     " GROUP BY 1, 2, 3, CASE WHEN json_extract(d.parsed, '$.action') = 'see_doctor'"
+                     " THEN COALESCE(json_extract(d.parsed, '$.args.target'), d.person) ELSE '' END HAVING COUNT(*) > 1")
+    for turn, hh, act, _, n in rows:
+        what = {"see_doctor": "请郎中", "sell_land": "卖田", "sell_food": "卖粮", "buy_outside": "出山买粮"}[act]
+        found.append(f"第{turn}旬{_acc(c, hh)}有{n}个人同时{what}")
+    return found
+
+
+def junior_asked_big(c) -> list[str]:
+    """“家底厚，有大主意要拿” put to someone while an older grown member of the household was alive."""
+    found = []
+    for t, p, f in _ai_forks(c):
+        if not f.startswith("家底厚"):
+            continue
+        hh = c.execute("SELECT household FROM people WHERE id = ?", (p,)).fetchone()[0]
+        mine = _age_at(c, p, t)
+        older = [q for (q,) in c.execute("SELECT id FROM people WHERE household = ? AND id != ? AND"
+                                         " (died_turn IS NULL OR died_turn > ?)", (hh, p, t))
+                 if _age_at(c, q, t) > mine and _age_at(c, q, t) >= 16]
+        if older:
+            found.append(f"第{t}旬问{_name(c, p)}家底的大主意，{_name(c, older[0])}还在当家")
+    return found
+
+
 CHECKS = [
     ("同一件事连着几旬问", repeated_forks),
     ("义仓同一旬问两个人", granary_twice),
@@ -206,6 +254,9 @@ CHECKS = [
     ("一家几口同一旬都去买米", household_buy_race),
     ("在山外的人还在村里拿主意", away_decided),
     ("米价一年纹丝不动", flat_price),
+    ("连着求同一个帮不上的人", asked_the_empty),
+    ("一家几口同一旬办同一件事", household_double),
+    ("家底大主意问到晚辈头上", junior_asked_big),
 ]
 
 

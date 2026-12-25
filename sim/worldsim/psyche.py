@@ -11,7 +11,10 @@ from .state import World
 
 
 def _money_enough(w, p, goal):
-    return w.account(p["household"])["money"] >= goal.get("value", 10 ** 9)
+    enough = w.account(p["household"])["money"] >= goal.get("value", 10 ** 9)
+    if goal.get("then") == "married" and w.cfg.get("architecture", 1) >= 2:
+        return enough and bool(p["spouse"])  # saving for a bride is done only once she is home
+    return enough
 
 
 def _debt_free(w, p, goal):
@@ -169,6 +172,9 @@ def want_weight(w: World, p, cat: str) -> float:
     if _declined(w, p["id"]).get(cat, 0) >= t.get("declined_limit", 2):
         return 0
     floor = 0 if old_age and p["age"] > old_age["over"] and old_age["factor"] == 0 else t.get("min", 1)
+    rare = t.get("rare", {}).get(cat)
+    if rare and w.account(p["household"])["money"] >= rare.get("money_over", 10 ** 9):
+        return max(floor, weight) * rare.get("factor", 1.0)  # a rich house seldom worries about bread
     return max(floor, weight)
 
 
@@ -187,7 +193,10 @@ def _new_want(w, p, old, rng):
     from .life import WANTS
     in_debt = w.con.execute("SELECT 1 FROM debts WHERE borrower = ? AND status IN ('open','overdue')",
                             (p["household"],)).fetchone()
+    old_text = old.get("text") or ""
+    near = want_tun(w).get("no_near_repeat") and w.cfg.get("architecture", 1) >= 2
     options = [x for x in WANTS if x[1] != old.get("category") and x[0] != old.get("text")
+               and not (near and old_text and (x[0] in old_text or old_text in x[0]))
                and (x[2]["type"] != "married" or not p["spouse"])
                and (x[2]["type"] != "debt_free" or in_debt)]
     weights = [want_weight(w, p, x[1]) for x in options]

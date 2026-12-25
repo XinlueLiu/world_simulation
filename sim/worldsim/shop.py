@@ -74,8 +74,8 @@ def relief(w: World) -> None:
     helped = w.ws("shop_helped", {}) or {}
     for acc in needy:
         short = round(w.household_need(acc["id"]) - acc["food"], 2)
-        able = [m for m in w.members(acc["id"]) if not w.is_child(m) and not m["sick"] and m["away_until"] <= w.turn
-                and 16 <= m["age"] <= 60]
+        able = [m for m in w.members(acc["id"]) if not m["sick"] and m["away_until"] <= w.turn
+                and t.get("work_min_age", 16) <= m["age"] <= 60]
         for aid in helpers:
             shop = w.account(aid)
             room = max(0.0, shop["food"] - shop["reserve"]) * t.get("share_per_turn", 0.05) - given[aid]

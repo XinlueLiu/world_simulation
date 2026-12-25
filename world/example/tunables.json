@@ -52,7 +52,7 @@
     "band_able_share": 0.3
   },
   "forks": {
-    "_note": "岔路口的重要度（0到100）。到了门槛才问 AI，没到的由代码按这个人的性子和上回的主意来答。 别人欠的钱不到自家家底的small_loan_share，重要度减small_loan_points；同一户同一件事一旬只问一个人（household_once）。 men_propose：“到了说亲的年纪”只问男子（女家的婚事在有人来提亲时答应或回绝）；head_asks：开荒、出山谋生先问家里的成年男人，嫁了人的女人不问出山；granary_one_manager：义仓一旬只问一个管事的（族长在家就问族长）；granary_turned：义仓拿过主意以后，米价涨过 price_rise 或村里心情跌了 mood_drop 才再问；debt_turned：“债到了要紧的时候”问过以后，又有债到期没还、或欠的钱涨过 owed_rise 才再问，债主催债、宽限不算新消息；match_turned：“到了说亲的年纪”问过以后，米价、存粮的起落不算新情况，只有跟这个人有关的大事或过了 repeat_window 才再问。",
+    "_note": "岔路口的重要度（0到100）。到了门槛才问 AI，没到的由代码按这个人的性子和上回的主意来答。 别人欠的钱不到自家家底的small_loan_share，重要度减small_loan_points；同一户同一件事一旬只问一个人（household_once）。 men_propose：“到了说亲的年纪”只问男子（女家的婚事在有人来提亲时答应或回绝）；head_asks：开荒、出山谋生先问家里的成年男人，嫁了人的女人不问出山；granary_one_manager：义仓一旬只问一个管事的（族长在家就问族长）；granary_turned：义仓拿过主意以后，米价涨过 price_rise 或村里心情跌了 mood_drop 才再问；debt_turned：“债到了要紧的时候”问过以后，又有债到期没还、或欠的钱涨过 owed_rise 才再问，债主催债、宽限不算新消息；match_turned：“到了说亲的年纪”问过以后，米价、存粮的起落不算新情况，只有跟这个人有关的大事或过了 repeat_window 才再问。 grain_debt_covered：社仓借的粮，家里存粮够还的，不问“债到了要紧的时候”（到期自动拿粮还）；elder_decides：“家底厚，有大主意要拿”家里有更年长的当家人在，谁都减分（以前只减女子）。",
     "threshold": 50,
     "repeat_window": 9,
     "repeat_penalty": 45,
@@ -100,7 +100,9 @@
     "debt_turned": {
       "owed_rise": 0.5
     },
-    "match_turned": true
+    "match_turned": true,
+    "grain_debt_covered": true,
+    "elder_decides": true
   },
   "bio": {
     "max_lines": 6,
@@ -135,7 +137,7 @@
     ]
   },
   "wants": {
-    "_note": "心愿了了以后挑新心愿的分量：基础分，加上性子的加减分；年纪大了某些心愿打折；外来户少想出山；以前拒过两次的事不再变成心愿。 没法判断成没成的心愿（比如学手艺），盼了give_up_years年以后每年年底有三成机会放下，换一个新心愿。 origin_factor：逃难进山的人和嫁进门的媳妇想出山的分量再乘这个数；old_age 里六十岁以上少想攒钱盖房，五十五岁以上少想娶亲；popular_damp：村里已经有 n 个大人怀着同一类心愿，分量除以 1 加 popular_damp 乘 n。 wives_as_married_in：嫁了人的女人（不论嫁进来还是嫁在本村）都按嫁进门算；never：出家人不挑娶亲，六十五岁以上不挑娶亲，家里有 money_rich 文以上的人家不挑攒钱盖房；新心愿不挑跟刚了的那一条文字一样的。",
+    "_note": "心愿了了以后挑新心愿的分量：基础分，加上性子的加减分；年纪大了某些心愿打折；外来户少想出山；以前拒过两次的事不再变成心愿。 没法判断成没成的心愿（比如学手艺），盼了give_up_years年以后每年年底有三成机会放下，换一个新心愿。 origin_factor：逃难进山的人和嫁进门的媳妇想出山的分量再乘这个数；old_age 里六十岁以上少想攒钱盖房，五十五岁以上少想娶亲；popular_damp：村里已经有 n 个大人怀着同一类心愿，分量除以 1 加 popular_damp 乘 n。 wives_as_married_in：嫁了人的女人（不论嫁进来还是嫁在本村）都按嫁进门算；never：出家人不挑娶亲，六十五岁以上不挑娶亲，家里有 money_rich 文以上的人家不挑攒钱盖房；新心愿不挑跟刚了的那一条文字一样的。 rare：家里有 money_over 文以上的人家，挑“吃饱过冬”这类心愿的分量乘 factor（少见，不禁）；no_near_repeat：新心愿不挑跟刚了的那条互相包含的（比如“把这个家撑起来，一家人吃饱过冬”了了不再挑“一家人吃饱过冬”）。心愿目标里写 then: married 的（比如“攒够五千文娶亲”），钱攒够还要成了亲才算了了，钱够了就会被问“到了说亲的年纪”。",
     "base": 10,
     "min": 1,
     "traits": {
@@ -235,7 +237,14 @@
         "over": 65
       },
       "money_rich": 8000
-    }
+    },
+    "rare": {
+      "food": {
+        "money_over": 8000,
+        "factor": 0.1
+      }
+    },
+    "no_near_repeat": true
   },
   "outside_buy": {
     "_note": "出山买粮：一个人一趟最多背几斗，来回几旬，每斗路费；路上被抢的机会=基础+山外匪患×系数（丙乱世约两成），被抢时挨打病倒的机会。",
@@ -615,12 +624,20 @@
     "buy_cash_share": 0.6
   },
   "routine": {
-    "_note": "代码替人拿的日常主意。one_buyer：一家一旬只派一个人去粮铺买米，其余的人照常干活（家里的钱只有一份）；skip_away：在山外做工、出山买粮还没回来的人，这一旬不替他在村里拿主意。",
+    "_note": "代码替人拿的日常主意。one_buyer：一家一旬只派一个人去粮铺买米，其余的人照常干活（家里的钱只有一份）；skip_away：在山外做工、出山买粮还没回来的人，这一旬不替他在村里拿主意。 one_per_household：一家一旬只派一个人去办的事（请郎中按病人算，一个病人只请一回），AI 已经派人办了的，代码不再派；smart_help：求助不找自家也断粮、或两旬内刚拒过自己的人家，去求下一个亲近的人。",
     "one_buyer": true,
-    "skip_away": true
+    "skip_away": true,
+    "one_per_household": [
+      "buy_food",
+      "see_doctor",
+      "sell_land",
+      "sell_food",
+      "buy_outside"
+    ],
+    "smart_help": true
   },
   "shop_owner": {
-    "_note": "粮铺主人的性子决定粮铺怎么卖、救不救人。当家的（家里最年长的大人）有kind_traits里的性子、没有greedy_traits里的，算厚道；反过来算黑心；两样都有或都没有算平常。floor：米价最低压到平常价的几成（按各家可卖存粮加权），黑心的守着六成，厚道的肯降到三成。邻里没米下锅、手里也没钱买时：家里有能干活的，平常和厚道的粮铺都肯让人帮工换粮（每个劳力work_dou斗）；只剩老小的，厚道的熬粥送去；都不成，厚道的让赊credit_turns旬的米，秋后还。每旬拿出来的不超过可卖存粮的share_per_turn。救过人的粮铺goodwill_turns旬里不会被议论囤粮。每年正月，可卖存粮超过spoil_min斗的粮铺，陈米霉掉spoil_rate。",
+    "_note": "粮铺主人的性子决定粮铺怎么卖、救不救人。当家的（家里最年长的大人）有kind_traits里的性子、没有greedy_traits里的，算厚道；反过来算黑心；两样都有或都没有算平常。精明只是会算账，单独不算黑心（精明加贪财、吝啬才算黑心，精明加心软、重义算厚道）。floor：米价最低压到平常价的几成（按各家可卖存粮加权），黑心的守着六成，厚道的肯降到三成。邻里没米下锅、手里也没钱买时：家里有能干活的（work_min_age岁到六十岁），平常和厚道的粮铺都肯让人帮工换粮（每个劳力work_dou斗）；只剩老小的，厚道的熬粥送去；都不成，厚道的让赊credit_turns旬的米，秋后还。每旬拿出来的不超过可卖存粮的share_per_turn。救过人的粮铺goodwill_turns旬里不会被议论囤粮。每年正月，可卖存粮超过spoil_min斗的粮铺，陈米霉掉spoil_rate。",
     "kind_traits": [
       "心软",
       "重义",
@@ -629,8 +646,7 @@
     ],
     "greedy_traits": [
       "贪财",
-      "吝啬",
-      "精明"
+      "吝啬"
     ],
     "floor": {
       "kind": 0.3,
@@ -642,6 +658,12 @@
     "share_per_turn": 0.05,
     "goodwill_turns": 12,
     "spoil_min": 100,
-    "spoil_rate": 0.1
+    "spoil_rate": 0.1,
+    "work_min_age": 14
+  },
+  "prompt": {
+    "_note": "给 AI 的处境文字。split_fields：家里有麦地时分开写水田和麦地，新开荒地注明还不能卖；麦地也能卖（先卖水田，水田卖光再卖麦地）。mark_people：“认识的人”里标出不在议亲年纪的人和这一旬见不着的人。",
+    "split_fields": true,
+    "mark_people": true
   }
 }

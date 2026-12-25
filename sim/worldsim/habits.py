@@ -36,7 +36,10 @@ def fork_reason(w: World, p, obs: dict) -> str | None:
     again = match.fork_for(w, p["id"])
     if again:
         return again
+    covered = w.cfg.get("architecture", 1) >= 2 and (w.cfg.get("tunables", {}).get("forks", {}) or {}).get("grain_debt_covered")
     for d in obs["debts"]:
+        if covered and d.get("grain") and d["role"] == "欠债" and obs["household"]["food"] >= d["grain"]:
+            continue  # a 社仓 loan of grain with the grain in the store: it is paid back in grain when due
         # The weeks a debt falls due, and every so often while it stays unpaid: lend more, press, put off.
         if (d["status"] == "open" and 0 <= d["due_in_turns"] <= 1) or (d["status"] == "overdue" and t % 6 == 0):
             return "债到了要紧的时候"
@@ -47,7 +50,9 @@ def fork_reason(w: World, p, obs: dict) -> str | None:
     lo, hi = lc["marriage_age_f" if p["gender"] == "F" else "marriage_age_m"]
     ft = w.cfg.get("tunables", {}).get("forks", {}) if w.cfg.get("architecture", 1) >= 2 else {}
     # The man's family sends the matchmaker; a woman's match is answered by her family when it comes.
-    if want.get("category") == "love" and not p["spouse"] and lo <= p["age"] <= hi \
+    saved_for_bride = (want.get("goal", {}).get("then") == "married" and w.cfg.get("architecture", 1) >= 2
+                       and w.account(p["household"])["money"] >= want["goal"].get("value", 10 ** 9))
+    if (want.get("category") == "love" or saved_for_bride) and not p["spouse"] and lo <= p["age"] <= hi \
             and not (ft.get("men_propose") and p["gender"] == "F"):
         return "到了说亲的年纪"
     for f in obs["facts"]:
@@ -154,6 +159,9 @@ def _routine(w: World, p, obs: dict) -> dict:
             return sale
         helpers = sorted((k for k in obs["people_you_know"] if k["household"] != hh["id"]),
                          key=lambda k: (-(k["trust"] + (40 if k["relation"] in KIN else 0)), k["id"]))
+        if w.cfg.get("architecture", 1) >= 2 and (w.cfg.get("tunables", {}).get("routine") or {}).get("smart_help"):
+            # Nobody goes on asking a house that is out of grain itself, or that turned them down just now.
+            helpers = [k for k in helpers if not _cannot_help(w, p["id"], k)]
         if helpers:
             k = helpers[0]
             return _decision("ask_help", {"target": k["id"], "need": "food", "qty": round(max(need * 2, 0.5), 1)},
@@ -174,10 +182,19 @@ def _routine(w: World, p, obs: dict) -> dict:
     return _decision("work", {}, "照常干活挣钱", "日子一点点过好")
 
 
+def _cannot_help(w: World, pid: str, k: dict) -> bool:
+    acc = w.account(k["household"])
+    if acc["food"] < w.household_need(k["household"]) * 2 and acc["money"] < w.price() * 2:
+        return True
+    return bool(w.con.execute("SELECT 1 FROM events WHERE kind = 'refused' AND turn >= ? AND actors LIKE ? AND actors LIKE ?",
+                              (w.turn - 2, f'%"{pid}"%', f'%"{k["id"]}"%')).fetchone())
+
+
 def _sell_land(w: World, p, acc, need: float, price: int) -> dict | None:
     """With nothing left to buy rice with and the household going hungry, the head sells a mu of paddy."""
-    from .actions import land_buyers, land_price
-    if not p["hunger"] or acc["rice_mu"] < 1 or not w.controls(p["id"], acc["id"]) or w.is_child(p):
+    from .actions import _sell_wheat, land_buyers, land_price
+    ripe = acc["rice_mu"] + (acc["wheat_mu"] if _sell_wheat(w) else 0)
+    if not p["hunger"] or ripe < 1 or not w.controls(p["id"], acc["id"]) or w.is_child(p):
         return None
     if not land_buyers(w, acc["id"], 1.0) or land_price(w) < price * need * 3:
         return None

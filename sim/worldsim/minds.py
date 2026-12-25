@@ -31,6 +31,10 @@ SYSTEM_PROMPT = """你在为一个与世隔绝的小山村里的一个人做本�
 
 # ---- who decides this turn --------------------------------------------------------------------
 
+def prompt_tun(w: World) -> dict:
+    return (w.cfg.get("tunables", {}).get("prompt") or {}) if w.cfg.get("architecture", 1) >= 2 else {}
+
+
 def routine_tun(w: World) -> dict:
     return w.cfg.get("tunables", {}).get("routine") or {}
 
@@ -140,6 +144,10 @@ def observation(w: World, pid: str) -> dict:
                       "where": q["location"], "relation": rel["kind"] if rel else "",
                       "trust": rel["trust"] if rel else 0, "married": bool(q["spouse"]), "sick": bool(q["sick"]),
                       "household": q["household"], "feels": _feels(w.trust(q["id"], pid))})
+        if prompt_tun(w).get("mark_people"):
+            from .actions import _eligible
+            known[-1]["no_match"] = not q["spouse"] and not w.is_child(q) and not _eligible(w, q)
+            known[-1]["unreachable"] = not w.can_reach(pid, q["location"])
     known.sort(key=lambda k: (-abs(k["trust"]), k["id"]))
     facts = w.known_facts(pid)
     facts = sorted(facts, key=lambda f: (f["kind"] != "secret", -f["created_turn"], f["id"]))[:30]
@@ -167,6 +175,8 @@ def observation(w: World, pid: str) -> dict:
                       "need_per_turn": round(w.household_need(acc["id"]), 2), "seller": bool(acc["seller"]),
                       "members": [m["name"] for m in w.members(acc["id"])],
                       "land_mu": acc["rice_mu"] + acc["wheat_mu"], "young_mu": acc["young_mu"],
+                      **({"rice_mu": acc["rice_mu"], "wheat_mu": acc["wheat_mu"]} if prompt_tun(w).get("split_fields")
+                         else {}),
                       "young_share": land.young_share(w, acc) if acc["young_mu"] > 0 else 0,
                       "young_since": cal.label(acc["young_turn"]) if acc["young_mu"] > 0 else None},
         "also_controls": [{"id": c, "name": w.name(c), "food": round(w.account(c)["food"], 1),
@@ -266,6 +276,12 @@ def _feels(trust: int) -> str:
 
 def field_text(hh: dict) -> str:
     """The household's land as its people think of it: ripe fields, and new fields not yet ripe."""
+    if hh.get("wheat_mu") is not None and hh.get("wheat_mu"):
+        ripe = f"水田{hh['rice_mu']:g}亩、麦地{hh['wheat_mu']:g}亩"
+        if not hh.get("young_mu"):
+            return ripe
+        return (f"{ripe}，另有新开荒地{hh['young_mu']}亩（{hh['young_since']}开的，"
+                f"还没熟，收成约平常的{round(hh['young_share'] * 10)}成，还不能卖）")
     if not hh.get("young_mu"):
         return f"田{hh['land_mu']}亩"
     return (f"熟田{hh['land_mu']}亩，另有新开荒地{hh['young_mu']}亩（{hh['young_since']}开的，"
@@ -316,6 +332,7 @@ def render_text(w: World, obs: dict) -> str:
     lines.append("【认识的人】编号 名字 年龄 职业 关系 你对他的信任 他待你如何 在哪")
     for k in obs["people_you_know"][:10]:
         extra = ("，有配偶" if k["married"] else "，单身") + ("，生病" if k["sick"] else "")
+        extra += ("，不在议亲的年纪" if k.get("no_match") else "") + ("，这一旬见不着" if k.get("unreachable") else "")
         lines.append(f"- {k['id']} {k['name']} {k['age']}岁 {k['job']} {k['relation'] or '相识'} 信任{k['trust']} {k['feels']} "
                      f"在{w.name(k['where'])}{extra}")
     lines.append("【你知道的消息】编号：内容")
@@ -482,7 +499,7 @@ def decide_all(w: World, model) -> set[str]:
     fork_keys: dict[str, str] = {}
     fork_reasons: dict[str, str] = {}
     household_forks: set[tuple[str, str]] = set()
-    buyers: dict[str, str] = {}
+    buyers: dict[tuple, str] = {}
     ruled = 0
     for pid, triggers in select_key_people(w):
         obs = observation(w, pid)
@@ -530,18 +547,31 @@ def decide_all(w: World, model) -> set[str]:
                  reply_tokens=sum(estimate_tokens(r[3]) for r in pending if r[2] != "code"))
     # All replies are collected against the same state, then checked and resolved in order.
     one_buyer = arch2 and routine_tun(w).get("one_buyer")
+    shared = set(routine_tun(w).get("one_per_household", ["buy_food"])) if one_buyer else set()
+
+    def errand(pid, parsed):
+        """The household errand a decision is (one per house a turn), or None."""
+        act = parsed.get("action")
+        if act not in shared:
+            return None
+        hh = w.person(pid)["household"]
+        if act == "see_doctor":
+            return hh, act, (parsed.get("args") or {}).get("target") or pid  # one doctor per sick person
+        return hh, act, ""
+
     if one_buyer:
-        # The model's own trips to the grain shop come first; code-made ones in the same house give way.
+        # The model's own errands come first; code-made ones in the same house give way.
         for pid, _, sha, reply in pending:
             got, bad = parse_reply(reply)
-            if sha != "code" and not bad and got.get("action") == "buy_food":
-                buyers.setdefault(w.person(pid)["household"], pid)
+            if sha != "code" and not bad and errand(pid, got):
+                buyers.setdefault(errand(pid, got), pid)
     for pid, triggers, sha, reply in pending:
         parsed, err = parse_reply(reply)
-        if one_buyer and not err and sha == "code" and parsed.get("action") == "buy_food":
-            hh = w.person(pid)["household"]
-            if buyers.setdefault(hh, pid) != pid:
-                parsed = {**parsed, **habits.work_instead(f"{w.name(buyers[hh])}已经去买米了，自己照常干活")}
+        key = errand(pid, parsed) if one_buyer and not err and sha == "code" else None
+        if key and buyers.setdefault(key, pid) != pid:
+            label = {"buy_food": "买米", "see_doctor": "请郎中", "sell_land": "卖田", "sell_food": "卖粮",
+                     "buy_outside": "出山买粮"}.get(parsed["action"], "办这件事")
+            parsed = {**parsed, **habits.work_instead(f"{w.name(buyers[key])}已经去{label}了，自己照常干活")}
         if arch2 and not err and sha == "code" and parsed.get("action") == "see_doctor":
             target = (parsed.get("args") or {}).get("target") or pid
             if w.is_person(target) and not w.person(target)["sick"]:

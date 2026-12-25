@@ -1104,8 +1104,9 @@ def check_sell_land(w, pid, a):
     if mu is None:
         probs.add("invalid", "卖田要写亩数，至少半亩")
         return probs
-    if acc["rice_mu"] < mu:
-        probs.add("afford", f"家里只有熟田{acc['rice_mu']}亩")
+    ripe = acc["rice_mu"] + (acc["wheat_mu"] if _sell_wheat(w) else 0)
+    if ripe < mu:
+        probs.add("afford", f"家里只有熟田{ripe:g}亩")
     if not w.controls(pid, acc["id"]) or w.is_child(w.person(pid)):
         probs.add("role", "田是家里的，要当家的人才能卖")
     if not land_buyers(w, acc["id"], mu):
@@ -1119,15 +1120,24 @@ def resolve_sell_land(w, pid, a, d, causes):
     buyer = land_buyers(w, acc["id"], mu)[0]
     cost = int(land_price(w) * mu)
     w.transfer(buyer["id"], acc["id"], money=cost)
-    w.con.execute("UPDATE accounts SET rice_mu = round(rice_mu - ?, 1) WHERE id = ?", (mu, acc["id"]))
-    w.con.execute("UPDATE accounts SET rice_mu = round(rice_mu + ?, 1) WHERE id = ?", (mu, buyer["id"]))
+    paddy = min(mu, acc["rice_mu"]) if _sell_wheat(w) else mu
+    wheat = round(mu - paddy, 1)  # paddy goes first; dry wheat land only when the paddy is gone
+    w.con.execute("UPDATE accounts SET rice_mu = round(rice_mu - ?, 1), wheat_mu = round(wheat_mu - ?, 1) WHERE id = ?",
+                  (paddy, wheat, acc["id"]))
+    w.con.execute("UPDATE accounts SET rice_mu = round(rice_mu + ?, 1), wheat_mu = round(wheat_mu + ?, 1) WHERE id = ?",
+                  (paddy, wheat, buyer["id"]))
     ev = w.event("land_sale", f"{w.name(pid)}把{mu:g}亩田卖给{buyer['name']}，得了{cal.cn_num(cost)}文（每亩"
                  f"{cal.cn_num(land_price(w))}文）。", causes=causes, decision=d,
                  actors=[pid] + [m["id"] for m in w.members(buyer["id"])][:2], important=True,
                  data={"mu": mu, "cost": cost, "buyer": buyer["id"], "from": acc["id"], "to": buyer["id"]})
     from . import tenancy
-    tenancy.rent_back(w, buyer["id"], acc["id"], mu, ev)
+    if paddy > 0:
+        tenancy.rent_back(w, buyer["id"], acc["id"], paddy, ev)
     return ev
+
+
+def _sell_wheat(w) -> bool:
+    return w.cfg.get("architecture", 1) >= 2 and bool((w.cfg.get("tunables", {}).get("prompt") or {}).get("split_fields"))
 
 
 # ---- 吃大户: theft, a crowd at the granary door, and guards -----------------------------------

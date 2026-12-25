@@ -1002,7 +1002,8 @@ class SixthRoundTests(unittest.TestCase):
         results = checkup.run(self.tmp / "r")
         for title in ("同一件事连着几旬问", "义仓同一旬问两个人", "女子被问说亲", "一家的事问到女人头上",
                       "社仓借给孤儿孤老", "当娘的出嫁丢下孩子", "心愿和身份不合", "闲话添的话对不上",
-                      "一家几口同一旬都去买米", "在山外的人还在村里拿主意", "米价一年纹丝不动"):
+                      "一家几口同一旬都去买米", "在山外的人还在村里拿主意", "米价一年纹丝不动",
+                      "一家几口同一旬办同一件事", "家底大主意问到晚辈头上"):
             self.assertEqual(results[title], [], title)
 
     def test_a_mother_of_young_children_does_not_marry_out(self):
@@ -1249,6 +1250,124 @@ class SixthRoundTests(unittest.TestCase):
             self.assertTrue(unrest.famine(w))
             w.set_ws("hunger_streak", 0)
             self.assertFalse(unrest.famine(w))
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_shrewd_alone_is_not_greedy(self):
+        from worldsim import shop
+        w, aid = self._shop_world(["精明", "泼辣"])
+        try:
+            self.assertEqual(shop.nature(w, aid), "plain")
+            w.con.execute("UPDATE people SET traits = ? WHERE id = ?", (json.dumps(["精明", "吝啬"], ensure_ascii=False),
+                                                                         shop.head(w, aid)))
+            self.assertEqual(shop.nature(w, aid), "greedy")
+            w.con.execute("UPDATE people SET traits = ? WHERE id = ?", (json.dumps(["精明", "重义"], ensure_ascii=False),
+                                                                         shop.head(w, aid)))
+            self.assertEqual(shop.nature(w, aid), "kind")
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_a_fourteen_year_old_can_work_for_grain(self):
+        from worldsim import shop
+        w, _ = self._shop_world(["温和"])
+        try:
+            for other in shop.sellers(w)[1:]:
+                w.con.execute("UPDATE people SET traits = '[\"吝啬\"]' WHERE id = ?", (shop.head(w, other["id"]),))
+            boy = next(p for p in w.people() if not w.account(p["household"])["seller"])
+            w.con.execute("UPDATE people SET household = 'h_test', age = 14 WHERE id = ?", (boy["id"],))
+            w.con.execute("INSERT INTO accounts (id, kind, name, money, food) VALUES ('h_test', 'household', '孤儿', 0, 0)")
+            shop.relief(w)
+            self.assertGreater(w.account("h_test")["food"], 0)
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_help_is_not_asked_of_a_house_with_nothing(self):
+        w = self._world()
+        try:
+            from worldsim import habits
+            p = next(q for q in w.people() if not w.is_child(q))
+            k = next(q for q in w.people() if q["household"] != p["household"] and not w.is_child(q))
+            w.con.execute("UPDATE accounts SET food = 0, money = 0 WHERE id = ?", (k["household"],))
+            self.assertTrue(habits._cannot_help(w, p["id"], {"id": k["id"], "household": k["household"]}))
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_a_grain_loan_covered_by_the_store_raises_no_fork(self):
+        w = self._world()
+        try:
+            from worldsim import habits, minds
+            p = next(q for q in w.people() if not w.is_child(q) and not w.account(q["household"])["seller"])
+            w.con.execute("DELETE FROM debts WHERE borrower = ?", (p["household"],))
+            w.con.execute("UPDATE accounts SET food = 50, money = 0 WHERE id = ?", (p["household"],))
+            w.con.execute("INSERT INTO debts (lender, borrower, principal, balance, rate, due, status, note, created_turn,"
+                          " origin_event) VALUES ('h_yicang', ?, 500, 600, 0, ?, 'open', '社仓借粮', ?, 1)",
+                          (p["household"], w.turn + 1, w.turn))
+            did = w.con.execute("SELECT MAX(id) FROM debts").fetchone()[0]
+            w.set_ws("shecang_grain", {str(did): 6.0})
+            self.assertNotEqual(habits.fork_reason(w, w.person(p["id"]), minds.observation(w, p["id"])),
+                                "债到了要紧的时候")
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_the_prompt_splits_paddy_and_wheat_and_wheat_land_sells(self):
+        w = self._world()
+        try:
+            from worldsim import minds
+            from worldsim.actions import ACTIONS
+            p = next(q for q in w.people() if not w.is_child(q) and w.controls(q["id"], q["household"]))
+            w.con.execute("UPDATE accounts SET rice_mu = 0, wheat_mu = 1, young_mu = 0 WHERE id = ?", (p["household"],))
+            text = minds.render_text(w, minds.observation(w, p["id"]))
+            self.assertIn("麦地1亩", text)
+            probs = ACTIONS["sell_land"].check(w, p["id"], {"mu": 1})
+            self.assertFalse(any("熟田" in x["text"] for x in (probs or [])))
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_a_rich_house_seldom_wishes_for_bread(self):
+        w = self._world()
+        try:
+            from worldsim import psyche
+            p = next(q for q in w.people() if not w.is_child(q))
+            w.con.execute("UPDATE accounts SET money = 100 WHERE id = ?", (p["household"],))
+            poor = psyche.want_weight(w, w.person(p["id"]), "food")
+            w.con.execute("UPDATE accounts SET money = 50000 WHERE id = ?", (p["household"],))
+            rich = psyche.want_weight(w, w.person(p["id"]), "food")
+            self.assertGreater(rich, 0)
+            self.assertLess(rich, poor * 0.5)
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_saving_for_a_bride_is_met_only_by_marrying(self):
+        w = self._world()
+        try:
+            from worldsim import psyche
+            p = next(q for q in w.people() if not w.is_child(q) and not q["spouse"] and q["gender"] == "M")
+            w.con.execute("UPDATE accounts SET money = 9000 WHERE id = ?", (p["household"],))
+            goal = {"type": "money_at_least", "value": 5000, "then": "married"}
+            self.assertFalse(psyche._money_enough(w, w.person(p["id"]), goal))
+            w.con.rollback()
+        finally:
+            w.con.close()
+
+    def test_a_junior_is_not_asked_the_big_decisions(self):
+        w = self._world()
+        try:
+            from worldsim import importance, minds
+            hh = next(h for h in sorted({p["household"] for p in w.people()})
+                      if sum(1 for m in w.members(h) if not w.is_child(m)) >= 2)
+            adults = sorted((m for m in w.members(hh) if not w.is_child(m)), key=lambda m: -m["age"])
+            junior = adults[-1]
+            w.con.execute("UPDATE people SET gender = 'M' WHERE id = ?", (junior["id"],))
+            _, _, notes = importance.score(w, w.person(junior["id"]), "家底厚，有大主意要拿",
+                                             minds.observation(w, junior["id"]))
+            self.assertTrue(any("不归自己拿" in n for n in notes))
             w.con.rollback()
         finally:
             w.con.close()

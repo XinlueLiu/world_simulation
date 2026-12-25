@@ -1057,7 +1057,10 @@ def resolve_take_labor(w, pid, a, d, causes):
     turns = min(t["work_off_max_turns"], math.ceil(debt["balance"] / t["work_off_per_turn"]))
     ev = w.event("bonded", f"{worker['name']}被叫到{w.name(debt['lender'])}家做工抵债，每旬抵{cal.cn_num(t['work_off_per_turn'])}文，"
                  f"最多做{cal.cn_num(turns)}旬。", causes=causes + [debt["origin_event"]], decision=d,
-                 actors=[pid, worker["id"]], important=True, data={"debt": debt["id"], "turns": turns})
+                 actors=[pid, worker["id"]], important=True,
+                 data={"debt": debt["id"], "turns": turns,
+                       "home_ages": [m["age"] for m in w.members(debt["borrower"]) if m["id"] != worker["id"]],
+                       "lender_nature": _lender_nature(w, debt)})
     bonded = w.ws("bonded", {}) or {}
     bonded[worker["id"]] = {"debt": debt["id"], "until": w.turn + turns, "event": ev}
     w.set_ws("bonded", bonded)

@@ -103,8 +103,11 @@ def harvest(w: World) -> int | None:
     if col == "rice_mu":
         sale *= water
     parts, per_household, total = [], {}, 0.0
-    for acc in w.con.execute(f"SELECT * FROM accounts WHERE ({col} > 0 OR young_mu > 0) AND closed = 0"
-                             " ORDER BY id").fetchall():
+    # A household that farms only rented land still brings in its crop and pays the rent (land.tenant_harvest).
+    tenants = col == "rice_mu" and bool(w.cfg.get("tunables", {}).get("land", {}).get("tenant_harvest"))
+    for acc in w.con.execute(f"SELECT * FROM accounts WHERE ({col} > 0 OR young_mu > 0 OR (? AND id IN"
+                             " (SELECT tenant FROM tenancies WHERE ended IS NULL))) AND closed = 0"
+                             " ORDER BY id", (tenants,)).fetchall():
         if not w.members(acc["id"]):
             continue
         if col == "wheat_mu" and land.fallow(w, acc["id"]):
@@ -573,7 +576,7 @@ def granary(w: World) -> int | None:
     raised = w.fact("R4")["truth"] == 1 and cal.year_of(w.turn) == 1
     rate = w.cfg["granary_raised_per_mu"] if raised else w.cfg["granary_per_mu"]
     price = w.price()
-    parts, short = [], []
+    parts, short, ages = [], [], {}
     for acc in w.con.execute("SELECT * FROM accounts WHERE rice_mu + wheat_mu > 0 AND closed = 0 ORDER BY id").fetchall():
         if not w.members(acc["id"]):
             continue
@@ -581,6 +584,7 @@ def granary(w: World) -> int | None:
                 and dependents_only(w, acc["id"]):
             continue  # the granary would only hand it back to them
         due = round((acc["rice_mu"] + acc["wheat_mu"]) * rate, 1)
+        ages[acc["id"]] = [m["age"] for m in w.members(acc["id"])]
         food_part = floor1(min(due, acc["food"]))
         if food_part > 0:
             w.transfer(acc["id"], "h_yicang", food=food_part)
@@ -604,7 +608,8 @@ def granary(w: World) -> int | None:
     r4 = w.fact("R4")
     if raised and r4["source_event"]:
         causes.append(r4["source_event"])
-    return w.event("granary", summary, causes=causes, actors=["hu_delu"], place="citang", important=True)
+    return w.event("granary", summary, causes=causes, actors=["hu_delu"], place="citang", important=True,
+                   data={"ages": ages})
 
 
 def return_home(w: World, acted: set[str]) -> None:

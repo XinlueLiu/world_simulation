@@ -18,7 +18,9 @@
       0.85
     ],
     "hire_per_mu": 800,
-    "dike_cost": 5000
+    "dike_cost": 5000,
+    "tenant_harvest": true,
+    "note": " tenant_harvest：自家一亩田都没有、只佃别人田的人家，秋收照样收粮交租（12月25日 Lue：不算岂不是免费午饭）。"
   },
   "refugees": {
     "wait_turns": 2,

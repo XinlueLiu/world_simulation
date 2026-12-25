@@ -1004,7 +1004,7 @@ class SixthRoundTests(unittest.TestCase):
                       "社仓借给孤儿孤老", "当娘的出嫁丢下孩子", "心愿和身份不合", "闲话添的话对不上",
                       "一家几口同一旬都去买米", "在山外的人还在村里拿主意", "米价一年纹丝不动",
                       "一家几口同一旬办同一件事", "家底大主意问到晚辈头上", "粮铺送粮送到自家断粮",
-                      "只剩老小的人家还交义仓", "照看弟妹的被不黑心的债主叫去做工"):
+                      "只剩老小的人家还交义仓", "照看弟妹的被不黑心的债主叫去做工", "佃了田却没交租"):
             self.assertEqual(results[title], [], title)
 
     def test_a_mother_of_young_children_does_not_marry_out(self):
@@ -1506,6 +1506,27 @@ class SixthRoundTests(unittest.TestCase):
                               " ORDER BY id DESC", (p["id"],)).fetchone()
             q = w.person(p["id"])
             self.assertTrue(v["status"] in ("back", "lost") or (v["due"] > w.turn and q["away_until"] > w.turn))
+        finally:
+            w.con.rollback(); w.con.close()
+
+    def test_a_tenant_with_no_land_of_his_own_reaps_and_pays_rent(self):
+        w = self._world()
+        try:
+            from worldsim import cal, systems
+            from worldsim.db import set_meta
+            acc = next(a for a in w.con.execute("SELECT * FROM accounts WHERE kind = 'household' AND closed = 0"
+                                                " AND rice_mu > 0 ORDER BY id").fetchall()
+                       if any(not w.is_child(m) for m in w.members(a["id"])) and a["id"] != "h_yicang")
+            w.con.execute("UPDATE accounts SET rice_mu = 0, young_mu = 0, food = 0, landlord = NULL WHERE id = ?",
+                          (acc["id"],))
+            w.con.execute("UPDATE tenancies SET ended = 0 WHERE ended IS NULL")
+            w.con.execute("INSERT INTO tenancies (landlord, tenant, mu, rent_share, start, origin_event)"
+                          " VALUES ('h_yicang', ?, 3, 0.5, 0, 1)", (acc["id"],))
+            set_meta(w.con, "turn", str(cal.abs_turn(2, w.cfg["rice_harvest_turn"])))
+            before = w.account("h_yicang")["food"]
+            systems.harvest(w)
+            self.assertGreater(w.account(acc["id"])["food"], 0)
+            self.assertGreater(w.account("h_yicang")["food"], before)
         finally:
             w.con.rollback(); w.con.close()
 

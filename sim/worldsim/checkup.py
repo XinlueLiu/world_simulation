@@ -263,11 +263,15 @@ def _living_in(c, hh, turn) -> list[str]:
 def dependents_levied(c) -> list[str]:
     """Households of only children and old people still paying the autumn levy to the clan granary."""
     found = []
+    cfg = json.loads(c.execute("SELECT value FROM meta WHERE key = 'config'").fetchone()[0])
+    old = (cfg.get("tunables", {}).get("clan_granary") or {}).get("elder_age", 60)
+    # Who lived in each paying house at the time, as the levy recorded it (older runs: today's households).
+    recorded = {t: json.loads(d or "{}").get("ages") for t, d in c.execute("SELECT turn, data FROM events"
+                                                                         " WHERE kind = 'granary'")}
     for turn, acc in c.execute("SELECT turn, account FROM flows WHERE phase = '义仓秋征' AND (food < 0 OR money < 0)"
                                " GROUP BY turn, account"):
-        ages = [_age_at(c, q, turn) for q in _living_in(c, acc, turn)]
-        cfg = json.loads(c.execute("SELECT value FROM meta WHERE key = 'config'").fetchone()[0])
-        old = (cfg.get("tunables", {}).get("clan_granary") or {}).get("elder_age", 60)
+        then = recorded.get(turn)
+        ages = then.get(acc, []) if then is not None else [_age_at(c, q, turn) for q in _living_in(c, acc, turn)]
         if ages and all(a < cfg["child_age"] or a >= old for a in ages):
             found.append(f"第{turn}旬{_acc(c, acc)}只剩老小，还交了义仓")
     return found
@@ -278,13 +282,37 @@ def carer_bonded(c) -> list[str]:
     found = []
     for turn, actors, data in c.execute("SELECT turn, actors, data FROM events WHERE kind = 'bonded'"):
         lender, worker = json.loads(actors)[:2]
-        traits = set(json.loads(c.execute("SELECT traits FROM people WHERE id = ?", (lender,)).fetchone()[0] or "[]"))
-        if traits & GREEDY:
-            continue
-        hh = c.execute("SELECT household FROM people WHERE id = ?", (worker,)).fetchone()[0]
-        others = [q for q in _living_in(c, hh, turn) if q != worker]
-        if others and all(_age_at(c, q, turn) < 15 for q in others):
+        data = json.loads(data or "{}")
+        if "home_ages" in data:  # recorded at the time: who was at home, and the creditor household's nature
+            if data["lender_nature"] == "greedy":
+                continue
+            others = data["home_ages"]
+        else:
+            traits = set(json.loads(c.execute("SELECT traits FROM people WHERE id = ?", (lender,)).fetchone()[0]
+                                    or "[]"))
+            if traits & GREEDY:
+                continue
+            hh = c.execute("SELECT household FROM people WHERE id = ?", (worker,)).fetchone()[0]
+            others = [_age_at(c, q, turn) for q in _living_in(c, hh, turn) if q != worker]
+        if others and all(a < 15 for a in others):
             found.append(f"第{turn}旬{_name(c, worker)}被叫去做工抵债，家里只剩弟妹")
+    return found
+
+
+def tenants_paid_nothing(c) -> list[str]:
+    """A household renting rice land that brought in no crop and paid no rent in a rice harvest the rest of the
+    village did bring in (the free lunch of 12月25日: tenants with no land of their own were left out)."""
+    found = []
+    for (turn,) in c.execute("SELECT turn FROM events WHERE kind = 'harvest' AND summary LIKE '稻熟%'"):
+        grew = {a for (a,) in c.execute("SELECT account FROM flows WHERE turn = ? AND phase = '收成' AND food > 0",
+                                        (turn,))}
+        if not grew:
+            continue
+        for (tenant,) in c.execute("SELECT DISTINCT tenant FROM tenancies WHERE start <= ? AND"
+                                   " (ended IS NULL OR ended > ?)", (turn, turn)):
+            ages = [_age_at(c, q, turn) for q in _living_in(c, tenant, turn)]
+            if tenant not in grew and any(16 <= a < 60 for a in ages):  # someone who could have worked it
+                found.append(f"第{turn}旬{_acc(c, tenant)}佃了田，秋收没收粮也没交租")
     return found
 
 
@@ -307,6 +335,7 @@ CHECKS = [
     ("粮铺送粮送到自家断粮", shop_gave_itself_hungry),
     ("只剩老小的人家还交义仓", dependents_levied),
     ("照看弟妹的被不黑心的债主叫去做工", carer_bonded),
+    ("佃了田却没交租", tenants_paid_nothing),
 ]
 
 
